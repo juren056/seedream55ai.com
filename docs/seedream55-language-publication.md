@@ -26,3 +26,17 @@ Evidence is under `.artifacts/two-locales/`: build/prerender/typecheck logs, `re
 Only Worker `seedream55ai-com`, domain `seedream55ai.com`, D1 `seedream55ai-db` and R2 `seedream55ai-uploads` may be deployed. Do not change the original Nano Banana Worker, credentials, administrator roles or database schema. Apply no migration and rotate no secrets for this release.
 
 Production receipts are recorded after online verification.
+
+## Production acceptance
+
+Application source: `e0b14a3db8998f11adb062aeef52648364c9c168`. Cloudflare version: `6953db25-af88-41e9-892b-3aa4e4408043`. The production API version header is `e0b14a3db899`.
+
+Online verification passed eighty temporary language redirects and the desktop/mobile English/Chinese language menus, stale-cookie fallback, query/fragment retention and sitemap language checks. The online pricing cached-config regression passed in English and Chinese without JavaScript errors. Ten current pages, ten discovery documents, legacy 410 policy, anonymous generation/payment/admin guards, WWW redirects and fifty-nine image/icon hashes passed the release HTTP checks. No actual paid generation or payment was submitted.
+
+Original Worker version is unchanged at `24f9d8b3-ed60-4482-87b0-fe7141246b54`; secret names are unchanged. No database migration, account update, provider change or secret rotation was performed. All thirty-five business-source hashes remain unchanged.
+
+| 级别 | 位置                        | 问题                         | 修复建议 |
+| ---- | --------------------------- | ---------------------------- | -------- |
+| 通过 | 11 个修改文件，源码与暂存区 | 安全扫描及人工差异复核无发现 | 无需修复 |
+
+Online evidence: `.artifacts/two-locales/online/locale-report.json`, `online/language-menu-en-1440.png`, `online/language-menu-zh-390.png`, `online-http.log` and `pricing-hydration-online.log`. This final documentation update records acceptance only; it does not change the deployed application.
