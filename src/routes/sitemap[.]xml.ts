@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
 import { GPT_IMAGE_OPPORTUNITIES } from '@/config/gpt-image-opportunities';
+import { HOMEPAGE_SCENARIOS, scenarioImage } from '@/config/homepage-scenarios';
 import { NANO_SITE_PAGES, NANO_SITE_REVIEW_DATE } from '@/config/nano-site';
 import {
   PUBLIC_MODEL_PAGES,
@@ -73,18 +74,18 @@ const STATIC_PATHS: Array<
     priority: 0.9,
     indexableLocales: ['en'],
   },
-  ...PUBLIC_MODEL_PAGES.filter((model) => model.id !== 'nano-banana-2.1').map(
-    (model) => ({
-      path: model.path,
-      lastModified:
-        model.id === 'nano-banana-pro'
-          ? NANO_SITE_REVIEW_DATE
-          : (model.dateModified ?? SITE_LAST_UPDATED),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-      indexableLocales: model.id === 'nano-banana-pro' ? ['en', 'zh'] : ['en'],
-    })
-  ),
+  // The homepage already has its own bilingual entry. A model using `/` must
+  // not create a second English root or override its Chinese alternate.
+  ...PUBLIC_MODEL_PAGES.filter((model) => model.path !== '/').map((model) => ({
+    path: model.path,
+    lastModified:
+      model.id === 'nano-banana-pro'
+        ? NANO_SITE_REVIEW_DATE
+        : (model.dateModified ?? SITE_LAST_UPDATED),
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    indexableLocales: model.id === 'nano-banana-pro' ? ['en', 'zh'] : ['en'],
+  })),
   ...Object.values(GPT_IMAGE_OPPORTUNITIES).map((page) => ({
     path: page.path,
     lastModified: '2026-09-29',
@@ -233,16 +234,13 @@ function entryXml(e: Entry, locale: string): string {
         `    <xhtml:link rel="alternate" hreflang="${seoLanguageTag(loc)}" href="${escapeXml(urlFor(e.path, loc))}"/>`
     )
     .join('\n');
-  const imageIds: Record<string, string[]> = {
-    '': ['NB-05', 'NB-07', 'NB-16', 'NB-17'],
-    '/posts/nano-banana-21-vs-pro': ['NB-17', 'NB-19'],
-    '/vs-2': ['NB-17', 'NB-18'],
-    '/blog/readable-text-in-ai-images': ['NB-05', 'NB-06', 'NB-07', 'NB-08'],
-    '/prompts/chinese': ['NB-05', 'NB-06', 'NB-07', 'NB-08'],
-  };
-  const images = (imageIds[e.path] ?? []).map(
-    (id) =>
-      `    <image:image><image:loc>${escapeXml(`${envConfigs.app_url}/evidence/2026-10-13/${id}.png`)}</image:loc></image:image>`
+  const imagePaths =
+    e.path === ''
+      ? HOMEPAGE_SCENARIOS.map((scene) => scenarioImage(scene.id))
+      : [];
+  const images = imagePaths.map(
+    (path) =>
+      `    <image:image><image:loc>${escapeXml(new URL(path, envConfigs.app_url).href)}</image:loc></image:image>`
   );
   const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(urlFor(e.path, baseLocale))}"/>`;
   return [

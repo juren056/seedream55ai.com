@@ -2,11 +2,18 @@ import assert from 'node:assert/strict';
 
 import { sitemapLastModified } from '../src/config/sitemap-updates';
 
-assert.equal(sitemapLastModified('', '2026-10-10'), '2026-10-18');
-assert.equal(sitemapLastModified('/', '2026-10-10'), '2026-10-18');
-assert.equal(sitemapLastModified('/pricing', '2026-10-10'), '2026-10-18');
-assert.equal(sitemapLastModified('/models', '2026-10-06'), '2026-10-12');
-assert.equal(sitemapLastModified('/nano-banana-2', '2026-10-06'), '2026-10-12');
+assert.equal(sitemapLastModified('', '2026-10-10'), '2026-10-26');
+assert.equal(sitemapLastModified('/', '2026-10-10'), '2026-10-26');
+assert.equal(sitemapLastModified('/pricing', '2026-10-10'), '2026-10-26');
+assert.equal(sitemapLastModified('/models', '2026-10-06'), '2026-10-26');
+assert.equal(
+  sitemapLastModified('/seedream-5-pro', '2026-10-06'),
+  '2026-10-26'
+);
+assert.equal(
+  sitemapLastModified('/ai-image-editor', '2026-10-06'),
+  '2026-10-26'
+);
 assert.equal(
   sitemapLastModified('/nano-banana-pro', '2026-10-10'),
   '2026-10-10'
@@ -18,8 +25,8 @@ assert.equal(
   '2026-10-09T12:00:00Z'
 );
 assert.equal(
-  sitemapLastModified('/', '2026-10-19T12:00:00Z'),
-  '2026-10-19T12:00:00Z'
+  sitemapLastModified('/', '2026-10-27T12:00:00Z'),
+  '2026-10-27T12:00:00Z'
 );
 assert.equal(sitemapLastModified('/evaluation-method'), '2026-10-18');
 console.log(
