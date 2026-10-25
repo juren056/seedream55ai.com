@@ -19,7 +19,7 @@
     "public/images/banana21/case-localize.webp": "90d76417d01c9c6101a3374ebc249a25efcc6f50c4dc0336c4a5aad1ccc3016d",
     "public/images/banana21/case-character.webp": "d0823372263aa0bf50061c7a6712df2f3584812391051554b033b9221cf9821e",
     "public/images/banana21/case-social.webp": "2b074dabeaa3a937bddb83bacfcbb8f8db27e8efd45216fa721d318dfc302841",
-    "src/components/banana-generator.tsx": "6691d731d7a0cca145e442a86411ee339fd176849ac247ba3e2431e98689c492",
+    "src/components/banana-generator.tsx": "4e1e9bddeedde17f2fac9b37522f8471e64ccbe8a3dce6fb139ca6cfc86ec120",
     "src/blocks/banana-messages.ts": "e25eca6939a18929598f561d6e92e9f12ee4f107af139b5077603d30aa785c14",
     "src/styles/banana-generator.css": "680ec43bd74d066da104fa4ebc24642873b9ae8bcb5cfb2344db7bb5003db393",
     "src/styles/banana-chrome.css": "4997d934c5ae908a29379eb358be4b92dff155b5d793016118adf97b9c2163da",

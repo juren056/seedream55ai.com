@@ -54,9 +54,25 @@ export function normalizeGeneratorDraft(
         Object.values(m.endpoints).includes(data.model as string)
     ) || available.find((m) => m.id === fallback)!;
   if (!model) return null;
-  const operation =
+  const requestedOperation =
     data.operation === 'edit' || data.mode === 'edit' ? 'edit' : 'generate';
+  const operation =
+    model.operations.length && !model.operations.includes(requestedOperation)
+      ? 'generate'
+      : requestedOperation;
   const requestedRatio = data.aspectRatio ?? data.ratio;
+  const presetRatio =
+    typeof requestedRatio === 'string'
+      ? (
+          {
+            '1:1': 'square_hd',
+            '16:9': 'landscape_16_9',
+            '9:16': 'portrait_16_9',
+            '4:3': 'landscape_4_3',
+            '3:4': 'portrait_4_3',
+          } as Record<string, string>
+        )[requestedRatio]
+      : undefined;
   return {
     prompt: (data.prompt as string).slice(0, model.maxPromptLength),
     model: model.id,
@@ -64,7 +80,9 @@ export function normalizeGeneratorDraft(
     aspectRatio:
       typeof requestedRatio === 'string' && model.sizes.includes(requestedRatio)
         ? requestedRatio
-        : model.sizes[0],
+        : presetRatio && model.sizes.includes(presetRatio)
+          ? presetRatio
+          : model.sizes[0],
     resolution:
       typeof data.resolution === 'string' &&
       model.resolutions?.includes(data.resolution)

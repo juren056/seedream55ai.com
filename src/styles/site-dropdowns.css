@@ -1,21 +1,20 @@
-/* Shared selectors: restrained yellow feedback and readable left-aligned choices. */
+/* Shared selectors follow the same Seedream tokens as portalled cards. */
 :root {
-  --select-surface: #fff;
-  --select-text: #171717;
-  --select-muted: #686868;
-  --select-border: #deded8;
-  --select-hover: #f5f3eb;
-  --select-picked: #fff6cc;
-  --select-accent: #e7bb09;
-}
-.dark {
-  --select-surface: #1b1b1e;
-  --select-text: #f4f4f5;
-  --select-muted: #a7a7af;
-  --select-border: #38383d;
-  --select-hover: #27272b;
-  --select-picked: #facc1517;
-  --select-accent: #facc15;
+  --select-surface: var(--seedream-panel);
+  --select-text: var(--seedream-text);
+  --select-muted: var(--seedream-muted);
+  --select-border: var(--seedream-line);
+  --select-hover: color-mix(
+    in srgb,
+    var(--seedream-action) 6%,
+    var(--seedream-panel)
+  );
+  --select-picked: color-mix(
+    in srgb,
+    var(--seedream-action) 12%,
+    var(--seedream-panel)
+  );
+  --select-accent: var(--seedream-action);
 }
 .site-select-native {
   position: absolute;
@@ -162,7 +161,8 @@ button.site-select:disabled {
 }
 .banana-generator .banana-generator__search:focus-within {
   border-color: var(--select-accent);
-  box-shadow: 0 0 0 2px #facc1514;
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--select-accent) 15%, transparent);
 }
 .banana-generator .banana-generator__search input,
 .banana-generator .banana-generator__search input:focus-visible {

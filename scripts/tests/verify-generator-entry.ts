@@ -31,9 +31,9 @@ const selected = resolveGeneratorEntry(
   'nano-banana-2.1'
 );
 assert(selected.draft?.prompt.includes('春山新茶'));
-assert.equal(selected.draft?.model, 'nano-banana-2.1');
-assert.equal(selected.draft?.aspectRatio, '3:4');
-assert.equal(selected.draft?.resolution, '2K');
+assert.equal(selected.draft?.model, 'seedream-5-pro');
+assert.equal(selected.draft?.aspectRatio, 'portrait_4_3');
+assert.equal(selected.draft?.resolution, undefined);
 assert.equal(selected.draft?.outputCount, 1);
 assert.deepEqual(selected.draft?.imageUrls, []);
 const continued = resolveGeneratorEntry(
@@ -75,7 +75,7 @@ const handoff = resolveGeneratorEntry(
   true
 );
 assert.equal(handoff.draft?.imageUrls[0], 'https://example.invalid/new.png');
-assert.equal(handoff.draft?.resolution, '2K');
+assert.equal(handoff.draft?.resolution, undefined);
 const fresh = resolveGeneratorEntry(
   new URLSearchParams(),
   null,
@@ -214,4 +214,25 @@ assert.equal(
 );
 console.log(
   'Accepted request clears only its matching draft; delayed responses preserve newer selections.'
+);
+
+const generationOnly = normalizeGeneratorDraft(
+  {
+    prompt: 'A ceramic cup',
+    model: 'seedream-3',
+    operation: 'edit',
+    imageUrls: ['https://example.com/reference.png'],
+  },
+  'seedream-5-pro'
+);
+assert.equal(generationOnly?.model, 'seedream-3');
+assert.equal(generationOnly?.operation, 'generate');
+assert.deepEqual(generationOnly?.imageUrls, []);
+assert.equal(
+  normalizeGeneratorDraft(
+    { prompt: 'A ceramic cup', model: 'seedream-5.5', operation: 'edit' },
+    'seedream-5-pro'
+  )?.operation,
+  'edit',
+  'Preserve the owner-approved 5.5 draft state'
 );

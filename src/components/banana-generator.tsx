@@ -253,6 +253,8 @@ export function BananaGenerator({
   const [selectedProductId, setSelectedProductId] = useState<string>();
   const queryClient = useQueryClient();
   const model = CREATIVE_MODELS.find((item) => item.id === modelId)!;
+  const editSupported =
+    !model.operations.length || model.operations.includes('edit');
   const availability = useQuery({
     queryKey: ['creative-models'],
     queryFn: () => apiGet<ModelState[]>('/api/studio/models'),
@@ -1135,7 +1137,7 @@ export function BananaGenerator({
             aria-selected={mode === value}
             aria-controls={`${fieldId}-panel`}
             tabIndex={mode === value ? 0 : -1}
-            disabled={working}
+            disabled={working || (value === 'edit' && !editSupported)}
             onClick={() => setMode(value)}
             onKeyDown={(event) => {
               if (
@@ -1144,7 +1146,7 @@ export function BananaGenerator({
                 return;
               event.preventDefault();
               const next =
-                event.key === 'Home'
+                !editSupported || event.key === 'Home'
                   ? 'generate'
                   : event.key === 'End'
                     ? 'edit'
@@ -1276,6 +1278,11 @@ export function BananaGenerator({
                       className="banana-generator__model-option"
                       onClick={() => {
                         setModelId(option.id);
+                        if (
+                          option.operations.length &&
+                          !option.operations.includes(mode)
+                        )
+                          setMode('generate');
                         setResolution(option.resolutions?.[0]);
                         setInitialReferenceUrls([]);
                         setModelPickerOpen(false);
@@ -1286,19 +1293,18 @@ export function BananaGenerator({
                       onKeyDown={(event) =>
                         moveChoice(
                           event,
-                          modelOptions
-                            .filter((item) =>
-                              item.label
-                                .toLowerCase()
-                                .includes(modelSearch.toLowerCase())
-                            )
-                            .map((item) => item.id),
+                          filteredModelOptions.map((item) => item.id),
                           option.id,
                           (id) => {
                             const next = modelOptions.find(
                               (item) => item.id === id
                             )!;
                             setModelId(next.id);
+                            if (
+                              next.operations.length &&
+                              !next.operations.includes(mode)
+                            )
+                              setMode('generate');
                             setResolution(next.resolutions?.[0]);
                             setInitialReferenceUrls([]);
                           }
