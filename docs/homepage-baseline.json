@@ -4,7 +4,7 @@
     "src/routes/index.tsx": "54472b3413f999459cff4a25775614141d552654dd3a0359462e20947ff486fd",
     "src/blocks/banana-home.tsx": "038d960a20b7ad11558906fec805dbfbe82be25239843341595f5420ecb35203",
     "src/blocks/credit-pack-offer.tsx": "c2ba27758c47883a988209198842a35e9772db29e5818e8d84210a94308218b4",
-    "src/blocks/pricing.tsx": "d1d5242818b91bbef297162724f869c81412a534066c0c1bfea8f6e4692b7191",
+    "src/blocks/pricing.tsx": "08698475a471af07f25731337cd475e0732f248235e10e35b25b8083e84a46e1",
     "src/config/pricing.ts": "c8cb0cf94a9df5c7df19ed2423d174483e8f4476efe95eb69a552df8a9124791",
     "src/blocks/banana-features.tsx": "5dc28485d659f7e7fd4f162a0d6f7b8ce88054cf47e5634c01936dc943cb53c0",
     "src/components/banana-home-content.tsx": "a09f1ce1678ea6c4916a0fa071d72b25b112e1676fb7d1644e585b8023c6870c",

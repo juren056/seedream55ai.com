@@ -42,7 +42,11 @@ export function Pricing({
   const router = useRouter();
   const { data: session } = useSession();
   const publicConfig = usePublicConfig();
-  const reward = welcomeReward(publicConfig.data);
+  // Prerender has no account config. A warm HTTP cache can resolve the query
+  // before hydration reaches this block; reveal runtime-only rewards after mount.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const reward = mounted ? welcomeReward(publicConfig.data) : null;
   const [returningPlanId, setReturningPlanId] = useState<string | undefined>();
 
   useEffect(() => {
