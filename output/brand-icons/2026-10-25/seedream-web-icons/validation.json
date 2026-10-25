@@ -1,0 +1,128 @@
+{
+  "source": "seedream-icon-master.png",
+  "source_sha256": "d4b8832906d9e5e3cfa7ba93d146c0f521e9542328e036fce91e69c42c12be7e",
+  "source_dimensions": [1254, 1254],
+  "png_count": 21,
+  "pngs": [
+    {
+      "file": "apple-touch-icon-120x120.png",
+      "size": [120, 120],
+      "mode": "RGB"
+    },
+    {
+      "file": "apple-touch-icon-152x152.png",
+      "size": [152, 152],
+      "mode": "RGB"
+    },
+    {
+      "file": "apple-touch-icon-167x167.png",
+      "size": [167, 167],
+      "mode": "RGB"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "size": [180, 180],
+      "mode": "RGB"
+    },
+    {
+      "file": "favicon-128x128.png",
+      "size": [128, 128],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-16x16.png",
+      "size": [16, 16],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-24x24.png",
+      "size": [24, 24],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-256x256.png",
+      "size": [256, 256],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-32x32.png",
+      "size": [32, 32],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-48x48.png",
+      "size": [48, 48],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-64x64.png",
+      "size": [64, 64],
+      "mode": "RGBA"
+    },
+    {
+      "file": "favicon-96x96.png",
+      "size": [96, 96],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-1024.png",
+      "size": [1024, 1024],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-144.png",
+      "size": [144, 144],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-192.png",
+      "size": [192, 192],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-384.png",
+      "size": [384, 384],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-512.png",
+      "size": [512, 512],
+      "mode": "RGBA"
+    },
+    {
+      "file": "icon-maskable-192.png",
+      "size": [192, 192],
+      "mode": "RGB"
+    },
+    {
+      "file": "icon-maskable-512.png",
+      "size": [512, 512],
+      "mode": "RGB"
+    },
+    {
+      "file": "logo.png",
+      "size": [512, 512],
+      "mode": "RGBA"
+    },
+    {
+      "file": "mstile-150x150.png",
+      "size": [150, 150],
+      "mode": "RGB"
+    }
+  ],
+  "ico_sizes": [
+    [16, 16],
+    [24, 24],
+    [32, 32],
+    [48, 48],
+    [64, 64],
+    [128, 128],
+    [256, 256]
+  ],
+  "manifest_references_valid": true,
+  "apple_icon_opaque": true,
+  "maskable_icon_opaque": true,
+  "maskable_full_tile_safe_circle": true,
+  "transparent_corners_preserved": true,
+  "status": "passed"
+}

@@ -1,15 +1,3 @@
-# Seedream 5.5：当前任务包品牌资产
-
-2026-10-25 最新授权以 design/seedream55/02_brand_assets 为唯一来源。当前导航和页脚使用 public/brand/seedream55-mark.png，即提供的 1024px 透明双叶星芒 PNG 原样复制。favicon、Apple Touch Icon、192/512px PWA 图标均逐字节与任务包核对，不重新生成。
-
-默认引用与缓存版本在 src/config/brand.ts；缓存版本为 seedream55-package-1。运行 node scripts/brand-assets.mjs 将重新安装任务包原图，绝不从早期概念稿重新绘制。logo.svg/favicon.svg 仅作旧 URL 兼容容器，内嵌任务包 PNG；root head 使用 ICO 和 PNG。logo.png 为任务包 512px 图标，用于已有 Organization 结构化数据。
-
-独立站部署由 scripts/seedream-deploy-guard.mjs 限制；本地替换不代表线上发布或搜索图标已更新。首页交付证据见 seedream55-acceptance.md。
-
----
-
-## 历史记录：本会话早期图标导出（已由上面的任务包替代）
-
 # Seedream 网站图标
 
 2026-10-25：站长选定发光双叶与四角星图标，并明确要求生成、替换网站图标。

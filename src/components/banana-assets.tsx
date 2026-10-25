@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from '@tanstack/react-form';
 import {
   useInfiniteQuery,
@@ -78,14 +78,6 @@ export function BananaAssets({
   const router = useRouter();
   const queryClient = useQueryClient();
   const [filter, setFilter] = useState('all');
-  useEffect(() => {
-    const openFavorites = () => {
-      if (window.location.hash === '#favorites') setFilter('favorites');
-    };
-    openFavorites();
-    window.addEventListener('hashchange', openFavorites);
-    return () => window.removeEventListener('hashchange', openFavorites);
-  }, []);
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string>();
   const [collectionOpen, setCollectionOpen] = useState(false);

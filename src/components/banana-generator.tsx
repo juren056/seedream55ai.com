@@ -72,8 +72,6 @@ import {
 } from '@/components/image-uploader';
 import { ZoomableImageDialog } from '@/components/zoomable-image-dialog';
 
-import '@/styles/seedream-generator.css';
-
 type ModelState = { id: string; configured: boolean; enabled: boolean };
 type Task = {
   id: string;
@@ -111,8 +109,6 @@ function displayRatio(size: string) {
         landscape_16_9: '16:9',
         portrait_4_3: '3:4',
         portrait_16_9: '9:16',
-        auto_1K: 'Auto 1K',
-        auto_2K: 'Auto 2K',
       } as Record<string, string>
     )[size] || size
   );
@@ -185,7 +181,6 @@ export function BananaGenerator({
   returnPath = '/',
   allModels = false,
   examples = [],
-  presentation = 'default',
 }: {
   copy: Record<string, string>;
   recipes: NanoRecipe[];
@@ -194,9 +189,7 @@ export function BananaGenerator({
   returnPath?: string;
   allModels?: boolean;
   examples?: GeneratorExample[];
-  presentation?: 'default' | 'seedream';
 }) {
-  const isSeedream = presentation === 'seedream';
   const { data: session } = useSession();
   const router = useRouter();
   const fieldId = useId();
@@ -204,12 +197,7 @@ export function BananaGenerator({
   const [mode, setMode] = useState(initialMode);
   const [ratio, setRatio] = useState(
     () =>
-      (isSeedream &&
-      CREATIVE_MODELS.find((item) => item.id === initialModel)?.sizes.includes(
-        'square_hd'
-      )
-        ? 'square_hd'
-        : CREATIVE_MODELS.find((item) => item.id === initialModel)?.sizes[0]) ||
+      CREATIVE_MODELS.find((item) => item.id === initialModel)?.sizes[0] ||
       '1:1'
   );
   const [outputCount, setOutputCount] = useState(1);
@@ -272,15 +260,14 @@ export function BananaGenerator({
   const commonRatios = model.sizes.filter((size) =>
     ['auto', '1:1', '16:9', '9:16'].includes(displayRatio(size))
   );
-  const visibleRatios =
-    isSeedream || showAllRatios
-      ? model.sizes
-      : [
-          ...new Set([
-            ...commonRatios,
-            ...(commonRatios.includes(ratio) ? [] : [ratio]),
-          ]),
-        ];
+  const visibleRatios = showAllRatios
+    ? model.sizes
+    : [
+        ...new Set([
+          ...commonRatios,
+          ...(commonRatios.includes(ratio) ? [] : [ratio]),
+        ]),
+      ];
   const balance = useQuery({
     queryKey: ['account-balance', session?.user?.id],
     queryFn: () => apiGet<AccountCreditBalance>('/api/credits'),
@@ -975,9 +962,7 @@ export function BananaGenerator({
     );
     const link = document.createElement('a');
     link.href = url;
-    link.download = isSeedream
-      ? 'seedream-creative-brief.json'
-      : 'nano-banana-creative-brief.json';
+    link.download = 'nano-banana-creative-brief.json';
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -1011,13 +996,6 @@ export function BananaGenerator({
       : ready
         ? copy.ready
         : copy.pending;
-  const compactUnavailable =
-    isSeedream &&
-    !availability.isPending &&
-    !availability.isError &&
-    !ready &&
-    !working &&
-    Boolean(copy.model_unavailable);
   const modelOptions = allModels
     ? CREATIVE_MODELS.filter(
         (item) => item.productionEnabled && item.commercialUse === 'approved'
@@ -1113,174 +1091,8 @@ export function BananaGenerator({
             : 'model_2_summary';
     return copy[key];
   }
-  const recipeControls = (
-    <>
-      {recipes.length > 0 && (
-        <details className="banana-generator__recipes">
-          <summary>{copy.recipes}</summary>
-          <p>{copy.prompt_note}</p>
-          <div>
-            {recipes.map((recipe) => (
-              <button
-                key={recipe.id}
-                type="button"
-                disabled={working}
-                onClick={() => {
-                  form.setFieldValue('prompt', recipe.prompt);
-                  if (recipe.id === 'edit') setMode('edit');
-                }}
-              >
-                {recipe.title}
-              </button>
-            ))}
-          </div>
-        </details>
-      )}
-    </>
-  );
-  const modeControls = (
-    <div
-      className="banana-generator__tabs"
-      role="tablist"
-      aria-label={copy.operation}
-    >
-      {(['generate', 'edit'] as const).map((value) => (
-        <button
-          key={value}
-          type="button"
-          role="tab"
-          id={`${fieldId}-${value}-tab`}
-          aria-selected={mode === value}
-          aria-controls={`${fieldId}-panel`}
-          tabIndex={mode === value ? 0 : -1}
-          disabled={working}
-          onClick={() => setMode(value)}
-          onKeyDown={(event) => {
-            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
-              return;
-            event.preventDefault();
-            const next =
-              event.key === 'Home'
-                ? 'generate'
-                : event.key === 'End'
-                  ? 'edit'
-                  : value === 'generate'
-                    ? 'edit'
-                    : 'generate';
-            setMode(next);
-            const tabs =
-              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-                '[role="tab"]'
-              );
-            tabs?.[next === 'generate' ? 0 : 1]?.focus();
-          }}
-        >
-          {value === 'generate' ? (
-            <Type size={16} aria-hidden />
-          ) : (
-            <Images size={16} aria-hidden />
-          )}
-          {copy[value === 'generate' ? 'generate_mode' : 'edit_mode']}
-        </button>
-      ))}
-    </div>
-  );
-  const resolutionControls = (
-    <fieldset className="banana-generator__choice-field" disabled={working}>
-      <legend id={`${fieldId}-resolution-label`}>{copy.resolution}</legend>
-      {model.resolutions?.length ? (
-        <div
-          role="radiogroup"
-          aria-labelledby={`${fieldId}-resolution-label`}
-          className="banana-generator__resolution-grid"
-        >
-          {model.resolutions.map((value) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              data-value={value}
-              aria-label={value}
-              aria-checked={selectedResolution === value}
-              tabIndex={selectedResolution === value ? 0 : -1}
-              onClick={() => setResolution(value)}
-              onKeyDown={(event) =>
-                moveChoice(event, model.resolutions!, value, setResolution)
-              }
-            >
-              <strong>{value}</strong>
-              <small>
-                {getCreativeUnitCredits(model, mode, value)} {copy.credits}
-              </small>
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="banana-generator__fixed-resolution">
-          {copy.provider_default}
-        </div>
-      )}
-      <p className="banana-generator__option-hint">
-        {model.resolutions?.length
-          ? copy.resolution_hint
-          : copy.resolution_fixed}
-      </p>
-    </fieldset>
-  );
-  const outputControls = (
-    <div className="banana-generator__field banana-generator__output-card">
-      <span id={`${fieldId}-outputs`}>{copy.output_count}</span>
-      <div
-        className="banana-generator__outputs"
-        role="radiogroup"
-        aria-labelledby={`${fieldId}-outputs`}
-      >
-        {[1, 2, 3, 4].map((number) => (
-          <button
-            key={number}
-            type="button"
-            role="radio"
-            aria-label={`×${number}`}
-            disabled={working || (!supportsBatch && number !== 1)}
-            aria-checked={count === number}
-            tabIndex={count === number ? 0 : -1}
-            onClick={() => setOutputCount(number)}
-            onKeyDown={(event) => {
-              if (
-                !supportsBatch ||
-                !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
-              )
-                return;
-              event.preventDefault();
-              const next =
-                event.key === 'Home'
-                  ? 1
-                  : event.key === 'End'
-                    ? 4
-                    : event.key === 'ArrowRight'
-                      ? (number % 4) + 1
-                      : ((number + 2) % 4) + 1;
-              setOutputCount(next);
-              event.currentTarget.parentElement
-                ?.querySelectorAll<HTMLButtonElement>('[role="radio"]')
-                [next - 1]?.focus();
-            }}
-          >
-            ×{number}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
   return (
-    <section
-      aria-label={copy.workbench}
-      className={
-        isSeedream
-          ? 'banana-generator banana-generator--seedream'
-          : 'banana-generator'
-      }
-    >
+    <section aria-label={copy.workbench} className="banana-generator">
       <GenerationPurchaseDialog
         open={purchaseOpen}
         onOpenChange={setPurchaseOpen}
@@ -1294,7 +1106,53 @@ export function BananaGenerator({
         onCheckout={continueToCheckout}
         onComparePlans={compareMonthlyPlans}
       />
-      {!isSeedream && modeControls}
+      <div
+        className="banana-generator__tabs"
+        role="tablist"
+        aria-label={copy.operation}
+      >
+        {(['generate', 'edit'] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            id={`${fieldId}-${value}-tab`}
+            aria-selected={mode === value}
+            aria-controls={`${fieldId}-panel`}
+            tabIndex={mode === value ? 0 : -1}
+            disabled={working}
+            onClick={() => setMode(value)}
+            onKeyDown={(event) => {
+              if (
+                !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+              )
+                return;
+              event.preventDefault();
+              const next =
+                event.key === 'Home'
+                  ? 'generate'
+                  : event.key === 'End'
+                    ? 'edit'
+                    : value === 'generate'
+                      ? 'edit'
+                      : 'generate';
+              setMode(next);
+              const tabs =
+                event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                  '[role="tab"]'
+                );
+              tabs?.[next === 'generate' ? 0 : 1]?.focus();
+            }}
+          >
+            {value === 'generate' ? (
+              <Type size={16} aria-hidden />
+            ) : (
+              <Images size={16} aria-hidden />
+            )}
+            {copy[value === 'generate' ? 'generate_mode' : 'edit_mode']}
+          </button>
+        ))}
+      </div>
       <div
         className="banana-generator__panel"
         id={`${fieldId}-panel`}
@@ -1314,7 +1172,7 @@ export function BananaGenerator({
               <ArrowUpRight size={16} aria-hidden />
             </Link>
           </div>
-          <div className="banana-generator__field banana-generator__model-field">
+          <div className="banana-generator__field">
             <span id={`${fieldId}-model-label`}>{copy.model}</span>
             <button
               type="button"
@@ -1528,7 +1386,7 @@ export function BananaGenerator({
           <form.Field name="prompt">
             {(field) => (
               <label
-                className="banana-generator__field banana-generator__prompt-field"
+                className="banana-generator__field"
                 htmlFor={`${fieldId}-prompt`}
               >
                 <span>
@@ -1545,7 +1403,7 @@ export function BananaGenerator({
                   onChange={(e) => field.handleChange(e.target.value)}
                   placeholder={copy.placeholder}
                   maxLength={model.maxPromptLength}
-                  rows={isSeedream ? 2 : 6}
+                  rows={6}
                   disabled={working}
                   aria-required="true"
                   aria-invalid={field.state.meta.errors.length > 0}
@@ -1633,7 +1491,7 @@ export function BananaGenerator({
                   </button>
                 ))}
               </div>
-              {!isSeedream && model.sizes.length > commonRatios.length && (
+              {model.sizes.length > commonRatios.length && (
                 <button
                   type="button"
                   className="banana-generator__more-ratios"
@@ -1645,9 +1503,103 @@ export function BananaGenerator({
                 </button>
               )}
             </fieldset>
-            {!isSeedream && resolutionControls}
+            <fieldset
+              className="banana-generator__choice-field"
+              disabled={working}
+            >
+              <legend id={`${fieldId}-resolution-label`}>
+                {copy.resolution}
+              </legend>
+              {model.resolutions?.length ? (
+                <div
+                  role="radiogroup"
+                  aria-labelledby={`${fieldId}-resolution-label`}
+                  className="banana-generator__resolution-grid"
+                >
+                  {model.resolutions.map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      data-value={value}
+                      aria-label={value}
+                      aria-checked={selectedResolution === value}
+                      tabIndex={selectedResolution === value ? 0 : -1}
+                      onClick={() => setResolution(value)}
+                      onKeyDown={(event) =>
+                        moveChoice(
+                          event,
+                          model.resolutions!,
+                          value,
+                          setResolution
+                        )
+                      }
+                    >
+                      <strong>{value}</strong>
+                      <small>
+                        {getCreativeUnitCredits(model, mode, value)}{' '}
+                        {copy.credits}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="banana-generator__fixed-resolution">
+                  {copy.provider_default}
+                </div>
+              )}
+              <p className="banana-generator__option-hint">
+                {model.resolutions?.length
+                  ? copy.resolution_hint
+                  : copy.resolution_fixed}
+              </p>
+            </fieldset>
           </div>
-          {!isSeedream && outputControls}
+          <div className="banana-generator__field banana-generator__output-card">
+            <span id={`${fieldId}-outputs`}>{copy.output_count}</span>
+            <div
+              className="banana-generator__outputs"
+              role="radiogroup"
+              aria-labelledby={`${fieldId}-outputs`}
+            >
+              {[1, 2, 3, 4].map((number) => (
+                <button
+                  key={number}
+                  type="button"
+                  role="radio"
+                  aria-label={`×${number}`}
+                  disabled={working || (!supportsBatch && number !== 1)}
+                  aria-checked={count === number}
+                  tabIndex={count === number ? 0 : -1}
+                  onClick={() => setOutputCount(number)}
+                  onKeyDown={(event) => {
+                    if (
+                      !supportsBatch ||
+                      !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(
+                        event.key
+                      )
+                    )
+                      return;
+                    event.preventDefault();
+                    const next =
+                      event.key === 'Home'
+                        ? 1
+                        : event.key === 'End'
+                          ? 4
+                          : event.key === 'ArrowRight'
+                            ? (number % 4) + 1
+                            : ((number + 2) % 4) + 1;
+                    setOutputCount(next);
+                    event.currentTarget.parentElement
+                      ?.querySelectorAll<HTMLButtonElement>('[role="radio"]')
+                      [next - 1]?.focus();
+                  }}
+                >
+                  ×{number}
+                </button>
+              ))}
+            </div>
+          </div>
           <section
             className="banana-generator__quote"
             aria-label={copy.flow_quote}
@@ -1726,53 +1678,18 @@ export function BananaGenerator({
                             )
                           ? copy.upload_first
                           : !prompt.trim()
-                            ? isSeedream
-                              ? copy.run
-                              : copy.prompt_first
+                            ? copy.prompt_first
                             : copy.run}
                   </button>
                 )}
                 {(availability.isError || !ready || working) && (
-                  <p
-                    className={
-                      compactUnavailable
-                        ? 'banana-generator__status seedream-generator__status--compact'
-                        : 'banana-generator__status'
-                    }
-                    role="status"
-                    title={compactUnavailable ? pendingCopy : undefined}
-                  >
-                    {compactUnavailable ? (
-                      <>
-                        <span aria-hidden="true">{copy.model_unavailable}</span>
-                        <span className="sr-only">{pendingCopy}</span>
-                      </>
-                    ) : (
-                      pendingCopy
-                    )}
+                  <p className="banana-generator__status" role="status">
+                    {pendingCopy}
                     {ready && cost ? ` ${cost} ${copy.credits}.` : ''}
                   </p>
                 )}
-                <details
-                  className={
-                    isSeedream
-                      ? 'banana-generator__extras seedream-generator__advanced'
-                      : 'banana-generator__extras'
-                  }
-                >
-                  <summary>
-                    {isSeedream
-                      ? copy.advanced_settings || copy.prompt_tools
-                      : copy.prompt_tools}
-                  </summary>
-                  {isSeedream && (
-                    <div className="seedream-generator__advanced-grid">
-                      {modeControls}
-                      {resolutionControls}
-                      {outputControls}
-                      {recipeControls}
-                    </div>
-                  )}
+                <details className="banana-generator__extras">
+                  <summary>{copy.prompt_tools}</summary>
                   <p className="banana-generator__draft">
                     {draftRestored ? copy.draft_restored : copy.draft_saved}
                   </p>
@@ -1813,7 +1730,27 @@ export function BananaGenerator({
               {copy.retry}
             </button>
           )}
-          {!isSeedream && recipeControls}
+          {recipes.length > 0 && (
+            <details className="banana-generator__recipes">
+              <summary>{copy.recipes}</summary>
+              <p>{copy.prompt_note}</p>
+              <div>
+                {recipes.map((recipe) => (
+                  <button
+                    key={recipe.id}
+                    type="button"
+                    disabled={working}
+                    onClick={() => {
+                      form.setFieldValue('prompt', recipe.prompt);
+                      if (recipe.id === 'edit') setMode('edit');
+                    }}
+                  >
+                    {recipe.title}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
         </form>
         <div
           id={`${fieldId}-preview`}
@@ -1822,40 +1759,9 @@ export function BananaGenerator({
           aria-busy={working}
         >
           <div className="banana-generator__preview-heading">
-            {isSeedream ? (
-              <h2>{copy.preview_heading}</h2>
-            ) : (
-              <h3>{copy.preview_heading}</h3>
-            )}
-            {isSeedream && (
-              <nav
-                className="seedream-generator__result-nav"
-                aria-label={copy.preview_heading}
-              >
-                <Link href={`#${fieldId}-preview`} aria-current="page">
-                  {copy.results_tab}
-                </Link>
-                <Link href="/settings/history">{copy.history_tab}</Link>
-                <Link href="/settings/assets#favorites">
-                  {copy.favorites_tab}
-                </Link>
-              </nav>
-            )}
-            {isSeedream && (
-              <Link
-                className="seedream-generator__view-history"
-                href="/settings/assets"
-              >
-                {copy.view_history}
-                <ArrowUpRight size={14} aria-hidden />
-              </Link>
-            )}
+            <h3>{copy.preview_heading}</h3>
             <span className="banana-generator__state" data-ready={ready}>
-              {working
-                ? copy.working
-                : isSeedream && !taskId && !selectedHistory
-                  ? copy.example_label
-                  : pendingCopy}
+              {working ? copy.working : pendingCopy}
             </span>
           </div>
           {result ? (
@@ -2020,10 +1926,7 @@ export function BananaGenerator({
               </button>
             </div>
           ) : (
-            <div
-              className="banana-generator__showcase"
-              data-examples={isSeedream || undefined}
-            >
+            <div className="banana-generator__showcase">
               <div className="banana-generator__showcase-intro">
                 <span className="banana-generator__eyebrow">
                   {copy.example_label}
@@ -2040,11 +1943,6 @@ export function BananaGenerator({
                       className="banana-generator__example"
                       onClick={() => prepareBananaGenerator(example.selection)}
                     >
-                      {isSeedream && (
-                        <em className="seedream-generator__example-label">
-                          {copy.example_label}
-                        </em>
-                      )}
                       <img
                         src={example.image}
                         alt={example.alt}

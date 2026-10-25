@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-25",
+  "scope": "Icon design only. User-selected glowing double-leaf and four-point glint on midnight navy rounded-square. No website design or implementation.",
+  "tool": "built-in image_gen",
+  "reference": "owner-reference.png",
+  "output": "seedream-icon-master.png",
+  "prompt": "Use case: precise-object-edit. Edit target: attached approved Seedream website icon. The user wants ONLY this icon finalized; do not create any website or presentation.\nPreserve the supplied design extremely faithfully: two asymmetrical elegant luminous curved leaves joined at the bottom, smaller leaf on left and taller leaf on right, a four-point glint above the left-center gap. Preserve the cyan/electric-blue/lavender/pale-pink optical glass materials, graceful inner sweep, relative positions, navy-to-almost-black rounded-square background, and controlled blue radiance. Do not change the identity, do not add leaves, do not turn it into a flower. No words, numbers or other symbols.\nRequested cleanup only: remove the white outer margin entirely, make the navy rounded-square tile neatly centered and almost fill the square image canvas with at most 1% outer padding. Transparent outside the rounded-square corners, not white. Preserve opaque deep midnight navy inside the tile. Clean exact smooth rounded corners, sharpen the leaf silhouette and glint edges without creating tiny noisy textures. Keep original balanced composition and clear centerline.\nOutput one single isolated finished app/site icon, square high resolution 1024x1024 or greater, no mockups, no labels, no contact sheet, no white frame, no extra light streaks. This is an alpha PNG with transparency only outside the navy tile."
+}

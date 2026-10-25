@@ -1,6 +1,4 @@
-// Source snapshot matches the public evidence manifest; Vite cannot import
-// modules from public/. No evidence contents or attribution are changed.
-import manifest from './verified-evidence.json';
+import manifest from '../../public/evidence/2026-10-13/results.json';
 
 export const VERIFIED_OUTPUTS = manifest.cases;
 
