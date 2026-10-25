@@ -48,7 +48,8 @@ async function verifyIdentity() {
 
 const command = process.argv[2];
 if (command === 'build') {
-  run(['build']);
+  // Reuse an already verified cf:build output for compression without rebuilding.
+  if (!process.argv.includes('--prebuilt')) run(['build']);
   await verifyIdentity();
   // Keep module paths and named functions while reducing upload size. The
   // earlier uncompressed module upload was repeatedly reset on the network.

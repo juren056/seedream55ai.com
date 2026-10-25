@@ -6,8 +6,10 @@ import { verifySeedreamConfig } from './seedream-deploy-guard.mjs';
 // Pure checks: no CLI deployment, credentials, network or database operations.
 const template = JSON.parse(readFileSync('wrangler.production.json', 'utf8'));
 verifySeedreamConfig(template);
+const unconfigured = structuredClone(template);
+unconfigured.vars.SEEDREAM_DEPLOYMENT_READY = 'false';
 assert.throws(
-  () => verifySeedreamConfig(template, { deployment: true }),
+  () => verifySeedreamConfig(unconfigured, { deployment: true }),
   /disabled/
 );
 for (const alter of [

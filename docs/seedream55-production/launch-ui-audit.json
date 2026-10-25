@@ -1,0 +1,122 @@
+[
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1 Pricing: Credits, Plans & API Costs",
+    "h1": 1,
+    "route": "/pricing",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1: Image Creation, Prompts & Editing",
+    "h1": 1,
+    "route": "/sign-in",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1 Prompts: Products, Posters & Reference Edits",
+    "h1": 1,
+    "route": "/prompts",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1 Pricing: Credits, Plans & API Costs",
+    "h1": 1,
+    "route": "/pricing",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1: Image Creation, Prompts & Editing",
+    "h1": 1,
+    "route": "/sign-in",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "title": "Nano Banana 2.1 Prompts: Products, Posters & Reference Edits",
+    "h1": 1,
+    "route": "/prompts",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1 Pricing: Credits, Plans & API Costs",
+    "h1": 1,
+    "route": "/pricing",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1: Image Creation, Prompts & Editing",
+    "h1": 1,
+    "route": "/sign-in",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1 Prompts: Products, Posters & Reference Edits",
+    "h1": 1,
+    "route": "/prompts",
+    "theme": "dark",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1 Pricing: Credits, Plans & API Costs",
+    "h1": 1,
+    "route": "/pricing",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1: Image Creation, Prompts & Editing",
+    "h1": 1,
+    "route": "/sign-in",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "title": "Nano Banana 2.1 Prompts: Products, Posters & Reference Edits",
+    "h1": 1,
+    "route": "/prompts",
+    "theme": "light",
+    "status": 200,
+    "errors": []
+  }
+]

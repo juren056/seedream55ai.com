@@ -1,0 +1,9 @@
+{
+  "files": ["drizzle\\d1\\0000_ambiguous_rattler.sql"],
+  "tables": 29,
+  "destructive_statements": [],
+  "sha256": {
+    "drizzle\\d1\\0000_ambiguous_rattler.sql": "054b0059e58b2a6a314b9d3287e19fd33c8ab804c273bd6b5b3973ccc010cd27"
+  },
+  "dry_run": "passed"
+}

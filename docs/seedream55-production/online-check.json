@@ -1,0 +1,91 @@
+{
+  "url": "https://seedream55ai.com",
+  "deployment": "4abbbd04-5ff9-453d-bd31-f2a033085098",
+  "routes": [
+    {
+      "path": "/zh",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "path": "/sign-in",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/prompts",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "mime": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "mime": "application/xml; charset=utf-8"
+    },
+    {
+      "path": "/api/config/public",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "path": "/api/studio/models",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "path": "/api/payment/products",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "path": "/__seedream_launch_404__",
+      "status": 404,
+      "mime": "text/html; charset=utf-8"
+    }
+  ],
+  "screenshots": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "broken": [],
+      "lcp": 6080,
+      "cls": 0.3486221796064547
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "broken": [],
+      "lcp": 8700,
+      "cls": 0.3486221796064547
+    }
+  ],
+  "exact_supplied_icons": "passed",
+  "providers": {
+    "stripe_ready": false,
+    "configured_models": 0,
+    "live_payment_tested": false,
+    "paid_generation_tested": false
+  },
+  "authoritative_price_catalog": "passed",
+  "signup_session_secure_cookie_zero_balance": "passed",
+  "authenticated_r2_upload_and_read": "passed",
+  "signout_and_signin": "passed",
+  "unconfigured_model_blocked_without_task": "passed",
+  "page_errors": [],
+  "status": "passed"
+}
