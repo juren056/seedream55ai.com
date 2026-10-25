@@ -102,3 +102,15 @@ The deep browser review waits for page load and asserts actual UI behavior; it d
 - `src/lib/public-brand.ts`
 - `src/routes/prompts/$category.tsx`
 - `src/server.ts`
+
+## Production release and acceptance
+
+- Application source: `4e68b29697f88d6c62c00917eeb90d371ee3d548`.
+- Cloudflare version: `eba4b648-fe74-4c88-a706-9f46ce53e144` on `https://seedream55ai.com`.
+- Production identity/baseline guards, server minification and dry run passed. Worker upload measured 15,800.06 KiB raw / 3,647.30 KiB gzip. Deployment uploaded 1,619 changed assets; 3,329 existing assets were reused.
+- `online-http-report.json`: ten current pages, eight retired URL variants, three raw-source noindex checks, ten discovery documents, two anonymous paid-action guards and the anonymous admin guard passed. The API release header is `4e68b29697f8`. Fifty-nine scene/auth/icon files matched local hashes. WWW redirects preserve the path and query.
+- `online/report.json` and `online/deep-brand-report.json`: the four viewport/theme reviews, twelve article views and thirty deep-route visits passed. Model choosers, keyboard selection, source attribution and Seedream prompt handoff passed. The online cached-config hydration regression passed in both tested locales without JavaScript errors.
+- Original Worker `nanobanana21pro-com` remains at `24f9d8b3-ed60-4482-87b0-fe7141246b54`. Secret names remain `AUTH_SECRET` and `CONFIG_ENCRYPTION_KEY`; no secret update command or database migration was run. The 35 business-source hashes remain unchanged.
+- Security scans of all 60 changed files and manual diff review passed before the application commit. The worktree was clean after that commit and deployment; this final update records evidence only and does not change the running application.
+
+Screenshots are in `.artifacts/brand-residue/online/`, including `homepage-dark-en-1440.png`, `homepage-light-zh-390.png`, `brand-models-en-1440.png`, `brand-api-en-1440.png`, `prompt-source-zh-390.png` and the pricing/auth/article views. This acceptance verifies public presentation, navigation, quotes and access guards; it does not claim a completed real payment or paid generation.
