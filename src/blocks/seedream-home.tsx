@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { AccountCreditBalance } from '@/types/banana-account';
 import type {
@@ -39,6 +40,7 @@ import { SiteUserMenu } from '@/components/site-user-menu';
 
 import '@/styles/homepage-showcase.css';
 import '@/styles/seedream-home.css';
+import '@/styles/seedream-layout.css';
 
 const image = (name: string) => `/images/seedream55/${name}.webp`;
 const prompts = {
@@ -69,6 +71,9 @@ export function SeedreamHome({
   const c = seedreamHomeCopy();
   const { data: session } = useSession();
   const { resolvedTheme, setTheme } = useTheme();
+  const [themeReady, setThemeReady] = useState(false);
+  useEffect(() => setThemeReady(true), []);
+  const lightTheme = themeReady && resolvedTheme === 'light';
   const balance = useQuery({
     queryKey: ['account-balance', session?.user?.id],
     queryFn: () => apiGet<AccountCreditBalance>('/api/credits'),
@@ -272,7 +277,7 @@ export function SeedreamHome({
     model_unavailable: c.unavailable,
   };
   return (
-    <div className="seedream-page">
+    <div className="seedream-page seedream-page--relaxed">
       <SeedreamHeader
         brand={envConfigs.app_name}
         logo={DEFAULT_APP_LOGO}
@@ -308,14 +313,10 @@ export function SeedreamHome({
                 setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
               }
             >
-              <span suppressHydrationWarning>
-                {resolvedTheme === 'light' ? (
-                  <Sun size={14} />
-                ) : (
-                  <Moon size={14} />
-                )}
+              <span>
+                {lightTheme ? <Sun size={14} /> : <Moon size={14} />}
                 <span className="sd-theme-label">
-                  {resolvedTheme === 'light' ? c.light : c.dark}
+                  {lightTheme ? c.light : c.dark}
                 </span>
               </span>
             </button>

@@ -1,0 +1,262 @@
+[
+  {
+    "width": 1440,
+    "height": 7529,
+    "scrollWidth": 1440,
+    "h1": "Seedream 5.5AI Image Generator",
+    "sections": {
+      "tool-generator": {
+        "x": 80,
+        "y": 449.0625,
+        "width": 1280,
+        "height": 586.59375
+      },
+      "inspiration": {
+        "x": 80,
+        "y": 1115.65625,
+        "width": 1280,
+        "height": 527.34375
+      },
+      "features": {
+        "x": 80,
+        "y": 1755,
+        "width": 1280,
+        "height": 2348.25
+      },
+      "use-cases": {
+        "x": 80,
+        "y": 4215.25,
+        "width": 1280,
+        "height": 998.3125
+      },
+      "how-it-works": {
+        "x": 80,
+        "y": 5325.5625,
+        "width": 1280,
+        "height": 426.90625
+      },
+      "pricing": {
+        "x": 80,
+        "y": 5864.46875,
+        "width": 1280,
+        "height": 883.015625
+      },
+      "faq": {
+        "x": 80,
+        "y": 6859.484375,
+        "width": 1280,
+        "height": 366.9375
+      }
+    },
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 12665,
+    "scrollWidth": 390,
+    "h1": "Seedream 5.5AI Image Generator",
+    "sections": {
+      "tool-generator": {
+        "x": 16,
+        "y": 448.1875,
+        "width": 358,
+        "height": 1193.875
+      },
+      "inspiration": {
+        "x": 16,
+        "y": 1706.0625,
+        "width": 358,
+        "height": 527.03125
+      },
+      "features": {
+        "x": 16,
+        "y": 2305.09375,
+        "width": 358,
+        "height": 2899.46875
+      },
+      "use-cases": {
+        "x": 16,
+        "y": 5276.5625,
+        "width": 358,
+        "height": 2640.65625
+      },
+      "how-it-works": {
+        "x": 16,
+        "y": 7989.21875,
+        "width": 358,
+        "height": 1106.734375
+      },
+      "pricing": {
+        "x": 16,
+        "y": 9167.953125,
+        "width": 358,
+        "height": 2453.734375
+      },
+      "faq": {
+        "x": 16,
+        "y": 11693.6875,
+        "width": 358,
+        "height": 564.59375
+      }
+    },
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "height": 8646,
+    "scrollWidth": 768,
+    "h1": "Seedream 5.5AI Image Generator",
+    "sections": {
+      "tool-generator": {
+        "x": 24,
+        "y": 440,
+        "width": 720,
+        "height": 687.375
+      },
+      "inspiration": {
+        "x": 24,
+        "y": 1207.375,
+        "width": 720,
+        "height": 552.9375
+      },
+      "features": {
+        "x": 24,
+        "y": 1848.3125,
+        "width": 720,
+        "height": 2108.59375
+      },
+      "use-cases": {
+        "x": 24,
+        "y": 4044.90625,
+        "width": 720,
+        "height": 1404.984375
+      },
+      "how-it-works": {
+        "x": 24,
+        "y": 5537.890625,
+        "width": 720,
+        "height": 656.296875
+      },
+      "pricing": {
+        "x": 24,
+        "y": 6282.1875,
+        "width": 720,
+        "height": 1520.453125
+      },
+      "faq": {
+        "x": 24,
+        "y": 7890.640625,
+        "width": 720,
+        "height": 380.859375
+      }
+    },
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 7530,
+    "scrollWidth": 1920,
+    "h1": "Seedream 5.5AI Image Generator",
+    "sections": {
+      "tool-generator": {
+        "x": 320,
+        "y": 449.0625,
+        "width": 1280,
+        "height": 586.59375
+      },
+      "inspiration": {
+        "x": 320,
+        "y": 1115.65625,
+        "width": 1280,
+        "height": 527.34375
+      },
+      "features": {
+        "x": 320,
+        "y": 1755,
+        "width": 1280,
+        "height": 2348.4375
+      },
+      "use-cases": {
+        "x": 320,
+        "y": 4215.4375,
+        "width": 1280,
+        "height": 998.40625
+      },
+      "how-it-works": {
+        "x": 320,
+        "y": 5325.84375,
+        "width": 1280,
+        "height": 427
+      },
+      "pricing": {
+        "x": 320,
+        "y": 5864.84375,
+        "width": 1280,
+        "height": 883.109375
+      },
+      "faq": {
+        "x": 320,
+        "y": 6859.953125,
+        "width": 1280,
+        "height": 367.03125
+      }
+    },
+    "brokenImages": [],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 13029,
+    "scrollWidth": 320,
+    "h1": "Seedream 5.5AI Image Generator",
+    "sections": {
+      "tool-generator": {
+        "x": 16,
+        "y": 447.03125,
+        "width": 288,
+        "height": 1347.546875
+      },
+      "inspiration": {
+        "x": 16,
+        "y": 1858.578125,
+        "width": 288,
+        "height": 551.03125
+      },
+      "features": {
+        "x": 16,
+        "y": 2481.609375,
+        "width": 288,
+        "height": 2902.421875
+      },
+      "use-cases": {
+        "x": 16,
+        "y": 5456.03125,
+        "width": 288,
+        "height": 2501.5
+      },
+      "how-it-works": {
+        "x": 16,
+        "y": 8029.53125,
+        "width": 288,
+        "height": 1235.109375
+      },
+      "pricing": {
+        "x": 16,
+        "y": 9336.640625,
+        "width": 288,
+        "height": 2546.71875
+      },
+      "faq": {
+        "x": 16,
+        "y": 11955.359375,
+        "width": 288,
+        "height": 610.15625
+      }
+    },
+    "brokenImages": [],
+    "errors": []
+  }
+]

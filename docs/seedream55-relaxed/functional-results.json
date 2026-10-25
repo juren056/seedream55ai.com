@@ -1,0 +1,12 @@
+{
+  "structure": "passed",
+  "generator_prefill_model_and_reference_controls": "passed",
+  "1488_image_carousel_pause_next_dialog_prefill": "passed",
+  "payment_preview_guard_preserved": "passed",
+  "mobile_menu_faq": "passed",
+  "light_theme": "passed",
+  "chinese_route_no_overflow": "passed",
+  "browser_errors": [],
+  "paid_generation_requests": [],
+  "status": "passed"
+}
