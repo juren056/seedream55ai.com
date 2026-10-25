@@ -7,8 +7,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#03091e",
-  "background_color": "#03091e",
+  "theme_color": "#080e18",
+  "background_color": "#080e18",
   "icons": [
     {
       "src": "/icon-192.png?v=seedream-leaf-1",

@@ -129,7 +129,7 @@
 .banana-announcement-close:focus-visible,
 .banana-header a:focus-visible,
 .banana-footer a:focus-visible {
-  outline: 2px solid #ffd21c;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 3px;
 }
 .banana-header-login {
@@ -145,7 +145,7 @@
   min-height: 46px;
   padding: 0 20px;
   border-radius: 8px;
-  background: #ffd21c;
+  background: var(--seedream-action);
   color: #111;
   font-size: 14px;
   font-weight: 500;
@@ -153,7 +153,7 @@
   transition: background 0.15s;
 }
 .banana-header-signup:hover {
-  background: #edbf04;
+  background: var(--seedream-action);
 }
 .banana-mobile-menu,
 .banana-mobile-signup-label {
@@ -297,7 +297,7 @@
 }
 .banana-footer-agent-actions a:hover {
   transform: translateY(-2px);
-  border-color: #ffd21c;
+  border-color: var(--seedream-action);
 }
 .banana-footer-languages {
   margin-top: 24px;

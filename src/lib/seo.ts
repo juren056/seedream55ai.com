@@ -4,7 +4,7 @@ import { isSearchExcludedPath } from '@/config/search-indexing';
 import { locales, localizeUrl } from '@/paraglide/runtime.js';
 
 export const DEFAULT_SOCIAL_IMAGE = brandAssetUrl(
-  '/brand/nano-banana-social.png'
+  '/brand/seedream55-social.png'
 );
 
 export function organizationSchema() {

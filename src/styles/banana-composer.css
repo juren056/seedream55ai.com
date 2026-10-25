@@ -1,5 +1,5 @@
 .banana-composer {
-  --composer-gold: #facc15;
+  --composer-gold: var(--seedream-action);
   --composer-surface: var(--account-panel, var(--card));
   --composer-field: #fff;
   --composer-line: #dcdce2;
@@ -61,7 +61,7 @@
 .banana-composer__form:focus-within {
   border-color: #c7a009;
   box-shadow:
-    0 0 0 3px #facc151c,
+    0 0 0 3px color-mix(in srgb, var(--seedream-action) 11%, transparent),
     var(--composer-shadow);
 }
 .banana-composer__form textarea {
@@ -196,7 +196,7 @@
 }
 .banana-composer__recipes button {
   --recipe-ink: #846000;
-  --recipe-bright: #facc15;
+  --recipe-bright: var(--seedream-action);
   --recipe-tint: #fff6cd;
   --recipe-dark-tint: #3b3217;
   --recipe-color: var(--recipe-ink);
@@ -299,7 +299,7 @@
   min-height: 40px;
   border-radius: 11px;
   color: var(--foreground);
-  background: #facc1518;
+  background: color-mix(in srgb, var(--seedream-action) 9%, transparent);
 }
 .banana-composer__library a svg {
   color: #9b7600;

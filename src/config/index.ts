@@ -18,10 +18,10 @@ const publicEnv = (key: string) => metaEnv[key] ?? procEnv[key];
 export const envConfigs: Record<string, string> = {
   // App (public)
   app_url: publicEnv('VITE_APP_URL') ?? 'http://localhost:3000',
-  app_name: publicEnv('VITE_APP_NAME') ?? 'My App',
+  app_name: publicEnv('VITE_APP_NAME') ?? 'Seedream 5.5',
   app_description:
     publicEnv('VITE_APP_DESCRIPTION') ??
-    'Independent AI Image community generator and prompt studio.',
+    'Seedream 5.5 image creation, reference editing and prompt workspace.',
   app_logo:
     !publicEnv('VITE_APP_LOGO') || publicEnv('VITE_APP_LOGO') === '/logo.svg'
       ? DEFAULT_APP_LOGO

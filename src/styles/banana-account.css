@@ -10,11 +10,11 @@
   --muted-foreground: #a1a1aa;
   --border: #303033;
   --input: #3f3f46;
-  --primary: #facc15;
+  --primary: var(--seedream-action);
   --primary-foreground: #111;
   --accent: #27272a;
   --accent-foreground: #fafafa;
-  --ring: #facc15;
+  --ring: var(--seedream-action);
   --font-body: var(--font-ui);
   --font-display: var(--font-body);
   background: var(--background);
@@ -39,6 +39,6 @@
   font-family: var(--font-body);
 }
 .banana-account :is(button, a, input, textarea):focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 3px;
 }

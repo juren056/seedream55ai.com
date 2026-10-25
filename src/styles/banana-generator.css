@@ -4,7 +4,7 @@
   --generator-border: rgb(255 255 255 / 12%);
   --generator-text: #f4f4f5;
   --generator-muted: #a1a1aa;
-  --generator-yellow: #facc15;
+  --generator-yellow: var(--seedream-action);
   color: var(--generator-text);
   width: 100%;
   font-size: 14px;
@@ -25,7 +25,7 @@
   border-color: #00000022;
 }
 .light .banana-generator__studio a {
-  color: #806800;
+  color: var(--seedream-action);
 }
 .light .banana-generator__empty {
   background: #00000004;
@@ -42,7 +42,7 @@
   color: #191919;
 }
 .light .banana-generator__model-option[data-highlighted] {
-  background: #facc1520;
+  background: color-mix(in srgb, var(--seedream-action) 13%, transparent);
 }
 .light
   :is(
@@ -54,7 +54,7 @@
     .banana-generator__history-detail button,
     .banana-generator__history-detail a
   ) {
-  color: #806800;
+  color: var(--seedream-action);
 }
 .banana-generator :is(button, input, textarea, select) {
   font: inherit;
@@ -248,12 +248,12 @@
 }
 .banana-generator__inline-models
   .banana-generator__model-option[aria-checked='true'] {
-  background: #facc1512;
+  background: color-mix(in srgb, var(--seedream-action) 7%, transparent);
   border-color: var(--generator-yellow);
 }
 .banana-generator__inline-models
   .banana-generator__model-option:hover:not(:disabled) {
-  background: #facc1512;
+  background: color-mix(in srgb, var(--seedream-action) 7%, transparent);
 }
 .banana-generator__model[aria-expanded='true'] > svg {
   transform: rotate(180deg);
@@ -278,7 +278,7 @@
   font: inherit;
 }
 .banana-generator__search:focus-within {
-  border-color: #facc15;
+  border-color: var(--seedream-action);
 }
 .banana-generator__model-option {
   display: flex;
@@ -293,7 +293,7 @@
   background: #333328;
 }
 .banana-generator__model-option[data-selected] {
-  color: #facc15;
+  color: var(--seedream-action);
 }
 .banana-generator__no-models {
   padding: 12px;
@@ -375,7 +375,7 @@
 }
 .banana-generator__choice-field [role='radio'][aria-checked='true'] {
   border-color: var(--generator-yellow);
-  background: #facc1512;
+  background: color-mix(in srgb, var(--seedream-action) 7%, transparent);
   box-shadow: inset 0 0 0 1px var(--generator-yellow);
 }
 .banana-generator__choice-field [role='radio'] strong {
@@ -454,7 +454,7 @@
 .banana-generator__outputs button[aria-checked='true'] {
   border-color: var(--generator-yellow);
   color: var(--generator-yellow);
-  background: rgb(250 204 21 / 7%);
+  background: color-mix(in srgb, var(--seedream-action) 7%, transparent);
 }
 .banana-generator__outputs button > svg {
   position: absolute;
@@ -524,13 +524,13 @@
   outline: none;
 }
 .banana-generator__select-option[data-highlighted] {
-  background: rgb(250 204 21 / 12%);
+  background: color-mix(in srgb, var(--seedream-action) 12%, transparent);
 }
 .banana-generator__select-option[data-selected] {
-  color: #facc15;
+  color: var(--seedream-action);
 }
 .light .banana-generator__select-option[data-selected] {
-  color: #806800;
+  color: var(--seedream-action);
 }
 .banana-generator__form .banana-generator__quote {
   margin: -4px 0 0;
@@ -812,7 +812,7 @@
 }
 .banana-generator__starters button:hover {
   color: var(--generator-text);
-  border-color: #facc1560;
+  border-color: color-mix(in srgb, var(--seedream-action) 38%, transparent);
 }
 .banana-generator__preview-heading {
   display: flex;
@@ -903,7 +903,7 @@
   color: var(--generator-muted);
 }
 .banana-generator__example:hover {
-  border-color: #facc1580;
+  border-color: color-mix(in srgb, var(--seedream-action) 50%, transparent);
 }
 .banana-generator__example-note,
 .banana-generator__result-hint {
@@ -932,7 +932,7 @@
   text-decoration: none;
 }
 .banana-generator .banana-result-actions :is(button, a):hover {
-  border-color: #facc1560;
+  border-color: color-mix(in srgb, var(--seedream-action) 38%, transparent);
 }
 .banana-generator .banana-result-actions button:disabled {
   cursor: not-allowed;
@@ -960,7 +960,7 @@
   padding: 20px;
   border-radius: 50%;
   color: var(--generator-yellow);
-  background: #facc1510;
+  background: color-mix(in srgb, var(--seedream-action) 6%, transparent);
 }
 .banana-generator__request-details {
   display: flex;

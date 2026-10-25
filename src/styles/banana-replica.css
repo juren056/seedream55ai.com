@@ -9,11 +9,11 @@
   --card-foreground: var(--foreground);
   --muted: oklch(0.22 0 0);
   --muted-foreground: oklch(0.72 0.01 95);
-  --primary: #facc15;
+  --primary: var(--seedream-action);
   --primary-foreground: #171717;
   --border: oklch(1 0 0 / 0.12);
   --input: oklch(1 0 0 / 0.16);
-  --ring: #facc15;
+  --ring: var(--seedream-action);
   --popover: #181818;
   --popover-foreground: var(--foreground);
   --accent: #262626;
@@ -41,7 +41,7 @@
 }
 :is(.banana-app, .nano-site)
   :is(a, button, summary, input, textarea, select):focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 3px;
 }
 .banana-container {
@@ -63,7 +63,7 @@
   overflow: hidden;
   background: radial-gradient(
     100% 100% at 0 0,
-    #303030 0%,
+    #102739 0%,
     var(--background) 100%
   );
 }
@@ -72,7 +72,7 @@
   inset: 0;
   opacity: 0.2;
   transform: skew(45deg);
-  background: linear-gradient(#facc15, transparent);
+  background: linear-gradient(var(--seedream-action), transparent);
 }
 .banana-wash > span:nth-child(1) {
   mask-image: linear-gradient(
@@ -142,7 +142,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(55% 40% at 0 0, #facc1533, transparent 70%);
+  background: radial-gradient(
+    55% 40% at 0 0,
+    color-mix(in srgb, var(--seedream-action) 20%, transparent),
+    transparent 70%
+  );
 }
 .banana-wash::after {
   content: '';
@@ -153,7 +157,7 @@
   background-size: 20px 20px;
 }
 .light .banana-wash {
-  background: radial-gradient(100% 100% at 0 0, #e3ddbc, var(--background));
+  background: radial-gradient(100% 100% at 0 0, #e7f0f8, var(--background));
 }
 .banana-hero {
   padding: 16px 24px 24px;
@@ -184,7 +188,7 @@
   color: var(--primary);
 }
 .light .banana-hero h1 span {
-  color: #806800;
+  color: var(--seedream-action);
 }
 .banana-hero p {
   max-width: 680px;
@@ -202,8 +206,8 @@
   min-height: 40px;
   border-radius: 7px;
   padding: 10px 20px;
-  background: #facc15;
-  color: #171717;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
   font-size: 14px;
   font-weight: 500;
   transition: background-color 0.2s;
@@ -227,7 +231,7 @@
   text-wrap: balance;
 }
 .banana-eyebrow {
-  color: #facc15;
+  color: var(--seedream-action);
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -246,7 +250,7 @@
   --foreground: #191919;
   --muted-foreground: #39352c;
   --border: #00000029;
-  background: #facc15;
+  background: var(--seedream-action);
   color: var(--foreground);
 }
 @media (max-width: 1023px) {

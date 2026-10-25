@@ -18,7 +18,7 @@ export function SeoEditorial({ id }: { id: string }) {
   const text = id === 'blogText' || id === 'chinese';
   const home = id === 'home';
   const selected = home
-    ? ['NB-05', 'NB-07', 'NB-16', 'NB-17']
+    ? []
     : id === 'comparison'
       ? ['NB-17', 'NB-19']
       : id === 'versus2'

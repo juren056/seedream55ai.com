@@ -6,3 +6,7 @@ export function brandAssetUrl(path: string) {
 }
 
 export const DEFAULT_APP_LOGO = brandAssetUrl('/logo.svg');
+
+// Product identity is separate from the provider registry and its readiness.
+export const TARGET_IMAGE_MODEL_ID = 'seedream-5.5' as const;
+export const TARGET_IMAGE_MODEL_NAME = 'Seedream 5.5';

@@ -1,5 +1,24 @@
 # Homepage restoration boundary
 
+## Owner-approved Seedream 5.5 branding (2026-10-25)
+
+The owner now explicitly requests Seedream 5.5 branding, the blue/teal theme,
+rewritten marketing copy, articles and original imagery, while retaining the
+existing homepage composition and business modules. The owner will connect the
+5.5 API later. Its model entry must remain disabled with no guessed endpoint or
+credit quote. Existing providers retain their actual identities.
+
+The owner explicitly rejects reuse of the supplied design package imagery.
+Seven groups were newly generated with the built-in image tool; provenance and
+prompts are recorded in `docs/seedream55-image-provenance.json`. They are original
+editorial artwork, not Seedream API evidence. The confirmed double-leaf icons
+remain unchanged. Existing prompt-library images retain their source labels.
+
+This is the independent Seedream repository. Only its guarded Seedream Worker,
+domain, D1 and R2 identities may be used for a subsequent release. The historical
+Nano Banana deployment identities below are historical context for the parent
+site and do not authorize publishing this repository to that original site.
+
 ## Owner-approved caption removal (2026-10-25)
 
 The owner explicitly requested removal of the image notes “示意作品，使用前请检查生成结果”

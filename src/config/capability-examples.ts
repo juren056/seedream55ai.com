@@ -1,41 +1,40 @@
-import { envConfigs } from '@/config';
 import type { BananaGeneratorSelection } from '@/lib/banana-generator-navigation';
 
 /** Original illustrative artwork, independent of paid generation history. */
 export const CAPABILITY_EXAMPLES = [
   {
     id: 'shoe',
-    image: '/images/capabilities/shoe-20261012.webp',
+    image: '/images/seedream55/case-product.webp',
     mode: 'generate',
     scene: 'product',
     prompt:
-      'Create a premium studio campaign photograph of one unbranded banana-yellow woven running shoe with a black sole, floating diagonally above charcoal stone pedestals. Show the whole shoe, realistic laces and material detail, sculptural side light and a believable shadow. A dark backdrop with warm yellow light. No text or logo.',
+      'Original premium commercial product photograph, landscape 3:2 aspect ratio. A single unbranded frosted teal cylindrical perfume bottle with a silver rounded rectangular cap stands on warm ivory limestone, a small reflective water pool below, delicate orange blossom at one side, gentle botanical shadows. Large tactile glass detail, clean high-end ecommerce campaign composition with natural morning window light, sophisticated ivory and teal palette, subtle coral accent. Bottle entirely visible, realistic proportions, no writing, no labels, no logos, no watermark or interface.',
   },
   {
     id: 'serum',
-    image: '/images/capabilities/serum-pair-20261012.webp',
-    reference: '/images/capabilities/serum-source-20261012.webp',
+    image: '/images/seedream55/feature-references.webp',
+    reference: '/images/seedream55/feature-references.webp',
     mode: 'edit',
     scene: 'product',
     prompt:
-      'Use the supplied ivory serum bottle photograph. Preserve its cylindrical silhouette, black pump, ivory finish and the exact label "DAILY SERUM". Replace only the scene with dark stone and draped golden-yellow satin, a botanical shadow and warm commercial side lighting. Keep the bottle fully visible. Produce one photograph, not a comparison grid. Check the label spelling.',
+      'A polished original commercial photography diptych, landscape 3:2 aspect. Two equally sized panels divided by a thin warm ivory gutter, no labels. LEFT: a single unbranded frosted teal cylindrical perfume bottle with a rounded rectangular silver cap on a seamless warm white background, entire bottle visible. RIGHT: exactly the same bottle shape, teal color, silver cap and proportions on warm ivory limestone with a delicate botanical shadow, soft morning window light and one coral-colored flower at the edge. Highly realistic glass texture, tasteful premium skincare art direction. No text, logos, watermarks, interface, frames or screenshot borders. This is a conceptual website editorial artwork showing product scene exploration.',
   },
   {
     id: 'photographer',
-    image: '/images/capabilities/photographer-scenes-20261012.webp',
-    reference: '/images/capabilities/photographer-source-20261012.webp',
+    image: '/images/seedream55/case-character.webp',
+    reference: '/images/seedream55/case-character.webp',
     mode: 'edit',
     scene: 'character',
     prompt:
-      'Use the adult male photographer in the supplied reference. Keep his face, short swept dark hair, charcoal overshirt, cream T-shirt, mustard-yellow camera strap and black camera recognizable. Create a three-panel cinematic storyboard of him in a daylight studio, on a city pavement and browsing a bookshop. Keep identity and clothing consistent, with natural hands and realistic photography. No text or logo. Check each face after generation.',
+      'Original cinematic editorial portrait triptych, landscape 3:2 artwork with three equal vertical photographs separated by slim ivory gutters. The same clearly adult original fictional woman, short dark wavy bob haircut, warm brown eyes, subtle freckles and cream linen jacket over a teal top appears in each. LEFT: a softly lit natural portrait against ivory plaster. MIDDLE: seated beside a cafe window holding a teal ceramic cup. RIGHT: walking along a quiet sunlit terracotta street in late afternoon. Preserve recognizably the same face, hair and outfit in all three. Authentic skin texture, believable hands, sophisticated magazine photography, natural light. No text, logos, grids, annotations, watermark or UI.',
   },
   {
     id: 'poster',
-    image: '/images/capabilities/fresh-ideas-20261012.webp',
+    image: '/images/seedream55/feature-text.webp',
     mode: 'generate',
     scene: 'poster',
     prompt:
-      'Design an original black-and-yellow creative event poster mounted on a pale plaster wall. Exact large headline: "FRESH IDEAS". Exact smaller lines: "CREATIVE NIGHT" and "24 OCTOBER". Use confident condensed sans-serif typography, generous spacing and a photoreal sculptural folded yellow fabric ribbon. Show the entire poster with margins. No other words or logo. Proofread every letter and the date.',
+      'Create an original sophisticated coffee campaign poster as a single flat artwork, landscape 3:2 aspect, print quality photographic editorial art direction. Warm ivory paper background, very large perfectly legible deep teal sans-serif headline occupying left half, exact two-line text: FRESH COFFEE. Smaller exact line beneath: A better morning. On right one photorealistic espresso cup in glazed teal ceramic, coffee crema, natural shadow, subtly folded ivory napkin and a few coffee beans. Generous negative space and rigorous typographic hierarchy. Exact spelling; no other words, no brand names, no logos, no watermark, no mockup wall, no UI.',
   },
 ] as const;
 
@@ -43,15 +42,12 @@ export function capabilityExampleSelection(
   example: (typeof CAPABILITY_EXAMPLES)[number]
 ): BananaGeneratorSelection {
   return {
-    model: 'nano-banana-2.1',
+    model: 'seedream-5.5',
     mode: example.mode,
     prompt: example.prompt,
     aspectRatio: '3:2',
     scene: example.scene,
     focus: 'prompt',
-    imageUrls:
-      'reference' in example
-        ? [new URL(example.reference, envConfigs.app_url).href]
-        : [],
+    imageUrls: [],
   };
 }

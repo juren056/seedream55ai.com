@@ -20,6 +20,7 @@ export type CreativeModelId =
   | 'nano-banana-2-lite'
   | 'nano-banana-pro'
   | 'seedream-5-pro'
+  | 'seedream-5.5'
   | 'flux-2-pro';
 
 export type CreativeModelDefinition = {
@@ -32,7 +33,8 @@ export type CreativeModelDefinition = {
     | 'M07'
     | 'M08'
     | 'M09'
-    | 'M10';
+    | 'M10'
+    | 'M11';
   id: CreativeModelId;
   label: string;
   provider: CreativeProvider;
@@ -57,6 +59,25 @@ export type CreativeModelDefinition = {
  * acceptance run is approved. This flag is not a fake model substitution.
  */
 export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
+  {
+    acceptanceId: 'M11',
+    id: 'seedream-5.5',
+    label: 'Seedream 5.5',
+    provider: 'fal',
+    credential: 'fal_api_key',
+    // The owner will connect the provider. Do not guess endpoints or billing.
+    endpoints: {},
+    operations: [],
+    maxPromptLength: 10000,
+    maxReferences: 0,
+    // Draft composition choices, not a claim about provider parameters.
+    sizes: ['1:1', '16:9', '9:16', '4:3', '3:4'],
+    qualities: [],
+    sizeParameter: 'image_size',
+    credits: {},
+    productionEnabled: false,
+    commercialUse: 'pending',
+  },
   {
     acceptanceId: 'M10',
     id: 'nano-banana-2.1',

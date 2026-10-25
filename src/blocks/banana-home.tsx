@@ -137,10 +137,10 @@ export function BananaHome({
       body: text(`${prefix}.${index}.body`),
     }));
   const models = [
+    'seedream-5.5',
+    'seedream-5-pro',
     'nano-banana-2.1',
-    'nano-banana-2',
-    'nano-banana-pro',
-    'nano-banana-2-lite',
+    'flux-2-pro',
   ].map((id, index) => {
     const model = CREATIVE_MODELS.find((model) => model.id === id)!;
     return {
@@ -148,12 +148,15 @@ export function BananaHome({
       name: model.label,
       title: text(`models.${index}.title`),
       body: text(`models.${index}.body`),
-      references: String(model.maxReferences),
-      outputSize: model.resolutions?.join(' / ') || text('provider_default'),
+      references: model.productionEnabled ? String(model.maxReferences) : '—',
+      outputSize: model.productionEnabled
+        ? model.resolutions?.join(' / ') || text('provider_default')
+        : '—',
+      available: model.productionEnabled,
       credits: model.credits.generate
         ? String(model.credits.generate)
         : text('models.pending'),
-      href: id === 'nano-banana-2.1' ? '/#tool-generator' : `/${id}`,
+      href: '/#tool-generator',
     };
   });
   const caseImages = ['product', 'character', 'localize', 'social'];
@@ -192,6 +195,7 @@ export function BananaHome({
         >
           <span id="generator" aria-hidden="true" />
           <BananaGenerator
+            initialModel="seedream-5.5"
             copy={{
               ...copy,
               ...Object.fromEntries(
@@ -296,7 +300,7 @@ export function BananaHome({
             { href: '/scientific-figures', label: text('closing.science') },
             { href: '/guide', label: text('closing.guide') },
             {
-              href: '/posts/nano-banana-21-vs-pro',
+              href: '/editor',
               label: text('closing.pro'),
             },
           ]}

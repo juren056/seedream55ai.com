@@ -32,6 +32,7 @@ export type BananaModelCard = BananaCard & {
   outputSize: string;
   credits: string;
   href: string;
+  available?: boolean;
 };
 
 /** Content stays visible before hydration and when motion is reduced. */
@@ -237,14 +238,14 @@ export function BananaModelComparison({
                       scope="col"
                       data-model={model.id}
                       className={
-                        model.id === 'nano-banana-2.1'
+                        model.id === 'seedream-5.5'
                           ? 'banana-model-selected'
                           : ''
                       }
                     >
                       <div className="banana-model-topline">
                         <ModelBrandTile modelId={model.id} />
-                        {model.id === 'nano-banana-2.1' && (
+                        {model.id === 'seedream-5.5' && (
                           <span className="banana-model-default">
                             {labels.default}
                           </span>
@@ -256,6 +257,7 @@ export function BananaModelComparison({
                       </p>
                       <button
                         type="button"
+                        disabled={model.available === false}
                         onClick={() =>
                           prepareBananaGenerator({ model: model.id })
                         }
@@ -277,9 +279,7 @@ export function BananaModelComparison({
                     key={model.name}
                     data-model={model.id}
                     className={
-                      model.id === 'nano-banana-2.1'
-                        ? 'banana-model-selected'
-                        : ''
+                      model.id === 'seedream-5.5' ? 'banana-model-selected' : ''
                     }
                   >
                     {model.body}
@@ -293,9 +293,7 @@ export function BananaModelComparison({
                     key={model.name}
                     data-model={model.id}
                     className={
-                      model.id === 'nano-banana-2.1'
-                        ? 'banana-model-selected'
-                        : ''
+                      model.id === 'seedream-5.5' ? 'banana-model-selected' : ''
                     }
                   >
                     {model.references}
@@ -309,9 +307,7 @@ export function BananaModelComparison({
                     key={model.name}
                     data-model={model.id}
                     className={
-                      model.id === 'nano-banana-2.1'
-                        ? 'banana-model-selected'
-                        : ''
+                      model.id === 'seedream-5.5' ? 'banana-model-selected' : ''
                     }
                   >
                     {model.credits}
@@ -325,9 +321,7 @@ export function BananaModelComparison({
                     key={model.name}
                     data-model={model.id}
                     className={
-                      model.id === 'nano-banana-2.1'
-                        ? 'banana-model-selected'
-                        : ''
+                      model.id === 'seedream-5.5' ? 'banana-model-selected' : ''
                     }
                   >
                     {model.outputSize}

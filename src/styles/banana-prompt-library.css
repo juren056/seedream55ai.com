@@ -48,7 +48,7 @@
   color: white;
 }
 .banana-prompt-heart.active {
-  color: #facc15;
+  color: var(--seedream-action);
 }
 .banana-prompt-title {
   text-align: left;
@@ -165,8 +165,8 @@
   border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 .banana-prompt-reference {
-  background: #facc1515;
-  border: 1px solid #facc1540;
+  background: color-mix(in srgb, var(--seedream-action) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--seedream-action) 25%, transparent);
   padding: 10px;
   border-radius: 6px;
   font-size: 12px;

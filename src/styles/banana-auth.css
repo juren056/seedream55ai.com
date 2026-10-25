@@ -5,8 +5,8 @@
   --auth-text: #181819;
   --auth-muted: #626262;
   --auth-line: #dad8d0;
-  --auth-yellow: #facc15;
-  --auth-focus: #8c7000;
+  --auth-yellow: var(--seedream-action);
+  --auth-focus: var(--seedream-action);
   --foreground: var(--auth-text);
   --muted-foreground: var(--auth-muted);
   --background: var(--auth-page);
@@ -29,7 +29,7 @@
   --auth-text: #f5f5f5;
   --auth-muted: #a8a8ac;
   --auth-line: #343437;
-  --auth-focus: #facc15;
+  --auth-focus: var(--seedream-action);
   --destructive: #ff9696;
 }
 .auth-gallery-header {
@@ -181,8 +181,8 @@
   max-width: calc(100% - 20px);
   padding: 5px 8px;
   background: #0a0a0ae8;
-  color: #facc15;
-  border: 1px solid #facc1559;
+  color: var(--seedream-action);
+  border: 1px solid color-mix(in srgb, var(--seedream-action) 35%, transparent);
   border-radius: 6px;
   font-size: 11px;
   font-weight: 600;
@@ -327,7 +327,7 @@
     [data-auth-variant='ghost']
   ) {
   background: var(--auth-yellow);
-  color: #171717;
+  color: var(--seedream-on-action);
   border-color: var(--auth-yellow);
 }
 .auth-gallery-form [data-auth-variant='outline'] {
@@ -368,7 +368,7 @@
   justify-content: center;
   border-radius: 10px;
   background: var(--auth-yellow);
-  color: #171717;
+  color: var(--seedream-on-action);
   font-size: 14px;
   font-weight: 600;
 }

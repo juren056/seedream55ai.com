@@ -6,7 +6,7 @@
   --card: #1e241c;
   --foreground: #f4f6ee;
   --muted-foreground: #b3bdab;
-  --primary: #ffd43b;
+  --primary: var(--seedream-action);
   --primary-foreground: #191c18;
   --ring: #b6de55;
 }
@@ -246,7 +246,7 @@
   caret-color: var(--primary);
 }
 .banana-account {
-  --primary: #ffd43b;
+  --primary: var(--seedream-action);
   --ring: #b6de55;
   font-family: var(--font-body);
   --font-body: var(--font-ui);

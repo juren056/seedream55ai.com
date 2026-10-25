@@ -1,10 +1,9 @@
-import { envConfigs } from '@/config';
 import type { BananaGeneratorSelection } from '@/lib/banana-generator-navigation';
 
 /** Original illustrative assets. These are not user history or model benchmarks. */
-export const HOMEPAGE_IMAGE_REVISION = 'creative-refresh-20261011';
+export const HOMEPAGE_IMAGE_REVISION = 'seedream-original-20261025';
 export const homepageImage = (id: string) =>
-  `/images/banana21/${id}.webp?v=${id === 'case-character' ? 'character-refresh-20261011' : HOMEPAGE_IMAGE_REVISION}`;
+  `/images/seedream55/${id}.webp?v=${HOMEPAGE_IMAGE_REVISION}`;
 
 export const HOMEPAGE_EXAMPLES = [
   {
@@ -14,7 +13,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '16:9',
     scene: 'portrait',
     prompt:
-      "Use the supplied reference montage. Keep the woman's curly hair, face and mustard cardigan, the cream terrier and the matte yellow bottle recognizable. Make one natural lifestyle photograph in a bright oak living room with soft morning light. Remove the reference tiles from the final composition. Preserve realistic hands and the bottle shape.",
+      'A polished original commercial photography diptych, landscape 3:2 aspect. Two equally sized panels divided by a thin warm ivory gutter, no labels. LEFT: a single unbranded frosted teal cylindrical perfume bottle with a rounded rectangular silver cap on a seamless warm white background, entire bottle visible. RIGHT: exactly the same bottle shape, teal color, silver cap and proportions on warm ivory limestone with a delicate botanical shadow, soft morning window light and one coral-colored flower at the edge. Highly realistic glass texture, tasteful premium skincare art direction. No text, logos, watermarks, interface, frames or screenshot borders. This is a conceptual website editorial artwork showing product scene exploration.',
   },
   {
     id: 'text',
@@ -23,7 +22,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '16:9',
     scene: 'poster',
     prompt:
-      'Design an original coffee campaign poster. Use a pale ivory paper background, a banana-yellow block, black modern sans-serif lettering and a photoreal yellow espresso cup. Exact headline: "FRESH COFFEE". Exact subheading: "Every morning, made for you". Keep every letter accurate, with generous space around the words. No additional text or logo.',
+      'Create an original sophisticated coffee campaign poster as a single flat artwork, landscape 3:2 aspect, print quality photographic editorial art direction. Warm ivory paper background, very large perfectly legible deep teal sans-serif headline occupying left half, exact two-line text: FRESH COFFEE. Smaller exact line beneath: A better morning. On right one photorealistic espresso cup in glazed teal ceramic, coffee crema, natural shadow, subtly folded ivory napkin and a few coffee beans. Generous negative space and rigorous typographic hierarchy. Exact spelling; no other words, no brand names, no logos, no watermark, no mockup wall, no UI.',
   },
   {
     id: 'ratios',
@@ -32,7 +31,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '1:1',
     scene: 'product',
     prompt:
-      'Photograph a matte yellow reusable water bottle on pale limestone with one green leaf and soft yellow fabric. Natural directional studio light, fine material texture and generous negative space. Keep the entire bottle visible and away from crop edges. No text or logo. Compose this image for the selected aspect ratio.',
+      'Original commercial photography triptych on a warm ivory backdrop, landscape 3:2 artwork. Show three clearly separate picture areas side by side: a square composition on the left, a wide landscape composition in the middle, a tall portrait composition on the right. Each features the same unbranded frosted teal perfume bottle with a silver rounded rectangular cap on limestone, rearranged to suit that picture shape with useful negative space. Keep entire bottle visible in every picture. Natural warm window light, subtle botanical shadows, photorealistic glass and stone. Three different camera compositions, not identical crops. No text, no ratio labels, no logos, no watermark, no interface.',
   },
   {
     id: 'product',
@@ -41,7 +40,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '16:9',
     scene: 'product',
     prompt:
-      'Use the yellow dropper bottle in the supplied reference. Preserve the bottle silhouette, matte yellow finish and black cap. Create one premium product photograph on pale limestone with a small lemon peel and water droplets, warm window light and a botanical shadow. Remove the comparison divider and white-background panel. No added lettering or brand logo.',
+      'Original premium commercial product photograph, landscape 3:2 aspect ratio. A single unbranded frosted teal cylindrical perfume bottle with a silver rounded rectangular cap stands on warm ivory limestone, a small reflective water pool below, delicate orange blossom at one side, gentle botanical shadows. Large tactile glass detail, clean high-end ecommerce campaign composition with natural morning window light, sophisticated ivory and teal palette, subtle coral accent. Bottle entirely visible, realistic proportions, no writing, no labels, no logos, no watermark or interface.',
   },
   {
     id: 'character',
@@ -50,7 +49,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '16:9',
     scene: 'character',
     prompt:
-      'Use the woman in the supplied contact sheet as the character reference. Keep her face, straight dark bob, navy blue jacket and cream top consistent. Create a single cinematic photograph of her sketching beside the window of a quiet cafe in natural daylight. Do not include the four-panel grid or change her identity.',
+      'Original cinematic editorial portrait triptych, landscape 3:2 artwork with three equal vertical photographs separated by slim ivory gutters. The same clearly adult original fictional woman, short dark wavy bob haircut, warm brown eyes, subtle freckles and cream linen jacket over a teal top appears in each. LEFT: a softly lit natural portrait against ivory plaster. MIDDLE: seated beside a cafe window holding a teal ceramic cup. RIGHT: walking along a quiet sunlit terracotta street in late afternoon. Preserve recognizably the same face, hair and outfit in all three. Authentic skin texture, believable hands, sophisticated magazine photography, natural light. No text, logos, grids, annotations, watermark or UI.',
   },
   {
     id: 'localize',
@@ -59,7 +58,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '16:9',
     scene: 'poster',
     prompt:
-      'Use the supplied packaging example as a reference. Make one cream-and-yellow banana snack pouch with the same silhouette, banana symbol and typography hierarchy. Replace the headline with the exact text "BANANA BITES" and the smaller line with "CRISP & SIMPLE". Preserve spacing and colors. Remove the second pouch. Check all spelling and add no other words.',
+      'Original bilingual flower market campaign diptych, landscape 3:2 artwork. Two equally sized flat posters side by side on warm ivory, deep teal typography and a tasteful coral-orange flower arrangement. LEFT poster exact English headline: WEEKEND FLOWER MARKET; smaller line: SATURDAY 10 AM. RIGHT poster exact Chinese headline: 周末花市; smaller line: 周六 上午十点. Same visual hierarchy and restrained floral composition on both posters, exceptionally clear accurate lettering, generous whitespace. No other text, brand, logos, watermarks or UI. Fully finished flat poster artworks, no photographed mockup.',
   },
   {
     id: 'social',
@@ -68,7 +67,7 @@ export const HOMEPAGE_EXAMPLES = [
     ratio: '9:16',
     scene: 'social',
     prompt:
-      'Create a sunny overhead breakfast campaign photograph for a portrait social story. Show a yellow ceramic bowl with yogurt, banana slices and blueberries beside a small yellow mug on ivory linen. Keep the important food details in the central safe area with useful empty space at the top. Natural daylight and realistic food texture, no text or logo.',
+      'Original beautiful social campaign editorial photograph, landscape 3:2 composition designed with a tall central safe area. Overhead breakfast still life: a teal glazed ceramic espresso cup, an ivory bowl of thick yogurt with blueberries and strawberries, folded warm ivory linen and polished silver spoon on pale limestone. Soft morning window light from the upper left, tactile food and fabric textures, calm luxurious daily ritual. Keep all important items grouped near the center, open space above and toward the right. Photorealistic, tasteful warm ivory with teal and restrained coral-red accents. No text, brand, logos, watermark or interface.',
   },
 ] as const;
 
@@ -76,15 +75,12 @@ export function homepageExampleSelection(
   example: (typeof HOMEPAGE_EXAMPLES)[number]
 ): BananaGeneratorSelection {
   return {
-    model: 'nano-banana-2.1',
+    model: 'seedream-5.5',
     mode: example.mode,
     prompt: example.prompt,
     aspectRatio: example.ratio,
     scene: example.scene === 'portrait' ? 'character' : example.scene,
     focus: 'prompt',
-    imageUrls:
-      example.mode === 'edit'
-        ? [new URL(homepageImage(example.imageId), envConfigs.app_url).href]
-        : [],
+    imageUrls: [],
   };
 }

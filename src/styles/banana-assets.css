@@ -38,7 +38,7 @@
 }
 .banana-assets-nav-title button {
   padding: 7px;
-  background: #facc15;
+  background: var(--seedream-action);
   border-radius: 6px;
   color: #111;
 }
@@ -134,7 +134,7 @@
   color: var(--assets-muted);
 }
 .banana-assets-search:focus-within {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 2px;
 }
 .banana-assets-search button {
@@ -198,7 +198,7 @@
   padding: 6px;
 }
 .banana-asset-star.active {
-  color: #facc15;
+  color: var(--seedream-action);
 }
 .banana-assets-empty {
   display: flex;
@@ -235,10 +235,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #facc15;
+  background: var(--seedream-action);
   color: #111;
   font-weight: 500;
-  border: 1px solid #facc15;
+  border: 1px solid var(--seedream-action);
   padding: 10px 16px;
   border-radius: 7px;
 }
@@ -253,7 +253,7 @@
 .banana-assets a:focus-visible,
 .banana-workflows button:focus-visible,
 .banana-workflows a:focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 3px;
 }
 .banana-assets-detail {

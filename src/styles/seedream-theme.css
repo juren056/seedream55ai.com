@@ -1,0 +1,112 @@
+/* Seedream 5.5 brand layer. Layout and business states remain in their modules. */
+:root {
+  --seedream-page: #f6f8fc;
+  --seedream-panel: #fff;
+  --seedream-inset: #edf2f8;
+  --seedream-text: #132236;
+  --seedream-muted: #4d6278;
+  --seedream-action: #0e7490;
+  --seedream-on-action: #fff;
+  --seedream-highlight: #6d28d9;
+  --seedream-line: #d8e1ec;
+}
+:root.dark {
+  --seedream-page: #080e18;
+  --seedream-panel: #111c2c;
+  --seedream-inset: #162235;
+  --seedream-text: #f3f7fc;
+  --seedream-muted: #a9b9cc;
+  --seedream-action: #67e8f9;
+  --seedream-on-action: #06202a;
+  --seedream-highlight: #c4b5fd;
+  --seedream-line: #26364a;
+}
+html
+  :is(
+    .banana-app,
+    .nano-site,
+    .banana-account,
+    .creative-home,
+    .banana-checkout,
+    .nano-auth.auth-gallery
+  ) {
+  --background: var(--seedream-page);
+  --foreground: var(--seedream-text);
+  --card: var(--seedream-panel);
+  --card-foreground: var(--seedream-text);
+  --popover: var(--seedream-panel);
+  --popover-foreground: var(--seedream-text);
+  --muted: var(--seedream-inset);
+  --muted-foreground: var(--seedream-muted);
+  --primary: var(--seedream-action);
+  --primary-foreground: var(--seedream-on-action);
+  --accent: var(--seedream-inset);
+  --accent-foreground: var(--seedream-text);
+  --border: var(--seedream-line);
+  --input: var(--seedream-line);
+  --ring: var(--seedream-action);
+}
+html .banana-generator {
+  --generator-bg: var(--seedream-panel);
+  --generator-field: var(--seedream-inset);
+  --generator-border: var(--seedream-line);
+  --generator-text: var(--seedream-text);
+  --generator-muted: var(--seedream-muted);
+  --generator-yellow: var(--seedream-action);
+}
+html .nano-auth.auth-gallery {
+  --auth-page: var(--seedream-page);
+  --auth-panel: var(--seedream-panel);
+  --auth-input: var(--seedream-inset);
+  --auth-text: var(--seedream-text);
+  --auth-muted: var(--seedream-muted);
+  --auth-line: var(--seedream-line);
+  --auth-yellow: var(--seedream-action);
+  --auth-focus: var(--seedream-action);
+}
+html
+  :is(
+    .banana-announcement,
+    .banana-menu-sheet,
+    .banana-popover,
+    .checkout-story,
+    .checkout-form-area
+  ) {
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+}
+html .banana-announcement {
+  border-bottom: 1px solid var(--seedream-line);
+}
+html :is(.banana-signup, .banana-header-signup) {
+  color: var(--seedream-on-action);
+}
+html .banana-model-default {
+  color: var(--seedream-highlight);
+}
+html .banana-model-pick:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+html img[src*='/images/seedream55/'] {
+  object-fit: contain;
+  background: #f5f1e9;
+}
+html
+  .nano-auth.auth-gallery
+  :is(.auth-submit, .auth-primary, [data-auth-variant='primary']) {
+  color: var(--seedream-on-action);
+}
+html .banana-checkout {
+  background: var(--seedream-page);
+  color: var(--seedream-text);
+}
+html :is(.banana-app, .nano-site, .banana-account, .nano-auth) ::selection {
+  background: color-mix(in srgb, var(--seedream-action) 30%, transparent);
+  color: var(--seedream-text);
+}
+html
+  :is(.banana-app, .nano-site, .banana-account, .nano-auth)
+  :is(input, textarea) {
+  caret-color: var(--seedream-action);
+}

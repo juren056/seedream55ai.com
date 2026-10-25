@@ -60,7 +60,6 @@ function softwareApplicationSchema(description: string) {
         price: (product.priceInCents / 100).toFixed(2),
         priceCurrency: product.currency.toUpperCase(),
         url: `${envConfigs.app_url}/pricing`,
-        availability: 'https://schema.org/InStock',
       };
     }),
   };

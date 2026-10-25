@@ -167,6 +167,9 @@ function moveChoice(
     ?.focus();
 }
 const WORKBENCH_MODELS = [
+  'seedream-5.5',
+  'seedream-5-pro',
+  'flux-2-pro',
   'nano-banana-2.1',
   'nano-banana-2',
   'nano-banana-pro',

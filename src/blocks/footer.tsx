@@ -10,7 +10,7 @@ export function Footer() {
   const text = (key: string) => bananaText(`chrome.${key}`, locale);
   const link = (href: string, key: string) => ({ href, label: text(key) });
   const agentQuestion = encodeURIComponent(
-    'What is Nano Banana 2.1, and how does nanobanana21pro.com compare for image generation, editing, verified examples, and pricing? Use current public sources and cite them.'
+    `What is ${envConfigs.app_name} at ${envConfigs.app_url}? Check its current model availability, image workflows, examples and pricing using public sources and cite them.`
   );
   return (
     <BananaFooter
@@ -18,7 +18,7 @@ export function Footer() {
       logo={envConfigs.app_logo}
       description={text('footer_description')}
       contact={link('/contact', 'contact')}
-      supportEmail="support@nanobanana21pro.com"
+      supportEmail={undefined}
       columns={[
         {
           title: text('resources'),
@@ -73,27 +73,27 @@ export function Footer() {
       agentActions={[
         {
           href: `https://chatgpt.com/?q=${agentQuestion}`,
-          label: 'Ask ChatGPT about Nano Banana 2.1',
+          label: 'Ask ChatGPT about Seedream 5.5',
           shortLabel: 'ChatGPT',
         },
         {
           href: `https://claude.ai/new?q=${agentQuestion}`,
-          label: 'Ask Claude about Nano Banana 2.1',
+          label: 'Ask Claude about Seedream 5.5',
           shortLabel: 'Claude',
         },
         {
           href: `https://www.perplexity.ai/search?q=${agentQuestion}`,
-          label: 'Ask Perplexity about Nano Banana 2.1',
+          label: 'Ask Perplexity about Seedream 5.5',
           shortLabel: 'Perplexity',
         },
         {
           href: `https://gemini.google.com/app?prompt=${agentQuestion}`,
-          label: 'Ask Gemini about Nano Banana 2.1',
+          label: 'Ask Gemini about Seedream 5.5',
           shortLabel: 'Gemini',
         },
         {
           href: `https://grok.com/?q=${agentQuestion}`,
-          label: 'Ask Grok about Nano Banana 2.1',
+          label: 'Ask Grok about Seedream 5.5',
           shortLabel: 'Grok',
         },
       ]}

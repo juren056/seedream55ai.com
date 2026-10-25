@@ -21,7 +21,7 @@ export function BananaFooter({
   logo: string;
   description: string;
   contact: BananaNavLink;
-  supportEmail: string;
+  supportEmail?: string;
   columns: Array<{ title: string; links: BananaNavLink[] }>;
   agentActions: Array<BananaNavLink & { shortLabel: string }>;
   agentActionTitle: string;
@@ -43,14 +43,16 @@ export function BananaFooter({
             <Link href={contact.href} className="banana-footer-contact">
               {contact.label}
             </Link>
-            <div>
-              <Link
-                href={`mailto:${supportEmail}`}
-                className="banana-footer-contact break-all"
-              >
-                {supportEmail}
-              </Link>
-            </div>
+            {supportEmail && (
+              <div>
+                <Link
+                  href={`mailto:${supportEmail}`}
+                  className="banana-footer-contact break-all"
+                >
+                  {supportEmail}
+                </Link>
+              </div>
+            )}
           </div>
           {columns.map((column) => (
             <nav

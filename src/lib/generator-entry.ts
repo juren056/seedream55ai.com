@@ -39,7 +39,13 @@ export function normalizeGeneratorDraft(
     return null;
   const data = raw as Record<string, unknown>;
   const available = CREATIVE_MODELS.filter(
-    (m) => m.productionEnabled && (allModels || m.id.startsWith('nano-banana'))
+    (m) =>
+      m.id === 'seedream-5.5' ||
+      (m.productionEnabled &&
+        (allModels ||
+          m.id.startsWith('nano-banana') ||
+          m.id === 'seedream-5-pro' ||
+          m.id === 'flux-2-pro'))
   );
   const model =
     available.find(

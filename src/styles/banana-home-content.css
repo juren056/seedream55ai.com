@@ -3,7 +3,7 @@
   background: var(--background);
 }
 .banana-acid.banana-section {
-  background: #facc15;
+  background: var(--seedream-action);
 }
 .banana-section-compact {
   padding-top: 0;
@@ -46,8 +46,8 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  background: #facc15;
-  color: #171717;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
   border-radius: 12px;
 }
 .banana-step-icon svg {
@@ -131,10 +131,10 @@
   padding: 20px;
 }
 .banana-model-table .banana-model-selected {
-  background: rgb(250 204 21 / 9%);
+  background: color-mix(in srgb, var(--seedream-action) 9%, transparent);
 }
 .banana-model-table thead .banana-model-selected {
-  border-top-color: #facc15;
+  border-top-color: var(--seedream-action);
 }
 .banana-model-axis {
   font-size: 12px;
@@ -162,9 +162,9 @@
   height: 20px;
 }
 .banana-model-selected .banana-model-icon {
-  background: #facc15;
-  color: #171717;
-  border-color: #facc15;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  border-color: var(--seedream-action);
 }
 .banana-model-default {
   border: 1px solid #a99118;
@@ -188,7 +188,7 @@
     [data-model='nano-banana-2-lite']:is(:hover, :focus-within)
   )
   [data-model='nano-banana-2-lite'] {
-  background: rgb(250 204 21 / 14%);
+  background: color-mix(in srgb, var(--seedream-action) 14%, transparent);
 }
 .banana-model-table tbody tr:last-child :is(th, td) {
   border-bottom: 0;
@@ -213,20 +213,20 @@
     background-color 0.2s;
 }
 .banana-model-table .banana-model-pick:hover {
-  color: #171717;
-  background: #facc15;
-  border-color: #facc15;
+  color: var(--seedream-on-action);
+  background: var(--seedream-action);
+  border-color: var(--seedream-action);
 }
 .banana-model-selected .banana-model-pick {
   padding-right: 12px;
   padding-left: 12px;
-  background: #facc15;
-  color: #171717;
-  border-color: #facc15;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  border-color: var(--seedream-action);
 }
 .banana-model-selected .banana-model-pick:hover {
-  background: #fde047;
-  color: #171717;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
 }
 .banana-comparison-link {
   display: grid;
@@ -243,7 +243,7 @@
     transform 220ms ease;
 }
 .banana-comparison-link:is(:hover, :focus-visible) {
-  border-color: #facc15;
+  border-color: var(--seedream-action);
 }
 .banana-comparison-visual {
   display: flex;
@@ -263,9 +263,9 @@
   letter-spacing: -0.06em;
 }
 .banana-comparison-visual > span:first-child {
-  background: #facc15;
-  color: #171717;
-  border-color: #facc15;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  border-color: var(--seedream-action);
   transform: rotate(-5deg);
 }
 .banana-comparison-visual > span:last-child {
@@ -302,8 +302,8 @@
     transform 220ms ease;
 }
 .banana-comparison-link:is(:hover, :focus-visible) .banana-comparison-arrow {
-  background: #facc15;
-  color: #171717;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
   transform: translate(2px, -2px);
 }
 /* Original photographic examples; artwork remains fully visible at every width. */
@@ -400,10 +400,10 @@
   max-width: 100%;
   padding: 9px 12px;
   margin-top: 22px;
-  border: 1px solid #facc15;
+  border: 1px solid var(--seedream-action);
   border-radius: 7px;
-  background: #facc15;
-  color: #171717;
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
@@ -416,11 +416,11 @@
   flex-shrink: 0;
 }
 .banana-capability-action:focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--seedream-action);
   outline-offset: 4px;
 }
 .banana-capability-card:focus-within {
-  border-color: #facc15;
+  border-color: var(--seedream-action);
 }
 .banana-capability-caption {
   margin-top: 18px;
@@ -444,7 +444,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .banana-step-card:hover {
-    border-color: #facc15;
+    border-color: var(--seedream-action);
     transform: translateY(-4px);
   }
   .banana-capability-card:hover {

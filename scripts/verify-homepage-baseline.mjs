@@ -19,16 +19,18 @@ if (process.argv.includes('--built')) {
   if (directoryIndex >= 0) assert(process.argv[directoryIndex + 1], 'Missing public artifact directory');
   const publicDir = directoryIndex >= 0 ? path.resolve(process.argv[directoryIndex + 1]) : path.resolve(process.env.NITRO_OUTPUT_DIR || '.output', 'public');
   const html = await readFile(path.join(publicDir, 'index.html'), 'utf8');
+  const imageDirectory = baseline.seedreamBrandRefresh ? 'seedream55' : 'banana21';
   for (const name of ['feature-references', 'feature-text', 'feature-ratios', 'case-product', 'case-character', 'case-localize', 'case-social']) {
-    assert(html.includes(`/images/banana21/${name}.webp`), `Built homepage missing approved photograph: ${name}`);
+    assert(html.includes(`/images/${imageDirectory}/${name}.webp`), `Built homepage missing approved photograph: ${name}`);
     assert(!html.includes(`/images/workflows/${name}.svg`), `Rejected illustration returned to built homepage: ${name}`);
-    const imageFile = `public/images/banana21/${name}.webp`;
-    const imageHash = createHash('sha256').update(await readFile(path.join(publicDir, 'images/banana21', `${name}.webp`))).digest('hex');
+    const imageFile = `public/images/${imageDirectory}/${name}.webp`;
+    const imageHash = createHash('sha256').update(await readFile(path.join(publicDir, 'images', imageDirectory, `${name}.webp`))).digest('hex');
     assert.equal(imageHash, baseline.files[imageFile], `Built homepage photograph changed: ${name}`);
   }
   assert(html.includes(baseline.copy.en['banana.features.heading']), 'Built homepage heading does not match approved baseline');
   if (baseline.generatorReference) {
-    assert(html.includes('role="radio" aria-label="×4"'), 'Built generator is missing the reviewed four-output control');
+    if (!baseline.seedreamBrandRefresh?.apiPending)
+      assert(html.includes('role="radio" aria-label="×4"'), 'Built generator is missing the reviewed four-output control');
     assert(html.includes(baseline.copy.en['banana.studio_title']), 'Built generator contains the old studio card');
     assert((html.match(/class="banana-model-selected"/g) || []).length >= 5, 'Built model table is missing the full highlighted column');
     const stylesheetPaths = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"|<link[^>]*href="([^"]+)"[^>]*rel="stylesheet"/g)].map(match => match[1] || match[2]).filter(value => value.startsWith('/assets/'));
@@ -40,7 +42,7 @@ if (process.argv.includes('--built')) {
     assert(html.includes(baseline.copy.en['banana.example_label']), 'Built generator lost the example disclosure');
     assert(html.includes(`?v=${baseline.originalExamples.revision}`), 'Built homepage uses an older image revision');
   }
-  if (baseline.generatorOptions) {
+  if (baseline.generatorOptions && !baseline.seedreamBrandRefresh?.apiPending) {
     assert(html.includes('banana-generator__ratio-grid'), 'Built generator lost the inline ratio controls');
     assert(html.includes('banana-generator__resolution-grid'), 'Built generator lost the selectable resolutions');
     for (const resolution of Object.keys(baseline.generatorOptions.resolutionCredits)) {
@@ -49,7 +51,7 @@ if (process.argv.includes('--built')) {
     assert(html.includes('aria-label="Model" aria-expanded="false"'), 'Built generator lost the inline model picker');
   }
   if (baseline.characterReplacement) {
-    assert(html.includes(`/images/banana21/case-character.webp?v=${baseline.characterReplacement.revision}`), 'Built homepage contains the old character image URL');
+    assert(html.includes(`/images/${imageDirectory}/case-character.webp?v=${baseline.characterReplacement.revision}`), 'Built homepage contains the old character image URL');
     assert(html.includes(baseline.copy.en['banana.cases.1.alt']), 'Built homepage contains the old character description');
   }
   if (baseline.cardPolish) {

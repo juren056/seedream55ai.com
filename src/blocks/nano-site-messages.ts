@@ -384,7 +384,7 @@ const messages: Record<string, (locale: ContentLocale) => string> = {
   'home.description': (locale) =>
     m['nano_site.home.description']({}, { locale }),
   'home.faq_0.answer': (locale) =>
-    m['nano_site.home.faq_0.answer'](DEFAULT_IMAGE_QUOTES, { locale }),
+    m['nano_site.home.faq_0.answer']({}, { locale }),
   'home.faq_0.question': (locale) =>
     m['nano_site.home.faq_0.question']({}, { locale }),
   'home.faq_1.answer': (locale) =>

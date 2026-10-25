@@ -19,18 +19,27 @@ import { getFalAcceptanceCases } from '../src/modules/images/fal-live-acceptance
 
 assert.deepEqual(
   CREATIVE_MODELS.map((model) => model.acceptanceId),
-  ['M10', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09']
+  ['M11', 'M10', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09']
 );
-assert.equal(new Set(CREATIVE_MODELS.map((model) => model.id)).size, 9);
+assert.equal(new Set(CREATIVE_MODELS.map((model) => model.id)).size, 10);
 assert.equal(getFalAcceptanceCases().length, 19);
+// Preparing the future brand must not create a billable provider route.
+const seedream55 = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5');
+assert.equal(seedream55?.productionEnabled, false);
+assert.deepEqual(seedream55?.endpoints, {});
+assert.deepEqual(seedream55?.credits, {});
+assert.throws(
+  () => requireProductionCreativeModel('seedream-5.5'),
+  /coming soon/
+);
 assert.equal(
   CREATIVE_MODELS.every(
     (model) =>
       model.credential &&
       (!model.productionEnabled || Object.keys(model.endpoints).length) &&
-      model.operations.length &&
+      (!model.productionEnabled || model.operations.length) &&
       model.maxPromptLength > 0 &&
-      model.maxReferences >= 1
+      model.maxReferences >= 0
   ),
   true
 );
@@ -42,7 +51,8 @@ assert.equal(
 );
 assert.equal(
   CREATIVE_MODELS.filter(
-    (model) => !['nano-banana-2.5', 'nano-banana-2.1'].includes(model.id)
+    (model) =>
+      !['seedream-5.5', 'nano-banana-2.5', 'nano-banana-2.1'].includes(model.id)
   ).every((model) => model.productionEnabled === true),
   true
 );

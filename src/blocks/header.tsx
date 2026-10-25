@@ -27,7 +27,7 @@ export function Header({ announcement = true }: { announcement?: boolean }) {
         { href: '/settings/studio', label: text('studio') },
         { href: '/#tool-generator', label: text('generate') },
         { href: '/#features', label: text('features') },
-        { href: '/vs-2', label: text('comparison') },
+        { href: '/prompts', label: text('comparison') },
         { href: '/pricing', label: text('pricing') },
         { href: '/#faq', label: text('faq') },
       ]}
