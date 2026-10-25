@@ -388,7 +388,7 @@ export function DedicatedToolWorkspace({
   const [exampleVersion, setExampleVersion] = useState(0);
   const [prompt, setPrompt] = useState(initial.prompt ?? '');
   const [modelId, setModelId] = useState(
-    initial.modelId ?? (studio ? 'nano-banana-2.1' : 'gpt-image-2.5-sunburst')
+    initial.modelId ?? (studio ? 'seedream-5-pro' : 'gpt-image-2.5-sunburst')
   );
   const [taskId, setTaskId] = useState<string | undefined>(
     initial.resultTaskId
@@ -1315,6 +1315,7 @@ export function DedicatedToolWorkspace({
           <div>
             <p className="mb-2 text-sm font-semibold">Model</p>
             <ModelPicker
+              excludedIdPrefixes={['nano-banana']}
               value={activeModel?.id}
               options={compatibleModels.map((model) => ({
                 id: model.id,
@@ -1603,8 +1604,10 @@ export function DedicatedToolWorkspace({
                 onChange={(event) => setModelId(event.target.value)}
                 className="border-border bg-background mt-2 min-h-11 w-full rounded-xl border px-3"
               >
-                {CREATIVE_MODELS.filter((model) =>
-                  model.operations.includes('edit')
+                {CREATIVE_MODELS.filter(
+                  (model) =>
+                    model.operations.includes('edit') &&
+                    !model.id.startsWith('nano-banana')
                 ).map((model) => (
                   <option key={model.id} value={model.id}>
                     {model.label} · {model.credits.edit} credits each

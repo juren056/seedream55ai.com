@@ -29,6 +29,7 @@ import {
   type HomepageShowcaseItem,
   type SiteTestShowcaseItem,
 } from '@/lib/homepage-showcase';
+import { neutralPromptCopy } from '@/lib/public-brand';
 import { useEdgeCarousel } from '@/hooks/use-edge-carousel';
 import {
   Dialog,
@@ -280,7 +281,7 @@ export function HomepageShowcaseCarousel({
                     type="button"
                     className="homepage-showcase__open"
                     onClick={() => openItem(item)}
-                    aria-label={`${copy.details}: ${item.title}`}
+                    aria-label={`${copy.details}: ${neutralPromptCopy(item.title)}`}
                   >
                     <span className="homepage-showcase__image">
                       <img
@@ -300,7 +301,7 @@ export function HomepageShowcaseCarousel({
                       />
                     </span>
                     <span className="homepage-showcase__body">
-                      <strong>{item.title}</strong>
+                      <strong>{neutralPromptCopy(item.title)}</strong>
                       <span>{item.category}</span>
                     </span>
                   </button>
@@ -346,16 +347,16 @@ export function HomepageShowcaseCarousel({
             <>
               <img
                 src={selected.image}
-                alt={selected.title}
+                alt={neutralPromptCopy(selected.title)}
                 width={selected.width}
                 height={selected.height}
               />
               <div className="homepage-showcase__dialog-body">
-                <DialogTitle>{selected.title}</DialogTitle>
+                <DialogTitle>{neutralPromptCopy(selected.title)}</DialogTitle>
                 <DialogDescription>
                   {selected.kind === 'community'
-                    ? `${selected.category} · ${selected.sourceModel}`
-                    : 'Nano Banana 2.1'}
+                    ? selected.category
+                    : selected.sourceModel}
                 </DialogDescription>
                 <div className="homepage-showcase__dialog-actions">
                   {selected.kind === 'community' ? (

@@ -141,7 +141,7 @@ export function publicRecipeDraft(id: string): GeneratorDraft | null {
   return recipe
     ? normalizeGeneratorDraft({
         ...recipe,
-        model: 'nano-banana-2.1',
+        model: 'seedream-5-pro',
         operation: 'generate',
         aspectRatio: recipe.ratio,
         outputCount: 1,

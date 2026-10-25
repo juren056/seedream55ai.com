@@ -9,6 +9,7 @@ import {
   type PromptCatalog,
   type PromptExample,
 } from '@/lib/prompt-library';
+import { neutralPromptCopy } from '@/lib/public-brand';
 import { SiteSelect } from '@/components/site-select';
 import {
   Dialog,
@@ -35,6 +36,8 @@ export function BananaPromptLibrary({
   publicView?: boolean;
 }) {
   const router = useRouter();
+  const publicCopy = (value: string) =>
+    publicView ? neutralPromptCopy(value) : value;
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [operation, setOperation] = useState('all');
@@ -73,7 +76,14 @@ export function BananaPromptLibrary({
     () =>
       filterPromptExamples(
         catalog.items,
-        { search, category, operation, model, sort, favoritesOnly },
+        {
+          search,
+          category,
+          operation,
+          model: publicView ? 'all' : model,
+          sort,
+          favoritesOnly,
+        },
         favorites
       ),
     [
@@ -85,6 +95,7 @@ export function BananaPromptLibrary({
       sort,
       favoritesOnly,
       favorites,
+      publicView,
     ]
   );
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -94,7 +105,11 @@ export function BananaPromptLibrary({
     currentPage * PAGE_SIZE
   );
   const models = [
-    ...new Set(catalog.items.map((item) => item.sourceModel)),
+    ...new Set(
+      catalog.items.map((item) =>
+        publicView ? copy.community : item.sourceModel
+      )
+    ),
   ].sort();
   const heading = publicView ? <h2>{copy.title}</h2> : <h1>{copy.title}</h1>;
   function reset() {
@@ -118,7 +133,7 @@ export function BananaPromptLibrary({
   }
   async function copyPrompt(item: PromptExample) {
     try {
-      await navigator.clipboard.writeText(item.prompt);
+      await navigator.clipboard.writeText(publicCopy(item.prompt));
       toast.success(copy.copied);
     } catch {
       toast.error(copy.copy_error);
@@ -128,7 +143,9 @@ export function BananaPromptLibrary({
     try {
       sessionStorage.setItem(
         'banana-account:handoff:v1',
-        JSON.stringify(promptHandoff(item))
+        JSON.stringify(
+          promptHandoff({ ...item, prompt: publicCopy(item.prompt) }, true)
+        )
       );
       router.push('/settings/generate?resume=recipe');
     } catch {
@@ -266,12 +283,12 @@ export function BananaPromptLibrary({
               <div className="banana-workflow-image">
                 <button
                   className="banana-prompt-preview"
-                  aria-label={`${copy.details}: ${item.title}`}
+                  aria-label={`${copy.details}: ${publicCopy(item.title)}`}
                   onClick={() => setSelected(item)}
                 >
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={publicCopy(item.title)}
                     width={600}
                     height={Math.round((600 * item.height) / item.width)}
                     loading="lazy"
@@ -281,7 +298,7 @@ export function BananaPromptLibrary({
                 <span>{categoryLabel(item.category)}</span>
                 <button
                   className={`banana-prompt-heart${favorites.includes(item.id) ? 'active' : ''}`}
-                  aria-label={`${favorites.includes(item.id) ? copy.unfavorite : copy.favorite}: ${item.title}`}
+                  aria-label={`${favorites.includes(item.id) ? copy.unfavorite : copy.favorite}: ${publicCopy(item.title)}`}
                   aria-pressed={favorites.includes(item.id)}
                   onClick={() => toggleFavorite(item)}
                 >
@@ -296,10 +313,12 @@ export function BananaPromptLibrary({
                   className="banana-prompt-title"
                   onClick={() => setSelected(item)}
                 >
-                  <h3>{item.title}</h3>
+                  <h3>{publicCopy(item.title)}</h3>
                 </button>
-                <div className="banana-prompt-credit">{item.sourceModel}</div>
-                <p>{item.prompt}</p>
+                <div className="banana-prompt-credit">
+                  {publicView ? copy.community : item.sourceModel}
+                </div>
+                <p>{publicCopy(item.prompt)}</p>
                 <div className="banana-workflow-actions">
                   <button
                     className="banana-assets-primary"
@@ -309,7 +328,7 @@ export function BananaPromptLibrary({
                     {copy.use}
                   </button>
                   <button
-                    aria-label={`${copy.copy}: ${item.title}`}
+                    aria-label={`${copy.copy}: ${publicCopy(item.title)}`}
                     onClick={() => copyPrompt(item)}
                   >
                     <Copy size={16} />
@@ -349,7 +368,7 @@ export function BananaPromptLibrary({
               <div className="banana-prompt-detail-image">
                 <img
                   src={selected.originalImage}
-                  alt={selected.title}
+                  alt={publicCopy(selected.title)}
                   width={selected.width}
                   height={selected.height}
                 />
@@ -363,8 +382,10 @@ export function BananaPromptLibrary({
                 </a>
               </div>
               <div className="banana-prompt-detail-body">
-                <DialogTitle>{selected.title}</DialogTitle>
-                <DialogDescription>{selected.sourceModel}</DialogDescription>
+                <DialogTitle>{publicCopy(selected.title)}</DialogTitle>
+                <DialogDescription>
+                  {publicView ? copy.community : selected.sourceModel}
+                </DialogDescription>
                 <div className="banana-prompt-detail-meta">
                   <span>{categoryLabel(selected.category)}</span>
                   <span>
@@ -376,7 +397,18 @@ export function BananaPromptLibrary({
                     {copy.reference_hint}
                   </p>
                 )}
-                <pre>{selected.prompt}</pre>
+                <pre>{publicCopy(selected.prompt)}</pre>
+                <p className="text-muted-foreground text-sm">
+                  {copy.creator}: {selected.author} · {selected.license}{' '}
+                  <a
+                    href="/data/prompt-library-credits.txt"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    {copy.attribution}
+                  </a>
+                </p>
                 <p className="banana-prompt-adapt">{copy.adapt_hint}</p>
                 <div className="banana-workflow-actions">
                   <button

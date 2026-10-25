@@ -378,7 +378,7 @@ export function PromptLibrary({
                       <div className="p-4">
                         <div className="mb-2 text-[10px] font-medium text-slate-400">
                           {item.mediaType === 'image'
-                            ? `Nano Banana 2.1 · ${item.ratio} · ${item.resolution}`
+                            ? `${m['prompts.eyebrow']()} · ${item.ratio}`
                             : m['prompts.video_models_hint']()}
                         </div>
                         <p className="line-clamp-4 min-h-20 text-xs leading-5 text-slate-600 dark:text-white/52">

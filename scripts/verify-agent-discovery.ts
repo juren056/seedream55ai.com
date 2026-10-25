@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+import { TARGET_IMAGE_MODEL_NAME } from '../src/config/brand';
 import { pricingCatalog } from '../src/config/pricing';
-import { PRIMARY_IMAGE_MODEL } from '../src/config/product-facts';
 import {
   AGENT_DOCUMENT_PATHS,
   agentDocumentResponse,
@@ -42,12 +42,17 @@ for (const [path, body] of Object.entries(docs)) {
 
 const consolidated = Object.values(docs).join('\n');
 assert.doesNotMatch(consolidated, /Default model: FLUX/i);
-assert.match(consolidated, new RegExp(PRIMARY_IMAGE_MODEL.label));
-for (const [resolution, credits] of Object.entries(
-  PRIMARY_IMAGE_MODEL.resolutionCredits ?? {}
-)) {
-  assert.match(consolidated, new RegExp(`${resolution}: ${credits} credits`));
-}
+assert.match(consolidated, new RegExp(TARGET_IMAGE_MODEL_NAME));
+assert.doesNotMatch(consolidated, /nano[\s_-]*banana/i);
+assert.match(
+  docs['/product.md'],
+  /Actual task identity, supported settings and price/
+);
+assert.match(docs['/product.md'], /not an official ByteDance website/);
+assert.match(
+  docs['/evaluation-method.md'],
+  /raw outputs and recorded test conditions/
+);
 for (const id of [
   'starter_monthly',
   'creator_monthly',

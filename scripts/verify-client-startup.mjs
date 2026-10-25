@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 const base = new URL(process.argv[2] || 'http://127.0.0.1:4321');
 const pages = [
   { path: '/', maxGzip: 900_000 },
-  { path: '/posts/nano-banana-21-vs-pro', maxGzip: 900_000 },
+  { path: '/blog/seedream-model-guide', maxGzip: 900_000 },
   { path: '/prompts/chinese', maxGzip: 1_200_000 },
 ];
 const measured = new Map();

@@ -25,6 +25,7 @@ import {
   type HomepageShowcaseCatalog,
 } from '@/lib/homepage-showcase';
 import { promptHandoff, type PromptCatalog } from '@/lib/prompt-library';
+import { neutralPromptCopy } from '@/lib/public-brand';
 import { m } from '@/paraglide/messages.js';
 import { useEdgeCarousel } from '@/hooks/use-edge-carousel';
 import { Button } from '@/components/ui/button';
@@ -210,7 +211,10 @@ export function CreationNudge() {
       toast.error(m['prompt_library.error']());
       return;
     }
-    const handoff = promptHandoff(prompt);
+    const handoff = promptHandoff(
+      { ...prompt, prompt: neutralPromptCopy(prompt.prompt) },
+      true
+    );
     setOpen(false);
     prepareBananaGenerator({
       model: handoff.model,
@@ -353,7 +357,7 @@ export function CreationNudge() {
                         />
                       </span>
                       <span className="creation-nudge__label">
-                        <strong>{item.title}</strong>
+                        <strong>{neutralPromptCopy(item.title)}</strong>
                         {preparingId === item.id ? (
                           <LoaderCircle
                             className="text-primary size-4 shrink-0 animate-spin"

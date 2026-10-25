@@ -18,12 +18,13 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 assert(
-  PUBLIC_MODEL_PAGES.length === 8,
-  'Retained model coverage plus the 2.1 homepage'
+  PUBLIC_MODEL_PAGES.length === 5,
+  'Seedream homepage and four retained non-legacy model pages'
 );
 assert(PUBLIC_TOOL_PAGES.length === 25, 'T01-T25 public tool coverage');
 assert(
-  new Set(PUBLIC_MODEL_PAGES.map((item) => item.id)).size === 8,
+  new Set(PUBLIC_MODEL_PAGES.map((item) => item.id)).size ===
+    PUBLIC_MODEL_PAGES.length,
   'Model public IDs must be unique'
 );
 assert(
@@ -34,7 +35,8 @@ assert(
   new Set([
     ...PUBLIC_MODEL_PAGES.map((item) => item.path),
     ...PUBLIC_TOOL_PAGES.map((item) => item.path),
-  ]).size === PUBLIC_MODEL_PAGES.length + PUBLIC_TOOL_PAGES.length,
+  ]).size ===
+    PUBLIC_MODEL_PAGES.length + PUBLIC_TOOL_PAGES.length,
   'Every model/tool needs a distinct public URL'
 );
 
@@ -57,13 +59,14 @@ for (const page of PUBLIC_MODEL_PAGES) {
   );
   assert(existsSync(route), `Missing explicit route ${page.path}`);
   assert(
-    CREATIVE_EXAMPLES.some(
-      (example) =>
-        example.modelId === page.id &&
-        example.publicAsset &&
-        example.promptOrRecipe &&
-        Object.keys(example.parameters).length > 0
-    ),
+    page.availability === 'preview' ||
+      CREATIVE_EXAMPLES.some(
+        (example) =>
+          example.modelId === page.id &&
+          example.publicAsset &&
+          example.promptOrRecipe &&
+          Object.keys(example.parameters).length > 0
+      ),
     `${page.id} needs labelled example metadata`
   );
 }
@@ -102,4 +105,6 @@ for (const banned of [
   );
 }
 
-console.log('public creative routes and visuals: 9 models + 25 tools verified');
+console.log(
+  `Public creative routes and visuals: ${PUBLIC_MODEL_PAGES.length} models + 25 tools verified`
+);

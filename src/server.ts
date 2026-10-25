@@ -1,6 +1,7 @@
 import handler from '@tanstack/react-start/server-entry';
 import * as Sentry from '@sentry/tanstackstart-react';
 
+import { isRetiredPublicPath } from './lib/public-brand';
 import { paraglideMiddleware } from './paraglide/server.js';
 
 // On Cloudflare Workers, stash the binding env (D1, ASSETS, …) on globalThis
@@ -83,6 +84,21 @@ if (sentryDsn) {
 const serverEntry = {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
+    if (isRetiredPublicPath(url.pathname)) {
+      return markBuild(
+        new Response(
+          'This article has been retired. Explore current Seedream guides at /blog.',
+          {
+            status: 410,
+            headers: {
+              'Content-Type': 'text/plain; charset=utf-8',
+              'Cache-Control': 'public, max-age=3600',
+              'X-Robots-Tag': 'noindex, follow',
+            },
+          }
+        )
+      );
+    }
     const scannerResponse = rejectKnownScannerPath(url.pathname);
     if (scannerResponse) return markBuild(scannerResponse);
 

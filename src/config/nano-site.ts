@@ -76,16 +76,17 @@ export const NANO_PAGE_SOURCES: Partial<
       label: 'MCP: security practices',
       href: 'https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices',
     },
-    LEGACY_MODEL_SOURCES[2],
+    SEEDREAM_SOURCES[0],
   ],
 };
 
-export const NANO_API_SAMPLE = `# Run on your server with your own fal credential.
-# Submits a billable provider task when executed with a valid key.
-curl --request POST 'https://queue.fal.run/google/nano-banana-2.1' \\
-  --header "Authorization: Key $FAL_KEY" \\
-  --header 'Content-Type: application/json' \\
-  --data '{"prompt":"A cobalt bottle on pale stone, soft side light, no text","aspect_ratio":"1:1","resolution":"1K","output_format":"png","num_images":1}'
+export const NANO_API_SAMPLE = `# Seedream integration checklist (not an executable request)
+model_id: MODEL_ID_FROM_YOUR_PROVIDER
+operation: text-to-image OR reference-edit
+prompt: Your complete creative brief
+references: Your permitted input image URLs, when required
+settings: Only options documented for the selected model
 
-# Save the returned request_id and use the documented status_url
-# and response_url to follow the task. Do not repeat an ambiguous POST.`;
+# Keep credentials on your server. Confirm endpoint, availability,
+# input limits and the live quote before submitting a billable task.
+# Save the task ID and poll its status; do not repeat an ambiguous POST.`;

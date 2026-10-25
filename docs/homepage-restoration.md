@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-approved public legacy-brand cleanup (2026-10-26)
+
+The owner explicitly requests a thorough removal of old Nano Banana branding while preserving Seedream SEO/GEO. This supersedes public retention of non-equivalent comparison articles: those URLs now return 410 with noindex rather than misleading homepage redirects. Current Seedream URLs, canonical/hreflang behavior, fifteen editorial scenes and icons stay stable. Public tool defaults and discovery use accurately named Seedream models; actual provider identifiers, historical private records, credits and payments remain untouched. Community references retain raw source attribution in noindex data documents; public labels describe references without claiming Seedream output. Review these scoped source/copy changes and generated pages before refreshing their baseline hashes. Deployment remains restricted to the Seedream identity in wrangler.jsonc.
+
 ## Owner-approved brand completion (2026-10-25)
 
 The owner requests strict execution and acceptance of the seven-screenshot plan

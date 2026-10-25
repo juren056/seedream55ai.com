@@ -45,7 +45,7 @@ export function BananaSceneWorkbench({
   const scene = scenes[selected];
   const Icon = icons[selected];
   const selection = {
-    model: 'nano-banana-pro',
+    model: 'seedream-5-pro',
     mode: scene.mode,
     prompt: scene.prompt,
     aspectRatio: scene.ratio,
@@ -82,7 +82,7 @@ export function BananaSceneWorkbench({
         {account ? (
           <Link
             className="banana-button"
-            href={`/settings/generate?scene=${scene.id}&model=nano-banana-pro&mode=${scene.mode}&ratio=${scene.ratio}&prompt=${encodeURIComponent(scene.prompt)}`}
+            href={`/settings/generate?scene=${scene.id}&model=seedream-5-pro&mode=${scene.mode}&ratio=${scene.ratio}&prompt=${encodeURIComponent(scene.prompt)}`}
           >
             {start}
             <ArrowRight size={17} />

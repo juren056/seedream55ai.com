@@ -43,7 +43,7 @@ export function BananaComposer({
   const router = useRouter();
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const form = useForm({
-    defaultValues: { prompt: '', model: 'nano-banana-2.1' },
+    defaultValues: { prompt: '', model: 'seedream-5-pro' },
     validators: {
       onSubmit: z.object({
         prompt: z.string().trim().min(1).max(32000),
@@ -57,7 +57,7 @@ export function BananaComposer({
     },
   });
   const models = CREATIVE_MODELS.filter(
-    (model) => model.id.startsWith('nano-banana') && model.productionEnabled
+    (model) => model.id.startsWith('seedream') && model.productionEnabled
   );
   return (
     <section className="banana-composer">

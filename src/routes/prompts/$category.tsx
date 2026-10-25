@@ -38,13 +38,13 @@ export const Route = createFileRoute('/prompts/$category')({
             ' prompt examples with copy-ready instructions, reference images, and practical generation workflows.',
       ...(loaderData?.category === 'chinese'
         ? {
-            image: '/evidence/2026-10-13/NB-05.webp',
-            imageWidth: 640,
-            imageHeight: 640,
+            image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
+            imageWidth: 1279,
+            imageHeight: 853,
           }
         : {}),
       dateModified:
-        loaderData?.category === 'chinese' ? '2026-10-18' : '2026-09-20',
+        loaderData?.category === 'chinese' ? '2026-10-26' : '2026-09-20',
       indexableLocales:
         loaderData?.category === 'chinese' ? ['en', 'zh'] : ['en'],
     }),

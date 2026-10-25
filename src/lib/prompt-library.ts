@@ -67,13 +67,13 @@ export function filterPromptExamples(
     );
   return result;
 }
-export function promptHandoff(item: PromptExample) {
+export function promptHandoff(item: PromptExample, seedream = true) {
   return {
     prompt: item.prompt,
-    model: 'nano-banana-2.1',
+    model: seedream ? 'seedream-5-pro' : 'nano-banana-2.1',
     operation: item.operation,
     aspectRatio: '1:1',
-    resolution: '1K',
+    resolution: seedream ? undefined : '1K',
     outputCount: 1,
     imageUrls: [],
   };

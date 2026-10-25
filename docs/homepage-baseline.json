@@ -2,8 +2,8 @@
   "description": "Owner-approved fifteen distinct homepage scenarios: four generator previews, three feature transformations, four capabilities and four use cases. Preserve the current layout, theme, logo, prompt library and business modules. Each permanent slot has unique original editorial artwork and a separate task-specific safe handoff.",
   "files": {
     "src/routes/index.tsx": "54472b3413f999459cff4a25775614141d552654dd3a0359462e20947ff486fd",
-    "src/blocks/banana-home.tsx": "038d960a20b7ad11558906fec805dbfbe82be25239843341595f5420ecb35203",
-    "src/blocks/credit-pack-offer.tsx": "c2ba27758c47883a988209198842a35e9772db29e5818e8d84210a94308218b4",
+    "src/blocks/banana-home.tsx": "987a1a6389aad70d7c097dbba733a79b255ec4e26e454981a618c303d1063908",
+    "src/blocks/credit-pack-offer.tsx": "f4276e67b7084470ad34e56248857c61d000dd01d16fcd69eabd8fb3aa374a19",
     "src/blocks/pricing.tsx": "08698475a471af07f25731337cd475e0732f248235e10e35b25b8083e84a46e1",
     "src/config/pricing.ts": "c8cb0cf94a9df5c7df19ed2423d174483e8f4476efe95eb69a552df8a9124791",
     "src/blocks/banana-features.tsx": "5dc28485d659f7e7fd4f162a0d6f7b8ce88054cf47e5634c01936dc943cb53c0",
@@ -19,7 +19,7 @@
     "public/images/banana21/case-localize.webp": "90d76417d01c9c6101a3374ebc249a25efcc6f50c4dc0336c4a5aad1ccc3016d",
     "public/images/banana21/case-character.webp": "d0823372263aa0bf50061c7a6712df2f3584812391051554b033b9221cf9821e",
     "public/images/banana21/case-social.webp": "2b074dabeaa3a937bddb83bacfcbb8f8db27e8efd45216fa721d318dfc302841",
-    "src/components/banana-generator.tsx": "d4c7af8bddded5482fe00ce3b2119157185d83160677749c41cccb26b351af49",
+    "src/components/banana-generator.tsx": "74aca7f96dd10786ec551fcd327c822a5e20ec64bfb1619234a9456d0e23244d",
     "src/blocks/banana-messages.ts": "e25eca6939a18929598f561d6e92e9f12ee4f107af139b5077603d30aa785c14",
     "src/styles/banana-generator.css": "680ec43bd74d066da104fa4ebc24642873b9ae8bcb5cfb2344db7bb5003db393",
     "src/styles/banana-chrome.css": "4997d934c5ae908a29379eb358be4b92dff155b5d793016118adf97b9c2163da",
@@ -128,9 +128,9 @@
     "src/blocks/footer.tsx": "facaf16577d41118a61d1316ee0f5960d882835357e8ad3441f5946b504d0678",
     "src/blocks/nano-site-content.ts": "e32ea64c758426e0d979f079b57edfd5dfcd23d43fc54d65b9c7a9a3ddf06465",
     "src/blocks/nano-site-messages.ts": "f3164037fbdd051a4bf1f69e755e86dad474e6410650d4c812dbcfe23e62722d",
-    "src/blocks/nano-site.tsx": "74a168165ca78da2017bcfb2e5687fffab317145e8242cbb620c42458936a592",
+    "src/blocks/nano-site.tsx": "5e5178a8fab72d080adea8252d603fb5e0c044f1f5749e9fb37f7d84948db4fa",
     "src/blocks/seedream-editorial.tsx": "0d1ff75c722a43c53c24bf2cfb05bc5d0643094efc9f13ce0524726fc7f4b13b",
-    "src/blocks/seo-editorial.tsx": "a03aafa67db28f5472e30f5da328c39cbe7a76bad30a6ba0c5f7449873765072",
+    "src/blocks/seo-editorial.tsx": "48683f5b0c1d942f3ff39fd90b94798ea88bcd16dc9bd90879aa8683ef29c0d5",
     "src/config/seedream-family.ts": "cff093a3a02fb5fe8ad816fcf59d96c5421af42d6237cdca962d47bfb9db9a97",
     "src/config/seedream-guides.json": "b65f636061bf66e79df716b17fc73462434f18f3e2c47808efe33226ac150b93",
     "src/content/posts/seedream-bilingual-poster-guide.en.mdx": "bb64422310a95496a13795d7361ed7f7353c429ddf9c5a633a601f894c1d444c",
@@ -3918,6 +3918,13 @@
       "Seedream 4.5"
     ],
     "articles": 6,
+    "financialChange": false
+  },
+  "publicBrandCleanup": {
+    "approvedOn": "2026-10-26",
+    "contract": "docs/seedream55-public-brand-cleanup.md",
+    "retirementPolicy": "src/config/retired-public-paths.json",
+    "preserveCurrentSeoUrls": true,
     "financialChange": false
   }
 }

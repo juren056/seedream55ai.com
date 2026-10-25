@@ -180,11 +180,12 @@ const WORKBENCH_MODELS = [
 export function BananaGenerator({
   copy,
   recipes,
-  initialModel = 'nano-banana-2.1',
+  initialModel = 'seedream-5-pro',
   initialMode = 'generate',
   returnPath = '/',
   allModels = false,
   examples = [],
+  hideLegacyModels = true,
 }: {
   copy: Record<string, string>;
   recipes: NanoRecipe[];
@@ -193,6 +194,7 @@ export function BananaGenerator({
   returnPath?: string;
   allModels?: boolean;
   examples?: GeneratorExample[];
+  hideLegacyModels?: boolean;
 }) {
   const { data: session } = useSession();
   const router = useRouter();
@@ -1007,8 +1009,10 @@ export function BananaGenerator({
     : WORKBENCH_MODELS.map(
         (id) => CREATIVE_MODELS.find((item) => item.id === id)!
       );
-  const filteredModelOptions = modelOptions.filter((option) =>
-    option.label.toLowerCase().includes(modelSearch.toLowerCase())
+  const filteredModelOptions = modelOptions.filter(
+    (option) =>
+      (!hideLegacyModels || !option.id.startsWith('nano-banana')) &&
+      option.label.toLowerCase().includes(modelSearch.toLowerCase())
   );
   const recommendedProduct = purchaseQuote
     ? recommendGenerationProduct(creditProducts, purchaseQuote.shortfall)
@@ -1303,8 +1307,13 @@ export function BananaGenerator({
                     </button>
                   ))}
                 </div>
-                {!modelOptions.some((option) =>
-                  option.label.toLowerCase().includes(modelSearch.toLowerCase())
+                {!modelOptions.some(
+                  (option) =>
+                    (!hideLegacyModels ||
+                      !option.id.startsWith('nano-banana')) &&
+                    option.label
+                      .toLowerCase()
+                      .includes(modelSearch.toLowerCase())
                 ) && (
                   <p className="banana-generator__no-models" role="status">
                     {copy.no_models}

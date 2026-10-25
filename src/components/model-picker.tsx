@@ -16,6 +16,7 @@ export function ModelPicker({
   searchLabel,
   emptyLabel,
   className,
+  excludedIdPrefixes = [],
 }: {
   value?: string;
   options: ModelPickerOption[];
@@ -26,6 +27,7 @@ export function ModelPicker({
   searchLabel?: string;
   emptyLabel?: string;
   className?: string;
+  excludedIdPrefixes?: readonly string[];
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -43,8 +45,12 @@ export function ModelPicker({
   const panelId = useId();
   const selected = options.find((option) => option.id === value) ?? options[0];
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const filteredOptions = options.filter((option) =>
-    `${option.label} ${option.id}`.toLocaleLowerCase().includes(normalizedQuery)
+  const filteredOptions = options.filter(
+    (option) =>
+      !excludedIdPrefixes.some((prefix) => option.id.startsWith(prefix)) &&
+      `${option.label} ${option.id}`
+        .toLocaleLowerCase()
+        .includes(normalizedQuery)
   );
   const currentIndex = Math.min(
     activeIndex,
@@ -60,7 +66,12 @@ export function ModelPicker({
     setActiveIndex(
       Math.max(
         0,
-        options.findIndex((option) => option.id === selected?.id)
+        options
+          .filter(
+            (option) =>
+              !excludedIdPrefixes.some((prefix) => option.id.startsWith(prefix))
+          )
+          .findIndex((option) => option.id === selected?.id)
       )
     );
     setOpen(true);

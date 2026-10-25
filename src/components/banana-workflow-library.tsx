@@ -56,7 +56,7 @@ export function BananaWorkflowLibrary({
         'banana-account:handoff:v1',
         JSON.stringify({
           prompt: recipe.prompt,
-          model: 'nano-banana-2.1',
+          model: 'seedream-5-pro',
           operation: recipe.operation,
           aspectRatio: '1:1',
           resolution: '1K',

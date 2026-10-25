@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 // Nitro 3's standalone prerender build does not retain the Vite SSR service.
 // Reuse that service after the complete Worker build instead: this renders the
 // same app, router and locale middleware without a live Worker or user cookies.
-const origin = process.env.VITE_APP_URL || 'https://nanobanana21pro.com';
+const origin = process.env.VITE_APP_URL || 'https://seedream55ai.com';
 const canonicalOrigin = origin.replace(/\/$/, '');
 const publicDir = resolve(process.env.NITRO_OUTPUT_DIR || '.output', 'public');
 const paths = JSON.parse(
@@ -95,7 +95,9 @@ try {
   // HTML is public; private and API routes have no files and fall through to the Worker.
   await writeFile(
     resolve(publicDir, '_headers'),
-    '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
+    '/evidence/*\n  X-Robots-Tag: noindex, follow\n' +
+      '/data/*\n  X-Robots-Tag: noindex, follow\n' +
+      '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
       '/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n  X-Content-Type-Options: nosniff\n' +
       '/sitemap.xml\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Type: application/xml; charset=utf-8\n' +
       '/robots.txt\n  Cache-Control: public, max-age=3600, must-revalidate\n  Content-Type: text/plain; charset=utf-8\n' +

@@ -70,7 +70,8 @@ export function NanoSitePage({
                 ? recipes.filter((recipe) => recipe.id === id)
                 : recipes
             }
-            initialModel={id === 'pro' ? 'nano-banana-pro' : 'nano-banana-2.1'}
+            initialModel="seedream-5-pro"
+            hideLegacyModels
             initialMode={id === 'editor' ? 'edit' : 'generate'}
             returnPath={page.path}
           />

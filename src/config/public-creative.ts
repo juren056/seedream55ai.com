@@ -39,13 +39,14 @@ export type PublicModelPage = {
   dateModified?: string;
 };
 
-export const PUBLIC_MODEL_PAGES: readonly PublicModelPage[] = [
+const ALL_PUBLIC_MODEL_PAGES: readonly PublicModelPage[] = [
   {
-    id: 'nano-banana-2.1',
-    name: 'Nano Banana 2.1',
+    id: 'seedream-5.5',
+    name: 'Seedream 5.5',
+    availability: 'preview',
     path: '/',
     summary:
-      'Generate and edit images with Nano Banana 2.1, with a visible credit quote before each request.',
+      'Explore Seedream image creation, reference editing and prompt workflows. Check the selected model and current quote before submitting a task.',
     useCase: 'Focused image creation and reference editing',
     image: '/imgs/showcase/cobalt-perfume.webp',
     dateModified: '2026-10-10',
@@ -430,8 +431,12 @@ export const PUBLIC_TOOL_PAGES: readonly PublicToolPage[] = [
   },
 ] as const;
 
+export const PUBLIC_MODEL_PAGES = ALL_PUBLIC_MODEL_PAGES.filter(
+  (model) => !model.id.startsWith('nano-banana')
+);
+
 export function findPublicModel(id: string) {
-  return PUBLIC_MODEL_PAGES.find((item) => item.id === id);
+  return ALL_PUBLIC_MODEL_PAGES.find((item) => item.id === id);
 }
 
 export function findPublicTool(id: string) {

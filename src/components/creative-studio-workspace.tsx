@@ -848,6 +848,7 @@ export function CreativeStudioWorkspace() {
             />
             {activeTool.mode === 'model' || activeTool.mode === 'pipeline' ? (
               <ModelPicker
+                excludedIdPrefixes={['nano-banana']}
                 value={modelId}
                 options={(compatibleModels.length
                   ? compatibleModels

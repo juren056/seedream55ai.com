@@ -221,6 +221,7 @@ export function BananaHome({
           <span id="generator" aria-hidden="true" />
           <BananaGenerator
             initialModel="seedream-5.5"
+            hideLegacyModels
             copy={{
               ...copy,
               ...Object.fromEntries(

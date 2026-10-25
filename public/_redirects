@@ -1,18 +1,1 @@
-/nano-banana-2-5 / 301
-/ko/nano-banana-2-5 /ko 301
-/ja/nano-banana-2-5 /ja 301
-/es/nano-banana-2-5 /es 301
-/de/nano-banana-2-5 /de 301
-/fr/nano-banana-2-5 /fr 301
-/ru/nano-banana-2-5 /ru 301
-/ar/nano-banana-2-5 /ar 301
-/pt/nano-banana-2-5 /pt 301
-/it/nano-banana-2-5 /it 301
-/zh/nano-banana-2-5 /zh 301
-/zh-tw/nano-banana-2-5 /zh-tw 301
-/tr/nano-banana-2-5 /tr 301
-/vi/nano-banana-2-5 /vi 301
-/nl/nano-banana-2-5 /nl 301
-/th/nano-banana-2-5 /th 301
-/pl/nano-banana-2-5 /pl 301
-/hu/nano-banana-2-5 /hu 301
+# Retired non-equivalent articles return HTTP 410 from the Worker.
