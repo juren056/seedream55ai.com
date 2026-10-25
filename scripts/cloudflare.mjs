@@ -2,6 +2,13 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import {
+  assertSeedreamIsolation,
+  verifySeedreamConfig,
+} from './seedream-deploy-guard.mjs';
+
+assertSeedreamIsolation({ deployment: process.argv[2] === 'deploy' });
+
 // Load production settings before Vite or db-setup can load local defaults.
 if (existsSync('.env.production')) {
   for (const line of readFileSync('.env.production', 'utf8').split(/\r?\n/)) {
@@ -24,7 +31,7 @@ function run(entry, args) {
 
 run('scripts/generate-dynamic-message-lookups.mjs', ['--check']);
 run(
-  'scripts/verify-homepage-baseline.mjs',
+  'scripts/verify-seedream-homepage.mjs',
   process.argv.includes('--prebuilt') ? ['--built'] : []
 );
 if (process.argv.includes('--prebuilt')) {
@@ -44,7 +51,7 @@ if (process.argv.includes('--prebuilt')) {
   run('scripts/db-setup.mjs', []);
   run('node_modules/vite/bin/vite.js', ['build']);
   run('scripts/prerender-public.mjs', []);
-  run('scripts/verify-homepage-baseline.mjs', ['--built']);
+  run('scripts/verify-seedream-homepage.mjs', ['--built']);
 }
 if (process.argv[2] === 'deploy') {
   const productionConfig = JSON.parse(
@@ -53,17 +60,10 @@ if (process.argv[2] === 'deploy') {
       'utf8'
     )
   );
-  if (
-    !productionConfig.r2_buckets?.some(
-      (bucket) =>
-        bucket.binding === 'IMAGE_BUCKET' &&
-        bucket.bucket_name === 'nanobanana21pro-uploads'
-    )
-  ) {
-    throw new Error(
-      'Deployment blocked: the production image upload bucket is missing or belongs to another site'
-    );
-  }
+  verifySeedreamConfig(productionConfig, {
+    deployment: true,
+    label: 'prepared Worker',
+  });
   const releaseConfigIndex = process.argv.indexOf('--release-config');
   const releaseConfigPath =
     releaseConfigIndex >= 0 ? process.argv[releaseConfigIndex + 1] : undefined;
@@ -71,7 +71,7 @@ if (process.argv[2] === 'deploy') {
     throw new Error('Missing release config path');
   if (releaseConfigPath) {
     const release = JSON.parse(readFileSync(releaseConfigPath, 'utf8'));
-    run('scripts/verify-homepage-baseline.mjs', [
+    run('scripts/verify-seedream-homepage.mjs', [
       '--built',
       '--public-dir',
       path.resolve(path.dirname(releaseConfigPath), release.assets.directory),

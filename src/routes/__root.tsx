@@ -21,7 +21,6 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
-import { MicrosoftClarity } from '@/components/analytics/microsoft-clarity';
 import { Plausible } from '@/components/analytics/plausible';
 import { CustomerService } from '@/components/customer-service';
 import { GoogleOneTap } from '@/components/google-one-tap';
@@ -71,11 +70,6 @@ export const Route = createRootRoute({
           href: brandAssetUrl('/favicon-96x96.png'),
           type: 'image/png',
           sizes: '96x96',
-        },
-        {
-          rel: 'icon',
-          href: brandAssetUrl('/favicon.svg'),
-          type: 'image/svg+xml',
         },
         {
           rel: 'apple-touch-icon',
@@ -162,7 +156,6 @@ function RootDocument({ children }: { children: ReactNode }) {
     >
       <head>
         <HeadContent />
-        <MicrosoftClarity projectId="yyq48um5e7" />
       </head>
       <body className="font-sans antialiased">
         {children}

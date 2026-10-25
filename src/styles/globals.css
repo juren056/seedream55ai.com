@@ -11,6 +11,10 @@
 @import './banana-account-shell.css';
 @import './banana-checkout.css';
 @import './typography.css';
+/* Shared component chunks are lazy; the homepage variants must be in root CSS
+   for SSR as well. Their selectors only apply to the Seedream presentation. */
+@import './seedream-generator.css';
+@import './seedream-carousel.css';
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,3 +1,45 @@
+# Seedream 5.5：当前任务包品牌资产
+
+2026-10-25 最新授权以 design/seedream55/02_brand_assets 为唯一来源。当前导航和页脚使用 public/brand/seedream55-mark.png，即提供的 1024px 透明双叶星芒 PNG 原样复制。favicon、Apple Touch Icon、192/512px PWA 图标均逐字节与任务包核对，不重新生成。
+
+默认引用与缓存版本在 src/config/brand.ts；缓存版本为 seedream55-package-1。运行 node scripts/brand-assets.mjs 将重新安装任务包原图，绝不从早期概念稿重新绘制。logo.svg/favicon.svg 仅作旧 URL 兼容容器，内嵌任务包 PNG；root head 使用 ICO 和 PNG。logo.png 为任务包 512px 图标，用于已有 Organization 结构化数据。
+
+独立站部署由 scripts/seedream-deploy-guard.mjs 限制；本地替换不代表线上发布或搜索图标已更新。首页交付证据见 seedream55-acceptance.md。
+
+---
+
+## 历史记录：本会话早期图标导出（已由上面的任务包替代）
+
+# Seedream 网站图标
+
+2026-10-25：站长选定发光双叶与四角星图标，并明确要求生成、替换网站图标。
+
+母版为 `public/brand/seedream-icon-master.png`，1254×1254 PNG，保留原图青蓝、淡紫与粉色光效、深海军蓝圆角底和角落透明度。
+
+## 当前文件
+
+| 文件                                                    | 用途                                                                   |
+| ------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `public/logo.png`                                       | 512×512 网站 Logo 与已有 Organization 结构化数据                       |
+| `public/logo.svg`、`public/favicon.svg`                 | 内嵌同一 512px PNG 的 SVG 兼容容器，保留现有页面引用；不是可编辑矢量稿 |
+| `public/favicon.ico`                                    | 真实包含 16、24、32、48、64、96、128、256px PNG 的 ICO                 |
+| `public/favicon-*x*.png`                                | 16、24、32、48、64、96、128、256px 浏览器图标                          |
+| `public/icon-*.png`（非 maskable）                      | 144、192、384、512、1024px 通用图标                                    |
+| `public/apple-touch-icon*.png`                          | 120、152、167、180px，不透明深蓝底                                     |
+| `public/icon-maskable-{192,512}.png`                    | 不透明自适应图标，完整母版置于中央安全圆内                             |
+| `public/site.webmanifest`                               | Seedream 应用名称、图标与颜色配置                                      |
+| `public/mstile-150x150.png`、`public/browserconfig.xml` | Windows 磁贴资源                                                       |
+
+运行 `node scripts/brand-assets.mjs` 可从已确认的 PNG 母版重新生成全部网站图标，不再生成旧香蕉图标。脚本从 `src/config/brand.ts` 读取缓存版本；本次版本为 `seedream-leaf-1`。已有 root head、默认导航 Logo、favicon、Apple icon、manifest 与 Organization Logo 均通过现有引用使用新资源。
+
+本次仅替换图标与相关清单、缓存版本及导出脚本。首页布局、正文、照片、生成器、业务逻辑与 `docs/homepage-baseline.json` 保持原样。历史 `public/brand/nano-banana-*` 资源仍为原来的历史品牌与社交分享素材，本轮没有重做分享封面或应用名称文案。
+
+替换发生在本地项目；不表示已经部署或外部搜索结果已经更新。
+
+## 历史记录：2026-10-25 之前的品牌
+
+以下为原 Nano Banana 图标与搜索抓取记录，保留作历史参考，不代表当前网站图标。
+
 # Nano Banana 品牌图标与搜索抓取
 
 设计名：Pixel Peel（用户选定的 D 方案）。阶梯像素轮廓、香蕉黄、炭绿边缘与青柠绿果柄组成紧凑香蕉。根据选定概念稿重绘为 16×16 整数网格矢量母版，适配小尺寸；不表示 Google 或模型提供商官方身份。

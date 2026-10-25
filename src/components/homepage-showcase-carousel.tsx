@@ -5,7 +5,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,6 +18,10 @@ import {
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import {
+  CREATIVE_MODELS,
+  type CreativeModelId,
+} from '@/config/creative-studio';
 import { PROMPT_LIBRARY_MANIFEST } from '@/config/prompt-library-manifest';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { apiGet } from '@/lib/api-client';
@@ -29,6 +33,7 @@ import {
   type HomepageShowcaseItem,
   type SiteTestShowcaseItem,
 } from '@/lib/homepage-showcase';
+import type { PromptCatalog } from '@/lib/prompt-library';
 import { useEdgeCarousel } from '@/hooks/use-edge-carousel';
 import {
   Dialog,
@@ -36,6 +41,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog';
+
+import '@/styles/seedream-carousel.css';
 
 const HOLD_MS = 1100;
 const MOVE_MS = 800;
@@ -45,10 +52,22 @@ const MAX_AUTOMATIC_IMPRESSIONS = 12;
 export function HomepageShowcaseCarousel({
   siteTests,
   copy,
+  presentation = 'default',
+  defaultModel = 'nano-banana-2.1',
+  initialItemId,
 }: {
   siteTests: SiteTestShowcaseItem[];
   copy: Record<string, string>;
+  presentation?: 'default' | 'seedream';
+  defaultModel?: CreativeModelId;
+  initialItemId?: string;
 }) {
+  const isSeedream = presentation === 'seedream';
+  const queryClient = useQueryClient();
+  const initialFocusSet = useRef(false);
+  const [prefillPending, setPrefillPending] = useState(false);
+  const [prefillError, setPrefillError] = useState('');
+  const [focusWithin, setFocusWithin] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const measuredIds = useRef(new Set<string>());
   const measuredEdges = useRef(new Set<-1 | 1>());
@@ -106,7 +125,7 @@ export function HomepageShowcaseCarousel({
   const carousel = useEdgeCarousel({
     itemCount: items.length,
     enabled: inView && pageVisible,
-    paused: manualPaused || selected !== null,
+    paused: manualPaused || selected !== null || (isSeedream && focusWithin),
     hovered: hoveredKey !== null,
     reducedMotion,
     normalHoldMs: HOLD_MS,
@@ -120,11 +139,83 @@ export function HomepageShowcaseCarousel({
     edgeActive,
     motionDuration,
     move,
+    setActiveIndex,
   } = carousel;
   const safeIndex = items.length
     ? wrapShowcaseIndex(activeIndex, items.length)
     : 0;
   const activeItem = items[safeIndex];
+  useEffect(() => {
+    if (
+      !isSeedream ||
+      !catalogQuery.data ||
+      initialFocusSet.current ||
+      !items.length
+    )
+      return;
+    const curated = initialItemId
+      ? items.findIndex((item) => item.id === initialItemId)
+      : -1;
+    const architecture =
+      curated >= 0
+        ? curated
+        : items.findIndex((item) =>
+            item.category.toLowerCase().includes('architect')
+          );
+    if (architecture >= 0) setActiveIndex(architecture);
+    initialFocusSet.current = true;
+  }, [catalogQuery.data, initialItemId, isSeedream, items, setActiveIndex]);
+
+  async function useCommunityPrompt() {
+    if (!selected || selected.kind !== 'community' || prefillPending) return;
+    setPrefillPending(true);
+    setPrefillError('');
+    try {
+      const catalogKey = [
+        'community-prompt-library',
+        PROMPT_LIBRARY_MANIFEST.revision,
+      ];
+      // The library may seed this cache with featured items only. A missing
+      // selection must fetch the full catalog rather than treating it as absent.
+      const cached = queryClient.getQueryData<PromptCatalog>(catalogKey);
+      const catalog = cached?.items.some((item) => item.id === selected.id)
+        ? cached
+        : await queryClient.fetchQuery({
+            queryKey: [
+              'community-prompt-library',
+              PROMPT_LIBRARY_MANIFEST.revision,
+            ],
+            queryFn: () =>
+              apiGet<PromptCatalog>(
+                `/data/prompt-library-v1.json?v=${PROMPT_LIBRARY_MANIFEST.revision}`
+              ),
+            staleTime: 0,
+          });
+      const prompt = catalog.items.find((item) => item.id === selected.id);
+      if (!prompt) throw new Error('Prompt not found');
+      const model = CREATIVE_MODELS.find((item) => item.id === defaultModel);
+      if (!model) throw new Error('Model not found');
+      prepareBananaGenerator({
+        model: model.id,
+        prompt: prompt.prompt,
+        mode: prompt.operation,
+        aspectRatio: model.sizes[0],
+        resolution: model.resolutions?.[0],
+        imageUrls: [],
+        outputCount: 1,
+        focus: 'prompt',
+      });
+      trackFunnelEvent('showcase_prompt_used', {
+        item_id: selected.id,
+        item_type: selected.kind,
+      });
+      setSelected(null);
+    } catch {
+      setPrefillError(copy.prefill_failed || copy.error || copy.details);
+    } finally {
+      setPrefillPending(false);
+    }
+  }
 
   useEffect(() => {
     if (edgeDirection === 0 || measuredEdges.current.has(edgeDirection)) return;
@@ -156,6 +247,7 @@ export function HomepageShowcaseCarousel({
 
   function openItem(item: HomepageShowcaseItem) {
     setSelected(item);
+    setPrefillError('');
     trackFunnelEvent('showcase_item_opened', {
       item_id: item.id,
       item_type: item.kind,
@@ -170,8 +262,19 @@ export function HomepageShowcaseCarousel({
   return (
     <section
       ref={sectionRef}
-      className="homepage-showcase"
+      className={
+        isSeedream
+          ? 'homepage-showcase homepage-showcase--seedream'
+          : 'homepage-showcase'
+      }
       aria-labelledby="homepage-showcase-title"
+      onFocusCapture={() => {
+        if (isSeedream) setFocusWithin(true);
+      }}
+      onBlurCapture={(event) => {
+        if (isSeedream && !event.currentTarget.contains(event.relatedTarget))
+          setFocusWithin(false);
+      }}
     >
       <header className="homepage-showcase__header">
         <div>
@@ -267,6 +370,8 @@ export function HomepageShowcaseCarousel({
                   style={
                     {
                       '--showcase-x': `calc(${(slot - moveDirection) * 100}% + ${(slot - moveDirection) * 16}px)`,
+                      '--showcase-seedream-x': `calc(${slot - moveDirection} * (var(--showcase-card) + 16px) + ${Math.sign(slot - moveDirection)} * var(--showcase-card) * var(--showcase-center-extra, .2))`,
+                      '--showcase-distance': Math.abs(slot - moveDirection),
                     } as CSSProperties
                   }
                   onPointerEnter={() => setHoveredKey(cardKey)}
@@ -341,7 +446,13 @@ export function HomepageShowcaseCarousel({
           if (!open) setSelected(null);
         }}
       >
-        <DialogContent className="homepage-showcase__dialog">
+        <DialogContent
+          className={
+            isSeedream
+              ? 'homepage-showcase__dialog homepage-showcase__dialog--seedream'
+              : 'homepage-showcase__dialog'
+          }
+        >
           {selected && (
             <>
               <img
@@ -355,10 +466,31 @@ export function HomepageShowcaseCarousel({
                 <DialogDescription>
                   {selected.kind === 'community'
                     ? `${selected.category} · ${selected.sourceModel}`
-                    : 'Nano Banana 2.1'}
+                    : isSeedream
+                      ? selected.sourceModel
+                      : 'Nano Banana 2.1'}
                 </DialogDescription>
                 <div className="homepage-showcase__dialog-actions">
-                  {selected.kind === 'community' ? (
+                  {selected.kind === 'community' && isSeedream ? (
+                    <>
+                      <button
+                        type="button"
+                        className="banana-button"
+                        onClick={() => void useCommunityPrompt()}
+                        disabled={prefillPending}
+                      >
+                        <Sparkles size={16} aria-hidden="true" />
+                        {prefillPending ? copy.checking || copy.use : copy.use}
+                      </button>
+                      <Link
+                        href={`/prompts?prompt=${encodeURIComponent(selected.id)}#prompt-library`}
+                        className="homepage-showcase__secondary"
+                      >
+                        {copy.details}
+                      </Link>
+                      {prefillError && <p role="alert">{prefillError}</p>}
+                    </>
+                  ) : selected.kind === 'community' ? (
                     <Link
                       href={`/prompts?prompt=${encodeURIComponent(selected.id)}#prompt-library`}
                       className="banana-button"
@@ -377,7 +509,9 @@ export function HomepageShowcaseCarousel({
                             item_type: selected.kind,
                           });
                           prepareBananaGenerator({
-                            model: 'nano-banana-2.1',
+                            model: isSeedream
+                              ? defaultModel
+                              : 'nano-banana-2.1',
                             mode:
                               selected.operation === 'edit'
                                 ? 'edit'

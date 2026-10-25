@@ -75,10 +75,9 @@ export default defineConfig(({ command }) => ({
     paraglideVitePlugin({
       project: './project.inlang',
       outdir: './src/paraglide',
-      // Small message modules let production routes load only their own copy.
-      // Keep fewer locale modules for the development server's rebuild cost.
-      outputStructure:
-        command === 'build' ? 'message-modules' : 'locale-modules',
+      // Keep development worker messages bounded too: locale-wide modules can
+      // exhaust env-runner's structured-clone allocation on this large catalog.
+      outputStructure: 'message-modules',
       cookieName: 'PARAGLIDE_LOCALE',
       strategy: ['url', 'cookie', 'baseLocale'],
       urlPatterns: [

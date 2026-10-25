@@ -5,6 +5,10 @@ import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
+import { assertSeedreamIsolation } from './seedream-deploy-guard.mjs';
+
+assertSeedreamIsolation({ deployment: process.argv[2] === 'deploy' });
+
 // This committed file contains resource identities and public vars, never keys.
 // Runtime secrets remain on the existing Worker and provider keys stay in D1.
 const config = JSON.parse(await readFile('wrangler.production.json', 'utf8'));

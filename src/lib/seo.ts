@@ -226,11 +226,11 @@ export function seoHead(params: {
       { rel: 'canonical', href: canonicalUrl },
       ...(excluded ? [] : indexableLocales).map((loc) => ({
         rel: 'alternate',
-        hreflang: seoLanguageTag(loc),
+        hrefLang: seoLanguageTag(loc),
         href: urlFor(loc),
       })),
       ...(!excluded
-        ? [{ rel: 'alternate', hreflang: 'x-default', href: urlFor('en') }]
+        ? [{ rel: 'alternate', hrefLang: 'x-default', href: urlFor('en') }]
         : []),
       ...(!excluded && markdownPath
         ? [
