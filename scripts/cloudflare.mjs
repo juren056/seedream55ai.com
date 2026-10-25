@@ -1,6 +1,42 @@
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
+// This checkout publishes Seedream only. Never reuse the source site's resources.
+const productionIdentity = JSON.parse(
+  readFileSync('wrangler.production.json', 'utf8')
+);
+const expectedIdentity = {
+  name: 'seedream55ai-com',
+  account_id: '6fb67fbbcc77120784b0fdd0cc09d148',
+  routes: [{ pattern: 'seedream55ai.com', custom_domain: true }],
+  d1_databases: [
+    {
+      binding: 'DB',
+      database_name: 'seedream55ai-db',
+      database_id: 'ba2b4deb-0d46-468a-b9e9-287872b387de',
+      migrations_dir: 'drizzle/d1',
+    },
+  ],
+  r2_buckets: [
+    { binding: 'IMAGE_BUCKET', bucket_name: 'seedream55ai-uploads' },
+  ],
+};
+for (const [key, value] of Object.entries(expectedIdentity)) {
+  assert.deepEqual(productionIdentity[key], value, `Unsafe release ${key}`);
+}
+assert.equal(productionIdentity.vars.VITE_APP_URL, 'https://seedream55ai.com');
+assert.equal(productionIdentity.vars.DATABASE_PROVIDER, 'd1');
+if (existsSync('wrangler.jsonc')) {
+  const workingIdentity = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'));
+  for (const [key, value] of Object.entries(expectedIdentity)) {
+    assert.deepEqual(workingIdentity[key], value, `Unsafe working ${key}`);
+  }
+  for (const [key, value] of Object.entries(productionIdentity.vars)) {
+    assert.equal(workingIdentity.vars[key], value, `Working ${key} mismatch`);
+  }
+}
 
 // Load production settings before Vite or db-setup can load local defaults.
 if (existsSync('.env.production')) {
@@ -9,6 +45,11 @@ if (existsSync('.env.production')) {
     if (!match) continue;
     process.env[match[1]] = match[2].trim().replace(/^(['"])(.*)\1$/, '$2');
   }
+}
+for (const [key, value] of Object.entries(productionIdentity.vars)) {
+  if (process.env[key] !== undefined)
+    assert.equal(process.env[key], value, `Build ${key} mismatch`);
+  process.env[key] = value;
 }
 process.env.NODE_ENV = 'production';
 process.env.NITRO_PRESET = 'cloudflare_module';
@@ -53,11 +94,18 @@ if (process.argv[2] === 'deploy') {
       'utf8'
     )
   );
+  for (const [key, value] of Object.entries(expectedIdentity)) {
+    assert.deepEqual(productionConfig[key], value, `Unsafe built ${key}`);
+  }
+  assert.equal(
+    productionConfig.vars.VITE_APP_URL,
+    productionIdentity.vars.VITE_APP_URL
+  );
   if (
     !productionConfig.r2_buckets?.some(
       (bucket) =>
         bucket.binding === 'IMAGE_BUCKET' &&
-        bucket.bucket_name === 'nanobanana21pro-uploads'
+        bucket.bucket_name === 'seedream55ai-uploads'
     )
   ) {
     throw new Error(
