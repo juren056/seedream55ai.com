@@ -263,7 +263,6 @@ export function BananaHome({
           labels={{
             useExample: text('use_example'),
             example: text('example_label'),
-            caption: text('cases.caption'),
             before: m['banana.capabilities.before'](),
             after: m['banana.capabilities.after'](),
           }}
@@ -273,7 +272,6 @@ export function BananaHome({
           title={text('cases.title')}
           intro={text('cases.intro')}
           items={cases}
-          caption={text('cases.caption')}
           usePromptLabel={text('use_example')}
         />
         <section className="banana-section banana-pricing">

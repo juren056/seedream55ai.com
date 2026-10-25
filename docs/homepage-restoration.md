@@ -1,5 +1,16 @@
 # Homepage restoration boundary
 
+## Owner-approved caption removal (2026-10-25)
+
+The owner explicitly requested removal of the image notes “示意作品，使用前请检查生成结果”
+and “这些图片不是模型性能测试” throughout the website, including their translated
+equivalents. Remove their render sites from the shared feature, capability and
+use-case components, including the empty caption containers. Existing photographs,
+headings, links, generator, business logic and all other copy stay unchanged.
+Only the four affected component/block hashes are updated for this request;
+the remaining homepage baseline stays pinned. Verify the built desktop/mobile
+pages in English and Chinese before completing the release.
+
 Recorded on 2026-10-11 from the restored source and isolated public artifact. This document applies to the homepage restoration only. Deployment evidence is recorded separately after the release is verified.
 
 The owner's subsequent explicit font, generator and table reference request is

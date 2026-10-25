@@ -63,7 +63,9 @@ if (command === 'build') {
           format: 'esm',
           target: 'es2022',
           minify: true,
-          keepNames: true,
+          // next-themes embeds a function's source in HTML. Name helpers injected
+          // inside that function would reference an unavailable inline variable.
+          keepNames: entry.name !== 'next-themes.mjs',
           legalComments: 'inline',
           sourcefile: entry.name,
         });

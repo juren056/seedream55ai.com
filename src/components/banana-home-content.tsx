@@ -383,7 +383,6 @@ export function BananaCapabilities({
   labels: {
     useExample: string;
     example: string;
-    caption: string;
     before: string;
     after: string;
   };
@@ -435,7 +434,6 @@ export function BananaCapabilities({
             </li>
           ))}
         </ul>
-        <p className="banana-capability-caption">{labels.caption}</p>
       </div>
     </section>
   );
@@ -446,7 +444,6 @@ export function BananaUseCases({
   title,
   intro,
   items,
-  caption,
   usePromptLabel,
 }: {
   eyebrow: string;
@@ -460,7 +457,6 @@ export function BananaUseCases({
       selection: BananaGeneratorSelection;
     }
   >;
-  caption: string;
   usePromptLabel: string;
 }) {
   const icons = [ShoppingBag, Users, Type, Sparkles];
@@ -510,9 +506,6 @@ export function BananaUseCases({
             );
           })}
         </ul>
-        <p className="text-muted-foreground mt-5 text-xs leading-6">
-          {caption}
-        </p>
       </div>
     </section>
   );

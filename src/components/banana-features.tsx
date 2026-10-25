@@ -24,7 +24,6 @@ export interface BananaFeaturesSectionProps {
   eyebrow: string;
   heading: string;
   subtitle: string;
-  illustrationCaption: string;
   features: BananaFeature[];
 }
 
@@ -38,7 +37,6 @@ export function BananaFeaturesSection({
   eyebrow,
   heading,
   subtitle,
-  illustrationCaption,
   features,
 }: BananaFeaturesSectionProps) {
   return (
@@ -92,7 +90,6 @@ export function BananaFeaturesSection({
                       decoding="async"
                     />
                   </div>
-                  <figcaption>{illustrationCaption}</figcaption>
                 </figure>
               </article>
             );

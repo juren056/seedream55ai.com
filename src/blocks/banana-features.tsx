@@ -61,7 +61,6 @@ export function BananaFeatures() {
       eyebrow={text('eyebrow')}
       heading={text('heading')}
       subtitle={text('subtitle')}
-      illustrationCaption={text('caption')}
       features={features}
     />
   );
