@@ -41,6 +41,10 @@ for (const slug of SEEDREAM_GUIDE_SLUGS)
     const file = `src/content/posts/${slug}.${locale}.mdx`;
     assert(existsSync(file));
     const text = readFileSync(file, 'utf8');
+    assert(
+      !/<img\b/.test(text),
+      'The route template already renders the article hero: ' + file
+    );
     assert(!/Nano Banana|nanobanana|Google:/.test(text), file);
     assert((text.match(/^## /gm) || []).length >= 7, file);
     assert(
