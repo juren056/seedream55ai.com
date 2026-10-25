@@ -32,6 +32,8 @@ export const Route = createFileRoute('/blog/$slug')({
       title: `${post.title} | ${envConfigs.app_name}`,
       description: post.description,
       image: post.image,
+      imageWidth: 1280,
+      imageHeight: 853,
       datePublished: post.createdAt,
       dateModified: post.updatedAt ?? post.createdAt,
     });
@@ -93,6 +95,10 @@ function BlogPostPage() {
             <img
               src={post.image}
               alt={post.title}
+              width={1280}
+              height={853}
+              decoding="async"
+              fetchPriority="high"
               className="border-border mb-8 w-full rounded-2xl border object-cover"
             />
           )}

@@ -1,10 +1,6 @@
 import { envConfigs } from '@/config';
 import { TARGET_IMAGE_MODEL_NAME } from '@/config/brand';
 import { pricingCatalog } from '@/config/pricing';
-import {
-  DEFAULT_IMAGE_QUOTES,
-  PRIMARY_IMAGE_MODEL,
-} from '@/config/product-facts';
 
 export const AGENT_DOCUMENT_PATHS = [
   '/llms.txt',
@@ -17,7 +13,7 @@ export const AGENT_DOCUMENT_PATHS = [
   '/prompts.md',
 ] as const;
 
-const reviewedOn = '2026-10-16';
+const reviewedOn = '2026-10-25';
 const siteUrl = envConfigs.app_url.replace(/\/$/, '');
 const absolute = (path: string) => `${siteUrl}${path}`;
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -39,18 +35,12 @@ function planLine(id: keyof typeof pricingCatalog) {
   return `- ${product.planName}: ${money(product.priceInCents)} USD, ${product.credits.toLocaleString('en-US')} credits`;
 }
 
-function resolutionLines() {
-  return Object.entries(PRIMARY_IMAGE_MODEL.resolutionCredits ?? {}).map(
-    ([resolution, credits]) => `- ${resolution}: ${credits} credits per image`
-  );
-}
-
 const sourceLinks = [
   `- [Homepage](${absolute('/')}): live generator, original examples and model comparison.`,
   `- [Pricing](${absolute('/pricing')}): visible subscription, prepaid membership and credit-pack offers.`,
   `- [Prompt library](${absolute('/prompts')}): reusable product, poster, editing and scientific briefs.`,
   `- [Evaluation method](${absolute('/evaluation-method')}): reproducible comparison procedure and evidence limits.`,
-  `- [Nano Banana 2.1 vs Pro](${absolute('/nano-banana-2-1-vs-pro')}): task-based comparison without an unsupported overall winner.`,
+  `- [Seedream family guide](${absolute('/blog/seedream-model-guide')}): task-based comparison without an unsupported overall winner.`,
   `- [Beginner guide](${absolute('/guide')}): prompt, reference, generation and review workflow.`,
   `- [Terms](${absolute('/terms-of-service')}): service and use terms.`,
   `- [Privacy](${absolute('/privacy-policy')}): data-handling information.`,
@@ -141,9 +131,9 @@ export function buildPricingMarkdown() {
     '',
     ...packIds.map(planLine),
     '',
-    '## Existing model request estimates (not Seedream 5.5 pricing)',
+    '## Task quotes',
     '',
-    ...resolutionLines(),
+    'The selected model, operation, output settings and batch size determine the server quote. Review it before submitting. No fixed per-image Seedream cost is inferred from another model.',
     '',
     'The number of requests a balance can fund depends on the selected resolution and batch size. A request estimate is not a guarantee that every completed image will meet a creative brief.',
     '',
@@ -200,7 +190,7 @@ export function buildEvaluationMarkdown() {
     '',
     'Workflow illustrations and prompt recipes are not benchmark evidence. Product availability comes from the live model catalog. Prices come from the server checkout catalog. Model quality claims require raw outputs and recorded test conditions.',
     '',
-    `Read the full [human-facing evaluation page](${absolute('/evaluation-method')}) and the [model comparison](${absolute('/nano-banana-2-1-vs-pro')}).`,
+    `Read the full [human-facing evaluation page](${absolute('/evaluation-method')}) and the [model comparison](${absolute('/blog/seedream-model-guide')}).`,
     '',
   ].join('\n');
 }

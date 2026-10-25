@@ -470,6 +470,10 @@ export function bananaText(key: string, locale: string = getLocale()): string {
       return m['banana.studio_title']({}, { locale: language });
     case 'view_history':
       return m['banana.view_history']({}, { locale: language });
+    case 'models.settings':
+      return m['banana.models.settings']({}, { locale: language });
+    case 'models.quote':
+      return m['banana.models.quote']({}, { locale: language });
     default:
       throw new Error('Missing banana message: ' + key);
   }

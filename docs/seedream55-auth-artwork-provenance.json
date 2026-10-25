@@ -1,0 +1,26 @@
+[
+  {
+    "id": "auth-jellyfish-city",
+    "prompt": "Original cinematic surreal photographic artwork, landscape 3:2. A gigantic translucent bioluminescent jellyfish levitates above a dark still ocean at blue hour. Inside its bell is a meticulously crafted miniature coastal city with tiny illuminated towers, staircases and warm windows, visible through clear glasslike organic membrane. Long elegant cyan and soft violet tendrils, silver moonlight, extraordinary believable micro-detail and scale, refined high-end art photography, strong clear silhouette centered comfortably inside image. Deep navy, teal, silver and restrained violet palette. One coherent scene, no typography, no watermark, no UI. Intriguing and beautiful rather than horror.",
+    "publicPath": "/images/seedream55/auth/auth-jellyfish-city.webp",
+    "createdOn": "2026-10-25",
+    "origin": "Built-in image_gen original editorial artwork",
+    "seedreamApiOutput": false
+  },
+  {
+    "id": "auth-resin-portrait",
+    "prompt": "Original high-end product photography diptych, landscape 3:2. LEFT third: natural studio portrait of a fictional clearly adult woman age 30 with short wavy black hair, warm brown skin, silver round glasses, teal jacket over white tee, friendly knowing smile, light grey background. RIGHT two-thirds: same person transformed into an intricate full-body translucent clear resin collectible figurine, identifiable face glasses and teal jacket suspended in crystal resin, subtle cyan and violet refracted light, on a simple silver pedestal against deep navy studio backdrop. Entire figurine feet and head visible, tactile material craftsmanship and museum lighting, original character, no text or brand or watermarks or UI.",
+    "publicPath": "/images/seedream55/auth/auth-resin-portrait.webp",
+    "createdOn": "2026-10-25",
+    "origin": "Built-in image_gen original editorial artwork",
+    "seedreamApiOutput": false
+  },
+  {
+    "id": "auth-cat-ramen",
+    "prompt": "Original whimsical cinematic photographic artwork, landscape 3:2. A huge friendly ginger cat chef operates a miniature ramen shop on a rainy Tokyo-inspired side street at night, cat wearing a small deep teal apron behind the wooden counter, carefully stirring a steaming pot with a wooden ladle, tiny fictional adult customers seated below establish charming surreal scale. Rain reflections, warm amber shop interior contrasting with cool cyan night, quiet violet highlights, exquisitely detailed fur steam noodles and wet pavement, emotionally inviting, compelling original story, anatomically believable paws, no readable writing, no logos, no watermark, no UI. Keep main cat and restaurant comfortably in frame.",
+    "publicPath": "/images/seedream55/auth/auth-cat-ramen.webp",
+    "createdOn": "2026-10-25",
+    "origin": "Built-in image_gen original editorial artwork",
+    "seedreamApiOutput": false
+  }
+]

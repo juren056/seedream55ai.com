@@ -1,5 +1,17 @@
 # Homepage restoration boundary
 
+## Owner-approved brand completion (2026-10-25)
+
+The owner requests strict execution and acceptance of the seven-screenshot plan
+in `docs/seedream55-brand-completion.md`, followed by automatic deployment.
+This authorizes semantic dark/light card and portal colors, new login artwork,
+a Seedream-only family comparison, replacement of the old 2.1 / 2 link, credit
+explanations without relabelled model prices, and new Seedream editorial entries.
+Preserve the fifteen original homepage scenes, composition, double-leaf icons,
+financial catalog, provider settings, authentication, credits and payments.
+Update only reviewed source and copy hashes for this scoped change. Historical
+non-equivalent comparison pages retain their evidence and URLs with noindex.
+
 ## Owner-approved fifteen distinct scenarios (2026-10-25)
 
 The owner explicitly requests execution of `docs/seedream55-scenario-plan.md`:

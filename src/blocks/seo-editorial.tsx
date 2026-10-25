@@ -2,8 +2,11 @@ import { Link } from '@/core/i18n/navigation';
 import { VERIFIED_OUTPUTS } from '@/config/verified-examples';
 import { evidencePreviewSrcSet } from '@/lib/evidence-preview';
 import { m } from '@/paraglide/messages.js';
+import { SeedreamEditorial } from '@/blocks/seedream-editorial';
 
 export function SeoEditorial({ id }: { id: string }) {
+  if (['home', 'pricing', 'blogText', 'chinese', 'free'].includes(id))
+    return <SeedreamEditorial pricing={id === 'pricing'} />;
   const reviews: Record<string, string> = {
     'NB-05': m['seo_editorial.nb05'](),
     'NB-06': m['seo_editorial.nb06'](),
@@ -14,6 +17,7 @@ export function SeoEditorial({ id }: { id: string }) {
     'NB-18': m['seo_editorial.nb18'](),
     'NB-19': m['seo_editorial.nb19'](),
   };
+  const archived = ['comparison', 'versus2'].includes(id);
   const comparison = id === 'comparison' || id === 'versus2';
   const text = id === 'blogText' || id === 'chinese';
   const home = id === 'home';
@@ -229,10 +233,10 @@ export function SeoEditorial({ id }: { id: string }) {
       {text && (
         <p>
           <a
-            href="https://ai.google.dev/gemini-api/docs/image-generation"
+            href="https://seed.bytedance.com/en/seedream4_5"
             className="underline"
           >
-            Google: image generation and text limitations
+            Seedream: reference editing and typography
           </a>
         </p>
       )}
@@ -243,17 +247,17 @@ export function SeoEditorial({ id }: { id: string }) {
         <Link href="/evaluation-method" className="underline">
           {m['seo_editorial.method']()}
         </Link>
-        {id !== 'comparison' && (
+        {archived && id !== 'comparison' && (
           <Link href="/posts/nano-banana-21-vs-pro" className="underline">
             Nano Banana 2.1 vs Pro
           </Link>
         )}
-        {id !== 'versus2' && (
+        {archived && id !== 'versus2' && (
           <Link href="/vs-2" className="underline">
             Nano Banana 2.1 vs 2
           </Link>
         )}
-        {id !== 'chinese' && (
+        {archived && id !== 'chinese' && (
           <Link href="/prompts/chinese" className="underline">
             {m['prompts.chinese.title']()}
           </Link>

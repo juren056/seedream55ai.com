@@ -9,6 +9,7 @@ import {
   homepageExampleSelection,
   homepageImage,
 } from '@/config/homepage-examples';
+import { SEEDREAM_FAMILY } from '@/config/seedream-family';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { BananaFeatures } from '@/blocks/banana-features';
@@ -161,27 +162,25 @@ export function BananaHome({
       title: text(`${prefix}.${index}.title`),
       body: text(`${prefix}.${index}.body`),
     }));
-  const models = [
-    'seedream-5.5',
-    'seedream-5-pro',
-    'nano-banana-2.1',
-    'flux-2-pro',
-  ].map((id, index) => {
-    const model = CREATIVE_MODELS.find((model) => model.id === id)!;
+  const models = SEEDREAM_FAMILY.map((family, index) => {
+    const model = CREATIVE_MODELS.find((model) => model.id === family.id);
     return {
-      id,
-      name: model.label,
+      id: family.id,
+      name: family.name,
       title: text(`models.${index}.title`),
       body: text(`models.${index}.body`),
-      references: model.productionEnabled ? String(model.maxReferences) : '—',
-      outputSize: model.productionEnabled
+      references: model?.productionEnabled
+        ? String(model.maxReferences)
+        : text('models.settings'),
+      outputSize: model?.productionEnabled
         ? model.resolutions?.join(' / ') || text('provider_default')
-        : '—',
-      available: model.productionEnabled,
-      credits: model.credits.generate
-        ? String(model.credits.generate)
-        : text('models.pending'),
-      href: '/#tool-generator',
+        : text('models.settings'),
+      available: model?.productionEnabled ?? false,
+      credits:
+        model?.productionEnabled && model.credits.generate
+          ? String(model.credits.generate)
+          : text('models.quote'),
+      href: '/blog/seedream-model-guide',
     };
   });
   const caseLinks = [

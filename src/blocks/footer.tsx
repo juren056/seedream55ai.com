@@ -34,7 +34,7 @@ export function Footer() {
             },
             link('/blog', 'blog'),
             link('/api', 'api'),
-            link('/gpt-image-2-5-api-pricing', 'api_costs'),
+            link('/blog/seedream-credits-and-plans', 'api_costs'),
             link('/scientific-figures', 'science'),
             link('/logo', 'logo'),
             link('/mcp', 'mcp'),

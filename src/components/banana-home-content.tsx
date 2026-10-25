@@ -259,17 +259,13 @@ export function BananaModelComparison({
                       <p className="text-muted-foreground mt-2 text-xs leading-5 font-normal">
                         {model.title}
                       </p>
-                      <button
-                        type="button"
-                        disabled={model.available === false}
-                        onClick={() =>
-                          prepareBananaGenerator({ model: model.id })
-                        }
+                      <Link
+                        href={model.href}
                         className="banana-model-pick mt-4 inline-flex min-h-10 items-center gap-1 text-xs font-medium"
                       >
                         {select}
                         <ArrowUpRight className="size-3" />
-                      </button>
+                      </Link>
                     </th>
                   );
                 })}
@@ -335,11 +331,14 @@ export function BananaModelComparison({
             </tbody>
           </table>
         </div>
-        <Link href="/vs-2" className="banana-comparison-link">
+        <Link
+          href="/blog/seedream-model-guide"
+          className="banana-comparison-link"
+        >
           <div className="banana-comparison-visual" aria-hidden="true">
-            <span>2.1</span>
+            <span>5.5</span>
             <ArrowLeftRight />
-            <span>2</span>
+            <span>5.0</span>
           </div>
           <div className="banana-comparison-content">
             <h2>{comparison.title}</h2>

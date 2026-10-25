@@ -240,17 +240,17 @@ export function CreationNudge() {
       <DialogContent
         ref={dialogRef}
         initialFocus={dialogRef}
-        className="creation-nudge max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] overflow-y-auto border-zinc-700 bg-zinc-950 p-0 text-white shadow-2xl sm:max-w-[72rem] sm:rounded-[1.75rem]"
+        className="creation-nudge border-border bg-popover text-popover-foreground max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] overflow-y-auto p-0 shadow-2xl sm:max-w-[72rem] sm:rounded-[1.75rem]"
       >
-        <div className="bg-[radial-gradient(circle_at_top_right,rgba(250,204,21,0.2),transparent_42%)] px-5 pt-7 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-yellow-300/40 bg-yellow-300/10 px-3 py-1 text-xs font-semibold tracking-wide text-yellow-300 uppercase">
+        <div className="creation-nudge__surface px-5 pt-7 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
+          <div className="border-primary/40 bg-primary/10 text-primary mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide uppercase">
             <Sparkles className="size-3.5" aria-hidden="true" />
             {m['growth.creation_nudge.eyebrow']()}
           </div>
           <DialogTitle className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight sm:text-[2rem]">
             {m['growth.creation_nudge.title']()}
           </DialogTitle>
-          <DialogDescription className="mt-2 max-w-2xl text-sm leading-6 text-zinc-300 sm:text-base">
+          <DialogDescription className="text-muted-foreground mt-2 max-w-2xl text-sm leading-6 sm:text-base">
             {m['growth.creation_nudge.description']()}
           </DialogDescription>
 
@@ -356,12 +356,12 @@ export function CreationNudge() {
                         <strong>{item.title}</strong>
                         {preparingId === item.id ? (
                           <LoaderCircle
-                            className="size-4 shrink-0 animate-spin text-yellow-300"
+                            className="text-primary size-4 shrink-0 animate-spin"
                             aria-hidden="true"
                           />
                         ) : (
                           <ArrowRight
-                            className="size-4 shrink-0 text-yellow-300"
+                            className="text-primary size-4 shrink-0"
                             aria-hidden="true"
                           />
                         )}
@@ -376,7 +376,7 @@ export function CreationNudge() {
             type="button"
             onClick={() => activeItem && startWithItem(activeItem)}
             disabled={!activeItem || !!preparingId}
-            className="mt-5 h-12 w-full rounded-full bg-yellow-300 text-base font-semibold text-black hover:bg-yellow-200"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 mt-5 h-12 w-full rounded-full text-base font-semibold"
           >
             {preparingId ? (
               <LoaderCircle
@@ -391,7 +391,7 @@ export function CreationNudge() {
           <button
             type="button"
             onClick={startBlank}
-            className="mt-4 flex w-full items-center justify-center gap-2 text-sm font-medium text-zinc-300 underline decoration-zinc-600 underline-offset-4 hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+            className="text-muted-foreground decoration-border hover:text-foreground focus-visible:outline-ring mt-4 flex w-full items-center justify-center gap-2 text-sm font-medium underline underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <PenLine className="size-4" aria-hidden="true" />
             {m['growth.creation_nudge.own_prompt']()}

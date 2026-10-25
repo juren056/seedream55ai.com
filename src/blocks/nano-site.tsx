@@ -76,7 +76,7 @@ export function NanoSitePage({
           />
         )}
         {id === 'pricing' && <Pricing />}
-        {id === 'blog' && (
+        {id === 'blog' && !children && (
           <section className="mb-10">
             <h2 className="text-2xl font-semibold">{copy.tutorials}</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">

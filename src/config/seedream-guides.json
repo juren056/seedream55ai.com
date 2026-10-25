@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "seedream-getting-started",
+    "image": "/images/seedream55/auth/auth-jellyfish-city.webp",
+    "en": {
+      "title": "Seedream Image Creation and Editing: A Practical First Workflow",
+      "description": "Start a Seedream creative task with a clear brief, choose generation or reference editing, review the quote and refine one problem at a time."
+    },
+    "zh": {
+      "title": "Seedream 图片生成与编辑入门：从简报到第一次修改",
+      "description": "用清晰简报开始 Seedream 创作，区分生成与参考图编辑，核对报价，再围绕具体问题修改。"
+    }
+  },
+  {
+    "slug": "seedream-model-guide",
+    "image": "/images/seedream55/scenes/feature-sketch-interior.webp",
+    "en": {
+      "title": "Seedream Model Guide: 5.5, 5.0 Pro, 5.0 Lite and 4.5",
+      "description": "Choose a Seedream model by the task, supported references, output settings and live quote. Separate official capabilities from website availability."
+    },
+    "zh": {
+      "title": "Seedream 系列模型指南：5.5、5.0 Pro、5.0 Lite 与 4.5",
+      "description": "根据任务、参考图、输出设置与实际报价选择 Seedream，区分官方能力、网站接入状态与本次任务设置。"
+    }
+  },
+  {
+    "slug": "seedream-photo-to-3d-figurine",
+    "image": "/images/seedream55/scenes/feature-portrait-figurine.webp",
+    "en": {
+      "title": "Seedream Photo to 3D Figurine: A Reference Editing Brief",
+      "description": "Turn an adult portrait into a collectible character concept with a clear identity reference, material brief and full-body framing checklist."
+    },
+    "zh": {
+      "title": "Seedream 照片转 3D 手办：身份、材质与全身构图提示词",
+      "description": "以成年人物照片为参考，规划收藏手办概念图，说明身份保留项、材质、姿态与完整取景。"
+    }
+  },
+  {
+    "slug": "seedream-fashion-portrait-prompts",
+    "image": "/images/seedream55/scenes/feature-fashion-editorial.webp",
+    "en": {
+      "title": "Seedream Fashion Portrait Prompts: Outfit, Light and Identity",
+      "description": "Plan an adult fashion portrait edit with a specific outfit, photographic lighting and a short identity-preservation list."
+    },
+    "zh": {
+      "title": "Seedream 时尚写真提示词：服装、光线与身份保留",
+      "description": "从成年人物参考出发，规划服装、表情与摄影光线，并用简短保留清单检查身份。"
+    }
+  },
+  {
+    "slug": "seedream-bilingual-poster-guide",
+    "image": "/images/seedream55/scenes/capability-bilingual-poster.webp",
+    "en": {
+      "title": "Seedream Bilingual Poster Guide: Exact Text and Clear Hierarchy",
+      "description": "Create English and Chinese poster concepts with a locked copy sheet, one visual hierarchy and character-by-character review."
+    },
+    "zh": {
+      "title": "Seedream 中英文海报创作：准确文案与清晰层级",
+      "description": "先锁定中英文文案，再安排海报层级、构图与逐字检查，让画面服务于真实信息。"
+    }
+  },
+  {
+    "slug": "seedream-credits-and-plans",
+    "image": "/images/seedream55/scenes/usecase-jewelry-campaign.webp",
+    "en": {
+      "title": "Seedream Credits and Plans: Budget for Tasks, Not Promised Images",
+      "description": "Understand Seedream account credits, one-time packs, monthly subscriptions and generation quotes without mixing website credits with provider API prices."
+    },
+    "zh": {
+      "title": "Seedream 积分与套餐：按任务预算，不按承诺成品数预算",
+      "description": "理解账户积分、一次性积分包、月度订阅与单次生成报价，区分网站积分和提供商 API 费用。"
+    }
+  }
+]

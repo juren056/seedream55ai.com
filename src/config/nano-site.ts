@@ -1,3 +1,5 @@
+import { SEEDREAM_SOURCES } from '@/config/seedream-family';
+
 export const NANO_SITE_PAGES = {
   home: { path: '/', sections: 10, faqs: 6 },
   prompts: { path: '/prompts', sections: 5, faqs: 3 },
@@ -29,7 +31,7 @@ export const NANO_SITE_PAGES = {
 export type NanoPageId = keyof typeof NANO_SITE_PAGES;
 export const NANO_SITE_REVIEW_DATE = '2026-10-10';
 
-export const NANO_SITE_SOURCES = [
+const LEGACY_MODEL_SOURCES = [
   {
     label: 'Google: Nano Banana 2.1',
     href: 'https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1',
@@ -48,11 +50,18 @@ export const NANO_SITE_SOURCES = [
   },
 ] as const;
 
+export const NANO_SITE_SOURCES = SEEDREAM_SOURCES;
+
 export const NANO_PAGE_SOURCES: Partial<
   Record<NanoPageId, readonly { label: string; href: string }[]>
 > = {
+  comparison: LEGACY_MODEL_SOURCES,
+  versus2: LEGACY_MODEL_SOURCES,
+  migration: LEGACY_MODEL_SOURCES,
+  pro: LEGACY_MODEL_SOURCES,
+  blogRights: SEEDREAM_SOURCES,
   versusGpt: [
-    NANO_SITE_SOURCES[0],
+    LEGACY_MODEL_SOURCES[0],
     {
       label: 'fal: GPT Image 2.5 workflows',
       href: 'https://fal.ai/gpt-image-2.5',
@@ -67,21 +76,7 @@ export const NANO_PAGE_SOURCES: Partial<
       label: 'MCP: security practices',
       href: 'https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices',
     },
-    NANO_SITE_SOURCES[2],
-  ],
-  blogRights: [
-    {
-      label: 'Google: image generation and SynthID',
-      href: 'https://ai.google.dev/gemini-api/docs/image-generation',
-    },
-    {
-      label: 'Google: Gemini API terms',
-      href: 'https://ai.google.dev/gemini-api/terms',
-    },
-    {
-      label: 'fal: terms of service',
-      href: 'https://fal.ai/legal/terms-of-service',
-    },
+    LEGACY_MODEL_SOURCES[2],
   ],
 };
 

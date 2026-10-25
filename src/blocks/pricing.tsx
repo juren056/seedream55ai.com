@@ -18,12 +18,7 @@ import { toast } from 'sonner';
 import { useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { pricingCatalog } from '@/config/pricing';
-import {
-  imageRequestEstimates,
-  PRIMARY_IMAGE_MODEL,
-  productCredits,
-  welcomeReward,
-} from '@/config/product-facts';
+import { productCredits, welcomeReward } from '@/config/product-facts';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { m } from '@/paraglide/messages.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
@@ -320,23 +315,13 @@ export function Pricing({
       credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
       originalPrice: undefined,
       promotionLabel: undefined,
-      // Estimates are explicitly scoped to the primary model and resolution.
+      // Account credits stay unchanged; model costs are quoted by the server.
       features: [
         {
           icon: Sparkles,
           label: `${productCredits(plan.productId ?? '', plan.credits ?? 0).toLocaleString()} ${m['growth.rewards.credit_unit']()}`,
         },
-        ...imageRequestEstimates(
-          productCredits(plan.productId ?? '', plan.credits ?? 0)
-        ).map(({ resolution, count, unitCredits }) => ({
-          icon: Images,
-          label: m['landing.pricing.request_estimate']({
-            model: PRIMARY_IMAGE_MODEL.label,
-            resolution,
-            count,
-            credits: unitCredits,
-          }),
-        })),
+        { icon: Images, label: m['landing.pricing.selected_quote']() },
         ...plan.features.filter(
           (feature) =>
             typeof feature === 'string' ||

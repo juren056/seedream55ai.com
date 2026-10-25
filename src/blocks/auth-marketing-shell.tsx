@@ -41,22 +41,28 @@ export function AuthMarketingShell({
         disclosure: m['common.sign.gallery_disclosure'](),
         images: [
           {
-            src: '/images/auth-gallery/brand-audio-20261012.webp',
+            src: '/images/seedream55/auth/auth-jellyfish-city.webp?v=20261025',
             srcSet:
-              '/images/auth-gallery/brand-audio-640-20261012.webp 640w, /images/auth-gallery/brand-audio-20261012.webp 1280w',
+              '/images/seedream55/auth/auth-jellyfish-city-640.webp?v=20261025 640w, /images/seedream55/auth/auth-jellyfish-city.webp?v=20261025 1280w',
             sizes: '(min-width: 1024px) 44vw, calc(100vw - 40px)',
             alt: m['common.sign.gallery_brand_alt'](),
             label: m['common.sign.gallery_brand_label'](),
             kind: 'poster',
           },
           {
-            src: '/images/auth-gallery/space-studio-20261012.webp',
+            src: '/images/seedream55/auth/auth-resin-portrait.webp?v=20261025',
+            srcSet:
+              '/images/seedream55/auth/auth-resin-portrait-384.webp?v=20261025 384w, /images/seedream55/auth/auth-resin-portrait-640.webp?v=20261025 640w, /images/seedream55/auth/auth-resin-portrait.webp?v=20261025 1280w',
+            sizes: '(min-width: 1024px) 24vw, 90vw',
             alt: m['common.sign.gallery_space_alt'](),
             label: m['common.sign.gallery_space_label'](),
             kind: 'space',
           },
           {
-            src: '/images/auth-gallery/social-streetwear-20261012.webp',
+            src: '/images/seedream55/auth/auth-cat-ramen.webp?v=20261025',
+            srcSet:
+              '/images/seedream55/auth/auth-cat-ramen-384.webp?v=20261025 384w, /images/seedream55/auth/auth-cat-ramen-640.webp?v=20261025 640w, /images/seedream55/auth/auth-cat-ramen.webp?v=20261025 1280w',
+            sizes: '(min-width: 1024px) 24vw, 90vw',
             alt: m['common.sign.gallery_social_alt'](),
             label: m['common.sign.gallery_social_label'](),
             kind: 'social',

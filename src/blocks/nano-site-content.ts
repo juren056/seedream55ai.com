@@ -1,4 +1,5 @@
 import { NANO_SITE_PAGES, type NanoPageId } from '@/config/nano-site';
+import seedreamGuides from '@/config/seedream-guides.json';
 import type { getLocale } from '@/paraglide/runtime.js';
 import { BANANA_GENERATOR_KEYS } from '@/blocks/banana-home';
 import { bananaText } from '@/blocks/banana-messages';
@@ -168,7 +169,13 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
           'blog',
         ] as NanoPageId[]))
   )
-    .filter((key) => key !== id)
+    .filter(
+      (key) =>
+        key !== id &&
+        !['comparison', 'versus2', 'versusGpt', 'migration', 'pro'].includes(
+          key
+        )
+    )
     .map((key) => {
       const item = getNanoPageCopy(key, locale);
       return {
@@ -178,7 +185,13 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
       };
     });
   const blogs =
-    id === 'blog' ? BLOG_PAGES.map((key) => getNanoPageCopy(key, locale)) : [];
+    id === 'blog'
+      ? seedreamGuides.map((guide) => ({
+          ...guide[locale === 'zh' ? 'zh' : 'en'],
+          heading: guide[locale === 'zh' ? 'zh' : 'en'].title,
+          path: `/blog/${guide.slug}`,
+        }))
+      : [];
   const categories = Object.fromEntries(
     [
       'poster',
@@ -193,7 +206,28 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
       nanoSiteText(`category.${category}`, locale === 'zh' ? 'zh' : 'en'),
     ])
   );
-  return { locale, page, copy, recipes, related, blogs, categories };
+  const currentRelated = [
+    'comparison',
+    'versus2',
+    'versusGpt',
+    'migration',
+    'pro',
+  ].includes(id)
+    ? related
+    : seedreamGuides.map((guide) => ({
+        href: `/blog/${guide.slug}`,
+        label: guide[locale === 'zh' ? 'zh' : 'en'].title,
+        description: guide[locale === 'zh' ? 'zh' : 'en'].description,
+      }));
+  return {
+    locale,
+    page,
+    copy,
+    recipes,
+    related: currentRelated,
+    blogs,
+    categories,
+  };
 }
 
 export type NanoSitePresentation = ReturnType<typeof getNanoSitePresentation>;

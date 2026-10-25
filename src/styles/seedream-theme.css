@@ -21,7 +21,83 @@
   --seedream-highlight: #c4b5fd;
   --seedream-line: #26364a;
 }
-html
+/* Portalled menus and dialogs inherit from HTML, outside page wrappers. */
+html:root,
+html:root.dark {
+  --background: var(--seedream-page);
+  --foreground: var(--seedream-text);
+  --card: var(--seedream-panel);
+  --card-foreground: var(--seedream-text);
+  --popover: var(--seedream-panel);
+  --popover-foreground: var(--seedream-text);
+  --primary: var(--seedream-action);
+  --primary-foreground: var(--seedream-on-action);
+  --muted: var(--seedream-inset);
+  --muted-foreground: var(--seedream-muted);
+  --accent: var(--seedream-inset);
+  --accent-foreground: var(--seedream-text);
+  --border: var(--seedream-line);
+  --input: var(--seedream-line);
+  --ring: var(--seedream-highlight);
+}
+html .creation-nudge {
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  border-color: var(--seedream-line);
+}
+html .creation-nudge__surface {
+  background: var(--seedream-panel);
+}
+html .creation-nudge__card {
+  background: var(--seedream-inset);
+  border-color: var(--seedream-line);
+  color: var(--seedream-text);
+}
+html .creation-nudge__card.is-active {
+  border-color: var(--seedream-action);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 24%);
+}
+html .auth-art figcaption {
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+}
+html .nano-auth.auth-gallery .auth-art img {
+  object-fit: cover;
+  background: var(--seedream-panel);
+}
+html .nano-auth.auth-gallery .auth-art-space img {
+  object-fit: contain;
+}
+html ::selection {
+  background: color-mix(in srgb, var(--seedream-action) 30%, transparent);
+  color: var(--seedream-text);
+}
+html {
+  scrollbar-color: var(--seedream-line) var(--seedream-page);
+}
+html :is(input, textarea) {
+  caret-color: var(--seedream-action);
+}
+@media (max-width: 1023px) {
+  html .auth-gallery-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  html .auth-gallery-form-panel {
+    order: -1;
+    width: 100%;
+  }
+  html .auth-gallery-showcase {
+    width: 100%;
+  }
+  html .auth-gallery-art {
+    aspect-ratio: 3 / 2;
+  }
+  html .auth-gallery-description {
+    max-width: 42ch;
+  }
+}
+html:root
   :is(
     .banana-app,
     .nano-site,
@@ -54,7 +130,7 @@ html .banana-generator {
   --generator-muted: var(--seedream-muted);
   --generator-yellow: var(--seedream-action);
 }
-html .nano-auth.auth-gallery {
+html:root .nano-auth.auth-gallery {
   --auth-page: var(--seedream-page);
   --auth-panel: var(--seedream-panel);
   --auth-input: var(--seedream-inset);
@@ -64,7 +140,7 @@ html .nano-auth.auth-gallery {
   --auth-yellow: var(--seedream-action);
   --auth-focus: var(--seedream-action);
 }
-html
+html:root
   :is(
     .banana-announcement,
     .banana-menu-sheet,
@@ -105,8 +181,58 @@ html :is(.banana-app, .nano-site, .banana-account, .nano-auth) ::selection {
   background: color-mix(in srgb, var(--seedream-action) 30%, transparent);
   color: var(--seedream-text);
 }
-html
+html:root
   :is(.banana-app, .nano-site, .banana-account, .nano-auth)
   :is(input, textarea) {
   caret-color: var(--seedream-action);
+}
+
+/* Theme every promotional card, including alternating sections and checkout. */
+html:root .banana-paper {
+  --background: var(--seedream-inset);
+  --foreground: var(--seedream-text);
+  --muted-foreground: var(--seedream-muted);
+  --border: var(--seedream-line);
+  --card: var(--seedream-panel);
+  --card-foreground: var(--seedream-text);
+}
+html:root .banana-acid {
+  --foreground: var(--seedream-on-action);
+  --muted-foreground: var(--seedream-on-action);
+  --border: color-mix(in srgb, var(--seedream-on-action) 25%, transparent);
+  color: var(--seedream-on-action);
+}
+html:root .creative-home .text-primary {
+  color: var(--seedream-action);
+}
+html:root .banana-model-default {
+  border-color: var(--seedream-line);
+}
+html:root :is(.checkout-form, .checkout-method) {
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  border-color: var(--seedream-line);
+}
+html:root .checkout-email {
+  background: var(--seedream-inset);
+  color: var(--seedream-text);
+  border-color: var(--seedream-line);
+}
+html:root
+  :is(
+    .checkout-story-body > p,
+    .checkout-product > span,
+    .checkout-payment-body > p,
+    .checkout-total > span,
+    .checkout-loading,
+    .checkout-coupon,
+    .checkout-security
+  ) {
+  color: var(--seedream-muted);
+}
+html:root :is(.checkout-pay, .checkout-fallback) {
+  color: var(--seedream-on-action);
+}
+html:root .checkout-due {
+  border-color: var(--seedream-line);
 }

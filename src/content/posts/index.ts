@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import { SEEDREAM_GUIDE_SLUGS } from '@/config/seedream-family';
 import { baseLocale } from '@/paraglide/runtime.js';
 
 /**
@@ -11,7 +12,7 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * fetched through the server functions in ./server.ts and merged with the
  * local posts via the pure helpers below.
  */
-export const BLOG_POST_SLUGS: readonly string[] = [];
+export const BLOG_POST_SLUGS: readonly string[] = SEEDREAM_GUIDE_SLUGS;
 
 export type BlogPostMeta = {
   title: string;
