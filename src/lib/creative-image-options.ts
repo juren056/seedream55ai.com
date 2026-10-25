@@ -1,4 +1,5 @@
 import type { validateCreativeRequest } from '@/config/creative-studio';
+import { seedreamProviderSpec } from '@/config/seedream-provider-catalog';
 
 /** Only validated server request values reach the provider payload. */
 export function buildCreativeImageOptions(
@@ -15,8 +16,13 @@ export function buildCreativeImageOptions(
     options.limit_generations = true;
     options.safety_tolerance = '4';
   }
-  if (request.providerModel.startsWith('bytedance/seedream/'))
+  const seedream = seedreamProviderSpec(request.model.id);
+  if (seedream) {
     options.enable_safety_checker = true;
+    if (!seedream.outputFormatParameter) delete options.output_format;
+    // max_images defaults can expand sequential generation beyond the quote.
+    if (seedream.maxImagesParameter) options.max_images = request.outputCount;
+  }
   if (request.imageUrls.length) options.image_urls = request.imageUrls;
   return options;
 }

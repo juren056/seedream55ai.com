@@ -170,6 +170,11 @@ function moveChoice(
 const WORKBENCH_MODELS = [
   'seedream-5.5',
   'seedream-5-pro',
+  'seedream-5-flash',
+  'seedream-5-lite',
+  'seedream-4.5',
+  'seedream-4',
+  'seedream-3',
   'flux-2-pro',
   'nano-banana-2.1',
   'nano-banana-2',
@@ -1004,7 +1009,9 @@ export function BananaGenerator({
         : copy.pending;
   const modelOptions = allModels
     ? CREATIVE_MODELS.filter(
-        (item) => item.productionEnabled && item.commercialUse === 'approved'
+        (item) =>
+          item.id.startsWith('seedream-') ||
+          (item.productionEnabled && item.commercialUse === 'approved')
       )
     : WORKBENCH_MODELS.map(
         (id) => CREATIVE_MODELS.find((item) => item.id === id)!

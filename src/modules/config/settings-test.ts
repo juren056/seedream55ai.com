@@ -60,9 +60,9 @@ export async function runTest(
           imageUrls: [imageUrl],
         });
         return {
-          success: result.category !== 'moderation_unavailable',
+          success: result.decision !== 'review',
           message:
-            result.category === 'moderation_unavailable'
+            result.decision === 'review'
               ? `SeeAPI review unavailable / 审核不可用: ${result.reasonCode}`
               : result.decision === 'block'
                 ? 'Connected: image flagged / 已连接：图片命中 NSFW'
@@ -160,6 +160,100 @@ async function testStripe(
   const key = configs.stripe_secret_key || configs.stripe_api_key;
   if (!key)
     return { success: false, message: 'Missing config: stripe_secret_key' };
+
+  if (inputs.action === 'health') {
+    const read = async (path: string) => {
+      const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+        headers: { Authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok)
+        throw new Error(
+          `Stripe read-only check failed (HTTP ${response.status})`
+        );
+      return response.json();
+    };
+    const [account, hooks] = await Promise.all([
+      read('account'),
+      read('webhook_endpoints?limit=100'),
+    ]);
+    const expected = new URL(
+      '/api/payment/notify/stripe',
+      configs.app_url || envConfigs.app_url
+    ).href;
+    const requiredGroups = [
+      ['checkout.session.completed'],
+      ['invoice.payment_succeeded', 'invoice.paid', 'invoice_payment.paid'],
+      ['invoice.payment_failed'],
+      ['customer.subscription.updated'],
+      ['customer.subscription.deleted'],
+      ['charge.refunded'],
+      ['charge.dispute.created'],
+      ['charge.dispute.closed'],
+    ];
+    const live = /^(sk|rk)_live_/.test(key);
+    const endpoints = (hooks.data || []) as Array<{
+      url: string;
+      status: string;
+      livemode: boolean;
+      enabled_events: string[];
+    }>;
+    const matching = endpoints.filter(
+      (endpoint) =>
+        endpoint.url === expected &&
+        endpoint.status === 'enabled' &&
+        endpoint.livemode === live
+    );
+    const missingFor = (enabled: string[]) => {
+      const events = new Set(enabled);
+      return requiredGroups
+        .filter(
+          (group) =>
+            !events.has('*') && !group.some((event) => events.has(event))
+        )
+        .map((group) => group.join(' or '));
+    };
+    // One endpoint must cover the lifecycle; separate endpoints may use different
+    // signing secrets, so their event sets must never be combined as a pass.
+    const missing =
+      matching
+        .map((endpoint) => missingFor(endpoint.enabled_events))
+        .sort((left, right) => left.length - right.length)[0] ?? missingFor([]);
+    const hasSigningSecret = Boolean(
+      configs.stripe_signing_secret || configs.stripe_webhook_secret
+    );
+    const publicKeyMatches = (configs.stripe_publishable_key || '').startsWith(
+      live ? 'pk_live_' : 'pk_test_'
+    );
+    const success = Boolean(
+      account.charges_enabled &&
+      matching.length &&
+      !missing.length &&
+      hasSigningSecret &&
+      publicKeyMatches
+    );
+    return {
+      success,
+      message: success
+        ? 'Stripe account and webhook configuration passed (no payment)'
+        : 'Stripe launch check needs attention (no payment)',
+      details: {
+        Mode: live ? 'live' : 'test',
+        'Charges enabled': String(Boolean(account.charges_enabled)),
+        'Publishable key mode matches': String(publicKeyMatches),
+        'Signing secret configured': String(hasSigningSecret),
+        'Expected webhook': expected,
+        'Enabled matching webhooks': String(matching.length),
+        'Missing events': missing.join(', ') || 'none',
+        'Endpoint list truncated': String(Boolean(hooks.has_more)),
+        'Live payment and webhook delivery':
+          'Not performed by this read-only check',
+      },
+    };
+  }
+  if (inputs.action && inputs.action !== 'checkout') {
+    return { success: false, message: 'Action must be health or checkout' };
+  }
 
   const provider = new StripeProvider({
     secretKey: key,

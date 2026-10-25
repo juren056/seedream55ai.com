@@ -1,3 +1,8 @@
+import {
+  SEEDREAM_PROVIDER_CATALOG,
+  seedreamProviderSpec,
+} from './seedream-provider-catalog';
+
 export type CreativeProvider = 'fal' | 'openai' | 'gemini';
 export type CreativeOperation =
   | 'generate'
@@ -20,6 +25,11 @@ export type CreativeModelId =
   | 'nano-banana-2-lite'
   | 'nano-banana-pro'
   | 'seedream-5-pro'
+  | 'seedream-5-flash'
+  | 'seedream-5-lite'
+  | 'seedream-4.5'
+  | 'seedream-4'
+  | 'seedream-3'
   | 'seedream-5.5'
   | 'flux-2-pro';
 
@@ -34,7 +44,12 @@ export type CreativeModelDefinition = {
     | 'M08'
     | 'M09'
     | 'M10'
-    | 'M11';
+    | 'M11'
+    | 'M12'
+    | 'M13'
+    | 'M14'
+    | 'M15'
+    | 'M16';
   id: CreativeModelId;
   label: string;
   provider: CreativeProvider;
@@ -318,13 +333,7 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     ],
     maxPromptLength: 10000,
     maxReferences: 10,
-    sizes: [
-      'auto_1K',
-      'auto_2K',
-      'square_hd',
-      'landscape_16_9',
-      'portrait_16_9',
-    ],
+    sizes: seedreamProviderSpec('seedream-5-pro')!.sizes,
     qualities: [],
     sizeParameter: 'image_size',
     credits: {
@@ -398,6 +407,42 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     productionEnabled: false,
     commercialUse: 'pending',
   },
+  ...SEEDREAM_PROVIDER_CATALOG.filter(
+    (model) => model.id !== 'seedream-5-pro'
+  ).map(
+    (model): CreativeModelDefinition => ({
+      acceptanceId: model.acceptanceId,
+      id: model.id,
+      label: model.label,
+      provider: 'fal',
+      credential: 'fal_api_key',
+      endpoints: {
+        generate: `${model.base}/text-to-image`,
+        ...(model.maxReferences ? { edit: `${model.base}/edit` } : {}),
+      },
+      operations: model.maxReferences
+        ? [
+            'generate',
+            'edit',
+            'replace-background',
+            'relight',
+            'remove-object',
+            'repaint',
+            'outpaint',
+          ]
+        : ['generate'],
+      maxPromptLength: 10000,
+      maxReferences: model.maxReferences,
+      sizes: model.sizes,
+      qualities: [],
+      sizeParameter: 'image_size',
+      // New site tariffs and paid acceptance are awaiting owner confirmation.
+      // Never silently inherit the price of another model or allow a free task.
+      credits: {},
+      productionEnabled: false,
+      commercialUse: 'pending',
+    })
+  ),
 ] as const;
 
 export const UTILITY_MODELS = {
@@ -532,6 +577,9 @@ export function validateCreativeRequest(input: {
   )
     ? String(input.outputFormat)
     : 'png';
+  if (seedreamProviderSpec(model.id) && outputFormat === 'webp') {
+    throw new Error('Seedream does not support WebP output requests');
+  }
   const providerModel =
     operation === 'generate' ? model.endpoints.generate : model.endpoints.edit;
   if (!providerModel) {

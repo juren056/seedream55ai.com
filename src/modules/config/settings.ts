@@ -178,6 +178,12 @@ export function getSettingGroups(): SettingGroup[] {
     },
     { name: 'fal', title: 'Fal', description: 'Fal AI API', tab: 'ai' },
     {
+      name: 'creative_studio',
+      title: 'Seedream model access',
+      description: 'Workspace visibility and accepted paid-model access',
+      tab: 'ai',
+    },
+    {
       name: 'seeapi',
       title: 'SeeAPI NSFW',
       description: 'Reference and generated image moderation',
@@ -975,7 +981,7 @@ export function getSettings(): Setting[] {
       name: 'creative_enabled_model_ids',
       title: 'Accepted model IDs',
       type: 'text',
-      placeholder: 'flux-2-pro,flux-2-pro',
+      placeholder: 'seedream-5-pro,seedream-5-flash',
       tip: 'Comma-separated allowlist. Both this list and the global paid-model switch are required.',
       group: 'creative_studio',
       tab: 'ai',

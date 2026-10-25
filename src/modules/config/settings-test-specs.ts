@@ -54,6 +54,14 @@ export const testSpecs: Record<string, TestSpec> = {
     group: 'stripe',
     fields: [
       {
+        name: 'action',
+        label:
+          'Action: health (read-only) or checkout / health 只读检查，checkout 创建会话',
+        type: 'text',
+        defaultValue: 'health',
+        required: true,
+      },
+      {
         name: 'amount',
         label: 'Amount (cents)',
         type: 'number',

@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested Seedream model integration (2026-10-26)
+
+The owner requests all verified Seedream model integrations and a launch audit, while preserving the current Seedream 5.5 state. This authorizes adding model-picker entries and official provider capability metadata, without changing the homepage composition, scenes, SEO URLs, or existing tariffs. New model billing and bounded paid acceptance remain awaiting owner confirmation; new entries must stay disabled with empty credit rules until those gates are satisfied. Preserve 5.5 with no endpoint and no quote. Layerize endpoints are recorded separately and must not be passed off as ordinary image editing. Refresh only reviewed source hashes for this scope. Publish only the independent Seedream identity.
+
 ## Owner-approved two-language release (2026-10-26)
 
 The owner requests publishing English and Simplified Chinese only, keeping other languages offline for now. This authorizes reducing compiler locales, navigation choices and static publication to en/zh. Preserve all translation source files for future restoration. Archived locale URLs temporarily redirect to the same English page (Traditional Chinese to Simplified Chinese) with query parameters preserved; retired branded content retains its 410 policy. Keep existing en/zh URLs, financial and authentication behavior, homepage scenes and icons unchanged. Update only reviewed locale-release baseline hashes; deploy only the independent Seedream resources.

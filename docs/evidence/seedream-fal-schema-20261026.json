@@ -1,0 +1,834 @@
+{
+  "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=<endpoint>",
+  "checkedAt": "2026-10-26",
+  "endpoints": [
+    {
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "background": {
+          "type": "string",
+          "enum": ["opaque", "transparent"],
+          "default": "opaque"
+        },
+        "enhance_prompt_mode": {
+          "type": "string",
+          "enum": ["standard", "fast"],
+          "default": "standard"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "image_urls": {
+          "type": "array"
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/pro/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enhance_prompt_mode": {
+          "type": "string",
+          "enum": ["standard", "fast"],
+          "default": "standard"
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/lite/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 15
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_urls": {
+          "type": "array"
+        },
+        "output_format": {
+          "enum": ["jpeg", "png"],
+          "type": "string",
+          "default": "jpeg"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SeedreamLiteImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_3K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sequential_image_generation": {
+          "anyOf": [
+            {
+              "enum": ["auto", "disabled"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/pro/layerize",
+      "required": ["image_url"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "png"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enhance_prompt_mode": {
+          "type": "string",
+          "enum": ["standard", "fast"],
+          "default": "standard"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "image_size": {
+          "type": "string",
+          "enum": ["auto", "auto_1K", "auto_1.5K", "auto_2K"],
+          "default": "auto"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/lite/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 15
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "output_format": {
+          "enum": ["jpeg", "png"],
+          "type": "string",
+          "default": "jpeg"
+        },
+        "return_byteplus_urls": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SeedreamLiteImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_3K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sequential_image_generation": {
+          "anyOf": [
+            {
+              "enum": ["auto", "disabled"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/flash/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "background": {
+          "type": "string",
+          "enum": ["opaque", "transparent"],
+          "default": "opaque"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array"
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/flash/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "enhance_prompt_mode": {
+          "enum": ["standard", "fast"],
+          "type": "string",
+          "default": "standard"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "enhance_prompt_mode": {
+          "enum": ["standard", "fast"],
+          "type": "string",
+          "default": "standard"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/flash/layerize",
+      "required": ["image_url"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "png"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_size": {
+          "type": "string",
+          "enum": ["auto", "auto_1K", "auto_1.5K", "auto_2K"],
+          "default": "auto"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v3/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 4
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guidance_scale": {
+          "type": "number",
+          "minimum": 1,
+          "default": 2.5,
+          "maximum": 10
+        }
+      }
+    }
+  ]
+}

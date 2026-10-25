@@ -41,8 +41,16 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.cloudflare_email_sender_email'],
   'admin.settings.fields.content_safety_openai_enabled':
     m['admin.settings.fields.content_safety_openai_enabled'],
+  'admin.settings.fields.content_safety_openai_model':
+    m['admin.settings.fields.content_safety_openai_model'],
   'admin.settings.fields.content_safety_seeapi_enabled':
     m['admin.settings.fields.content_safety_seeapi_enabled'],
+  'admin.settings.fields.creative_enabled_model_ids':
+    m['admin.settings.fields.creative_enabled_model_ids'],
+  'admin.settings.fields.creative_paid_models_enabled':
+    m['admin.settings.fields.creative_paid_models_enabled'],
+  'admin.settings.fields.creative_studio_enabled':
+    m['admin.settings.fields.creative_studio_enabled'],
   'admin.settings.fields.creem_api_key':
     m['admin.settings.fields.creem_api_key'],
   'admin.settings.fields.creem_enabled':
@@ -192,6 +200,10 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.groups.cloudflare_email.description'],
   'admin.settings.groups.cloudflare_email.title':
     m['admin.settings.groups.cloudflare_email.title'],
+  'admin.settings.groups.creative_studio.description':
+    m['admin.settings.groups.creative_studio.description'],
+  'admin.settings.groups.creative_studio.title':
+    m['admin.settings.groups.creative_studio.title'],
   'admin.settings.groups.credit.description':
     m['admin.settings.groups.credit.description'],
   'admin.settings.groups.credit.title': m['admin.settings.groups.credit.title'],

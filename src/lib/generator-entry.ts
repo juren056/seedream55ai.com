@@ -40,7 +40,7 @@ export function normalizeGeneratorDraft(
   const data = raw as Record<string, unknown>;
   const available = CREATIVE_MODELS.filter(
     (m) =>
-      m.id === 'seedream-5.5' ||
+      m.id.startsWith('seedream-') ||
       (m.productionEnabled &&
         (allModels ||
           m.id.startsWith('nano-banana') ||

@@ -1,6 +1,11 @@
 import { FalProvider } from '@/core/ai/fal';
 import { AIMediaType, AITaskStatus, type AITaskResult } from '@/core/ai/types';
-import { CREATIVE_MODELS, UTILITY_MODELS } from '@/config/creative-studio';
+import {
+  CREATIVE_MODELS,
+  UTILITY_MODELS,
+  validateCreativeRequest,
+} from '@/config/creative-studio';
+import { buildCreativeImageOptions } from '@/lib/creative-image-options';
 
 const REFERENCE_IMAGE =
   'https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png';
@@ -24,20 +29,19 @@ export type FalAcceptanceResult = {
 
 export function getFalAcceptanceCases(): AcceptanceCase[] {
   const cases: AcceptanceCase[] = [];
-  for (const definition of CREATIVE_MODELS) {
+  for (const definition of CREATIVE_MODELS.filter(
+    (model) => model.productionEnabled
+  )) {
     for (const [operation, endpoint] of Object.entries(definition.endpoints)) {
       if (!endpoint) continue;
-      const options: Record<string, unknown> = {
-        num_images: 1,
-        output_format: 'png',
-        [definition.sizeParameter]: definition.sizes[0],
-      };
-      if (definition.qualities.length) {
-        options.quality = definition.qualities[0];
-      }
-      if (operation === 'edit') {
-        options.image_urls = [REFERENCE_IMAGE];
-      }
+      const options = buildCreativeImageOptions(
+        validateCreativeRequest({
+          model: definition.id,
+          operation,
+          prompt: 'A small cobalt blue ceramic cup on a white studio table.',
+          imageUrls: operation === 'edit' ? [REFERENCE_IMAGE] : [],
+        })
+      );
       cases.push({
         label: `${definition.acceptanceId}-${operation}`,
         model: endpoint,
