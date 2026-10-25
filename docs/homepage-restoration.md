@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-approved two-language release (2026-10-26)
+
+The owner requests publishing English and Simplified Chinese only, keeping other languages offline for now. This authorizes reducing compiler locales, navigation choices and static publication to en/zh. Preserve all translation source files for future restoration. Archived locale URLs temporarily redirect to the same English page (Traditional Chinese to Simplified Chinese) with query parameters preserved; retired branded content retains its 410 policy. Keep existing en/zh URLs, financial and authentication behavior, homepage scenes and icons unchanged. Update only reviewed locale-release baseline hashes; deploy only the independent Seedream resources.
+
 ## Owner-approved public legacy-brand cleanup (2026-10-26)
 
 The owner explicitly requests a thorough removal of old Nano Banana branding while preserving Seedream SEO/GEO. This supersedes public retention of non-equivalent comparison articles: those URLs now return 410 with noindex rather than misleading homepage redirects. Current Seedream URLs, canonical/hreflang behavior, fifteen editorial scenes and icons stay stable. Public tool defaults and discovery use accurately named Seedream models; actual provider identifiers, historical private records, credits and payments remain untouched. Community references retain raw source attribution in noindex data documents; public labels describe references without claiming Seedream output. Review these scoped source/copy changes and generated pages before refreshing their baseline hashes. Deployment remains restricted to the Seedream identity in wrangler.jsonc.

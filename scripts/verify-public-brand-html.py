@@ -50,10 +50,13 @@ class Page(HTMLParser):
 
 
 root = Path(os.getenv('BRAND_PUBLIC_DIR', '.artifacts/brand-residue/output/public'))
-old = Path('.artifacts/brand-completion/output/public')
+old = Path(os.getenv('BRAND_BASELINE_PUBLIC_DIR', '.artifacts/brand-completion/output/public'))
 brand = re.compile(r'nano[\s_-]*banana', re.I)
 failures = []
 count = 0
+rendered_paths = set()
+expected_paths = json.loads(Path('src/config/public-prerender-paths.json').read_text(encoding='utf-8'))
+expected_files = {('index' if path == '/' else path[1:]) + '.html' for path in expected_paths}
 canonical_comparisons = 0
 for file in root.rglob('*.html'):
     # Search-engine ownership tokens are not product/content pages.
@@ -63,6 +66,7 @@ for file in root.rglob('*.html'):
     page.feed(file.read_text(encoding='utf-8'))
     path = file.relative_to(root).as_posix()
     count += 1
+    rendered_paths.add(path)
     if count % 200 == 0:
         print(f'Rendered brand audit: {count} pages', flush=True)
     hits = [value[:240] for value in page.text + page.discovery + page.schema if brand.search(value)]
@@ -91,7 +95,8 @@ for name in ('sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'index.md
         failures.append({'discovery_document': name})
 
 report = {'pages': count, 'stable_canonical_comparisons': canonical_comparisons, 'failures': failures}
-Path('.artifacts/brand-residue/rendered-brand-audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
-assert count > 1300, f'Incomplete public artifact: {count} pages'
+Path(os.getenv('BRAND_AUDIT_REPORT', '.artifacts/brand-residue/rendered-brand-audit.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+assert rendered_paths == expected_files, f'Unexpected or missing published pages: {rendered_paths ^ expected_files}'
+assert count == len(expected_paths) and count > 0, f'Incomplete public artifact: {count} pages'
 assert not failures, json.dumps(failures[:12], ensure_ascii=False)
 print(f'{count} rendered pages and 10 discovery documents passed; {canonical_comparisons} canonical, hreflang and indexability comparisons unchanged.')

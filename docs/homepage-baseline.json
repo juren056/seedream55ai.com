@@ -3926,5 +3926,11 @@
     "retirementPolicy": "src/config/retired-public-paths.json",
     "preserveCurrentSeoUrls": true,
     "financialChange": false
+  },
+  "localePublication": {
+    "approvedOn": "2026-10-26",
+    "locales": ["en", "zh"],
+    "archivedLocales": "src/config/locale/archived-locales.json",
+    "temporaryRedirects": true
   }
 }

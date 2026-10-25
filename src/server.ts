@@ -1,6 +1,7 @@
 import handler from '@tanstack/react-start/server-entry';
 import * as Sentry from '@sentry/tanstackstart-react';
 
+import { unpublishedLocaleTarget } from './config/locale/publication';
 import { isRetiredPublicPath } from './lib/public-brand';
 import { paraglideMiddleware } from './paraglide/server.js';
 
@@ -97,6 +98,18 @@ const serverEntry = {
             },
           }
         )
+      );
+    }
+    const localeTarget = unpublishedLocaleTarget(url.pathname);
+    if (localeTarget !== null) {
+      return markBuild(
+        new Response(null, {
+          status: req.method === 'GET' || req.method === 'HEAD' ? 302 : 307,
+          headers: {
+            Location: `${localeTarget}${url.search}`,
+            'Cache-Control': 'no-store',
+          },
+        })
       );
     }
     const scannerResponse = rejectKnownScannerPath(url.pathname);
