@@ -59,4 +59,42 @@ are not a claim of an end-to-end authenticated purchase. No production schema or
 secret changes are required. No field Core Web Vitals or pixel-equivalence claim
 is made. The existing provider integrations retain their actual identities.
 
-Publication details and production verification are recorded after the release.
+## Production release — 2026-10-26
+
+- URL: `https://seedream55ai.com/`.
+- Accepted application source: `c5f7858`.
+- Cloudflare version: `0ef97afe-76ee-40ad-8cf5-4308dbc9d706`, serving 100%.
+- The guarded canonical deployment, resource identity check, dry-run and upload
+  completed successfully. Runtime `x-app-version` confirms `c5f7858`.
+- `online-report.json`: all 54 scene/auth image files match the local bytes;
+  fifteen homepage scenes, robots, sitemap, machine documentation and favicon
+  are present. Anonymous admin, generation and checkout calls are denied.
+- `online/report.json`: all four viewport/theme/locale configurations pass with
+  no browser script errors or horizontal overflow. All twelve article routes
+  pass title, metadata, single-cover and related-link checks. Both inspected
+  historical comparisons retain content and noindex. The source credit catalog,
+  monthly tabs, Mini-pack checkout handoff and all fifteen task handoffs pass.
+- Online verification exposed a cached-config hydration race in welcome-credit
+  marketing copy. The diagnostic proved that a fast response could insert the
+  reward paragraph before hydration completed. `c5f7858` defers that display
+  until mount, without changing rewards, account configuration or billing.
+- The immediate-config regression passes in local Worker preview and on the
+  public domain, in English desktop and Chinese mobile. The reusable test is
+  `scripts/verify-pricing-hydration.py`; run it with Python Playwright and a local
+  Worker preview, or set `PRICING_HYDRATION_BASE_URL` to a review origin. It mocks
+  public configuration only inside its own browser and makes no reward grants.
+- Final TypeScript check passes (`typecheck-accepted.exit = 0`). Credit ledger,
+  prepaid memberships, Creative Studio, auth navigation, source/built baseline,
+  scene uniqueness, brand contracts and security checks pass.
+- `www` redirects with 301, preserving path and query. The original Nano Banana
+  Worker remains at `24f9d8b3-ed60-4482-87b0-fe7141246b54`. No D1 migration or
+  credential rotation was performed; the existing secret names are retained.
+
+Current screenshots are under `.artifacts/brand-completion/online/`. Popup
+captures wait for image decoding before capture. The earlier pre-release and
+diagnostic captures remain evidence of the repair process, not the accepted
+production result. No real payment settlement or paid model call was performed.
+
+Main commits: `180705e` (theme and editorial), `a9755a2` (single article cover),
+and `c5f7858` (cached reward-copy hydration). Subsequent validation/test-only
+documentation does not change the deployed application artifact.
