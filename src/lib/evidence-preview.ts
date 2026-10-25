@@ -9,7 +9,7 @@ export function evidencePreviewSrcSet(preview: string): string | undefined {
 export function homepagePhotoSrcSet(src: string): string | undefined {
   const [path, query] = src.split('?');
   if (
-    !/^\/images\/(?:banana21|seedream55)\/(feature-(text|ratios|references)|case-(product|localize|character|social))\.webp$/.test(
+    !/^\/images\/(?:(?:banana21|seedream55)\/(?:feature-(?:text|ratios|references)|case-(?:product|localize|character|social))|seedream55\/scenes\/(?:preview|feature|capability|usecase)-[a-z0-9-]+)\.webp$/.test(
       path
     )
   )

@@ -3,10 +3,14 @@ import {
   ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
+  Camera,
   Download,
+  Gem,
   ImagePlus,
   Layers,
   Pencil,
+  PenTool,
   Plus,
   Settings2,
   ShoppingBag,
@@ -372,6 +376,8 @@ export function BananaCapabilities({
       image: string;
       alt: string;
       selection: BananaGeneratorSelection;
+      cta?: string;
+      comparison?: boolean;
     }
   >;
   labels: {
@@ -398,16 +404,21 @@ export function BananaCapabilities({
                   <button
                     type="button"
                     className="banana-capability-action"
-                    aria-label={`${labels.useExample}: ${item.title}`}
+                    aria-label={
+                      item.cta || `${labels.useExample}: ${item.title}`
+                    }
                     onClick={() => prepareBananaGenerator(item.selection)}
                   >
-                    {labels.useExample}
+                    {item.cta || labels.useExample}
                     <ArrowUpRight aria-hidden="true" />
                   </button>
                 </div>
                 <figure className="banana-capability-artwork">
                   <img
                     src={item.image}
+                    data-scenario-id={item.id}
+                    srcSet={homepagePhotoSrcSet(item.image)}
+                    sizes="(min-width: 1200px) 320px, (min-width: 768px) 45vw, 100vw"
                     alt={item.alt}
                     width={960}
                     height={640}
@@ -417,7 +428,7 @@ export function BananaCapabilities({
                   <figcaption className="banana-capability-example-label">
                     {labels.example}
                   </figcaption>
-                  {item.id === 'serum' && (
+                  {item.comparison && (
                     <div className="banana-capability-pair-labels">
                       <span>{labels.before}</span>
                       <span>{labels.after}</span>
@@ -449,11 +460,13 @@ export function BananaUseCases({
       alt: string;
       href: string;
       selection: BananaGeneratorSelection;
+      cta?: string;
+      scenarioId?: string;
     }
   >;
   usePromptLabel: string;
 }) {
-  const icons = [ShoppingBag, Users, Type, Sparkles];
+  const icons = [Gem, PenTool, BookOpen, Camera];
   return (
     <section className="banana-paper banana-section">
       <div className="banana-container">
@@ -464,10 +477,18 @@ export function BananaUseCases({
             return (
               <li key={item.title}>
                 <article className="banana-case-card border-border bg-card h-full overflow-hidden rounded-xl border">
-                  <Link href={item.href} className="block">
+                  <Link
+                    href={item.href}
+                    className="block"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      prepareBananaGenerator(item.selection);
+                    }}
+                  >
                     <div className="overflow-hidden">
                       <img
                         src={item.image}
+                        data-scenario-id={item.scenarioId}
                         srcSet={homepagePhotoSrcSet(item.image)}
                         sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
                         alt={item.alt}
@@ -492,7 +513,7 @@ export function BananaUseCases({
                       className="banana-button"
                       onClick={() => prepareBananaGenerator(item.selection)}
                     >
-                      {usePromptLabel} <span aria-hidden>↗</span>
+                      {item.cta || usePromptLabel} <span aria-hidden>↗</span>
                     </button>
                   </div>
                 </article>

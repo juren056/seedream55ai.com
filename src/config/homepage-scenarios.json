@@ -1,0 +1,122 @@
+[
+  {
+    "id": "preview-floating-city",
+    "group": "preview",
+    "mode": "generate",
+    "scene": "story",
+    "ratio": "16:9",
+    "prompt": "Create a floating city above a sea of clouds, with terracotta roofs, copper observatories, stone bridges and waterfalls descending into mist. Warm sunrise, cool cloud shadows, believable architectural scale and cinematic depth. No words or logos."
+  },
+  {
+    "id": "preview-arctic-fox",
+    "group": "preview",
+    "mode": "generate",
+    "scene": "portrait",
+    "ratio": "16:9",
+    "prompt": "Photograph an arctic fox on a snowy ridge at dawn. Show detailed white winter fur and delicate snow crystals, with soft blue pines in the distance, a natural expression and authentic wildlife photography. No accessories or text."
+  },
+  {
+    "id": "preview-forest-whale",
+    "group": "preview",
+    "mode": "generate",
+    "scene": "story",
+    "ratio": "16:9",
+    "prompt": "Illustrate a giant gentle blue whale floating through a lush forest above a winding stream. Add ferns and glowing fireflies, with watercolor and gouache textures, emerald foliage and warm storybook light. Original picture-book art, no lettering."
+  },
+  {
+    "id": "preview-sneaker-campaign",
+    "group": "preview",
+    "mode": "generate",
+    "scene": "product",
+    "ratio": "16:9",
+    "prompt": "Create a dynamic sports campaign photograph of one unbranded silver-gray running shoe with an orange sole, suspended diagonally above a dark running track. Crisp rim light, realistic woven fabric and a restrained orange motion trail. Keep the entire shoe visible. No words or logos."
+  },
+  {
+    "id": "feature-portrait-figurine",
+    "group": "feature",
+    "mode": "edit",
+    "scene": "character",
+    "ratio": "16:9",
+    "prompt": "Use my uploaded adult portrait as the identity reference. Transform the person into an original full-body 3D collectible figurine, preserving recognizable facial features, hairstyle, glasses and outfit. Sculpted resin finish, subtle stylized proportions, a small display base and refined studio lighting. Show only the finished figurine, not a comparison collage. No brand marks or text."
+  },
+  {
+    "id": "feature-fashion-editorial",
+    "group": "feature",
+    "mode": "edit",
+    "scene": "character",
+    "ratio": "16:9",
+    "prompt": "Use my uploaded adult portrait as reference. Create an elegant fashion editorial of the same adult person in a fully opaque crimson evening gown beside a city-view hotel window at night. Preserve recognizable facial features; use refined hair, makeup, jewelry and cinematic burgundy-blue lighting. Confident, tasteful magazine photography. Show one finished photograph, not a collage. No nudity or text."
+  },
+  {
+    "id": "feature-sketch-interior",
+    "group": "feature",
+    "mode": "edit",
+    "scene": "product",
+    "ratio": "16:9",
+    "prompt": "Use my uploaded room sketch as the layout reference. Create a photoreal interior visualization that follows the same camera angle, window positions and main furniture arrangement. Warm walnut, muted olive upholstery, natural stone and soft afternoon light. Preserve the spatial structure. Show one finished room image without sketch panels or labels."
+  },
+  {
+    "id": "capability-pet-astronaut",
+    "group": "capability",
+    "mode": "edit",
+    "scene": "character",
+    "ratio": "16:9",
+    "prompt": "Use my cat photo as the character reference. Keep its coat markings, eye color and face recognizable, and turn it into a charming astronaut in an original cream-and-silver spacesuit on a moon ridge. Clear helmet, distant blue planet, cinematic lighting. One finished character image; no comparison panels, text or real agency logos."
+  },
+  {
+    "id": "capability-character-comic",
+    "group": "capability",
+    "mode": "edit",
+    "scene": "story",
+    "ratio": "16:9",
+    "prompt": "Use my original adult character reference to create a four-panel adventure comic: discover a jungle path, find a stone doorway, enter a glowing chamber, then step into sunrise. Keep the character's face, hairstyle, jacket and scarf consistent. Clear panel separation and original expressive comic art. No speech balloons or words."
+  },
+  {
+    "id": "capability-logo-materials",
+    "group": "capability",
+    "mode": "edit",
+    "scene": "product",
+    "ratio": "16:9",
+    "prompt": "Use my uploaded original logo as the exact shape reference. Create a refined material mockup with the same logo embossed in brushed silver on a deep cobalt presentation box. Preserve the geometry and proportions. Realistic texture and studio light. Do not invent extra symbols, change the logo, or add text."
+  },
+  {
+    "id": "capability-bilingual-poster",
+    "group": "capability",
+    "mode": "generate",
+    "scene": "poster",
+    "ratio": "16:9",
+    "prompt": "Design an original electronic-music poster with a midnight-purple background, magenta and blue abstract light forms, strong typography and generous margins. Exact headline: \"NIGHT FREQUENCY\". Exact detail: \"SAT 8 PM\". No other text or logos. For a Chinese version use \"夜色频率\" and \"周六 晚八点\" with the same visual hierarchy."
+  },
+  {
+    "id": "usecase-jewelry-campaign",
+    "group": "usecase",
+    "mode": "generate",
+    "scene": "product",
+    "ratio": "16:9",
+    "prompt": "Create a premium jewelry campaign photograph of an original emerald-cut green gemstone ring in a delicate white-gold setting. Place it on black velvet beside sculptural clear glass, with controlled warm highlights, realistic facets and champagne bokeh. No hands, lettering, brands or logos."
+  },
+  {
+    "id": "usecase-tattoo-placement",
+    "group": "usecase",
+    "mode": "edit",
+    "scene": "character",
+    "ratio": "16:9",
+    "prompt": "Use my original tattoo design and adult forearm reference to preview the design's placement. Preserve the motif, line detail and proportions; align it naturally to the forearm with realistic skin texture and soft light. Keep clothing and anatomy natural. Show a clean visual preview without needles, wounds or comparison panels."
+  },
+  {
+    "id": "usecase-novel-cover",
+    "group": "usecase",
+    "mode": "generate",
+    "scene": "poster",
+    "ratio": "16:9",
+    "prompt": "Design an original novel cover with an atmospheric glass lighthouse above a harbor at dusk, amber lamps and illustrated storm clouds. Exact book title: \"THE GLASS HARBOR\". Strong readable serif typography, indigo and amber palette, clear hierarchy. No author name, additional text, existing franchise references or logos."
+  },
+  {
+    "id": "usecase-travel-season",
+    "group": "usecase",
+    "mode": "edit",
+    "scene": "social",
+    "ratio": "16:9",
+    "prompt": "Use my uploaded travel photo as the composition reference. Change the season to autumn with red-orange foliage and soft golden light while preserving the camera angle, bridge, buildings and landscape structure. Maintain believable reflections and natural photographic detail. One finished photo, no comparison panels or words."
+  }
+]

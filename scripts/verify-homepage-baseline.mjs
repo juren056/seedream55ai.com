@@ -19,8 +19,9 @@ if (process.argv.includes('--built')) {
   if (directoryIndex >= 0) assert(process.argv[directoryIndex + 1], 'Missing public artifact directory');
   const publicDir = directoryIndex >= 0 ? path.resolve(process.argv[directoryIndex + 1]) : path.resolve(process.env.NITRO_OUTPUT_DIR || '.output', 'public');
   const html = await readFile(path.join(publicDir, 'index.html'), 'utf8');
-  const imageDirectory = baseline.seedreamBrandRefresh ? 'seedream55' : 'banana21';
-  for (const name of ['feature-references', 'feature-text', 'feature-ratios', 'case-product', 'case-character', 'case-localize', 'case-social']) {
+  const imageDirectory = baseline.homepageScenarios?.imageDirectory || (baseline.seedreamBrandRefresh ? 'seedream55' : 'banana21');
+  const photographNames = baseline.homepageScenarios?.assetNames || ['feature-references', 'feature-text', 'feature-ratios', 'case-product', 'case-character', 'case-localize', 'case-social'];
+  for (const name of photographNames) {
     assert(html.includes(`/images/${imageDirectory}/${name}.webp`), `Built homepage missing approved photograph: ${name}`);
     assert(!html.includes(`/images/workflows/${name}.svg`), `Rejected illustration returned to built homepage: ${name}`);
     const imageFile = `public/images/${imageDirectory}/${name}.webp`;
@@ -50,9 +51,18 @@ if (process.argv.includes('--built')) {
     }
     assert(html.includes('aria-label="Model" aria-expanded="false"'), 'Built generator lost the inline model picker');
   }
-  if (baseline.characterReplacement) {
+  if (baseline.characterReplacement && !baseline.homepageScenarios) {
     assert(html.includes(`/images/${imageDirectory}/case-character.webp?v=${baseline.characterReplacement.revision}`), 'Built homepage contains the old character image URL');
     assert(html.includes(baseline.copy.en['banana.cases.1.alt']), 'Built homepage contains the old character description');
+  }
+  if (baseline.homepageScenarios) {
+    const slots = [...html.matchAll(/data-scenario-id="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(slots.length, 15, 'The homepage must have fifteen permanent scene slots');
+    assert.equal(new Set(slots).size, 15, 'A scene is repeated across permanent homepage slots');
+    for (const id of photographNames) assert(slots.includes(id), `Scene slot missing: ${id}`);
+    for (const [group, count] of Object.entries(baseline.homepageScenarios.groups)) {
+      assert.equal(slots.filter(id => id.startsWith(group + '-')).length, count, `Wrong ${group} slot count`);
+    }
   }
   if (baseline.cardPolish) {
     for (const className of ['banana-steps-section', 'banana-step-topline', 'banana-model-topline', 'banana-comparison-visual', 'banana-capability-grid', 'banana-capability-artwork']) {

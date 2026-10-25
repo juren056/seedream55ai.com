@@ -48,6 +48,7 @@ import {
   normalizeCreativeScene,
   parseActiveCreativeTask,
 } from '@/lib/banana-task-resume';
+import { homepagePhotoSrcSet } from '@/lib/evidence-preview';
 import {
   createGenerationPurchaseIntent,
   GENERATION_PURCHASE_INTENT_KEY,
@@ -1948,6 +1949,9 @@ export function BananaGenerator({
                     >
                       <img
                         src={example.image}
+                        data-scenario-id={example.id}
+                        srcSet={homepagePhotoSrcSet(example.image)}
+                        sizes="(min-width: 1280px) 360px, (min-width: 768px) 40vw, 85vw"
                         alt={example.alt}
                         width={1280}
                         height={720}

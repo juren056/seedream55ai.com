@@ -1,4 +1,4 @@
-import { Images, RectangleHorizontal, Type } from 'lucide-react';
+import { Box, Camera, House } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import {
@@ -16,6 +16,7 @@ export interface BananaFeature {
   cta: string;
   href: string;
   image: string;
+  scenarioId?: string;
   imageAlt: string;
   selection?: BananaGeneratorSelection;
 }
@@ -28,9 +29,9 @@ export interface BananaFeaturesSectionProps {
 }
 
 const featureIcons = {
-  references: Images,
-  text: Type,
-  ratios: RectangleHorizontal,
+  references: Box,
+  text: Camera,
+  ratios: House,
 };
 
 export function BananaFeaturesSection({
@@ -81,6 +82,7 @@ export function BananaFeaturesSection({
                   <div className="banana-feature-image">
                     <img
                       src={feature.image}
+                      data-scenario-id={feature.scenarioId}
                       srcSet={homepagePhotoSrcSet(feature.image)}
                       sizes="(min-width: 1280px) 582px, (min-width: 1024px) 50vw, 100vw"
                       alt={feature.imageAlt}

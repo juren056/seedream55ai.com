@@ -1,5 +1,24 @@
 # Homepage restoration boundary
 
+## Owner-approved fifteen distinct scenarios (2026-10-25)
+
+The owner explicitly requests execution of `docs/seedream55-scenario-plan.md`:
+four generator previews, three large feature transformations, four capability
+cards and four use cases, each with a different subject and purpose. Preserve
+the current layout, colors, double-leaf icons, existing large prompt library,
+login, task, credit and payment behavior.
+
+Use fifteen newly generated original editorial artworks, never the supplied
+design package or the repeated bottle/coffee assets. Their source prompts and
+provenance live in `docs/seedream55-scene-provenance.json`. The task prompts are
+separate from illustration prompts; comparison collages are not automatically
+uploaded as user references. No claim is made that these are Seedream API tests.
+Each action prepares its own task and never starts a paid request automatically.
+
+The scene list, unique artwork hashes, group counts and per-slot data attributes
+are part of the updated homepage baseline. Do not remove the older business and
+composition checks to accommodate the new scene content.
+
 ## Owner-approved Seedream 5.5 branding (2026-10-25)
 
 The owner now explicitly requests Seedream 5.5 branding, the blue/teal theme,

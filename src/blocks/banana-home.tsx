@@ -4,7 +4,8 @@ import {
 } from '@/config/capability-examples';
 import { CREATIVE_MODELS } from '@/config/creative-studio';
 import {
-  HOMEPAGE_EXAMPLES,
+  HOMEPAGE_PREVIEW_EXAMPLES,
+  HOMEPAGE_USECASE_EXAMPLES,
   homepageExampleSelection,
   homepageImage,
 } from '@/config/homepage-examples';
@@ -131,6 +132,30 @@ export function BananaHome({
     m['banana.capabilities.2.alt'](),
     m['banana.capabilities.3.alt'](),
   ];
+  const previewAlts = [
+    m['banana.preview.0.alt'](),
+    m['banana.preview.1.alt'](),
+    m['banana.preview.2.alt'](),
+    m['banana.preview.3.alt'](),
+  ];
+  const previewTitles = [
+    text('example_product'),
+    text('example_character'),
+    text('example_text'),
+    text('example_social'),
+  ];
+  const capabilityCtas = [
+    m['banana.capabilities.0.cta'](),
+    m['banana.capabilities.1.cta'](),
+    m['banana.capabilities.2.cta'](),
+    m['banana.capabilities.3.cta'](),
+  ];
+  const caseCtas = [
+    m['banana.cases.0.cta'](),
+    m['banana.cases.1.cta'](),
+    m['banana.cases.2.cta'](),
+    m['banana.cases.3.cta'](),
+  ];
   const cards = (prefix: string, count: number) =>
     Array.from({ length: count }, (_, index) => ({
       title: text(`${prefix}.${index}.title`),
@@ -159,19 +184,20 @@ export function BananaHome({
       href: '/#tool-generator',
     };
   });
-  const caseImages = ['product', 'character', 'localize', 'social'];
   const caseLinks = [
+    '/blog/product-photo-prompts',
+    '/editor',
     '/prompts',
-    '/blog/consistent-characters',
-    '/blog/readable-text-in-ai-images',
-    '/blog/image-export-resolution',
+    '/editor',
   ];
-  const cases = cards('cases', 4).map((card, index) => ({
-    ...card,
-    image: homepageImage(`case-${caseImages[index]}`),
+  const cases = HOMEPAGE_USECASE_EXAMPLES.map((example, index) => ({
+    ...cards('cases', 4)[index],
+    image: homepageImage(example.imageId),
+    scenarioId: example.id,
+    cta: caseCtas[index],
     alt: text(`cases.${index}.alt`),
     href: caseLinks[index],
-    selection: homepageExampleSelection(HOMEPAGE_EXAMPLES[index + 3]),
+    selection: homepageExampleSelection(example),
   }));
   return (
     <div className="banana-app">
@@ -203,17 +229,12 @@ export function BananaHome({
               ),
             }}
             recipes={recipes}
-            examples={HOMEPAGE_EXAMPLES.filter((example) =>
-              ['product', 'character', 'text', 'social'].includes(example.id)
-            ).map((example) => ({
+            examples={HOMEPAGE_PREVIEW_EXAMPLES.map((example, index) => ({
               id: example.id,
               image: homepageImage(example.imageId),
               selection: homepageExampleSelection(example),
-              title: text(`example_${example.id}`),
-              alt:
-                example.id === 'text'
-                  ? text('features.text.alt')
-                  : text(`cases.${caseImages.indexOf(example.id)}.alt`),
+              title: previewTitles[index],
+              alt: previewAlts[index],
             }))}
           />
           <VerifiedExamples />
@@ -259,6 +280,8 @@ export function BananaHome({
           intro={text('capabilities.intro')}
           items={CAPABILITY_EXAMPLES.map((example, index) => ({
             ...cards('capabilities', 4)[index],
+            cta: capabilityCtas[index],
+            comparison: example.id === 'capability-pet-astronaut',
             id: example.id,
             image: example.image,
             alt: capabilityAlts[index],

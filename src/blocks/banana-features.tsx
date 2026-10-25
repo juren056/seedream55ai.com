@@ -1,5 +1,5 @@
 import {
-  HOMEPAGE_EXAMPLES,
+  HOMEPAGE_FEATURE_EXAMPLES,
   homepageExampleSelection,
   homepageImage,
 } from '@/config/homepage-examples';
@@ -9,8 +9,6 @@ import {
   BananaFeaturesSection,
   type BananaFeature,
 } from '@/components/banana-features';
-
-const posterPrompt = HOMEPAGE_EXAMPLES[1].prompt;
 
 export function BananaFeatures() {
   const locale = getLocale();
@@ -22,8 +20,9 @@ export function BananaFeatures() {
       body: text('references.body'),
       cta: text('references.cta'),
       href: '/editor',
-      selection: homepageExampleSelection(HOMEPAGE_EXAMPLES[0]),
-      image: homepageImage('feature-references'),
+      selection: homepageExampleSelection(HOMEPAGE_FEATURE_EXAMPLES[0]),
+      image: homepageImage(HOMEPAGE_FEATURE_EXAMPLES[0].imageId),
+      scenarioId: HOMEPAGE_FEATURE_EXAMPLES[0].id,
       imageAlt: text('references.alt'),
     },
     {
@@ -31,9 +30,10 @@ export function BananaFeatures() {
       title: text('text.title'),
       body: text('text.body'),
       cta: text('text.cta'),
-      href: `/?prompt=${encodeURIComponent(posterPrompt)}#tool-generator`,
-      selection: homepageExampleSelection(HOMEPAGE_EXAMPLES[1]),
-      image: homepageImage('feature-text'),
+      href: '/#tool-generator',
+      selection: homepageExampleSelection(HOMEPAGE_FEATURE_EXAMPLES[1]),
+      image: homepageImage(HOMEPAGE_FEATURE_EXAMPLES[1].imageId),
+      scenarioId: HOMEPAGE_FEATURE_EXAMPLES[1].id,
       imageAlt: text('text.alt'),
     },
     {
@@ -42,11 +42,9 @@ export function BananaFeatures() {
       body: text('ratios.body'),
       cta: text('ratios.cta'),
       href: '/#tool-generator',
-      selection: {
-        ...homepageExampleSelection(HOMEPAGE_EXAMPLES[2]),
-        focus: 'shape',
-      },
-      image: homepageImage('feature-ratios'),
+      selection: homepageExampleSelection(HOMEPAGE_FEATURE_EXAMPLES[2]),
+      image: homepageImage(HOMEPAGE_FEATURE_EXAMPLES[2].imageId),
+      scenarioId: HOMEPAGE_FEATURE_EXAMPLES[2].id,
       imageAlt: text('ratios.alt'),
     },
   ];
