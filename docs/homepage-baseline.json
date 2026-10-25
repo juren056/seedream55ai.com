@@ -47,7 +47,7 @@
     "src/lib/generation-purchase.ts": "045dc6a26f2198a849b17044dcfaeedd16c62fb0b9c8ea84bbe7089d2bcb932c",
     "src/routes/api/studio/preflight.ts": "54aaaccb41bee9e19f14026849a2bc22497a23424e0d1ce75b385b97ad38a384",
     "src/routes/api/payment/checkout.ts": "b64a5115c696dd0f1b74c9eb57c9fbdeaf0678f5f8fb3f0d0133d79e0ad80886",
-    "src/styles/creation-nudge.css": "9ef72ee594ffa0343394cb25c21866e6c66bb1a1d7d2c2efefc38d711dec9bc5",
+    "src/styles/creation-nudge.css": "b4c737a9017f2616d5068e0bd325e3cf7435212af05184c807c22a6235ed11f0",
     "src/styles/seedream-theme.css": "a991b17cae1c62e7cfd692c05cfaf3d764e3900e227b6fe3bdf9c8c603ebdbdd",
     "src/config/brand.ts": "570c0711008400f9cec5dde0b323301c6f677213b71b2274ae9ec8ae7d8e529a",
     "docs/seedream55-image-provenance.json": "cc74997b76a82f25de08e8fe81e24d03bf815277eed5faf72357679c78bbc47e",
