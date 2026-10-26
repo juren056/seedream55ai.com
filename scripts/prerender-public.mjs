@@ -99,6 +99,7 @@ try {
       '/data/*\n  X-Robots-Tag: noindex, follow\n' +
       '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
       '/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n  X-Content-Type-Options: nosniff\n' +
+      '/yandex_2e5642836e53f78b*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  X-Content-Type-Options: nosniff\n' +
       '/sitemap.xml\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Type: application/xml; charset=utf-8\n' +
       '/robots.txt\n  Cache-Control: public, max-age=3600, must-revalidate\n  Content-Type: text/plain; charset=utf-8\n' +
       `/llms.txt\n  Cache-Control: public, max-age=3600, must-revalidate\n  Content-Type: text/plain; charset=utf-8\n  X-Content-Type-Options: nosniff\n  Link: <${canonicalOrigin}/llms.txt>; rel="canonical", <${canonicalOrigin}/llms.txt>; rel="describedby"\n` +
