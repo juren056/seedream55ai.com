@@ -23,7 +23,7 @@
     "src/blocks/banana-messages.ts": "e25eca6939a18929598f561d6e92e9f12ee4f107af139b5077603d30aa785c14",
     "src/styles/banana-generator.css": "680ec43bd74d066da104fa4ebc24642873b9ae8bcb5cfb2344db7bb5003db393",
     "src/styles/banana-chrome.css": "4997d934c5ae908a29379eb358be4b92dff155b5d793016118adf97b9c2163da",
-    "src/styles/globals.css": "01cad23451cf1ac47f8956b756d514edad90eea7ee6920ad73655837292ef086",
+    "src/styles/globals.css": "88a896d521edcf34071447d8e41673bb6819f13e88c9cf48983d6ee0eaca52b2",
     "src/styles/typography.css": "6ec83a244dc32fadf1046f6d4d6cd30711a99894b0b09a9fa1850d630c785b25",
     "src/routes/__root.tsx": "c80969df59f8054448706dfdea28abe0d746fb498275e465ddbf0ac041135181",
     "src/config/homepage-examples.ts": "020be819dfce775210f40cf87fa08c86b6b3e6b4d71ca23182df90b1662d4b24",
@@ -48,7 +48,7 @@
     "src/routes/api/studio/preflight.ts": "54aaaccb41bee9e19f14026849a2bc22497a23424e0d1ce75b385b97ad38a384",
     "src/routes/api/payment/checkout.ts": "b64a5115c696dd0f1b74c9eb57c9fbdeaf0678f5f8fb3f0d0133d79e0ad80886",
     "src/styles/creation-nudge.css": "b4c737a9017f2616d5068e0bd325e3cf7435212af05184c807c22a6235ed11f0",
-    "src/styles/seedream-theme.css": "a991b17cae1c62e7cfd692c05cfaf3d764e3900e227b6fe3bdf9c8c603ebdbdd",
+    "src/styles/seedream-theme.css": "044752b512e9f71f3a4632bddee33d857f43a323eefd52954f3c074363d84228",
     "src/config/brand.ts": "570c0711008400f9cec5dde0b323301c6f677213b71b2274ae9ec8ae7d8e529a",
     "docs/seedream55-image-provenance.json": "cc74997b76a82f25de08e8fe81e24d03bf815277eed5faf72357679c78bbc47e",
     "public/images/seedream55/case-character-384.webp": "7e87bb3f8d75c510e18d107799ea34c5b4542e77f4417376a2c5e041ec76ed0e",
@@ -153,7 +153,8 @@
     "public/images/seedream55/auth/auth-resin-portrait-384.webp": "725748e073e056cefec433f201b4c7b38bbbdab018ba053c520c38d09ef46060",
     "public/images/seedream55/auth/auth-cat-ramen.webp": "7f87ae5927b76eaf9aa39dcc217354756a801bd7687e1396b3c098432918581c",
     "public/images/seedream55/auth/auth-cat-ramen-640.webp": "a0448ed6e7598b0dba4638852c864c4b8afff83fd5322dcec7b2dab4f55fb96c",
-    "public/images/seedream55/auth/auth-cat-ramen-384.webp": "f881303d888102e04c73b183ce0b16a2ce5f6cd013b99074e827487dd8b4a247"
+    "public/images/seedream55/auth/auth-cat-ramen-384.webp": "f881303d888102e04c73b183ce0b16a2ce5f6cd013b99074e827487dd8b4a247",
+    "src/styles/seedream-aurora.css": "6b0f910759d09ae228a6bfafb12f4d05334461d11786feacb08e3c60c7a03498"
   },
   "copy": {
     "en": {

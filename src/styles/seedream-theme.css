@@ -1,25 +1,62 @@
 /* Seedream 5.5 brand layer. Layout and business states remain in their modules. */
 :root {
-  --seedream-page: #f6f8fc;
-  --seedream-panel: #fff;
-  --seedream-inset: #edf2f8;
-  --seedream-text: #132236;
-  --seedream-muted: #4d6278;
-  --seedream-action: #0e7490;
-  --seedream-on-action: #fff;
-  --seedream-highlight: #6d28d9;
-  --seedream-line: #d8e1ec;
+  --seedream-page: #f7f8fe;
+  --seedream-panel: #ffffff;
+  --seedream-inset: #eef0fa;
+  --seedream-text: #17213b;
+  --seedream-muted: #52627c;
+  --seedream-line: #d9def0;
+  --seedream-action: #096b83;
+  --seedream-on-action: #ffffff;
+  --seedream-highlight: #7545be;
+  --aurora-cyan: #096b83;
+  --aurora-blue: #2958cc;
+  --aurora-violet: #7545be;
+  --aurora-rose: #b53178;
+  --aurora-blue-solid: #2563eb;
+  --aurora-violet-solid: #7c3aed;
+  --aurora-rose-solid: #be185d;
+  --aurora-blue-wash: rgb(37 99 235 / 8%);
+  --aurora-violet-wash: rgb(124 58 237 / 9%);
+  --aurora-rose-wash: rgb(219 39 119 / 6%);
+  --aurora-button: linear-gradient(
+    110deg,
+    #2563eb 0%,
+    #6745e7 65%,
+    #7c3aed 100%
+  );
+  --aurora-title: linear-gradient(
+    105deg,
+    #096b83 0%,
+    #2958cc 38%,
+    #7545be 70%,
+    #b53178 100%
+  );
 }
 :root.dark {
-  --seedream-page: #080e18;
-  --seedream-panel: #111c2c;
-  --seedream-inset: #162235;
-  --seedream-text: #f3f7fc;
-  --seedream-muted: #a9b9cc;
+  --seedream-page: #090e1c;
+  --seedream-panel: #121b2e;
+  --seedream-inset: #19243c;
+  --seedream-text: #f2f5ff;
+  --seedream-muted: #acb9d0;
+  --seedream-line: #2a3854;
   --seedream-action: #67e8f9;
-  --seedream-on-action: #06202a;
+  --seedream-on-action: #062330;
   --seedream-highlight: #c4b5fd;
-  --seedream-line: #26364a;
+  --aurora-cyan: #67e8f9;
+  --aurora-blue: #93b4ff;
+  --aurora-violet: #c4b5fd;
+  --aurora-rose: #f9a8d4;
+  --aurora-blue-wash: rgb(37 99 235 / 15%);
+  --aurora-violet-wash: rgb(124 58 237 / 20%);
+  --aurora-rose-wash: rgb(219 39 119 / 11%);
+  --aurora-title: linear-gradient(
+    105deg,
+    #67e8f9 0%,
+    #93b4ff 38%,
+    #c4b5fd 70%,
+    #f9a8d4 100%
+  );
 }
 /* Portalled menus and dialogs inherit from HTML, outside page wrappers. */
 html:root,

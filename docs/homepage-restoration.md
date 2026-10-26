@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-approved Aurora Studio theme (2026-10-26)
+
+After reviewing the multicolor homepage, light/dark and mobile previews, the owner explicitly requests execution and automatic deployment of the Aurora Studio plan. This authorizes the cyan/blue/violet/rose palette, soft multicolor backgrounds, blue-violet primary actions, per-feature color roles, recommended-plan styling, restrained borders and the previewed header/hero/control sizing. Apply the same semantic colors to auth, account portals and check-in surfaces. Preserve homepage section order, original artwork and double-leaf icons, translations, SEO URLs/metadata, model gates, login, payment and credit behavior. Refresh only reviewed theme source hashes after browser visual review, and publish only the independent Seedream resources.
+
 ## Owner-requested Seedream model integration (2026-10-26)
 
 The owner requests all verified Seedream model integrations and a launch audit, while preserving the current Seedream 5.5 state. This authorizes adding model-picker entries and official provider capability metadata, without changing the homepage composition, scenes, SEO URLs, or existing tariffs. New model billing and bounded paid acceptance remain awaiting owner confirmation; new entries must stay disabled with empty credit rules until those gates are satisfied. Preserve 5.5 with no endpoint and no quote. Layerize endpoints are recorded separately and must not be passed off as ordinary image editing. Refresh only reviewed source hashes for this scope. Publish only the independent Seedream identity.

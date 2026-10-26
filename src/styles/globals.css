@@ -12,6 +12,7 @@
 @import './banana-checkout.css';
 @import './typography.css';
 @import './seedream-theme.css';
+@import './seedream-aurora.css';
 
 @custom-variant dark (&:is(.dark *));
 
