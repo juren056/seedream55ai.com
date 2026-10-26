@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner clarification: restore the original hero background (2026-10-26)
+
+The owner explicitly clarifies that the hero background must also return to its pre-Aurora appearance. Remove the locally applied opaque blue/violet hero background so the original continuous ambient background shows through. Retain only the selected title gradient, small cyan badge dot and current heading sizing. This supersedes the local-background retention stated below; all other pre-Aurora colors and business behavior stay unchanged.
+
 ## Owner-requested theme rollback with retained hero (2026-10-26)
 
 The owner requests undoing the Aurora Studio theme change while retaining only the supplied hero screenshot: the cyan-to-blue/violet/rose product-name gradient, small cyan dot and local hero background. Restore all other palette values, controls, cards, pricing, auth and account surfaces to the pre-Aurora check-in release (`46c1b4e`). The remaining hero CSS must be scoped to `.banana-hero` and its children, with light/dark and mobile support. This supersedes the broader Aurora approval below. Preserve business logic, SEO, images, icons and concurrent ownership-verification work. Publish only the independent Seedream identity after visual review.

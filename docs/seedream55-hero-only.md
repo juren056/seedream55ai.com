@@ -14,3 +14,7 @@ Owner request: 2026-10-26. Undo the Aurora Studio theme changes and retain only 
 The isolated production build and 170-page prerender passed. TypeScript passed. Four browser cases (dark/light at 1440px and 390px) confirm the original global palette, absence of global Aurora tokens, solid original action buttons, 60px generator tabs, retained hero gradient, no overflow, no page errors and no paid requests. Local screenshots are stored in `.artifacts/seedream-hero-only/screenshots/`.
 
 The public artifact audit confirms 170 canonical/hreflang/indexability comparisons unchanged. Only reviewed theme hashes were refreshed; original images, copy and business-source baseline entries remain pinned.
+
+## Background clarification (2026-10-26)
+
+The owner clarified that the local hero background must also be restored. The hero no longer declares a background or blue/violet background variables; the original ambient background is continuous behind the hero and generator. Title gradient, badge dot and heading sizing remain.
