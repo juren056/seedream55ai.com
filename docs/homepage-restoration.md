@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested concise ready status (2026-10-26)
+
+Display only “模型已连接” / “Model connected” for the connected-model status. Remove the additional credit-quote explanation; keep availability and billing behavior unchanged.
+
 ## Owner-selected homepage default (2026-10-26)
 
 The owner explicitly requests Seedream 5.5 as the homepage generator default. Set the new-visit initial selection and unqualified homepage scene handoffs to 5.5. Preserve explicit model selections and saved user drafts, the approved Pro backend routing, tariffs, runtime availability, layout and all unrelated features. This supersedes the previous Pro homepage default.

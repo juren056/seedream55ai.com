@@ -2489,7 +2489,7 @@
   "nano_site.pending": "暂不可用",
   "nano_site.checking": "正在检查模型状态…",
   "nano_site.check_failed": "暂时无法查询模型状态，请刷新后再生成；提示词准备功能仍可使用。",
-  "nano_site.ready": "模型已连接。下方积分报价适用于本次请求。",
+  "nano_site.ready": "模型已连接",
   "nano_site.copy": "复制提示词",
   "nano_site.copied": "提示词已复制",
   "nano_site.copy_failed": "复制失败，请选中提示词文字手动复制。",

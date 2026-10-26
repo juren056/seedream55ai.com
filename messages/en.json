@@ -2489,7 +2489,7 @@
   "nano_site.pending": "Currently unavailable",
   "nano_site.checking": "Checking model availability…",
   "nano_site.check_failed": "Could not check availability. Refresh before generating; prompt preparation still works.",
-  "nano_site.ready": "Model connected. The credit quote below applies to this request.",
+  "nano_site.ready": "Model connected",
   "nano_site.copy": "Copy prompt",
   "nano_site.copied": "Prompt copied",
   "nano_site.copy_failed": "Copy failed. Select the prompt text and copy it manually.",
