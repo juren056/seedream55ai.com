@@ -13,7 +13,7 @@ export const AGENT_DOCUMENT_PATHS = [
   '/prompts.md',
 ] as const;
 
-const reviewedOn = '2026-10-26';
+const reviewedOn = '2026-10-27';
 const siteUrl = envConfigs.app_url.replace(/\/$/, '');
 const absolute = (path: string) => `${siteUrl}${path}`;
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -51,7 +51,7 @@ const sourceLinks = [
 ];
 
 const targetAvailability = () =>
-  'Check the selected model, live availability and current quote in the generator before submitting.';
+  'The Seedream 5.5 workspace is live for text-to-image generation and reference-image editing. Sign in, choose a connected model, review the current credit quote and submit your task.';
 
 export function buildIndexMarkdown() {
   return [
@@ -59,12 +59,12 @@ export function buildIndexMarkdown() {
     '',
     `> Independent ${TARGET_IMAGE_MODEL_NAME} image workspace for creative briefs, reference editing and reusable prompts.`,
     '',
-    `Last reviewed: 2026-10-25.`,
+    `Last reviewed: ${reviewedOn}.`,
     '',
     '## Current model availability',
     '',
     targetAvailability(),
-    'Other models retain their actual names and provider settings. No older model is relabeled as Seedream 5.5.',
+    'Seedream 5.5 is the independent website product name. Provider integrations and task records identify the underlying endpoint; the website brand does not establish a separate provider model release.',
     '',
     '## Creative workflows',
     '',
@@ -87,13 +87,13 @@ export function buildProductMarkdown() {
   return [
     `# ${TARGET_IMAGE_MODEL_NAME} product facts`,
     '',
-    `Last reviewed: 2026-10-25.`,
+    `Last reviewed: ${reviewedOn}.`,
     '',
     '## Availability',
     '',
     targetAvailability(),
     `- Website: ${envConfigs.app_name}`,
-    `- Target model: ${TARGET_IMAGE_MODEL_NAME}`,
+    `- Live workspace: ${TARGET_IMAGE_MODEL_NAME}`,
     '- Actual task identity, supported settings and price must be checked in the live generator.',
     '- Available resolution, references and credit costs depend on the selected model and current settings.',
     '',

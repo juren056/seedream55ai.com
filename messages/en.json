@@ -2591,7 +2591,7 @@
   "nano_site.pricing.section_3.title": "Website credits and provider API billing",
   "nano_site.pricing.section_3.body": "Buying credits on this website funds tasks submitted through your account here. Direct use of a provider API is a separate service with its own credentials, terms and bill. Website credits are not an API dollar balance.\n\nKeep credentials on your server. For a larger project, allow for storage, transfer, review and revisions. Avoid duplicate submissions when the status of an earlier request is still unknown.",
   "nano_site.pricing.faq_0.question": "Does buying a plan enable every model?",
-  "nano_site.pricing.faq_0.answer": "Our connected Seedream 5.5 models can be used with your account credits. The generator shows the quote for the selected model and operation before submission.",
+  "nano_site.pricing.faq_0.answer": "The Seedream 5.5 workspace is live. Use your account credits with the connected image models; the generator shows the selected model and operation’s quote before you confirm.",
   "nano_site.pricing.faq_1.question": "Is this an official ByteDance subscription?",
   "nano_site.pricing.faq_1.answer": "No. They are plans for this independently operated website.",
   "nano_site.api.title": "Seedream API Integration Guide: Tasks, References & Costs",

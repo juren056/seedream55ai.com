@@ -1,3 +1,7 @@
+## Owner-approved live publication copy (2026-10-27)
+
+The owner requests all public explanations reflect the currently launched service. Update EN/ZH pricing FAQ, the family guide and agent-readable documents to describe the live independent Seedream 5.5 workspace. Remove the false no-relabel assertion and obsolete hypothetical integration wording; do not claim a separately verified native 5.5 provider API. Preserve model routing, runtime checks, safety, prices, credits, existing data and homepage layout. Review the changed articles at desktop/mobile widths before refreshing only their baseline hashes. Publish to the existing Seedream resources automatically.
+
 ## Owner-approved pricing revision (2026-10-26)
 
 The owner requests strict execution of the reviewed pricing plan. See

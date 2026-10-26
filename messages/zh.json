@@ -2591,7 +2591,7 @@
   "nano_site.pricing.section_3.title": "网站积分与提供商 API 费用",
   "nano_site.pricing.section_3.body": "本站购买的积分用于通过本账户提交的创作任务。直接使用提供商 API 属于另一个服务，使用独立凭据、条款与账单；网站积分不是 API 美元余额。\n\n密钥应保存在服务端。较大项目还应考虑存储、传输、人工检查和修改成本。上一次任务状态不明确时，先查状态，避免重复提交。",
   "nano_site.pricing.faq_0.question": "购买套餐会自动启用所有模型吗？",
-  "nano_site.pricing.faq_0.answer": "已接入的 Seedream 5.5 模型可使用账户积分。生成器会在提交前显示所选模型与操作的积分报价。",
+  "nano_site.pricing.faq_0.answer": "Seedream 5.5 创作工作台已上线，可使用账户积分调用已连接的图片模型。生成器会在确认提交前显示所选模型与操作的积分报价。",
   "nano_site.pricing.faq_1.question": "这是字节跳动官方订阅吗？",
   "nano_site.pricing.faq_1.answer": "不是。这些是独立运营网站的套餐。",
   "nano_site.api.title": "Seedream API 接入指南：任务、参考图与成本",
