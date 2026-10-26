@@ -6,7 +6,7 @@ import {
   useState,
   type KeyboardEvent,
 } from 'react';
-import { useForm } from '@tanstack/react-form';
+import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   AccountCreditBalance,
@@ -260,8 +260,6 @@ export function BananaGenerator({
   const selectedResolution = model.resolutions?.includes(resolution || '')
     ? resolution
     : model.resolutions?.[0];
-  const unitCost = getCreativeUnitCredits(model, mode, selectedResolution);
-  const cost = unitCost ? unitCost * count : undefined;
   const sizeControls = generatorSizeControls(model, ratio);
   const commonRatios = sizeControls.shapes.filter((shape) =>
     ['auto', '1:1', '16:9', '9:16'].includes(shape)
@@ -294,14 +292,10 @@ export function BananaGenerator({
     staleTime: 60_000,
   });
   const creditProducts = (checkoutProducts.data || []).filter((product) =>
-    ['credits_boost', 'credits_flex', 'credits_power'].includes(
+    ['credits_boost', 'credits_flex_v2', 'credits_power_v2'].includes(
       product.productId
     )
   );
-  const insufficient =
-    typeof cost === 'number' &&
-    typeof balance.data?.balance === 'number' &&
-    balance.data.balance < cost;
   const history = useQuery({
     queryKey: ['banana-recent-images', session?.user?.id],
     queryFn: () => apiGet<{ items: AccountImageTask[] }>('/api/images?limit=8'),
@@ -491,6 +485,21 @@ export function BananaGenerator({
     },
   });
 
+  const pricedPrompt = useStore(form.store, (state) => state.values.prompt);
+  const unitCost = getCreativeUnitCredits(model, mode, selectedResolution, {
+    size: ratio,
+    prompt: pricedPrompt,
+    referenceCount:
+      mode === 'edit'
+        ? references.filter((item) => item.status === 'uploaded' && item.url)
+            .length
+        : 0,
+  });
+  const cost = unitCost ? unitCost * count : undefined;
+  const insufficient =
+    typeof cost === 'number' &&
+    typeof balance.data?.balance === 'number' &&
+    balance.data.balance < cost;
   const applyGeneratorDraft = useCallback(
     (
       draft: GeneratorDraft,

@@ -2,17 +2,27 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "seedream55ai-com",
   "account_id": "6fb67fbbcc77120784b0fdd0cc09d148",
-  "routes": [{ "pattern": "seedream55ai.com", "custom_domain": true }],
+  "routes": [
+    {
+      "pattern": "seedream55ai.com",
+      "custom_domain": true
+    }
+  ],
   "compatibility_date": "2026-06-10",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": true
+  },
   "vars": {
     "DATABASE_PROVIDER": "d1",
     "VITE_APP_URL": "https://seedream55ai.com",
     "VITE_APP_NAME": "Seedream 5.5"
   },
   "r2_buckets": [
-    { "binding": "IMAGE_BUCKET", "bucket_name": "seedream55ai-uploads" }
+    {
+      "binding": "IMAGE_BUCKET",
+      "bucket_name": "seedream55ai-uploads"
+    }
   ],
   "d1_databases": [
     {
@@ -21,5 +31,8 @@
       "database_id": "ba2b4deb-0d46-468a-b9e9-287872b387de",
       "migrations_dir": "drizzle/d1"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["17 * * * *"]
+  }
 }

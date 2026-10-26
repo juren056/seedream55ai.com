@@ -4,6 +4,7 @@
 // `pnpm cf:build` (NITRO_PRESET=cloudflare_module) merges wrangler.jsonc into
 // the generated .output/server/wrangler.json; deploy with `pnpm cf:deploy`.
 {
+  "triggers": { "crons": ["17 * * * *"] },
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nanobanana21pro-com",
   "compatibility_date": "2026-06-10",

@@ -27,7 +27,13 @@ function CheckoutPage() {
   const { product, redirect } = Route.useSearch();
   return (
     <Checkout
-      productId={product || 'credits_flex'}
+      productId={
+        product === 'credits_flex'
+          ? 'credits_flex_v2'
+          : product === 'credits_power'
+            ? 'credits_power_v2'
+            : product || 'credits_flex_v2'
+      }
       returnPath={redirect || '/settings/billing'}
     />
   );

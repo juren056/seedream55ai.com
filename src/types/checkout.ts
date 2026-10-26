@@ -6,6 +6,12 @@ export type CheckoutProduct = {
   credits: number;
   creditsValidDays?: number;
   recurring: boolean;
+  billingInterval?: string;
+  creditSchedule?: {
+    kind: 'monthly';
+    installments: 12;
+    monthlyCredits: number;
+  };
   prepaidMonths?: number;
   paymentMethods: string[];
 };

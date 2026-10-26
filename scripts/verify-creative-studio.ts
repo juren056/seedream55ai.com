@@ -105,7 +105,7 @@ assert.equal(
     operation: 'generate',
     prompt: 'A bottle',
   }).credits,
-  8
+  12
 );
 
 assert.deepEqual(
@@ -128,7 +128,7 @@ const editRequest = validateCreativeRequest({
   size: 'square_hd',
 });
 assert.equal(editRequest.providerModel, 'fal-ai/flux-2-pro/edit');
-assert.equal(editRequest.credits, 10);
+assert.equal(editRequest.credits, 14);
 assert.throws(
   () =>
     validateCreativeRequest({

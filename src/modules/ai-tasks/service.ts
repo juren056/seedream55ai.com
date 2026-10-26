@@ -51,6 +51,10 @@ export async function createTask(params: {
     safety,
   } = params;
 
+  await (
+    await import('@/modules/credits/annual')
+  ).settleAnnualCreditTranches(userId);
+
   return db().transaction(async (tx: any) => {
     // 1. Insert task
     const taskData: any = {

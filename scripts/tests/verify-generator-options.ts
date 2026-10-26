@@ -10,9 +10,9 @@ const input = {
   prompt: 'A banana photographed in soft window light.',
 };
 for (const [resolution, unit] of [
-  ['1K', 8],
-  ['2K', 12],
-  ['4K', 28],
+  ['1K', 12],
+  ['2K', 18],
+  ['4K', 32],
 ] as const) {
   for (const outputCount of [1, 2, 3, 4]) {
     for (const operation of ['generate', 'edit']) {
@@ -27,7 +27,10 @@ for (const [resolution, unit] of [
             ? ['https://cdn.example.com/reference.webp']
             : [],
       });
-      assert.equal(request.credits, unit * outputCount);
+      assert.equal(
+        request.credits,
+        (unit + (operation === 'edit' ? 2 : 0)) * outputCount
+      );
       const payload = buildCreativeImageOptions(request);
       assert.equal(payload.resolution, resolution);
       assert.equal(payload.aspect_ratio, '9:16');
@@ -38,7 +41,7 @@ for (const [resolution, unit] of [
   }
 }
 assert.equal(validateCreativeRequest(input).resolution, '1K');
-assert.equal(validateCreativeRequest(input).credits, 8);
+assert.equal(validateCreativeRequest(input).credits, 12);
 for (const resolution of ['8K', '2k', '', 2, null, {}, ['4K']]) {
   assert.throws(
     () => validateCreativeRequest({ ...input, resolution }),

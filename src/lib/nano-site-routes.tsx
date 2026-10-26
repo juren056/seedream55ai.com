@@ -38,9 +38,12 @@ const PUBLIC_OFFER_IDS = [
   'starter_monthly',
   'creator_monthly',
   'pro_monthly',
+  'starter_yearly_v2',
+  'creator_yearly_v2',
+  'pro_yearly_v2',
   'credits_boost',
-  'credits_flex',
-  'credits_power',
+  'credits_flex_v2',
+  'credits_power_v2',
 ] as const;
 
 function softwareApplicationSchema(description: string) {

@@ -5,12 +5,12 @@ import {
 import { pricingCatalog } from '@/config/pricing';
 
 export const PRIMARY_IMAGE_MODEL = CREATIVE_MODELS.find(
-  (model) => model.id === 'nano-banana-2.1'
+  (model) => model.id === 'seedream-5.5'
 )!;
 
 export const DEFAULT_IMAGE_QUOTES = {
   model: PRIMARY_IMAGE_MODEL.label,
-  resolution: PRIMARY_IMAGE_MODEL.resolutions?.[0] ?? 'provider default',
+  resolution: 'up to 1536×1536 pixels',
   credits: getCreativeUnitCredits(PRIMARY_IMAGE_MODEL, 'generate') ?? 0,
   nano2:
     CREATIVE_MODELS.find((model) => model.id === 'nano-banana-2')?.credits
@@ -25,7 +25,7 @@ export const DEFAULT_IMAGE_QUOTES = {
 
 /** Estimates count quoted requests, not usable finished artwork. */
 export function imageRequestEstimates(credits: number) {
-  return Object.entries(PRIMARY_IMAGE_MODEL.resolutionCredits ?? {}).map(
+  return Object.entries({ '≤1536²': 12, '>1536²': 24 }).map(
     ([resolution, unitCredits]) => ({
       resolution,
       unitCredits,

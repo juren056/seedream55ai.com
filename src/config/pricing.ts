@@ -23,6 +23,11 @@ export type PricingProduct = {
   };
   requiredProvider?: string;
   paymentMethodTypes?: string[];
+  creditSchedule?: {
+    kind: 'monthly';
+    installments: 12;
+    monthlyCredits: number;
+  };
 };
 
 const subscription = (
@@ -89,6 +94,17 @@ const creditPack = (
   creditsValidDays: 365,
 });
 
+const annualMembership = (
+  id: string,
+  name: string,
+  cents: number,
+  monthlyCredits: number
+): PricingProduct => ({
+  ...subscription(id, name, cents, monthlyCredits, PaymentInterval.YEAR),
+  description: `${name} annual membership · ${monthlyCredits} credits released each month · 12 monthly allotments`,
+  creditSchedule: { kind: 'monthly', installments: 12, monthlyCredits },
+});
+
 /** Server-authoritative catalog. Stripe product IDs are configured later. */
 export const pricingCatalog: Record<string, PricingProduct> = {
   starter_monthly: subscription(
@@ -133,6 +149,21 @@ export const pricingCatalog: Record<string, PricingProduct> = {
   credits_boost: creditPack('credits_boost', 'Mini Pack', 299, 100),
   credits_flex: creditPack('credits_flex', 'Flex', 1099, 600),
   credits_power: creditPack('credits_power', 'Power', 2599, 1500),
+  credits_flex_v2: creditPack('credits_flex_v2', 'Flex', 1099, 450),
+  credits_power_v2: creditPack('credits_power_v2', 'Power', 2599, 1200),
+  starter_yearly_v2: annualMembership(
+    'starter_yearly_v2',
+    'Starter',
+    9170,
+    400
+  ),
+  creator_yearly_v2: annualMembership(
+    'creator_yearly_v2',
+    'Creator',
+    20390,
+    1100
+  ),
+  pro_yearly_v2: annualMembership('pro_yearly_v2', 'Pro', 45890, 2800),
   starter_yearly: subscription(
     'starter_yearly',
     'Starter',
@@ -161,15 +192,23 @@ export function getPricingProduct(productId: string): PricingProduct | null {
     productId && Object.hasOwn(pricingCatalog, productId)
       ? pricingCatalog[productId]
       : undefined;
-  // Annual checkout remains disabled until monthly credit-tranche scheduling
-  // is implemented. Keeping the catalog entries preserves the planned prices
-  // without exposing an unsafe all-at-once annual grant.
-  if (product?.plan?.interval === PaymentInterval.YEAR) return null;
+  // Legacy all-at-once annual SKUs remain unavailable; v2 delivers monthly.
+  if (
+    product?.plan?.interval === PaymentInterval.YEAR &&
+    !product.creditSchedule
+  )
+    return null;
   return product ?? null;
 }
 
+export function isRetiredPricingProduct(productId: string) {
+  return productId === 'credits_flex' || productId === 'credits_power';
+}
+
 export function listPricingProducts(): PricingProduct[] {
-  return Object.values(pricingCatalog).filter((product) =>
-    getPricingProduct(product.productId)
+  return Object.values(pricingCatalog).filter(
+    (product) =>
+      !isRetiredPricingProduct(product.productId) &&
+      getPricingProduct(product.productId)
   );
 }

@@ -16,6 +16,7 @@ import { Link } from '@/core/i18n/navigation';
 import { CREATIVE_EXAMPLES } from '@/config/creative-examples';
 import {
   CREATIVE_MODELS,
+  getCreativeUnitCredits,
   type CreativeModelId,
 } from '@/config/creative-studio';
 import { GPT_IMAGE_RELATED } from '@/config/gpt-image-opportunities';
@@ -101,7 +102,12 @@ export function PublicModelGenerator({
   const availability = availabilityQuery.data?.find(
     (item) => item.id === modelId
   );
-  const cost = model.credits[mode];
+  const cost = getCreativeUnitCredits(model, mode, undefined, {
+    size,
+    quality,
+    prompt,
+    referenceCount: mode === 'edit' ? readyUrls.length : 0,
+  });
   const resultUrl = taskQuery.data?.images?.[0]?.imageUrl;
 
   const runMutation = useMutation({

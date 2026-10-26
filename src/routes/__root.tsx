@@ -20,6 +20,7 @@ import { getQueryClient } from '@/lib/query-client';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { GenerationQuoteDialog } from '@/blocks/generation-quote-dialog';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { MicrosoftClarity } from '@/components/analytics/microsoft-clarity';
 import { Plausible } from '@/components/analytics/plausible';
@@ -104,6 +105,7 @@ function RootComponent() {
       >
         <Outlet />
         <Toaster position="top-center" richColors />
+        <GenerationQuoteDialog />
         <GoogleOneTap />
         <ReferralClaimEffect />
         <PublicRuntimeIntegrations />

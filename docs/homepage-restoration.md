@@ -1,3 +1,17 @@
+## Owner-approved pricing revision (2026-10-26)
+
+The owner requests strict execution of the reviewed pricing plan. See
+`docs/pricing-v2.md` for the approved package amounts, model tariffs and explicit
+parameter-budget policy. Preserve historical orders, balances and existing
+subscription snapshots; close legacy Flex/Power SKUs to new checkout while
+retaining callback lookup. Add a current server quote and themed confirmation
+before image submission, including legacy public tools. Keep annual checkout
+disabled for legacy SKUs; the owner’s follow-up opens v2 annual checkout with monthly tranches described in `docs/pricing-v2.md`. Set the new-account reward to 20 credits for 30 days. This scope
+supersedes previous price-preservation instructions without changing homepage
+composition, theme, model capabilities or Seedream resource identity. Review
+EN/ZH desktop/mobile pages and quote cancellation before refreshing only the
+affected baseline entries and automatically deploying.
+
 ## Owner-approved model directory sync and scrolling (2026-10-26)
 
 The owner requests the creation workspace model list be synchronized and the homepage model picker gain a visible vertical scroll area like the advanced editor. Use one shared approved/production-enabled model directory across homepage, account composer/generator and advanced editor, with Seedream first and 5.5 as the new-creation default. Preserve runtime provider availability and tool-operation compatibility; do not activate unconfigured or unapproved endpoints or alter prices/credits. Keep the search outside the homepage model list scroll area, with bounded responsive height, a visible scrollbar, keyboard navigation and localized labels. Preserve the selected model when the composer continues to reference editing. Verify EN/ZH, desktop/mobile, scrolling/search/selection, and actual authenticated workspace options before refreshing the affected baseline and automatic Seedream deployment.

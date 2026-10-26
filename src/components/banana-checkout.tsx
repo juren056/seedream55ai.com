@@ -50,12 +50,15 @@ export function BananaCheckout({
       }).format(product.priceInCents / 100)
     : '—';
   const billing = product?.recurring
-    ? copy.monthly
+    ? product.billingInterval === 'year'
+      ? copy.yearly
+      : copy.monthly
     : product?.prepaidMonths
       ? copy.prepaid
       : copy.once;
-  const validity =
-    product?.recurring || product?.prepaidMonths
+  const validity = product?.creditSchedule
+    ? copy.monthlyCycle
+    : product?.recurring || product?.prepaidMonths
       ? copy.cycle
       : `${product?.creditsValidDays || 365} ${copy.days}`;
   return (
@@ -81,7 +84,11 @@ export function BananaCheckout({
           <dl>
             <div>
               <dt>{copy.credits}</dt>
-              <dd>{product?.credits.toLocaleString(locale) || '—'}</dd>
+              <dd>
+                {product?.creditSchedule
+                  ? `${product.creditSchedule.monthlyCredits.toLocaleString(locale)} ${copy.perMonth}`
+                  : product?.credits.toLocaleString(locale) || '—'}
+              </dd>
             </div>
             <div>
               <dt>{copy.validity}</dt>
@@ -92,7 +99,9 @@ export function BananaCheckout({
               <dd>{billing}</dd>
             </div>
           </dl>
-          <p className="checkout-tax">{copy.tax}</p>
+          <p className="checkout-tax">
+            {product?.creditSchedule ? copy.annualSchedule : copy.tax}
+          </p>
         </div>
         <div className="checkout-orbit" aria-hidden="true">
           <i />

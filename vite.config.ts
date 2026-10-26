@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import mdx from '@mdx-js/rollup';
@@ -134,6 +135,7 @@ export default defineConfig(({ command }) => ({
     }),
     viteReact(),
     nitro({
+      plugins: [resolve('server/plugins/annual-credits.ts')],
       buildDir: process.env.NITRO_BUILD_DIR || undefined,
       output: process.env.NITRO_OUTPUT_DIR
         ? { dir: process.env.NITRO_OUTPUT_DIR }

@@ -18,8 +18,8 @@ assert.deepEqual(
 );
 for (const [id, cents, credits] of [
   ['credits_boost', 299, 100],
-  ['credits_flex', 1099, 600],
-  ['credits_power', 2599, 1500],
+  ['credits_flex_v2', 1099, 450],
+  ['credits_power_v2', 2599, 1200],
   ['starter_monthly', 799, 400],
   ['creator_monthly', 1899, 1100],
   ['pro_monthly', 4499, 2800],
@@ -27,10 +27,10 @@ for (const [id, cents, credits] of [
   assert.equal(pricingCatalog[id].priceInCents, cents);
   assert.equal(pricingCatalog[id].credits, credits);
 }
-for (const id of ['credits_boost', 'credits_flex', 'credits_power'])
+for (const id of ['credits_boost', 'credits_flex_v2', 'credits_power_v2'])
   assert.equal(pricingCatalog[id].creditsValidDays, 365);
 const nano = CREATIVE_MODELS.find((model) => model.id === 'nano-banana-2.1')!;
-assert.deepEqual(nano.resolutionCredits, { '1K': 8, '2K': 12, '4K': 28 });
+assert.deepEqual(nano.resolutionCredits, { '1K': 12, '2K': 18, '4K': 32 });
 const target = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5')!;
 assert.equal(target.productionEnabled, true);
 assert.equal(target.backendModelId, 'seedream-5-pro');
@@ -38,8 +38,8 @@ assert.equal(
   target.endpoints.generate,
   'bytedance/seedream/v5/pro/text-to-image'
 );
-assert.equal(getCreativeUnitCredits(target, 'generate'), 8);
-assert.equal(getCreativeUnitCredits(target, 'edit'), 10);
+assert.equal(getCreativeUnitCredits(target, 'generate'), 12);
+assert.equal(getCreativeUnitCredits(target, 'edit'), 14);
 assert.equal(guides.length, 6);
 for (const slug of SEEDREAM_GUIDE_SLUGS)
   for (const locale of ['en', 'zh']) {
@@ -89,5 +89,5 @@ assert(
   !readFileSync('src/styles/creation-nudge.css', 'utf8').includes('253 224 71')
 );
 console.log(
-  'Seedream family, twelve article files, brand copy, unchanged catalog and model billing verified.'
+  'Seedream family, twelve article files, brand copy, reviewed pricing catalog, preserved legacy products and model billing verified.'
 );

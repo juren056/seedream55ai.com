@@ -27,6 +27,8 @@ async function POST({ request }: { request: Request }) {
 
     const result = await generateImage({
       userId: session.user.id,
+      confirmedCredits: body.confirmedCredits,
+      pricingVersion: body.pricingVersion,
       prompt,
       model,
       options,

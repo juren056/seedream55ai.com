@@ -43,7 +43,11 @@ for (const [path, body] of Object.entries(docs)) {
 const consolidated = Object.values(docs).join('\n');
 assert.doesNotMatch(consolidated, /Default model: FLUX/i);
 assert.match(consolidated, new RegExp(TARGET_IMAGE_MODEL_NAME));
-assert.doesNotMatch(consolidated, /nano[\s_-]*banana/i);
+// Actual integrated model names are permitted in rate facts, never legacy brand URLs.
+assert.doesNotMatch(
+  consolidated.replace(/Nano Banana (?:2\.1|2 Lite|2|Pro)/g, ''),
+  /nano[\s_-]*banana/i
+);
 assert.match(
   docs['/product.md'],
   /Actual task identity, supported settings and price/
@@ -58,8 +62,8 @@ for (const id of [
   'creator_monthly',
   'pro_monthly',
   'credits_boost',
-  'credits_flex',
-  'credits_power',
+  'credits_flex_v2',
+  'credits_power_v2',
 ]) {
   const product = pricingCatalog[id];
   assert.match(docs['/pricing.md'], new RegExp(product.planName));

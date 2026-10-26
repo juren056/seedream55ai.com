@@ -277,11 +277,11 @@ export function Pricing({
           badge: m['landing.pricing.popular'](),
           features: flexFeatures,
           buttonText: m['landing.pricing.buy_credits'](),
-          productId: 'credits_flex',
+          productId: 'credits_flex_v2',
           productName: 'Flex Credit Pack',
           priceInCents: 1099,
           currency: 'usd',
-          credits: 600,
+          credits: 450,
           creditsValidDays: 365,
         },
         {
@@ -294,16 +294,70 @@ export function Pricing({
           badge: m['landing.pricing.best_value'](),
           features: powerFeatures,
           buttonText: m['landing.pricing.buy_credits'](),
-          productId: 'credits_power',
+          productId: 'credits_power_v2',
           productName: 'Power Credit Pack',
           priceInCents: 2599,
           currency: 'usd',
-          credits: 1500,
+          credits: 1200,
           creditsValidDays: 365,
         },
       ],
     },
   ];
+
+  fullGroups.push({
+    key: 'yearly',
+    label: m['landing.pricing.yearly'](),
+    plans: [
+      {
+        id: 'starter-yearly',
+        name: m['landing.pricing.starter'](),
+        description: m['landing.pricing.starter_desc'](),
+        price: '$91.70',
+        interval: 'yr',
+        billingNote: m['pricing.annual.note']({ credits: 400 }),
+        features: starterFeatures,
+        productId: 'starter_yearly_v2',
+        paymentProvider: 'stripe',
+        priceInCents: 9170,
+        currency: 'usd',
+        credits: 400,
+        plan: { name: 'Starter', interval: 'year', intervalCount: 1 },
+      },
+      {
+        id: 'creator-yearly',
+        name: m['landing.pricing.creator'](),
+        description: m['landing.pricing.creator_desc'](),
+        price: '$203.90',
+        interval: 'yr',
+        billingNote: m['pricing.annual.note']({ credits: 1100 }),
+        features: creatorFeatures,
+        featured: true,
+        badge: m['landing.pricing.popular'](),
+        productId: 'creator_yearly_v2',
+        paymentProvider: 'stripe',
+        priceInCents: 20390,
+        currency: 'usd',
+        credits: 1100,
+        plan: { name: 'Creator', interval: 'year', intervalCount: 1 },
+      },
+      {
+        id: 'pro-yearly',
+        name: m['landing.pricing.pro'](),
+        description: m['landing.pricing.pro_desc'](),
+        price: '$458.90',
+        interval: 'yr',
+        billingNote: m['pricing.annual.note']({ credits: 2800 }),
+        features: proFeatures,
+        productId: 'pro_yearly_v2',
+        paymentProvider: 'stripe',
+        priceInCents: 45890,
+        currency: 'usd',
+        credits: 2800,
+        plan: { name: 'Pro', interval: 'year', intervalCount: 1 },
+      },
+    ],
+  });
 
   const prioritizedGroups = [
     fullGroups.find((group) => group.key === 'credit-packs'),
@@ -336,7 +390,7 @@ export function Pricing({
   }));
   const groups: PricingGroup[] = compact
     ? honestGroups.filter((group) =>
-        ['credit-packs', 'monthly'].includes(group.key)
+        ['credit-packs', 'monthly', 'yearly'].includes(group.key)
       )
     : honestGroups;
 

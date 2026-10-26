@@ -14,14 +14,14 @@ const input = {
 
 const defaultRequest = validateCreativeRequest(input);
 assert.equal(defaultRequest.outputCount, 1);
-assert.equal(defaultRequest.credits, 8);
+assert.equal(defaultRequest.credits, 12);
 assert.equal(defaultRequest.size, 'auto');
 
 for (const [model, unitCost] of [
-  ['nano-banana-2.1', 8],
-  ['nano-banana-2', 6],
-  ['nano-banana-pro', 15],
-  ['nano-banana-2-lite', 3],
+  ['nano-banana-2.1', 12],
+  ['nano-banana-2', 12],
+  ['nano-banana-pro', 24],
+  ['nano-banana-2-lite', 6],
 ] as const) {
   assert.equal(getCreativeOutputLimit(model), 4);
   for (const outputCount of [1, 2, 3, 4]) {
@@ -35,7 +35,12 @@ for (const [model, unitCost] of [
       imageUrls: ['https://cdn.example.com/banana.png'],
       outputCount,
     });
-    assert.equal(edit.credits, unitCost * outputCount);
+    assert.equal(
+      edit.credits,
+      (unitCost +
+        (['nano-banana-2.1', 'nano-banana-2-lite'].includes(model) ? 2 : 0)) *
+        outputCount
+    );
     assert.equal(edit.providerModel.endsWith('/edit'), true);
   }
 }

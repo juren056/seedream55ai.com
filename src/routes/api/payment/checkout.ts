@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
 import { PaymentType } from '@/core/payment/types';
-import { getPricingProduct } from '@/config/pricing';
+import { getPricingProduct, isRetiredPricingProduct } from '@/config/pricing';
 import { getAllConfigs } from '@/modules/config/service';
 import { createCheckout } from '@/modules/payment/service';
 import { getCurrentSubscription } from '@/modules/subscriptions/service';
@@ -63,7 +63,7 @@ async function POST({ request }: { request: Request }) {
     // Look up product in the authoritative server-side catalog.
     // We DO NOT trust price / credits / plan from the request body.
     const product = getPricingProduct(product_id);
-    if (!product) {
+    if (!product || isRetiredPricingProduct(product_id)) {
       return respErr('Unknown product');
     }
 

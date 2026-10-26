@@ -15,6 +15,7 @@ import { AccountPromptLibrary } from '@/blocks/banana-prompt-library';
 import { Footer } from '@/blocks/footer';
 import { FreeExperience } from '@/blocks/free-experience';
 import { Header } from '@/blocks/header';
+import { ModelPricing } from '@/blocks/model-pricing';
 import type { NanoSitePresentation } from '@/blocks/nano-site-content';
 import { Pricing } from '@/blocks/pricing';
 import { SeoEditorial } from '@/blocks/seo-editorial';
@@ -76,7 +77,12 @@ export function NanoSitePage({
             returnPath={page.path}
           />
         )}
-        {id === 'pricing' && <Pricing />}
+        {id === 'pricing' && (
+          <>
+            <Pricing />
+            <ModelPricing />
+          </>
+        )}
         {id === 'blog' && !children && (
           <section className="mb-10">
             <h2 className="text-2xl font-semibold">{copy.tutorials}</h2>

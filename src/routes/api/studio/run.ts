@@ -20,6 +20,8 @@ async function POST({ request }: { request: Request }) {
     return respData(
       await runCreativeImage({
         userId: session.user.id,
+        confirmedCredits: body.confirmedCredits,
+        pricingVersion: body.pricingVersion,
         model: typeof body.model === 'string' ? body.model : '',
         operation: typeof body.operation === 'string' ? body.operation : '',
         prompt: typeof body.prompt === 'string' ? body.prompt : '',

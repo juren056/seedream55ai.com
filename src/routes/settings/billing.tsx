@@ -19,6 +19,7 @@ import {
   buildGa4PurchaseEvent,
   trackFunnelEvent,
 } from '@/lib/analytics-events';
+import { isMonthlyTrancheAnnual } from '@/lib/annual-credit-policy';
 import { ApiError, apiGet, apiPost, type PageResult } from '@/lib/api-client';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
@@ -54,6 +55,7 @@ type Subscription = {
   paymentUserId?: string | null;
   planName?: string | null;
   productName?: string | null;
+  productId?: string | null;
   interval?: string | null;
   intervalCount?: number | null;
   creditsAmount?: number | null;
@@ -453,6 +455,9 @@ function BillingPage() {
                 <p className="banana-account-card-description">
                   {m['settings.payments.credits']()}:{' '}
                   {current.creditsAmount.toLocaleString()}
+                  {isMonthlyTrancheAnnual(current.productId)
+                    ? ` ${m['checkout.per_month']()}`
+                    : ''}
                 </p>
               )}
               <div className="banana-account-subscription-actions">
@@ -682,6 +687,7 @@ type BillingOrder = {
   amount: number;
   currency: string;
   productName?: string | null;
+  productId?: string | null;
   planName?: string | null;
   creditsAmount?: number | null;
   invoiceUrl?: string | null;

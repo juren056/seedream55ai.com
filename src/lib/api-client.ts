@@ -50,11 +50,37 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 export const apiGet = <T>(url: string, init?: RequestInit) =>
   request<T>(url, init);
 
-export const apiPost = <T = void>(url: string, body?: unknown) =>
-  request<T>(url, {
+export const apiPost = async <T = void>(
+  url: string,
+  body?: unknown
+): Promise<T> => {
+  if (
+    ['/api/studio/run', '/api/images/generate', '/api/images/edit'].includes(
+      url
+    )
+  ) {
+    const { confirmGenerationQuote, pricingInput } =
+      await import('@/lib/generation-confirmation');
+    const input = (body ?? {}) as Record<string, unknown>;
+    const quote = await request<
+      import('@/lib/generation-confirmation').GenerationQuote
+    >('/api/studio/quote', {
+      method: 'POST',
+      body: JSON.stringify(pricingInput(url, input)),
+    });
+    if (!(await confirmGenerationQuote(quote)))
+      throw new ApiError(-1, 'Generation cancelled');
+    body = {
+      ...input,
+      confirmedCredits: quote.credits,
+      pricingVersion: quote.version,
+    };
+  }
+  return request<T>(url, {
     method: 'POST',
     body: body == null ? undefined : JSON.stringify(body),
   });
+};
 
 /** Let the browser set the multipart boundary. Uses the same error envelope as JSON requests. */
 export const apiPostForm = <T>(url: string, body: FormData) =>

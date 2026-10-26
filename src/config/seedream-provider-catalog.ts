@@ -15,8 +15,8 @@ const STANDARD_SIZES = [
 export const SEEDREAM_PROVIDER_CATALOG = [
   {
     id: 'seedream-5-pro',
-    generationCredits: 8,
-    editingCredits: 10,
+    generationCredits: 12,
+    editingCredits: 14,
     acceptanceId: 'M07',
     label: 'Seedream 5.0 Pro',
     base: 'bytedance/seedream/v5/pro',

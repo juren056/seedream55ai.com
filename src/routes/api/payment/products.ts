@@ -19,6 +19,8 @@ export const Route = createFileRoute('/api/payment/products')({
               credits: product.credits,
               creditsValidDays: product.creditsValidDays,
               recurring: product.type === PaymentType.SUBSCRIPTION,
+              billingInterval: product.plan?.interval,
+              creditSchedule: product.creditSchedule,
               prepaidMonths: product.membership?.durationMonths,
               paymentMethods: product.paymentMethodTypes ?? ['card'],
             })

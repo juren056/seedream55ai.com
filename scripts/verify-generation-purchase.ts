@@ -10,11 +10,11 @@ import type { CheckoutProduct } from '../src/types/checkout';
 
 const products: CheckoutProduct[] = [
   {
-    productId: 'credits_power',
+    productId: 'credits_power_v2',
     productName: 'Power',
     priceInCents: 2599,
     currency: 'usd',
-    credits: 1500,
+    credits: 1200,
     recurring: false,
     paymentMethods: ['card'],
   },
@@ -37,11 +37,11 @@ const products: CheckoutProduct[] = [
     paymentMethods: ['card'],
   },
   {
-    productId: 'credits_flex',
+    productId: 'credits_flex_v2',
     productName: 'Flex',
     priceInCents: 1099,
     currency: 'usd',
-    credits: 600,
+    credits: 450,
     recurring: false,
     paymentMethods: ['card'],
   },
@@ -53,11 +53,11 @@ assert.equal(
 );
 assert.equal(
   recommendGenerationProduct(products, 112)?.productId,
-  'credits_flex'
+  'credits_flex_v2'
 );
 assert.equal(
   recommendGenerationProduct(products, 700)?.productId,
-  'credits_power'
+  'credits_power_v2'
 );
 assert.equal(recommendGenerationProduct(products, 1600), undefined);
 

@@ -23,7 +23,6 @@ import {
   findCreativeModel,
   requireProductionCreativeModel,
   UTILITY_MODELS,
-  validateCreativeRequest,
   type CreativeModelId,
 } from '@/config/creative-studio';
 import { aiTask, order } from '@/config/db/schema';
@@ -78,6 +77,10 @@ import {
   shouldQuarantineGeneratedOutput,
   type SafetyDecision,
 } from '@/modules/images/content-safety';
+import {
+  assertConfirmedQuote,
+  priceCreativeRequest,
+} from '@/modules/images/pricing';
 import { buildCreativeImageOptions } from '@/lib/creative-image-options';
 import {
   getPublicGenerationError,
@@ -752,6 +755,8 @@ export async function generateImage(params: {
   prompt: string;
   model?: string;
   options?: Record<string, unknown>;
+  confirmedCredits?: unknown;
+  pricingVersion?: unknown;
 }) {
   const { userId, prompt, model, options } = params;
   const trimmed = prompt.trim();
@@ -776,7 +781,19 @@ export async function generateImage(params: {
     moderation: moderationConfig(configs),
   });
   const outputCount = Number(sanitizedOptions.num_images) || 1;
-  const generationCost = modelDefinition.credits * outputCount;
+  const { request: priced } = await priceCreativeRequest({
+    model: 'flux-2-pro',
+    operation: 'generate',
+    prompt: trimmed,
+    size: sanitizedOptions.image_size,
+    outputCount,
+  });
+  assertConfirmedQuote(
+    params.confirmedCredits,
+    params.pricingVersion,
+    priced.credits
+  );
+  const generationCost = priced.credits;
 
   const task = await createTask({
     userId,
@@ -838,6 +855,8 @@ export async function generateImageEdit(params: {
   prompt: string;
   imageUrls: string[];
   options?: Record<string, unknown>;
+  confirmedCredits?: unknown;
+  pricingVersion?: unknown;
 }) {
   const prompt = params.prompt.trim();
   if (!prompt) throw new Error('Describe the edit you want');
@@ -848,6 +867,18 @@ export async function generateImageEdit(params: {
   }
   await assertPaidGenerationAllowed(params.userId);
   const options = sanitizeImageEditOptions(params.imageUrls, params.options);
+  const { request: priced } = await priceCreativeRequest({
+    model: 'flux-2-pro',
+    operation: 'edit',
+    prompt,
+    imageUrls: params.imageUrls,
+    size: (options as Record<string, unknown>).image_size,
+  });
+  assertConfirmedQuote(
+    params.confirmedCredits,
+    params.pricingVersion,
+    priced.credits
+  );
   const configs = await getAllConfigs();
   const provider = resolveProvider(configs, 'fal');
   const editModel = resolveImageEditModelId();
@@ -865,7 +896,7 @@ export async function generateImageEdit(params: {
     provider: provider.name,
     model: editModel,
     prompt,
-    costCredits: IMAGE_EDIT_COST,
+    costCredits: priced.credits,
     options,
     safety: allowedSafetyMetadata(safety),
   });
@@ -890,7 +921,7 @@ export async function generateImageEdit(params: {
     return {
       id: task.id,
       status: AITaskStatus.PROCESSING,
-      costCredits: IMAGE_EDIT_COST,
+      costCredits: priced.credits,
     };
   } catch (error) {
     const message =
@@ -922,9 +953,17 @@ export async function runCreativeImage(params: {
   outputCount?: unknown;
   maskUrl?: string;
   conversationParts?: Array<Record<string, unknown>>;
+  confirmedCredits?: unknown;
+  pricingVersion?: unknown;
 }) {
   requireProductionCreativeModel(params.model);
-  const request = validateCreativeRequest(params);
+  const { request, version, inputMegapixels } =
+    await priceCreativeRequest(params);
+  assertConfirmedQuote(
+    params.confirmedCredits,
+    params.pricingVersion,
+    request.credits
+  );
   await assertPaidGenerationAllowed(params.userId);
   const configs = await getAllConfigs();
   if (!isCreativeModelLive(configs, request.model.id)) {
@@ -968,6 +1007,9 @@ export async function runCreativeImage(params: {
     ...options,
     studioModelId: request.model.id,
     operation: request.operation,
+    pricingVersion: version,
+    quotedCredits: request.credits,
+    inputMegapixels,
   };
   const safety = await moderateAndEnforce({
     userId: params.userId,
@@ -1061,7 +1103,8 @@ export async function preflightCreativeImage(params: {
   outputCount?: unknown;
 }) {
   requireProductionCreativeModel(params.model);
-  const request = validateCreativeRequest(params);
+  const { request, version, inputMegapixels } =
+    await priceCreativeRequest(params);
   await assertPaidGenerationAllowed(params.userId);
   const configs = await getAllConfigs();
   if (!isCreativeModelLive(configs, request.model.id)) {
@@ -1075,6 +1118,9 @@ export async function preflightCreativeImage(params: {
     ...options,
     studioModelId: request.model.id,
     operation: request.operation,
+    pricingVersion: version,
+    quotedCredits: request.credits,
+    inputMegapixels,
   };
   await moderateAndEnforce({
     userId: params.userId,

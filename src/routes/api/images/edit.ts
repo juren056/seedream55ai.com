@@ -20,6 +20,8 @@ async function POST({ request }: { request: Request }) {
     return respData(
       await generateImageEdit({
         userId: session.user.id,
+        confirmedCredits: body.confirmedCredits,
+        pricingVersion: body.pricingVersion,
         prompt: typeof body.prompt === 'string' ? body.prompt : '',
         imageUrls: Array.isArray(body.image_urls) ? body.image_urls : [],
         options:

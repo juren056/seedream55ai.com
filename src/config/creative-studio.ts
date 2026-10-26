@@ -1,4 +1,9 @@
 import {
+  parameterUnitCredits,
+  type CreativePricingParameters,
+} from '@/config/creative-pricing';
+
+import {
   SEEDREAM_PROVIDER_CATALOG,
   seedreamProviderSpec,
 } from './seedream-provider-catalog';
@@ -94,13 +99,13 @@ const SEEDREAM_PRO_MODEL: CreativeModelDefinition = {
   qualities: [],
   sizeParameter: 'image_size',
   credits: {
-    generate: 8,
-    edit: 10,
-    'replace-background': 10,
-    relight: 10,
-    'remove-object': 10,
-    repaint: 10,
-    outpaint: 10,
+    generate: 12,
+    edit: 14,
+    'replace-background': 14,
+    relight: 14,
+    'remove-object': 14,
+    repaint: 14,
+    outpaint: 14,
   },
   productionEnabled: true,
   commercialUse: 'approved',
@@ -152,12 +157,12 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     ],
     qualities: [],
     resolutions: ['1K', '2K', '4K'],
-    resolutionCredits: { '1K': 8, '2K': 12, '4K': 28 },
+    resolutionCredits: { '1K': 12, '2K': 18, '4K': 32 },
     sizeParameter: 'aspect_ratio',
     // Default 1K stays at 8 credits. Higher resolutions have explicit quotes;
     // Fal's measured 2K/4K costs are approximately 1.5x/3.4x the 1K cost.
     // https://fal.ai/nano-banana-2.1 (checked 2026-10-11)
-    credits: { generate: 8, edit: 8 },
+    credits: { generate: 12, edit: 12 },
     productionEnabled: true,
     commercialUse: 'approved',
   },
@@ -193,13 +198,13 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     qualities: ['low', 'medium', 'high', 'xhigh', 'max', 'auto'],
     sizeParameter: 'image_size',
     credits: {
-      generate: 12,
-      edit: 12,
-      'replace-background': 12,
-      relight: 12,
-      'remove-object': 12,
-      repaint: 12,
-      outpaint: 12,
+      generate: 8,
+      edit: 8,
+      'replace-background': 8,
+      relight: 8,
+      'remove-object': 8,
+      repaint: 8,
+      outpaint: 8,
     },
     productionEnabled: true,
     commercialUse: 'approved',
@@ -272,13 +277,13 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     qualities: [],
     sizeParameter: 'aspect_ratio',
     credits: {
-      generate: 6,
-      edit: 6,
-      'replace-background': 6,
-      relight: 6,
-      'remove-object': 6,
-      repaint: 6,
-      outpaint: 6,
+      generate: 12,
+      edit: 12,
+      'replace-background': 12,
+      relight: 12,
+      'remove-object': 12,
+      repaint: 12,
+      outpaint: 12,
     },
     productionEnabled: true,
     commercialUse: 'approved',
@@ -299,7 +304,7 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     sizes: ['auto', '1:1', '16:9', '9:16', '4:3', '3:4', '3:2', '2:3'],
     qualities: [],
     sizeParameter: 'aspect_ratio',
-    credits: { generate: 3, edit: 3 },
+    credits: { generate: 6, edit: 6 },
     productionEnabled: true,
     commercialUse: 'approved',
   },
@@ -328,13 +333,13 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     qualities: [],
     sizeParameter: 'aspect_ratio',
     credits: {
-      generate: 15,
-      edit: 15,
-      'replace-background': 15,
-      relight: 15,
-      'remove-object': 15,
-      repaint: 15,
-      outpaint: 15,
+      generate: 24,
+      edit: 24,
+      'replace-background': 24,
+      relight: 24,
+      'remove-object': 24,
+      repaint: 24,
+      outpaint: 24,
     },
     productionEnabled: true,
     commercialUse: 'approved',
@@ -371,13 +376,13 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     qualities: [],
     sizeParameter: 'image_size',
     credits: {
-      generate: 8,
-      edit: 10,
-      'replace-background': 10,
-      relight: 10,
-      'remove-object': 10,
-      repaint: 10,
-      outpaint: 10,
+      generate: 5,
+      edit: 7,
+      'replace-background': 7,
+      relight: 7,
+      'remove-object': 7,
+      repaint: 7,
+      outpaint: 7,
     },
     productionEnabled: true,
     commercialUse: 'approved',
@@ -514,17 +519,32 @@ export function getCreativeOutputLimit(modelId: string): number {
 export function getCreativeUnitCredits(
   model: CreativeModelDefinition,
   operation: CreativeOperation,
-  resolution?: string
+  resolution?: string,
+  parameters: CreativePricingParameters = {}
 ) {
   if (model.resolutions?.length) {
     const selected = resolution ?? model.resolutions[0];
     if (!model.resolutions.includes(selected))
       throw new Error(`Unsupported resolution for ${model.label}`);
-    return model.resolutionCredits?.[selected];
+    const base = model.resolutionCredits?.[selected];
+    return base === undefined
+      ? undefined
+      : parameterUnitCredits(model.id, operation, base, selected, {
+          size: model.sizes[0],
+          quality: model.qualities[0],
+          ...parameters,
+        });
   }
   if (resolution !== undefined)
     throw new Error(`${model.label} uses its default output resolution`);
-  return model.credits[operation];
+  const base = model.credits[operation];
+  return base === undefined
+    ? undefined
+    : parameterUnitCredits(model.id, operation, base, resolution, {
+        size: model.sizes[0],
+        quality: model.qualities[0],
+        ...parameters,
+      });
 }
 
 export function validateCreativeRequest(input: {
@@ -623,7 +643,12 @@ export function validateCreativeRequest(input: {
   const resolution = model.resolutions?.length
     ? ((input.resolution as string | undefined) ?? model.resolutions[0])
     : (input.resolution as string | undefined);
-  const credits = getCreativeUnitCredits(model, operation, resolution);
+  const credits = getCreativeUnitCredits(model, operation, resolution, {
+    size,
+    quality,
+    prompt,
+    referenceCount: imageUrls.length,
+  });
   if (!credits) {
     throw new Error(`No billing rule exists for ${model.label} ${operation}`);
   }

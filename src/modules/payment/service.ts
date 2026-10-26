@@ -18,6 +18,7 @@ import {
   type PaymentOrder,
 } from '@/core/payment/types';
 import {
+  credit,
   order,
   paymentEvent,
   referral,
@@ -26,6 +27,7 @@ import {
 } from '@/config/db/schema';
 import { getPricingProduct } from '@/config/pricing';
 import { getAllConfigs } from '@/modules/config/service';
+import { grantAnnualFirstTranche } from '@/modules/credits/annual';
 import {
   calculateCreditExpirationTime,
   CreditTransactionScene,
@@ -33,6 +35,7 @@ import {
   restoreOrderDisputeCredits,
   revokeByOrder,
 } from '@/modules/credits/service';
+import { fulfillAnnualD1, refundAnnualD1 } from '@/modules/payment/annual-d1';
 import {
   addCalendarMonths,
   findByProviderSubscriptionId,
@@ -44,6 +47,10 @@ import {
   type NewSubscription,
   type UpdateSubscription,
 } from '@/modules/subscriptions/service';
+import {
+  annualTrancheNo,
+  isMonthlyTrancheAnnual,
+} from '@/lib/annual-credit-policy';
 import { getSnowId, getUniSeq, getUuid } from '@/lib/hash';
 
 // --- Order types ---
@@ -530,6 +537,28 @@ async function handleCheckoutSuccess(session: any, provider: string) {
 
   if (!existingOrder) return;
 
+  if (
+    isMonthlyTrancheAnnual(existingOrder.productId) &&
+    session.paymentStatus === PaymentStatus.SUCCESS &&
+    [OrderStatus.CREATED, OrderStatus.PENDING, OrderStatus.PAID].includes(
+      existingOrder.status as OrderStatus
+    ) &&
+    (await fulfillAnnualD1({ source: existingOrder, session, provider }))
+  ) {
+    await db().transaction((tx: any) =>
+      rewardPendingReferralAfterFirstPurchase({
+        tx,
+        userId: existingOrder.userId,
+        userEmail: existingOrder.userEmail || '',
+        orderNo: existingOrder.orderNo,
+        paidAmount: Number(
+          session.paymentInfo?.paymentAmount ?? existingOrder.amount ?? 0
+        ),
+      })
+    );
+    return;
+  }
+
   // Idempotency: skip if already paid
   if (existingOrder.status === OrderStatus.PAID) return;
   if (
@@ -671,7 +700,30 @@ async function handleCheckoutSuccess(session: any, provider: string) {
       }
 
       // 2. Grant credits if applicable
-      if (existingOrder.creditsAmount && existingOrder.creditsAmount > 0) {
+      if (isMonthlyTrancheAnnual(existingOrder.productId)) {
+        if (
+          !orderUpdate.subscriptionNo ||
+          !subscriptionInfo?.currentPeriodStart ||
+          !subscriptionInfo?.currentPeriodEnd ||
+          !existingOrder.creditsAmount
+        )
+          throw new Error(
+            'Annual payment is missing its verified subscription period'
+          );
+        await grantAnnualFirstTranche({
+          userId: existingOrder.userId,
+          userEmail: existingOrder.userEmail || '',
+          orderNo: existingOrder.orderNo,
+          subscriptionNo: orderUpdate.subscriptionNo,
+          periodStart: subscriptionInfo.currentPeriodStart,
+          periodEnd: subscriptionInfo.currentPeriodEnd,
+          monthlyCredits: existingOrder.creditsAmount,
+          tx,
+        });
+      } else if (
+        existingOrder.creditsAmount &&
+        existingOrder.creditsAmount > 0
+      ) {
         const credits = existingOrder.creditsAmount;
         const expiresAt = calculateCreditExpirationTime({
           creditsValidDays: existingOrder.creditsValidDays || 0,
@@ -747,6 +799,15 @@ export async function handleSubscriptionRenewal(
   if (session.paymentStatus !== PaymentStatus.SUCCESS) return;
 
   const paymentInfo = session.paymentInfo;
+  if (
+    await fulfillAnnualD1({
+      source: existingSub,
+      session,
+      provider,
+      renewal: true,
+    })
+  )
+    return;
 
   // Idempotency: drop duplicate renewals for the same provider transaction.
   if (paymentInfo?.transactionId) {
@@ -812,7 +873,21 @@ export async function handleSubscriptionRenewal(
     });
 
     // 3. Grant credits for renewal
-    if (existingSub.creditsAmount && existingSub.creditsAmount > 0) {
+    if (isMonthlyTrancheAnnual(existingSub.productId)) {
+      if (!existingSub.creditsAmount)
+        throw new Error('Annual renewal is missing its monthly grant snapshot');
+      await grantAnnualFirstTranche({
+        userId: existingSub.userId,
+        userEmail: existingSub.userEmail || '',
+        orderNo: renewalOrderNo,
+        subscriptionNo: existingSub.subscriptionNo,
+        periodStart: subscriptionInfo.currentPeriodStart,
+        periodEnd: subscriptionInfo.currentPeriodEnd,
+        monthlyCredits: existingSub.creditsAmount,
+        scene: 'renewal',
+        tx,
+      });
+    } else if (existingSub.creditsAmount && existingSub.creditsAmount > 0) {
       const credits = existingSub.creditsAmount;
       const expiresAt = calculateCreditExpirationTime({
         creditsValidDays: existingSub.creditsValidDays || 0,
@@ -909,6 +984,26 @@ async function findOrderForAdjustment(session: any) {
   return result || null;
 }
 
+async function adjustmentAffectsCurrentAnnualPeriod(
+  source: typeof order.$inferSelect
+) {
+  if (!isMonthlyTrancheAnnual(source.productId)) return true;
+  if (!source.subscriptionNo) return false;
+  const sub = await findBySubscriptionNo(source.subscriptionNo);
+  if (!sub?.currentPeriodStart) return false;
+  const [funding] = await db()
+    .select({ orderNo: credit.orderNo })
+    .from(credit)
+    .where(
+      eq(
+        credit.transactionNo,
+        annualTrancheNo(sub.subscriptionNo, sub.currentPeriodStart, 0)
+      )
+    )
+    .limit(1);
+  return funding?.orderNo === source.orderNo;
+}
+
 async function handlePaymentRefunded(session: any, providerName: string) {
   const existingOrder = await findOrderForAdjustment(session);
   if (!existingOrder) return;
@@ -935,7 +1030,8 @@ async function handlePaymentRefunded(session: any, providerName: string) {
     (existingOrder.creditsAmount || 0) * Math.min(1, newlyRefunded / paidAmount)
   );
 
-  if (creditsToRevoke > 0) {
+  const annualRefund = await refundAnnualD1(existingOrder, charge);
+  if (!annualRefund && creditsToRevoke > 0) {
     await revokeByOrder({
       orderNo: existingOrder.orderNo,
       credits: creditsToRevoke,
@@ -946,19 +1042,21 @@ async function handlePaymentRefunded(session: any, providerName: string) {
     });
   }
 
-  await db()
-    .update(order)
-    .set({
-      status: fullyRefunded
-        ? OrderStatus.REFUNDED
-        : OrderStatus.PARTIALLY_REFUNDED,
-      paymentResult: JSON.stringify(charge),
-    })
-    .where(eq(order.id, existingOrder.id));
+  if (!annualRefund)
+    await db()
+      .update(order)
+      .set({
+        status: fullyRefunded
+          ? OrderStatus.REFUNDED
+          : OrderStatus.PARTIALLY_REFUNDED,
+        paymentResult: JSON.stringify(charge),
+      })
+      .where(eq(order.id, existingOrder.id));
 
   // A full refund must also stop the next renewal. The already-refunded
   // credits were revoked above, while account data remains accessible.
   if (fullyRefunded && existingOrder.subscriptionNo) {
+    if (!(await adjustmentAffectsCurrentAnnualPeriod(existingOrder))) return;
     const sub = await findBySubscriptionNo(existingOrder.subscriptionNo);
     if (sub && isPrepaidSubscriptionId(sub.subscriptionId)) {
       await updateBySubscriptionNo(sub.subscriptionNo, {
@@ -992,6 +1090,13 @@ async function handlePaymentDisputed(session: any, providerName: string) {
   const existingOrder = await findOrderForAdjustment(session);
   if (!existingOrder) return;
 
+  if (isMonthlyTrancheAnnual(existingOrder.productId)) {
+    await db()
+      .update(order)
+      .set({ status: OrderStatus.DISPUTED })
+      .where(eq(order.id, existingOrder.id));
+  }
+
   if (existingOrder.creditsAmount) {
     await revokeByOrder({
       orderNo: existingOrder.orderNo,
@@ -1006,6 +1111,7 @@ async function handlePaymentDisputed(session: any, providerName: string) {
     .where(eq(order.id, existingOrder.id));
 
   if (existingOrder.subscriptionNo) {
+    if (!(await adjustmentAffectsCurrentAnnualPeriod(existingOrder))) return;
     const sub = await findBySubscriptionNo(existingOrder.subscriptionNo);
     if (sub && isPrepaidSubscriptionId(sub.subscriptionId)) {
       await updateBySubscriptionNo(sub.subscriptionNo, {

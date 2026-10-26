@@ -32,7 +32,13 @@ async function verifyIdentity() {
   const generated = JSON.parse(
     await readFile(path.join(output, 'server/wrangler.json'), 'utf8')
   );
-  for (const key of ['name', 'routes', 'd1_databases', 'r2_buckets'])
+  for (const key of [
+    'name',
+    'routes',
+    'd1_databases',
+    'r2_buckets',
+    'triggers',
+  ])
     assert.deepEqual(
       generated[key],
       config[key],

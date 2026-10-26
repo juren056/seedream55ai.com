@@ -1610,7 +1610,7 @@ export function DedicatedToolWorkspace({
                   model.operations.includes('edit')
                 ).map((model) => (
                   <option key={model.id} value={model.id}>
-                    {model.label} · {model.credits.edit} credits each
+                    {model.label} · {model.credits.edit} credits minimum each
                   </option>
                 ))}
               </SiteSelect>
@@ -1923,7 +1923,7 @@ export function DedicatedToolWorkspace({
                 <Sparkles className="size-4" />
               )}
               {session?.user
-                ? `Generate scene · ${activeModel?.credits['replace-background']} credits`
+                ? `Generate scene · from ${activeModel?.credits['replace-background']} credits`
                 : 'Sign in for AI scene'}
             </Button>
           </div>
@@ -1959,7 +1959,7 @@ export function DedicatedToolWorkspace({
               : utility && !utilityStatus?.enabled
                 ? 'Awaiting production acceptance'
                 : session?.user
-                  ? `${tool.action}${utilityStatus ? ` · ${utilityStatus.credits} credits` : activeModel?.credits[operation as keyof typeof activeModel.credits] ? ` · ${activeModel.credits[operation as keyof typeof activeModel.credits]} credits` : ''}`
+                  ? `${tool.action}${utilityStatus ? ` · ${utilityStatus.credits} credits` : activeModel?.credits[operation as keyof typeof activeModel.credits] ? ` · from ${activeModel.credits[operation as keyof typeof activeModel.credits]} credits` : ''}`
                   : 'Sign in to continue'}
           </Button>
         ) : (

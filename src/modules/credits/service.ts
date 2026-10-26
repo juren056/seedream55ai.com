@@ -186,6 +186,7 @@ async function settleExpiredCreditsWithExecutor(
 // --- Balance ---
 
 export async function getBalance(userId: string): Promise<number> {
+  await (await import('./annual')).settleAnnualCreditTranches(userId);
   return db().transaction(async (tx: any) => {
     await lockCreditAccount(tx, userId);
     await settleExpiredCreditsWithExecutor(tx, userId);
@@ -205,6 +206,7 @@ export type CreditBalanceBreakdown = {
 export async function getBalanceBreakdown(
   userId: string
 ): Promise<CreditBalanceBreakdown> {
+  await (await import('./annual')).settleAnnualCreditTranches(userId);
   const grants = await db().transaction(async (tx: any) => {
     await lockCreditAccount(tx, userId);
     await settleExpiredCreditsWithExecutor(tx, userId);

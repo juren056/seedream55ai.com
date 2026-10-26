@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { ExternalLink } from 'lucide-react';
 
 import { tDynamic } from '@/core/i18n/lookups/settings-payments';
+import { isMonthlyTrancheAnnual } from '@/lib/annual-credit-policy';
 import { apiGet, type PageResult } from '@/lib/api-client';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
@@ -20,6 +21,7 @@ type Order = {
   paymentProvider: string;
   paymentType?: string | null;
   productName?: string | null;
+  productId?: string | null;
   planName?: string | null;
   creditsAmount?: number | null;
   creditsValidDays?: number | null;
@@ -103,6 +105,9 @@ function PaymentsPage() {
       cell: (o) => (
         <span className="tabular-nums">
           {o.creditsAmount?.toLocaleString() || '—'}
+          {isMonthlyTrancheAnnual(o.productId)
+            ? ` ${m['checkout.per_month']()}`
+            : ''}
         </span>
       ),
     },

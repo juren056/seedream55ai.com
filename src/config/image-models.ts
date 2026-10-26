@@ -12,8 +12,8 @@ export type ImageModelDefinition = {
 };
 
 export const IMAGE_MODEL_IDS = { fluxPro: 'fal-ai/flux-2-pro' } as const;
-export const IMAGE_GENERATION_COST = 8;
-export const IMAGE_EDIT_COST = 10;
+export const IMAGE_GENERATION_COST = 5;
+export const IMAGE_EDIT_COST = 7;
 export const IMAGE_EDIT_MODEL_ID = 'fal-ai/flux-2-pro/edit';
 export const IMAGE_MAX_PROMPT_LENGTH = 10000;
 export const DEFAULT_IMAGE_MODEL_ID = IMAGE_MODEL_IDS.fluxPro;
