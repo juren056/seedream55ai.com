@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested model capability labels (2026-10-26)
+
+Replace provider labels in the homepage model picker with concise localized creative-use descriptions. This authorizes changing model-picker copy and removing the provider suffix from the displayed FLUX.2 Pro name, while preserving registry/provider identifiers, selected model IDs, generation/editing capabilities, billing, availability gates, SEO metadata, layout and the retained hero. Add matching English/Chinese copy to the shared generator translations and refresh only the reviewed picker/block/copy baseline entries after visual acceptance.
+
 ## Owner clarification: restore the original hero background (2026-10-26)
 
 The owner explicitly clarifies that the hero background must also return to its pre-Aurora appearance. Remove the locally applied opaque blue/violet hero background so the original continuous ambient background shows through. Retain only the selected title gradient, small cyan badge dot and current heading sizing. This supersedes the local-background retention stated below; all other pre-Aurora colors and business behavior stay unchanged.

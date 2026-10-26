@@ -1091,13 +1091,22 @@ export function BananaGenerator({
     references,
     selectedResolution,
   ]);
+  function modelName(item: { id: CreativeModelId; label: string }) {
+    return item.id === 'flux-2-pro' ? 'FLUX.2 [pro]' : item.label;
+  }
   function modelSummary(id: CreativeModelId) {
-    if (!id.startsWith('nano-banana'))
-      return (
-        CREATIVE_MODELS.find(
-          (item) => item.id === id
-        )?.provider.toUpperCase() || ''
-      );
+    const summaries: Partial<Record<CreativeModelId, string>> = {
+      'seedream-5.5': copy.model_seedream_55_summary,
+      'seedream-5-pro': copy.model_seedream_pro_summary,
+      'seedream-5-flash': copy.model_seedream_flash_summary,
+      'seedream-5-lite': copy.model_seedream_lite_summary,
+      'seedream-4.5': copy.model_seedream_45_summary,
+      'seedream-4': copy.model_seedream_4_summary,
+      'seedream-3': copy.model_seedream_3_summary,
+      'flux-2-pro': copy.model_flux_summary,
+    };
+    if (summaries[id]) return summaries[id];
+    if (!id.startsWith('nano-banana')) return copy.model_image_summary;
     const key =
       id === 'nano-banana-2.1'
         ? 'model_21_summary'
@@ -1206,7 +1215,7 @@ export function BananaGenerator({
             >
               <ModelBrandTile modelId={model.id} className="size-8" />
               <span className="banana-generator__model-copy">
-                <strong>{model.label}</strong>
+                <strong>{modelName(model)}</strong>
                 <small>{modelSummary(modelId)}</small>
               </span>
               <ChevronDown size={16} aria-hidden />
@@ -1264,7 +1273,7 @@ export function BananaGenerator({
                       type="button"
                       role="radio"
                       data-value={option.id}
-                      aria-label={option.label}
+                      aria-label={modelName(option)}
                       aria-checked={modelId === option.id}
                       tabIndex={
                         modelId === option.id ||
@@ -1313,7 +1322,7 @@ export function BananaGenerator({
                     >
                       <ModelBrandTile modelId={option.id} />
                       <span className="banana-generator__model-copy">
-                        <strong>{option.label}</strong>
+                        <strong>{modelName(option)}</strong>
                         <small>{modelSummary(option.id)}</small>
                       </span>
                       {modelId === option.id && <Check size={16} aria-hidden />}

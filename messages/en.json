@@ -3761,5 +3761,14 @@
   "banana.cases.3.cta": "Change the season",
   "banana.models.settings": "Check model settings",
   "banana.models.quote": "Quote before generating",
-  "landing.pricing.selected_quote": "Task cost shown before generation"
+  "landing.pricing.selected_quote": "Task cost shown before generation",
+  "banana.model_seedream_55_summary": "Portraits, products and visual ideas",
+  "banana.model_seedream_pro_summary": "Design and reference image editing",
+  "banana.model_seedream_flash_summary": "Everyday image creation and editing",
+  "banana.model_seedream_lite_summary": "Explore ideas with reference images",
+  "banana.model_seedream_45_summary": "Multiple references and image editing",
+  "banana.model_seedream_4_summary": "Text to image and reference editing",
+  "banana.model_seedream_3_summary": "Text-to-image creation",
+  "banana.model_flux_summary": "Image creation with multiple references",
+  "banana.model_image_summary": "Image creation"
 }

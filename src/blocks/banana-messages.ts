@@ -360,6 +360,24 @@ export function bananaText(key: string, locale: string = getLocale()): string {
       return m['banana.intro.title']({}, { locale: language });
     case 'manage_assets':
       return m['banana.manage_assets']({}, { locale: language });
+    case 'model_seedream_55_summary':
+      return m['banana.model_seedream_55_summary']({}, { locale: language });
+    case 'model_seedream_pro_summary':
+      return m['banana.model_seedream_pro_summary']({}, { locale: language });
+    case 'model_seedream_flash_summary':
+      return m['banana.model_seedream_flash_summary']({}, { locale: language });
+    case 'model_seedream_lite_summary':
+      return m['banana.model_seedream_lite_summary']({}, { locale: language });
+    case 'model_seedream_45_summary':
+      return m['banana.model_seedream_45_summary']({}, { locale: language });
+    case 'model_seedream_4_summary':
+      return m['banana.model_seedream_4_summary']({}, { locale: language });
+    case 'model_seedream_3_summary':
+      return m['banana.model_seedream_3_summary']({}, { locale: language });
+    case 'model_flux_summary':
+      return m['banana.model_flux_summary']({}, { locale: language });
+    case 'model_image_summary':
+      return m['banana.model_image_summary']({}, { locale: language });
     case 'model_21_summary':
       return m['banana.model_21_summary']({}, { locale: language });
     case 'model_2_summary':
