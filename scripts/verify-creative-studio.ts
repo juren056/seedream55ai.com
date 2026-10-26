@@ -38,7 +38,8 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(CREATIVE_MODELS.map((model) => model.id)).size, 15);
-assert.equal(getFalAcceptanceCases().length, 19);
+// Newly priced Seedream endpoints add nine bounded acceptance cases.
+assert.equal(getFalAcceptanceCases().length, 28);
 // Preparing the future brand must not create a billable provider route.
 const seedream55 = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5');
 assert.equal(seedream55?.productionEnabled, false);

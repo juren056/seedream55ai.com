@@ -15,6 +15,8 @@ const STANDARD_SIZES = [
 export const SEEDREAM_PROVIDER_CATALOG = [
   {
     id: 'seedream-5-pro',
+    generationCredits: 8,
+    editingCredits: 10,
     acceptanceId: 'M07',
     label: 'Seedream 5.0 Pro',
     base: 'bytedance/seedream/v5/pro',
@@ -26,6 +28,8 @@ export const SEEDREAM_PROVIDER_CATALOG = [
   },
   {
     id: 'seedream-5-flash',
+    generationCredits: 4,
+    editingCredits: 4,
     acceptanceId: 'M12',
     label: 'Seedream 5.0 Flash',
     base: 'bytedance/seedream/v5/flash',
@@ -37,6 +41,8 @@ export const SEEDREAM_PROVIDER_CATALOG = [
   },
   {
     id: 'seedream-5-lite',
+    generationCredits: 5,
+    editingCredits: 5,
     acceptanceId: 'M13',
     label: 'Seedream 5.0 Lite',
     base: 'bytedance/seedream/v5/lite',
@@ -47,6 +53,8 @@ export const SEEDREAM_PROVIDER_CATALOG = [
   },
   {
     id: 'seedream-4.5',
+    generationCredits: 6,
+    editingCredits: 6,
     acceptanceId: 'M14',
     label: 'Seedream 4.5',
     base: 'fal-ai/bytedance/seedream/v4.5',
@@ -57,6 +65,8 @@ export const SEEDREAM_PROVIDER_CATALOG = [
   },
   {
     id: 'seedream-4',
+    generationCredits: 4,
+    editingCredits: 4,
     acceptanceId: 'M15',
     label: 'Seedream 4.0',
     base: 'fal-ai/bytedance/seedream/v4',
@@ -73,6 +83,8 @@ export const SEEDREAM_PROVIDER_CATALOG = [
   },
   {
     id: 'seedream-3',
+    generationCredits: 4,
+    editingCredits: null,
     acceptanceId: 'M16',
     label: 'Seedream 3.0',
     base: 'fal-ai/bytedance/seedream/v3',

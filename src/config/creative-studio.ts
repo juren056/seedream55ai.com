@@ -70,8 +70,8 @@ export type CreativeModelDefinition = {
 
 /**
  * One authoritative registry for API validation, billing quotes and UI options.
- * New paid integrations intentionally ship disabled until their bounded live
- * acceptance run is approved. This flag is not a fake model substitution.
+ * Production eligibility requires explicit owner authorization and pricing;
+ * runtime config remains a separate gate. This is not a paid live-test claim.
  */
 export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
   {
@@ -436,11 +436,23 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
       sizes: model.sizes,
       qualities: [],
       sizeParameter: 'image_size',
-      // New site tariffs and paid acceptance are awaiting owner confirmation.
-      // Never silently inherit the price of another model or allow a free task.
-      credits: {},
-      productionEnabled: false,
-      commercialUse: 'pending',
+      // Owner-delegated tariffs, verified against fal per-image pricing.
+      // The production config allowlist remains a separate availability gate.
+      credits: {
+        generate: model.generationCredits,
+        ...(model.editingCredits !== null
+          ? {
+              edit: model.editingCredits,
+              'replace-background': model.editingCredits,
+              relight: model.editingCredits,
+              'remove-object': model.editingCredits,
+              repaint: model.editingCredits,
+              outpaint: model.editingCredits,
+            }
+          : {}),
+      },
+      productionEnabled: true,
+      commercialUse: 'approved',
     })
   ),
 ] as const;

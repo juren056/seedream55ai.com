@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-delegated Seedream pricing (2026-10-26)
+
+The owner requests pricing after explicitly requesting models be opened. Set per-output tariffs for Flash 4, Lite 5, 4.5 6, 4.0 4 and 3.0 4 credits. Supported editing operations use the same tariff; 3.0 remains text-only. Enable these five through the existing production allowlist after validation. Preserve existing model prices, packages, safety, ledger behavior and the unavailable 5.5 placeholder. This scoped authorization supersedes their pending-pricing gate; it does not alter homepage composition or claim paid provider acceptance.
+
 ## Owner-authorized live models and Nano Banana choices (2026-10-26)
 
 The owner explicitly requests opening generation and adding Nano Banana models. Enable the existing priced/configured Seedream 5.0 Pro, FLUX.2 Pro, Nano Banana 2.1, 2, Pro and 2 Lite through the production config switch and allowlist. Expose those actual Nano model names in the homepage picker; this is a scoped exception to the earlier public legacy-brand cleanup, not a rebrand or restoration of retired SEO pages. Default new homepage tasks and scene handoffs to actual Seedream 5.0 Pro. Preserve prompts in old non-explicit homepage drafts while moving only the unavailable 5.5 default to Pro; explicit selections, active tasks, and the unchanged 5.5 placeholder remain intact. Existing tariffs, account protection and moderation remain unchanged. Missing endpoints/quotes must not be invented for the remaining disabled models. No paid smoke generation is represented as complete.

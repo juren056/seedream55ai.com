@@ -84,21 +84,54 @@ for (const spec of SEEDREAM_PROVIDER_CATALOG) {
       checks++;
     }
   }
-  if (spec.id !== 'seedream-5-pro') {
-    assert.equal(model.productionEnabled, false);
-    assert.deepEqual(model.credits, {});
-    assert.throws(
-      () => requireProductionCreativeModel(model.id),
-      /coming soon/
-    );
+  assert.equal(model.productionEnabled, true);
+  assert.equal(requireProductionCreativeModel(model.id), model);
+  const expected = (
+    {
+      'seedream-5-pro': [8, 10],
+      'seedream-5-flash': [4, 4],
+      'seedream-5-lite': [5, 5],
+      'seedream-4.5': [6, 6],
+      'seedream-4': [4, 4],
+      'seedream-3': [4, null],
+    } as const
+  )[spec.id];
+  for (const operation of model.operations) {
+    for (const size of model.sizes) {
+      const untrustedRequest = {
+        model: model.id,
+        operation,
+        size,
+        prompt: 'A cup',
+        ...(operation !== 'generate'
+          ? { imageUrls: ['https://example.com/reference.png'] }
+          : {}),
+        credits: 0, // A client cannot override the server tariff.
+      };
+      const quote = validateCreativeRequest(untrustedRequest);
+      assert.equal(quote.credits, expected[operation === 'generate' ? 0 : 1]);
+    }
+  }
+  assert.throws(
+    () =>
+      validateCreativeRequest({
+        model: model.id,
+        operation: 'generate',
+        prompt: 'A cup',
+        outputCount: 2,
+      }),
+    /Output count/
+  );
+  if (!spec.maxReferences) {
     assert.throws(
       () =>
         validateCreativeRequest({
           model: model.id,
-          operation: 'generate',
+          operation: 'edit',
           prompt: 'A cup',
+          imageUrls: ['https://example.com/reference.png'],
         }),
-      /No billing rule/
+      /support/
     );
   }
 }
