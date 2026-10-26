@@ -38,7 +38,7 @@ for (const scenario of HOMEPAGE_SCENARIOS) {
     assert(existsSync(file.replace('.webp', `-${width}.webp`)));
   assert(homepagePhotoSrcSet(scenarioImage(scenario.id))?.includes('384w'));
   const selection = scenarioSelection(scenario);
-  assert.equal(selection.model, 'seedream-5.5');
+  assert.equal(selection.model, 'seedream-5-pro');
   assert.equal(selection.mode, scenario.mode);
   assert.equal(selection.prompt, scenario.prompt);
   assert.equal(selection.aspectRatio, scenario.ratio);

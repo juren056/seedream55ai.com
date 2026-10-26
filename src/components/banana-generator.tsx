@@ -190,7 +190,7 @@ export function BananaGenerator({
   returnPath = '/',
   allModels = false,
   examples = [],
-  hideLegacyModels = true,
+  hideLegacyModels = false,
 }: {
   copy: Record<string, string>;
   recipes: NanoRecipe[];
@@ -654,7 +654,19 @@ export function BananaGenerator({
       typeof stored === 'object' &&
       ['/editor', '/nano-banana-pro'].includes(returnPath)
         ? { ...stored, model: initialModel, operation: initialMode }
-        : stored;
+        : returnPath === '/' &&
+            initialModel === 'seedream-5-pro' &&
+            stored &&
+            typeof stored === 'object' &&
+            'model' in stored &&
+            stored.model === 'seedream-5.5' &&
+            !(
+              'pendingSelection' in stored && stored.pendingSelection === true
+            ) &&
+            !CREATIVE_MODELS.find((item) => item.id === 'seedream-5.5')
+              ?.productionEnabled
+          ? { ...stored, model: initialModel }
+          : stored;
     const entry = resolveGeneratorEntry(
       params,
       saved,

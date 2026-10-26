@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-authorized live models and Nano Banana choices (2026-10-26)
+
+The owner explicitly requests opening generation and adding Nano Banana models. Enable the existing priced/configured Seedream 5.0 Pro, FLUX.2 Pro, Nano Banana 2.1, 2, Pro and 2 Lite through the production config switch and allowlist. Expose those actual Nano model names in the homepage picker; this is a scoped exception to the earlier public legacy-brand cleanup, not a rebrand or restoration of retired SEO pages. Default new homepage tasks and scene handoffs to actual Seedream 5.0 Pro. Preserve prompts in old non-explicit homepage drafts while moving only the unavailable 5.5 default to Pro; explicit selections, active tasks, and the unchanged 5.5 placeholder remain intact. Existing tariffs, account protection and moderation remain unchanged. Missing endpoints/quotes must not be invented for the remaining disabled models. No paid smoke generation is represented as complete.
+
 ## Owner-requested model capability labels (2026-10-26)
 
 Replace provider labels in the homepage model picker with concise localized creative-use descriptions. This authorizes changing model-picker copy and removing the provider suffix from the displayed FLUX.2 Pro name, while preserving registry/provider identifiers, selected model IDs, generation/editing capabilities, billing, availability gates, SEO metadata, layout and the retained hero. Add matching English/Chinese copy to the shared generator translations and refresh only the reviewed picker/block/copy baseline entries after visual acceptance.
