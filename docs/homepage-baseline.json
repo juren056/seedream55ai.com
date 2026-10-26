@@ -3922,10 +3922,10 @@
     "approvedOn": "2026-10-25",
     "imageDirectory": "seedream55/scenes",
     "assetNames": [
-      "preview-floating-city",
-      "preview-arctic-fox",
-      "preview-forest-whale",
-      "preview-sneaker-campaign",
+      "preview-photo-figurine-20261026",
+      "preview-pet-explorer-20261026",
+      "preview-sketch-interior-20261026",
+      "preview-photo-restoration-20261026",
       "feature-portrait-figurine",
       "feature-fashion-editorial",
       "feature-sketch-interior",
@@ -3945,6 +3945,8 @@
       "usecase": 4
     },
     "provenance": "docs/seedream55-scene-provenance.json",
+    "previewProvenance": "docs/evidence/generator-special-previews-20261026.json",
+    "previewRefreshedOn": "2026-10-26",
     "revision": "scenes-20261025"
   },
   "brandCompletion": {
