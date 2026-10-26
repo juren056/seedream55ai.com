@@ -32,9 +32,14 @@ for (const id of ['credits_boost', 'credits_flex', 'credits_power'])
 const nano = CREATIVE_MODELS.find((model) => model.id === 'nano-banana-2.1')!;
 assert.deepEqual(nano.resolutionCredits, { '1K': 8, '2K': 12, '4K': 28 });
 const target = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5')!;
-assert.equal(target.productionEnabled, false);
-assert.deepEqual(target.endpoints, {});
-assert.equal(getCreativeUnitCredits(target, 'generate'), undefined);
+assert.equal(target.productionEnabled, true);
+assert.equal(target.backendModelId, 'seedream-5-pro');
+assert.equal(
+  target.endpoints.generate,
+  'bytedance/seedream/v5/pro/text-to-image'
+);
+assert.equal(getCreativeUnitCredits(target, 'generate'), 8);
+assert.equal(getCreativeUnitCredits(target, 'edit'), 10);
 assert.equal(guides.length, 6);
 for (const slug of SEEDREAM_GUIDE_SLUGS)
   for (const locale of ['en', 'zh']) {

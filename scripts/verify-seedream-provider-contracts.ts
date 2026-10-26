@@ -162,10 +162,53 @@ assert.throws(
     }),
   /HTTPS/
 );
-const future = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5')!;
-assert.equal(future.productionEnabled, false);
-assert.deepEqual(future.endpoints, {});
-assert.deepEqual(future.credits, {});
+const alias = requireProductionCreativeModel('seedream-5.5');
+const backend = requireProductionCreativeModel('seedream-5-pro');
+assert.equal(alias.backendModelId, backend.id);
+assert.deepEqual(alias.endpoints, backend.endpoints);
+assert.deepEqual(alias.credits, backend.credits);
+assert.deepEqual(alias.sizes, backend.sizes);
+for (const operation of alias.operations) {
+  for (const size of alias.sizes) {
+    const input = {
+      model: alias.id,
+      operation,
+      size,
+      prompt: 'A blue cup',
+      ...(operation !== 'generate'
+        ? { imageUrls: ['https://example.com/ref.png'] }
+        : {}),
+    };
+    const quote = validateCreativeRequest(input);
+    assert.equal(quote.credits, operation === 'generate' ? 8 : 10);
+    assert.deepEqual(
+      buildCreativeImageOptions(quote),
+      buildCreativeImageOptions(
+        validateCreativeRequest({ ...input, model: backend.id })
+      )
+    );
+  }
+}
+assert.throws(
+  () =>
+    validateCreativeRequest({
+      model: alias.id,
+      operation: 'generate',
+      prompt: 'A cup',
+      outputFormat: 'webp',
+    }),
+  /WebP/
+);
+assert.throws(
+  () =>
+    validateCreativeRequest({
+      model: alias.id,
+      operation: 'generate',
+      prompt: 'A cup',
+      outputCount: 2,
+    }),
+  /Output count/
+);
 assert.equal(snapshot.endpoints.length, 13);
 assert.ok(
   getSettingGroups().some(
@@ -180,5 +223,5 @@ assert.ok(
   )
 );
 console.log(
-  `Seedream: ${checks} official-schema payload checks passed; billing and 5.5 gates preserved. No network requests.`
+  `Seedream: ${checks} official-schema payload checks passed; billing and explicit Pro alias verified. No network requests.`
 );

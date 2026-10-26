@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-authorized 5.5 Pro routing (2026-10-26)
+
+The owner explicitly requests the Seedream 5.5 site selection route to existing Pro generation/editing endpoints, use identical 8/10 credit tariffs and show availability. The owner further requests no interface-alias wording in the UI. Preserve the displayed Seedream 5.5 name and creative-use description; keep backendModelId and actual provider endpoint in internal configuration/task records. Do not claim an independently verified official 5.5 API. Keep existing homepage defaults/layout, other prices, auth, moderation and ledger behavior. This supersedes the earlier disabled 5.5 placeholder requirement.
+
 ## Owner-delegated Seedream pricing (2026-10-26)
 
 The owner requests pricing after explicitly requesting models be opened. Set per-output tariffs for Flash 4, Lite 5, 4.5 6, 4.0 4 and 3.0 4 credits. Supported editing operations use the same tariff; 3.0 remains text-only. Enable these five through the existing production allowlist after validation. Preserve existing model prices, packages, safety, ledger behavior and the unavailable 5.5 placeholder. This scoped authorization supersedes their pending-pricing gate; it does not alter homepage composition or claim paid provider acceptance.

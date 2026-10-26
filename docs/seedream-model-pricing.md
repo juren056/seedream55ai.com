@@ -1,5 +1,7 @@
 # Seedream per-output pricing — 2026-10-26
 
+Subsequent owner instruction enables the 5.5 site selection through Pro routing at 8/10 credits; see [routing decision](seedream-55-pro-routing.md). The disabled 5.5 status recorded below describes this pricing release before that follow-up.
+
 Owner instruction: “进行定价”, after requesting generation be opened.
 
 | Model              | fal USD/output | Generation credits | Editing credits |

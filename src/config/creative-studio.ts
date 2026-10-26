@@ -53,6 +53,7 @@ export type CreativeModelDefinition = {
   id: CreativeModelId;
   label: string;
   provider: CreativeProvider;
+  backendModelId?: CreativeModelId;
   credential: 'fal_api_key' | 'openai_api_key' | 'gemini_api_key';
   endpoints: Partial<Record<'generate' | 'edit', string>>;
   operations: readonly CreativeOperation[];
@@ -68,6 +69,43 @@ export type CreativeModelDefinition = {
   commercialUse: 'approved' | 'pending';
 };
 
+const SEEDREAM_PRO_MODEL: CreativeModelDefinition = {
+  acceptanceId: 'M07',
+  id: 'seedream-5-pro',
+  label: 'Seedream 5.0 Pro',
+  provider: 'fal',
+  credential: 'fal_api_key',
+  endpoints: {
+    generate: 'bytedance/seedream/v5/pro/text-to-image',
+    edit: 'bytedance/seedream/v5/pro/edit',
+  },
+  operations: [
+    'generate',
+    'edit',
+    'replace-background',
+    'relight',
+    'remove-object',
+    'repaint',
+    'outpaint',
+  ],
+  maxPromptLength: 10000,
+  maxReferences: 10,
+  sizes: seedreamProviderSpec('seedream-5-pro')!.sizes,
+  qualities: [],
+  sizeParameter: 'image_size',
+  credits: {
+    generate: 8,
+    edit: 10,
+    'replace-background': 10,
+    relight: 10,
+    'remove-object': 10,
+    repaint: 10,
+    outpaint: 10,
+  },
+  productionEnabled: true,
+  commercialUse: 'approved',
+};
+
 /**
  * One authoritative registry for API validation, billing quotes and UI options.
  * Production eligibility requires explicit owner authorization and pricing;
@@ -75,23 +113,12 @@ export type CreativeModelDefinition = {
  */
 export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
   {
+    ...SEEDREAM_PRO_MODEL,
     acceptanceId: 'M11',
     id: 'seedream-5.5',
     label: 'Seedream 5.5',
-    provider: 'fal',
-    credential: 'fal_api_key',
-    // The owner will connect the provider. Do not guess endpoints or billing.
-    endpoints: {},
-    operations: [],
-    maxPromptLength: 10000,
-    maxReferences: 0,
-    // Draft composition choices, not a claim about provider parameters.
-    sizes: ['1:1', '16:9', '9:16', '4:3', '3:4'],
-    qualities: [],
-    sizeParameter: 'image_size',
-    credits: {},
-    productionEnabled: false,
-    commercialUse: 'pending',
+    // Owner-authorized site alias; the real provider model remains 5.0 Pro.
+    backendModelId: 'seedream-5-pro',
   },
   {
     acceptanceId: 'M10',
@@ -312,42 +339,7 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     productionEnabled: true,
     commercialUse: 'approved',
   },
-  {
-    acceptanceId: 'M07',
-    id: 'seedream-5-pro',
-    label: 'Seedream 5.0 Pro',
-    provider: 'fal',
-    credential: 'fal_api_key',
-    endpoints: {
-      generate: 'bytedance/seedream/v5/pro/text-to-image',
-      edit: 'bytedance/seedream/v5/pro/edit',
-    },
-    operations: [
-      'generate',
-      'edit',
-      'replace-background',
-      'relight',
-      'remove-object',
-      'repaint',
-      'outpaint',
-    ],
-    maxPromptLength: 10000,
-    maxReferences: 10,
-    sizes: seedreamProviderSpec('seedream-5-pro')!.sizes,
-    qualities: [],
-    sizeParameter: 'image_size',
-    credits: {
-      generate: 8,
-      edit: 10,
-      'replace-background': 10,
-      relight: 10,
-      'remove-object': 10,
-      repaint: 10,
-      outpaint: 10,
-    },
-    productionEnabled: true,
-    commercialUse: 'approved',
-  },
+  SEEDREAM_PRO_MODEL,
   {
     acceptanceId: 'M08',
     id: 'flux-2-pro',

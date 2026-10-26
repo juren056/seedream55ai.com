@@ -39,16 +39,13 @@ assert.deepEqual(
 );
 assert.equal(new Set(CREATIVE_MODELS.map((model) => model.id)).size, 15);
 // Newly priced Seedream endpoints add nine bounded acceptance cases.
-assert.equal(getFalAcceptanceCases().length, 28);
-// Preparing the future brand must not create a billable provider route.
-const seedream55 = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5');
-assert.equal(seedream55?.productionEnabled, false);
-assert.deepEqual(seedream55?.endpoints, {});
-assert.deepEqual(seedream55?.credits, {});
-assert.throws(
-  () => requireProductionCreativeModel('seedream-5.5'),
-  /coming soon/
-);
+assert.equal(getFalAcceptanceCases().length, 30);
+// The site alias uses the real Pro endpoints and pricing, not a 5.5 API claim.
+const seedream55 = requireProductionCreativeModel('seedream-5.5');
+const seedreamPro = requireProductionCreativeModel('seedream-5-pro');
+assert.equal(seedream55.backendModelId, seedreamPro.id);
+assert.deepEqual(seedream55.endpoints, seedreamPro.endpoints);
+assert.deepEqual(seedream55.credits, seedreamPro.credits);
 assert.equal(
   CREATIVE_MODELS.every(
     (model) =>

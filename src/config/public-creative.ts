@@ -43,10 +43,9 @@ const ALL_PUBLIC_MODEL_PAGES: readonly PublicModelPage[] = [
   {
     id: 'seedream-5.5',
     name: 'Seedream 5.5',
-    availability: 'preview',
     path: '/',
     summary:
-      'Explore Seedream image creation, reference editing and prompt workflows. Check the selected model and current quote before submitting a task.',
+      'Create images and edit references in the Seedream workspace. Review the current credit quote before submitting a task.',
     useCase: 'Focused image creation and reference editing',
     image: '/imgs/showcase/cobalt-perfume.webp',
     dateModified: '2026-10-10',

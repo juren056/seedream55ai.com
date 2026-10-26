@@ -96,5 +96,7 @@ export const SEEDREAM_PROVIDER_CATALOG = [
 ] as const;
 
 export function seedreamProviderSpec(id: string) {
-  return SEEDREAM_PROVIDER_CATALOG.find((model) => model.id === id);
+  // Site alias inherits the real Pro adapter, never a guessed 5.5 endpoint.
+  const backendId = id === 'seedream-5.5' ? 'seedream-5-pro' : id;
+  return SEEDREAM_PROVIDER_CATALOG.find((model) => model.id === backendId);
 }
