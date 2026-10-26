@@ -86,7 +86,6 @@ export function ImageUploader({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const isInitializedRef = useRef(false);
   const onChangeRef = useRef(onChange);
-  const isInternalChangeRef = useRef(false);
   const replaceTargetIdRef = useRef<string | null>(null);
   const dragCounterRef = useRef(0);
   const reorderDragIdRef = useRef<string | null>(null);
@@ -104,6 +103,9 @@ export function ImageUploader({
     return [];
   });
 
+  // Compare values, not array identity: parent rerenders must not reset uploads,
+  // while every explicit example/reference selection must reach the uploader.
+  const defaultPreviewKey = JSON.stringify(defaultPreviews || []);
   const maxCount = allowMultiple ? maxImages : 1;
   const maxBytes = maxSizeMB * 1024 * 1024;
 
@@ -113,12 +115,7 @@ export function ImageUploader({
 
   useEffect(() => {
     if (!isInitializedRef.current) return;
-    if (isInternalChangeRef.current) {
-      isInternalChangeRef.current = false;
-      return;
-    }
-
-    const defaultUrls = defaultPreviews || [];
+    const defaultUrls: string[] = JSON.parse(defaultPreviewKey);
 
     setItems((currentItems) => {
       const currentUrls = currentItems
@@ -140,7 +137,7 @@ export function ImageUploader({
 
       return currentItems;
     });
-  }, [defaultPreviews]);
+  }, [defaultPreviewKey]);
 
   const itemsRef = useRef(items);
   useEffect(() => {
@@ -162,8 +159,6 @@ export function ImageUploader({
       isInitializedRef.current = true;
       return;
     }
-
-    isInternalChangeRef.current = true;
 
     onChangeRef.current?.(
       items.map(({ id, preview, url, status, size, file }) => ({

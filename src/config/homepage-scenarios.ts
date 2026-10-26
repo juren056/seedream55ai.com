@@ -1,3 +1,4 @@
+import { envConfigs } from '@/config';
 import type { BananaGeneratorSelection } from '@/lib/banana-generator-navigation';
 
 import data from './homepage-scenarios.json';
@@ -9,6 +10,7 @@ export type HomepageScenario = {
   scene: string;
   ratio: string;
   prompt: string;
+  referenceImage?: string;
 };
 /** One editorial scene per permanent homepage slot. */
 export const HOMEPAGE_SCENARIOS = data as readonly HomepageScenario[];
@@ -30,7 +32,10 @@ export function scenarioSelection(
           ? 'general'
           : scenario.scene,
     focus: 'prompt',
-    // A concept diptych is never silently uploaded as the user's reference.
-    imageUrls: [],
+    // Use the source panel, never the finished comparison illustration.
+    imageUrls:
+      scenario.mode === 'edit' && scenario.referenceImage
+        ? [new URL(scenario.referenceImage, envConfigs.app_url).href]
+        : [],
   };
 }

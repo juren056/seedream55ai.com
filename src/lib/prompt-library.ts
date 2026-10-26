@@ -1,3 +1,5 @@
+import { envConfigs } from '@/config';
+
 export type PromptExample = {
   id: string;
   title: string;
@@ -70,11 +72,16 @@ export function filterPromptExamples(
 export function promptHandoff(item: PromptExample, seedream = true) {
   return {
     prompt: item.prompt,
-    model: seedream ? 'seedream-5-pro' : 'nano-banana-2.1',
+    model: seedream ? 'seedream-5.5' : 'nano-banana-2.1',
     operation: item.operation,
     aspectRatio: '1:1',
     resolution: seedream ? undefined : '1K',
     outputCount: 1,
-    imageUrls: [],
+    // Explicitly selected community artwork is a visual reference, not the original input.
+    imageUrls:
+      item.operation === 'edit' &&
+      item.originalImage.startsWith('/imgs/prompt-library/originals/')
+        ? [new URL(item.originalImage, envConfigs.app_url).href]
+        : [],
   };
 }

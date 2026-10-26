@@ -1,0 +1,157 @@
+{
+  "ownerRequest": "Fix reference images missing when selecting edit prompts and check all generator entry functions.",
+  "communityCatalogCount": 1488,
+  "communityEditReferences": 207,
+  "homepageInputPanels": [
+    {
+      "scenario": "preview-photo-figurine-20261026",
+      "sourceArtwork": "public/images/seedream55/scenes/preview-photo-figurine-20261026.webp",
+      "inputPanel": "public/images/seedream55/references/preview-photo-figurine-20261026-input.webp",
+      "sha256": "aa33f1029a93e10cf055e810d2f8b64edbd22988d7e123edfea8b9efad82e30b",
+      "bytes": 58176
+    },
+    {
+      "scenario": "preview-pet-explorer-20261026",
+      "sourceArtwork": "public/images/seedream55/scenes/preview-pet-explorer-20261026.webp",
+      "inputPanel": "public/images/seedream55/references/preview-pet-explorer-20261026-input.webp",
+      "sha256": "cbcbfa9ac7f5bc79284f8f029d35c8debcc08b991fd58dd49e8c3cdcd4e89fc3",
+      "bytes": 62914
+    },
+    {
+      "scenario": "preview-sketch-interior-20261026",
+      "sourceArtwork": "public/images/seedream55/scenes/preview-sketch-interior-20261026.webp",
+      "inputPanel": "public/images/seedream55/references/preview-sketch-interior-20261026-input.webp",
+      "sha256": "635386893fd42a0173679bae6fa5cd187d724db16d57769be394c05ee5bc62f5",
+      "bytes": 97000
+    },
+    {
+      "scenario": "preview-photo-restoration-20261026",
+      "sourceArtwork": "public/images/seedream55/scenes/preview-photo-restoration-20261026.webp",
+      "inputPanel": "public/images/seedream55/references/preview-photo-restoration-20261026-input.webp",
+      "sha256": "fba88714ea821b9581ea99b300e298d58fdd38defdc95db9b42cfaad403c3f15",
+      "bytes": 96534
+    },
+    {
+      "scenario": "feature-portrait-figurine",
+      "sourceArtwork": "public/images/seedream55/scenes/feature-portrait-figurine.webp",
+      "inputPanel": "public/images/seedream55/references/feature-portrait-figurine-input.webp",
+      "sha256": "ccaca1413a6d41cde759dc7519dca713801e10c46b6dee16e20fb493099bfb00",
+      "bytes": 49330
+    },
+    {
+      "scenario": "feature-fashion-editorial",
+      "sourceArtwork": "public/images/seedream55/scenes/feature-fashion-editorial.webp",
+      "inputPanel": "public/images/seedream55/references/feature-fashion-editorial-input.webp",
+      "sha256": "e44c1d7d8165254d67fea788bbf89d5111a0ae4cf2f1ab05704a9570410c161c",
+      "bytes": 53554
+    },
+    {
+      "scenario": "feature-sketch-interior",
+      "sourceArtwork": "public/images/seedream55/scenes/feature-sketch-interior.webp",
+      "inputPanel": "public/images/seedream55/references/feature-sketch-interior-input.webp",
+      "sha256": "3f2b244080692cdf7d4e6d5d249f342ad1d966c01d8855a8bc4dff737fded4a5",
+      "bytes": 137778
+    },
+    {
+      "scenario": "capability-pet-astronaut",
+      "sourceArtwork": "public/images/seedream55/scenes/capability-pet-astronaut.webp",
+      "inputPanel": "public/images/seedream55/references/capability-pet-astronaut-input.webp",
+      "sha256": "5b052f45634347cbd4674731f846963b8f779c2174676fb3dd3e1b34048d52ee",
+      "bytes": 75812
+    },
+    {
+      "scenario": "capability-character-comic",
+      "sourceArtwork": "public/images/seedream55/scenes/capability-character-comic.webp",
+      "inputPanel": "public/images/seedream55/references/capability-character-comic-input.webp",
+      "sha256": "7c3fba7dc60bd0ad335dd59792290cb31d6a0155690df136ba8fea1c55b85e90",
+      "bytes": 62906
+    },
+    {
+      "scenario": "capability-logo-materials",
+      "sourceArtwork": "public/images/seedream55/scenes/capability-logo-materials.webp",
+      "inputPanel": "public/images/seedream55/references/capability-logo-materials-input.webp",
+      "sha256": "fed13c0e0a9f249182eb8708ca0bca20cf1e48d00fbb12d345bb2407603d3d00",
+      "bytes": 8672
+    },
+    {
+      "scenario": "usecase-tattoo-placement",
+      "sourceArtwork": "public/images/seedream55/scenes/usecase-tattoo-placement.webp",
+      "inputPanel": "public/images/seedream55/references/usecase-tattoo-placement-input.webp",
+      "sha256": "c8bb7268a458605517968298bf078a4e687f5452bdee2765ae586fb7591e56a2",
+      "bytes": 92496
+    },
+    {
+      "scenario": "usecase-travel-season",
+      "sourceArtwork": "public/images/seedream55/scenes/usecase-travel-season.webp",
+      "inputPanel": "public/images/seedream55/references/usecase-travel-season-input.webp",
+      "sha256": "2196cd43e0ff8d08731439764eacc7d434b4d9da3b9f22de3e2c7616d1d869e9",
+      "bytes": 270062
+    }
+  ],
+  "referencePolicy": "Community edit selections use explicitly chosen artwork as visual reference, not a claimed original input; homepage edit examples use source-only crops. Generate-mode entries attach no images.",
+  "noPaidRequests": true,
+  "localBrowserCases": [
+    {
+      "locale": "zh",
+      "theme": "dark",
+      "width": 1440,
+      "nudgeWithReference": true,
+      "homepageEntries": 15,
+      "editReferences": 12,
+      "draftRestore": true,
+      "removeThenToggleNoResurrection": true,
+      "localFilePicker": true,
+      "paidCalls": 0,
+      "pageErrors": []
+    },
+    {
+      "locale": "zh",
+      "theme": "dark",
+      "width": 390,
+      "nudgeWithReference": true,
+      "homepageEntries": 15,
+      "editReferences": 12,
+      "draftRestore": true,
+      "removeThenToggleNoResurrection": true,
+      "localFilePicker": true,
+      "paidCalls": 0,
+      "pageErrors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "nudgeWithReference": true,
+      "homepageEntries": 15,
+      "editReferences": 12,
+      "draftRestore": true,
+      "removeThenToggleNoResurrection": true,
+      "localFilePicker": true,
+      "paidCalls": 0,
+      "pageErrors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "nudgeWithReference": true,
+      "homepageEntries": 15,
+      "editReferences": 12,
+      "draftRestore": true,
+      "removeThenToggleNoResurrection": true,
+      "localFilePicker": true,
+      "paidCalls": 0,
+      "pageErrors": []
+    }
+  ],
+  "reportedCommunityCase": {
+    "exactReportedCaricatureNudge": true,
+    "communityReferenceLoaded": true,
+    "model": "seedream-5.5",
+    "promptLibraryEditHandoff": true,
+    "promptLibraryGenerateClearsReferences": true,
+    "paidCalls": 0
+  },
+  "productionBuild": "passed",
+  "typecheck": "passed"
+}

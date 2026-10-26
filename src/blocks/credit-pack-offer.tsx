@@ -42,10 +42,10 @@ const NUDGE_DELAY_MS = 5_000;
 const NUDGE_HOLD_MS = 1_600;
 const NUDGE_MOVE_MS = 650;
 const NUDGE_EXAMPLE_IDS = [
-  'preview-floating-city',
-  'preview-arctic-fox',
-  'preview-forest-whale',
-  'preview-sneaker-campaign',
+  'preview-photo-figurine-20261026',
+  'preview-pet-explorer-20261026',
+  'preview-sketch-interior-20261026',
+  'preview-photo-restoration-20261026',
 ] as const;
 
 type OriginalNudgeItem = {
@@ -76,10 +76,10 @@ export function CreationNudge() {
     (example): example is (typeof HOMEPAGE_EXAMPLES)[number] => !!example
   );
   const labels: Record<(typeof NUDGE_EXAMPLE_IDS)[number], string> = {
-    'preview-floating-city': m['growth.creation_nudge.product'](),
-    'preview-arctic-fox': m['growth.creation_nudge.character'](),
-    'preview-forest-whale': m['growth.creation_nudge.poster'](),
-    'preview-sneaker-campaign': m['growth.creation_nudge.social'](),
+    'preview-photo-figurine-20261026': m['banana.example_product'](),
+    'preview-pet-explorer-20261026': m['banana.example_character'](),
+    'preview-sketch-interior-20261026': m['banana.example_text'](),
+    'preview-photo-restoration-20261026': m['banana.example_social'](),
   };
   const originalItems: OriginalNudgeItem[] = examples.map((example) => ({
     id: `original-${example.id}`,

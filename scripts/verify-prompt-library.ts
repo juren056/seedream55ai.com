@@ -77,8 +77,24 @@ for (const item of catalog.items) {
   );
   assert.deepEqual(
     promptHandoff(item).imageUrls,
+    item.operation === 'edit'
+      ? [
+          new URL(
+            item.originalImage,
+            process.env.VITE_APP_URL || 'http://localhost:3000'
+          ).href,
+        ]
+      : [],
+    'Explicit edit selections include their chosen visual reference'
+  );
+  assert.equal(promptHandoff(item).model, 'seedream-5.5');
+  assert.deepEqual(
+    promptHandoff({
+      ...item,
+      originalImage: 'https://untrusted.invalid/image.jpg',
+    }).imageUrls,
     [],
-    'Example outputs are not automatically uploaded as user references'
+    'Only local catalog artworks may be attached as community references'
   );
   bytes += original.byteLength;
 }

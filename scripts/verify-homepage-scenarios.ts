@@ -39,13 +39,35 @@ for (const scenario of HOMEPAGE_SCENARIOS) {
   assert(homepagePhotoSrcSet(scenarioImage(scenario.id))?.includes('384w'));
   const selection = scenarioSelection(scenario);
   assert.equal(selection.model, 'seedream-5.5');
+  if (scenario.mode === 'edit') {
+    assert(scenario.referenceImage, `Missing reference: ${scenario.id}`);
+    assert(existsSync(`public${scenario.referenceImage}`));
+    assert(
+      !scenario.referenceImage.includes('/scenes/'),
+      'Never attach a comparison collage'
+    );
+  } else {
+    assert.deepEqual(
+      selection.imageUrls,
+      [],
+      'Text-to-image must clear stale references'
+    );
+  }
+
   assert.equal(selection.mode, scenario.mode);
   assert.equal(selection.prompt, scenario.prompt);
   assert.equal(selection.aspectRatio, scenario.ratio);
   assert.deepEqual(
     selection.imageUrls,
-    [],
-    'Comparison artwork must not be silently uploaded'
+    scenario.referenceImage
+      ? [
+          new URL(
+            scenario.referenceImage,
+            process.env.VITE_APP_URL || 'http://localhost:3000'
+          ).href,
+        ]
+      : [],
+    'Only dedicated input panels may be attached'
   );
   assert(scenario.prompt.length > 80);
   assert(

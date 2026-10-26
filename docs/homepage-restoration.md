@@ -1,3 +1,7 @@
+## Owner-approved reference handoff repair (2026-10-26)
+
+The owner reports that selecting an image-edit prompt switches modes without attaching the selected example. This explicitly authorizes fixing reference handoffs across the creation nudge, community prompt library and homepage actions. Community edit selections attach the explicitly selected original artwork as a visual reference, with bilingual disclosure that it is not the creator's original input. All twelve homepage edit scenarios attach a separately extracted source panel, never a complete comparison collage. Text-to-image selections clear stale references; the four nudge IDs now match the current previews. No automatic generation, credits, pricing, auth or provider configuration changes. Keep the fifteen artwork slots and existing theme. Build, contract checks and desktop/mobile browser interaction review are required before refreshing only affected baseline entries and releasing to Seedream resources.
+
 # Homepage restoration boundary
 
 ## Owner-requested special-use generator examples (2026-10-26)

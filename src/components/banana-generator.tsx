@@ -1364,7 +1364,24 @@ export function BananaGenerator({
                 maxSizeMB={10}
                 uploadMode={ready && session?.user ? 'server' : 'local'}
                 defaultPreviews={initialReferenceUrls}
-                onChange={setReferences}
+                onChange={(items) => {
+                  setReferences(items);
+                  // Keep restored/default references in sync after removal or a
+                  // completed replacement, so changing tabs cannot revive old images.
+                  if (
+                    items.every(
+                      (item) => item.status === 'uploaded' && item.url
+                    )
+                  ) {
+                    const urls = items.map((item) => item.url!);
+                    setInitialReferenceUrls((current) =>
+                      current.length === urls.length &&
+                      current.every((url, index) => url === urls[index])
+                        ? current
+                        : urls
+                    );
+                  }
+                }}
                 title={copy.reference}
                 emptyHint={copy.reference_hint}
                 copy={{
