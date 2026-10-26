@@ -591,8 +591,16 @@ export function validateCreativeRequest(input: {
       : model.qualities[0];
   const outputFormat =
     input.outputFormat === undefined ? 'png' : String(input.outputFormat);
-  if (seedreamProviderSpec(model.id) && outputFormat === 'webp') {
-    throw new Error('Seedream does not support WebP output requests');
+  const seedreamSpec = seedreamProviderSpec(model.id);
+  if ((seedreamSpec || model.id === 'flux-2-pro') && outputFormat === 'webp') {
+    throw new Error(`${model.label} does not support WebP output requests`);
+  }
+  if (
+    seedreamSpec &&
+    !seedreamSpec.outputFormatParameter &&
+    outputFormat !== 'png'
+  ) {
+    throw new Error(`${model.label} uses its provider-default output format`);
   }
   const providerModel =
     operation === 'generate' ? model.endpoints.generate : model.endpoints.edit;

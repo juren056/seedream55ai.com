@@ -29,7 +29,7 @@
     "src/config/homepage-examples.ts": "020be819dfce775210f40cf87fa08c86b6b3e6b4d71ca23182df90b1662d4b24",
     "src/lib/banana-generator-navigation.ts": "2dfadc1a609748cb6790d74706f427b553a9a01a34c155aa5255b9d28a213680",
     "scripts/verify-homepage-baseline.mjs": "a1cb1ab1040bf0d77cec886f48d114020b7c4190722833342e2008e37191d0fe",
-    "src/config/creative-studio.ts": "5c6cd8d5c76b94e45caae104116452b7a7c235dce279e17565768bc6bd55b4ec",
+    "src/config/creative-studio.ts": "8c7d231ac739c6947eba47fcecb5d19441981b2683c70732a33fc7d1904de566",
     "src/lib/creative-image-options.ts": "a2bae92baf666ab4f857528597ab4b97617fede41d18d8b6f7bb54914797a55d",
     "src/lib/banana-task-resume.ts": "361898b74e8f8de728cc20d5109b570a8a6f18d465a06d5c7a8aba3f0767c5d0",
     "src/modules/images/service.ts": "07f1b49d303e673d13f36672395c14f0090ec84a8d2b14ee78e3e05d55cd699e",

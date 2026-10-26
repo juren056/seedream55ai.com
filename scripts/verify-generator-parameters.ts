@@ -112,6 +112,37 @@ for (const model of CREATIVE_MODELS.filter((m) => m.productionEnabled)) {
     );
   }
 }
+assert.throws(
+  () =>
+    validateCreativeRequest({
+      model: 'flux-2-pro',
+      operation: 'generate',
+      prompt: 'A cup',
+      outputFormat: 'webp',
+    }),
+  /WebP/
+);
+for (const model of CREATIVE_MODELS.filter((m) => m.productionEnabled)) {
+  const contract = snapshot.endpoints.find(
+    (e: any) => e.endpoint === model.endpoints.generate
+  );
+  const allowed = enums(contract.inputs.output_format || {}, contract.schemas);
+  for (const quality of model.qualities)
+    assert(
+      enums(contract.inputs.quality || {}, contract.schemas).includes(quality)
+    );
+  for (const outputFormat of ['png', 'jpeg', 'webp']) {
+    const input = {
+      model: model.id,
+      operation: 'generate',
+      prompt: 'A cup',
+      outputFormat,
+    };
+    if ((allowed.length ? allowed : ['png']).includes(outputFormat))
+      validateCreativeRequest(input);
+    else assert.throws(() => validateCreativeRequest(input), /format|WebP/);
+  }
+}
 assert.equal(displaySizeRatio('square_hd'), displaySizeRatio('square'));
 assert(isAutomaticSize('auto_1.5K'));
 assert(!isAutomaticSize('square_hd'));

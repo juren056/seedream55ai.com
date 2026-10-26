@@ -11,3 +11,5 @@ scripts/verify-generator-parameters.ts checks 284 size/resolution payload combin
 No new paid provider task was submitted. Schema and browser acceptance verify parameter mapping, not real output dimensions or quality. Existing auth, storage, ledger/refunds, moderation, availability and Stripe behavior are unchanged.
 
 Production build, TypeScript checking and four browser cases (English desktop/light/dark, Chinese mobile/light/dark) passed in the isolated artifact. The browser cases verify automatic tiers, unique shapes, standard/HD square presets, Lite 4K mapping, independent Nano Banana 4K and two-output 56-credit quote, v3 edit restrictions, model switching, no horizontal overflow and zero paid submissions. Existing 170-page metadata/indexability comparison remains unchanged.
+
+The final format audit additionally checks every declared quality and all three site output-format inputs against each official contract. FLUX WebP is rejected; Seedream versions without an output-format parameter only accept the existing PNG/default request instead of silently ignoring a JPEG/WebP selection. This does not change any current browser request, which already uses PNG.
