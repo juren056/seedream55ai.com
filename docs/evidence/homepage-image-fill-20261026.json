@@ -1,0 +1,67 @@
+{
+  "request": "Fill image frames across all homepage sections without ivory letterboxing.",
+  "cause": "A global Seedream img rule overrode component cover styling with contain and an ivory background.",
+  "fix": "A scoped homepage thumbnail rule uses cover and transparent background. Source assets, prompt/reference handoffs and full-image viewers are retained.",
+  "browserCases": [
+    {
+      "locale": "zh",
+      "theme": "dark",
+      "width": 1440,
+      "nudgeCover": true,
+      "galleryCover": true,
+      "referenceContain": true,
+      "detailContain": true,
+      "exampleReferenceLoaded": true,
+      "noHorizontalOverflow": true,
+      "paidCalls": 0,
+      "pageErrors": [],
+      "permanentImagesChecked": 15
+    },
+    {
+      "locale": "zh",
+      "theme": "dark",
+      "width": 390,
+      "nudgeCover": true,
+      "galleryCover": true,
+      "referenceContain": true,
+      "detailContain": true,
+      "exampleReferenceLoaded": true,
+      "noHorizontalOverflow": true,
+      "paidCalls": 0,
+      "pageErrors": [],
+      "permanentImagesChecked": 15
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "nudgeCover": true,
+      "galleryCover": true,
+      "referenceContain": true,
+      "detailContain": true,
+      "exampleReferenceLoaded": true,
+      "noHorizontalOverflow": true,
+      "paidCalls": 0,
+      "pageErrors": [],
+      "permanentImagesChecked": 15
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "nudgeCover": true,
+      "galleryCover": true,
+      "referenceContain": true,
+      "detailContain": true,
+      "exampleReferenceLoaded": true,
+      "noHorizontalOverflow": true,
+      "paidCalls": 0,
+      "pageErrors": [],
+      "permanentImagesChecked": 15
+    }
+  ],
+  "productionBuild": "passed",
+  "designDetector": "no findings",
+  "visualReview": "All fifteen desktop and mobile frame captures reviewed together; subject identities, comparisons and cover text remain recognizable.",
+  "paidCalls": 0
+}

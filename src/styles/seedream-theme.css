@@ -168,6 +168,21 @@ html img[src*='/images/seedream55/'] {
   object-fit: contain;
   background: #f5f1e9;
 }
+/* Homepage thumbnails fill their frames; reference inputs and detail viewers
+   keep the complete image instead of inheriting this promotional crop. */
+html
+  :is(
+    .banana-generator__example-grid,
+    .banana-feature-image,
+    .banana-capability-artwork,
+    .banana-case-card,
+    .homepage-showcase__image,
+    .creation-nudge__image
+  )
+  img {
+  object-fit: cover;
+  background: transparent;
+}
 html
   .nano-auth.auth-gallery
   :is(.auth-submit, .auth-primary, [data-auth-variant='primary']) {
