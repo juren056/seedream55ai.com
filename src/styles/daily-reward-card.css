@@ -1,6 +1,11 @@
-.banana-reward-dialog.daily-reward-dialog {
-  --reward-gold: #facc15;
-  --reward-ink: #18181b;
+html .banana-reward-dialog.daily-reward-dialog {
+  --reward-accent: var(--seedream-action);
+  --reward-ink: var(--seedream-on-action);
+  --account-panel: var(--seedream-panel);
+  --account-fg: var(--seedream-text);
+  --account-muted: var(--seedream-muted);
+  --account-border: var(--seedream-line);
+  --account-hover: var(--seedream-inset);
   width: min(452px, calc(100vw - 24px));
   max-width: min(452px, calc(100vw - 24px));
   max-height: calc(100dvh - 32px);
@@ -38,7 +43,11 @@
 }
 .daily-reward-header {
   padding: 22px 24px 20px;
-  background: radial-gradient(ellipse at 100% 0%, #facc151c, transparent 70%);
+  background: radial-gradient(
+    ellipse at 100% 0%,
+    color-mix(in srgb, var(--reward-accent) 12%, transparent),
+    transparent 70%
+  );
 }
 .daily-reward-emblem {
   display: grid;
@@ -47,8 +56,9 @@
   height: 42px;
   border-radius: 16px;
   color: var(--reward-ink);
-  background: var(--reward-gold);
-  box-shadow: 0 3px 0 #b18e06;
+  background: var(--reward-accent);
+  box-shadow: 0 4px 18px
+    color-mix(in srgb, var(--reward-accent) 16%, transparent);
 }
 .daily-reward-emblem svg {
   width: 23px;
@@ -83,12 +93,9 @@
   background: var(--account-panel);
 }
 .daily-reward-summary strong {
-  color: #866800;
+  color: var(--reward-accent);
   font-size: 12px;
   font-weight: 650;
-}
-.dark .daily-reward-summary strong {
-  color: var(--reward-gold);
 }
 .daily-reward-progress {
   margin-top: 18px;
@@ -131,9 +138,9 @@
   stroke-width: 2.5;
 }
 .daily-reward-week .is-complete .daily-reward-day {
-  background: var(--reward-gold);
+  background: var(--reward-accent);
   color: var(--reward-ink);
-  border-color: var(--reward-gold);
+  border-color: var(--reward-accent);
 }
 .daily-reward-week small {
   display: block;
@@ -155,10 +162,7 @@
 .daily-reward-history h3 svg {
   width: 16px;
   height: 16px;
-  color: #947300;
-}
-.dark .daily-reward-history h3 svg {
-  color: var(--reward-gold);
+  color: var(--reward-accent);
 }
 .daily-reward-history ul {
   list-style: none;
@@ -178,11 +182,8 @@
   color: var(--account-muted);
 }
 .daily-reward-history strong {
-  color: #866800;
+  color: var(--reward-accent);
   font-weight: 650;
-}
-.dark .daily-reward-history strong {
-  color: var(--reward-gold);
 }
 .daily-reward-empty {
   color: var(--account-muted);
@@ -211,7 +212,7 @@
   min-height: 48px;
   border: 1px solid transparent;
   border-radius: 17px;
-  background: var(--reward-gold);
+  background: var(--reward-accent);
   color: var(--reward-ink);
   font-size: 15px;
   font-weight: 650;
@@ -259,7 +260,7 @@
   cursor: pointer;
 }
 .daily-reward-dialog button:focus-visible {
-  outline: 2px solid var(--reward-gold);
+  outline: 2px solid var(--reward-accent);
   outline-offset: 3px;
 }
 @keyframes daily-reward-spin {
@@ -269,7 +270,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .daily-reward-claim:not(:disabled):hover {
-    background: #ffdb3c;
+    background: color-mix(in srgb, var(--reward-accent) 90%, var(--account-fg));
   }
   .daily-reward-history li:hover {
     background: var(--account-hover);

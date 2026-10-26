@@ -106,12 +106,12 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
   const claimed = Boolean(state?.claimedToday);
   const showReminder = signedIn ? stateQuery.isSuccess && !claimed : true;
   const iconClassName =
-    'group relative flex size-10 items-center justify-center rounded-xl bg-linear-to-br from-amber-300 to-orange-400 text-amber-950 shadow-sm transition outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-amber-400';
+    'group relative flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring';
   const icon = (
     <>
       <CalendarCheck className="size-5 transition-transform group-hover:scale-110" />
       {showReminder ? (
-        <span className="ring-background absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-400 ring-2" />
+        <span className="ring-background bg-primary absolute -top-0.5 -right-0.5 size-2.5 rounded-full ring-2" />
       ) : null}
     </>
   );
@@ -147,9 +147,9 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
         className="max-h-[min(42rem,calc(100dvh-5rem))] w-[min(25rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl p-0 shadow-2xl"
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="dark:via-background relative overflow-hidden bg-linear-to-br from-amber-50 via-white to-violet-50 p-5 font-normal dark:from-amber-950/50 dark:to-violet-950/50">
-            <div className="absolute -top-12 -right-12 size-28 rounded-full bg-amber-300/25 blur-2xl" />
-            <span className="relative flex size-10 items-center justify-center rounded-2xl bg-amber-300 text-amber-950 shadow-sm">
+          <DropdownMenuLabel className="bg-card relative overflow-hidden p-5 font-normal">
+            <div className="bg-primary/10 absolute -top-12 -right-12 size-28 rounded-full blur-2xl" />
+            <span className="bg-primary text-primary-foreground relative flex size-10 items-center justify-center rounded-2xl shadow-sm">
               <CalendarCheck className="size-5" />
             </span>
             <div className="text-foreground relative mt-4 text-base font-bold">
@@ -160,11 +160,11 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
                 credits: state?.cycleTotal ?? 33,
               })}
             </p>
-            <div className="relative mt-4 flex items-center justify-between rounded-2xl bg-white/70 px-3 py-2.5 text-xs ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
+            <div className="bg-muted ring-border relative mt-4 flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ring-1">
               <span className="text-muted-foreground">
                 {m['growth.rewards.streak']({ days: state?.streak ?? 0 })}
               </span>
-              <span className="font-bold text-amber-600 dark:text-amber-300">
+              <span className="text-primary font-bold">
                 {m['growth.rewards.cycle_total']({
                   credits: state?.cycleTotal ?? 33,
                 })}
@@ -184,8 +184,8 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
                         className={cn(
                           'flex h-10 items-center justify-center rounded-xl text-xs font-bold ring-1 transition',
                           completed
-                            ? 'bg-emerald-500 text-white ring-emerald-500'
-                            : 'bg-white/80 text-slate-500 ring-black/5 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10'
+                            ? 'bg-primary text-primary-foreground ring-primary'
+                            : 'bg-muted text-muted-foreground ring-border'
                         )}
                       >
                         {completed ? (
@@ -207,7 +207,7 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="border-border/70 border-t px-5 pt-4 pb-2 font-normal">
             <div className="flex items-center gap-2 text-xs font-bold">
-              <History className="size-3.5 text-violet-500" />
+              <History className="text-primary size-3.5" />
               {m['growth.rewards.history_title']()}
             </div>
             {stateQuery.isLoading ? (
@@ -225,7 +225,7 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
                         { month: 'short', day: 'numeric', timeZone: 'UTC' }
                       )}
                     </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-primary font-bold">
                       +{entry.reward} {m['growth.rewards.credit_unit']()}
                     </span>
                   </div>
@@ -241,7 +241,7 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
         <DropdownMenuItem
           disabled={claimed || claimMutation.isPending || stateQuery.isLoading}
           onClick={() => claimMutation.mutate()}
-          className="bg-foreground text-background focus:bg-foreground/90 focus:text-background m-2 min-h-11 cursor-pointer justify-center rounded-2xl font-semibold"
+          className="bg-primary text-primary-foreground focus:bg-primary/90 focus:text-primary-foreground m-2 min-h-11 cursor-pointer justify-center rounded-2xl font-semibold"
         >
           {claimed ? <Check className="size-4" /> : <Gift className="size-4" />}
           {claimed
