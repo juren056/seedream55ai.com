@@ -1,5 +1,7 @@
 # Seedream Aurora Studio theme
 
+Superseded on 2026-10-26: the owner requested restoring the pre-Aurora theme while retaining only the screenshot-selected multicolor hero. This document records the earlier release, not the current theme boundary.
+
 Owner approval: 2026-10-26, after the multicolor browser previews; implementation and automatic production deployment requested.
 
 ## Scope

@@ -1,0 +1,90 @@
+/* Retain only the owner-selected multicolor hero. Other surfaces use the prior theme. */
+html .banana-hero {
+  --hero-title: linear-gradient(
+    105deg,
+    #096b83 0%,
+    #2958cc 38%,
+    #7545be 70%,
+    #b53178 100%
+  );
+  --hero-blue: rgb(37 99 235 / 8%);
+  --hero-violet: rgb(124 58 237 / 9%);
+  position: relative;
+  padding-block: 32px 28px;
+  background:
+    radial-gradient(ellipse at 8% 10%, var(--hero-blue), transparent 70%),
+    radial-gradient(ellipse at 92% 0%, var(--hero-violet), transparent 70%),
+    var(--seedream-page);
+}
+html.dark .banana-hero {
+  --hero-title: linear-gradient(
+    105deg,
+    #67e8f9 0%,
+    #93b4ff 38%,
+    #c4b5fd 70%,
+    #f9a8d4 100%
+  );
+  --hero-blue: rgb(37 99 235 / 12%);
+  --hero-violet: rgb(124 58 237 / 16%);
+}
+html .banana-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.015em;
+  color: var(--seedream-muted);
+}
+html .banana-hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--seedream-action);
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--seedream-action) 45%, transparent);
+}
+html .banana-hero h1 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 550;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  max-width: 1120px;
+}
+html:root .banana-hero h1 span {
+  background: var(--hero-title);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+html .banana-hero p {
+  max-width: 630px;
+  color: var(--seedream-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+@media (max-width: 639px) {
+  html .banana-hero {
+    padding-block: 30px 28px;
+  }
+  html .banana-hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  html .banana-hero p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+@media (forced-colors: active) {
+  html:root .banana-hero h1 span {
+    background: none;
+    color: CanvasText;
+  }
+}

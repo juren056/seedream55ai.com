@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested theme rollback with retained hero (2026-10-26)
+
+The owner requests undoing the Aurora Studio theme change while retaining only the supplied hero screenshot: the cyan-to-blue/violet/rose product-name gradient, small cyan dot and local hero background. Restore all other palette values, controls, cards, pricing, auth and account surfaces to the pre-Aurora check-in release (`46c1b4e`). The remaining hero CSS must be scoped to `.banana-hero` and its children, with light/dark and mobile support. This supersedes the broader Aurora approval below. Preserve business logic, SEO, images, icons and concurrent ownership-verification work. Publish only the independent Seedream identity after visual review.
+
 ## Owner-approved Aurora Studio theme (2026-10-26)
 
 After reviewing the multicolor homepage, light/dark and mobile previews, the owner explicitly requests execution and automatic deployment of the Aurora Studio plan. This authorizes the cyan/blue/violet/rose palette, soft multicolor backgrounds, blue-violet primary actions, per-feature color roles, recommended-plan styling, restrained borders and the previewed header/hero/control sizing. Apply the same semantic colors to auth, account portals and check-in surfaces. Preserve homepage section order, original artwork and double-leaf icons, translations, SEO URLs/metadata, model gates, login, payment and credit behavior. Refresh only reviewed theme source hashes after browser visual review, and publish only the independent Seedream resources.
