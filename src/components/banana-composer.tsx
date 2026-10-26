@@ -19,7 +19,7 @@ import {
 import { z } from 'zod';
 
 import { Link, useRouter } from '@/core/i18n/navigation';
-import { CREATIVE_MODELS } from '@/config/creative-studio';
+import { SELECTABLE_CREATIVE_MODELS } from '@/config/creative-studio';
 import type { NanoRecipe } from '@/components/banana-generator';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import { SiteSelect } from '@/components/site-select';
@@ -43,7 +43,7 @@ export function BananaComposer({
   const router = useRouter();
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const form = useForm({
-    defaultValues: { prompt: '', model: 'seedream-5-pro' },
+    defaultValues: { prompt: '', model: 'seedream-5.5' },
     validators: {
       onSubmit: z.object({
         prompt: z.string().trim().min(1).max(32000),
@@ -56,9 +56,7 @@ export function BananaComposer({
       );
     },
   });
-  const models = CREATIVE_MODELS.filter(
-    (model) => model.id.startsWith('seedream') && model.productionEnabled
-  );
+  const models = SELECTABLE_CREATIVE_MODELS;
   return (
     <section className="banana-composer">
       <div className="banana-composer__emblem" aria-hidden="true">
@@ -88,10 +86,10 @@ export function BananaComposer({
           )}
         </form.Field>
         <div className="banana-composer__controls">
-          <form.Subscribe selector={(s) => s.values.prompt}>
-            {(prompt) => (
+          <form.Subscribe selector={(s) => s.values}>
+            {({ prompt, model }) => (
               <Link
-                href={`/settings/generate?mode=edit&prompt=${encodeURIComponent(prompt)}`}
+                href={`/settings/generate?mode=edit&prompt=${encodeURIComponent(prompt)}&model=${encodeURIComponent(model)}`}
                 className="banana-composer__attach"
                 aria-label={copy.attach}
               >

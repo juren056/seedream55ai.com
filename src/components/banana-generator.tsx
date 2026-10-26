@@ -36,6 +36,7 @@ import {
   CREATIVE_MODELS,
   getCreativeOutputLimit,
   getCreativeUnitCredits,
+  SELECTABLE_CREATIVE_MODELS,
   type CreativeModelId,
 } from '@/config/creative-studio';
 import { trackFunnelEvent } from '@/lib/analytics-events';
@@ -176,7 +177,7 @@ const WORKBENCH_MODELS = [
 export function BananaGenerator({
   copy,
   recipes,
-  initialModel = 'seedream-5-pro',
+  initialModel = 'seedream-5.5',
   initialMode = 'generate',
   returnPath = '/',
   allModels = false,
@@ -1021,11 +1022,7 @@ export function BananaGenerator({
         ? copy.ready
         : copy.pending;
   const modelOptions = allModels
-    ? CREATIVE_MODELS.filter(
-        (item) =>
-          item.id.startsWith('seedream-') ||
-          (item.productionEnabled && item.commercialUse === 'approved')
-      )
+    ? SELECTABLE_CREATIVE_MODELS
     : WORKBENCH_MODELS.map(
         (id) => CREATIVE_MODELS.find((item) => item.id === id)!
       );
@@ -1276,6 +1273,7 @@ export function BananaGenerator({
                 </div>
                 <div
                   role="radiogroup"
+                  className="banana-generator__model-list"
                   aria-labelledby={`${fieldId}-model-label`}
                 >
                   {filteredModelOptions.map((option, index) => (

@@ -29,7 +29,10 @@ import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
-import { CREATIVE_MODELS } from '@/config/creative-studio';
+import {
+  CREATIVE_MODELS,
+  SELECTABLE_CREATIVE_MODELS,
+} from '@/config/creative-studio';
 import type { CreativeToolId } from '@/config/creative-tools';
 import {
   findPublicTool,
@@ -388,7 +391,7 @@ export function DedicatedToolWorkspace({
   const [exampleVersion, setExampleVersion] = useState(0);
   const [prompt, setPrompt] = useState(initial.prompt ?? '');
   const [modelId, setModelId] = useState(
-    initial.modelId ?? (studio ? 'seedream-5-pro' : 'gpt-image-2.5-sunburst')
+    initial.modelId ?? (studio ? 'seedream-5.5' : 'gpt-image-2.5-sunburst')
   );
   const [taskId, setTaskId] = useState<string | undefined>(
     initial.resultTaskId
@@ -541,7 +544,7 @@ export function DedicatedToolWorkspace({
     : undefined;
   const compatibleModels = useMemo(
     () =>
-      CREATIVE_MODELS.filter(
+      SELECTABLE_CREATIVE_MODELS.filter(
         (model) => !operation || model.operations.includes(operation as never)
       ),
     [operation]
@@ -1315,7 +1318,6 @@ export function DedicatedToolWorkspace({
           <div>
             <p className="mb-2 text-sm font-semibold">Model</p>
             <ModelPicker
-              excludedIdPrefixes={['nano-banana']}
               value={activeModel?.id}
               options={compatibleModels.map((model) => ({
                 id: model.id,
@@ -1604,10 +1606,8 @@ export function DedicatedToolWorkspace({
                 onChange={(event) => setModelId(event.target.value)}
                 className="border-border bg-background mt-2 min-h-11 w-full rounded-xl border px-3"
               >
-                {CREATIVE_MODELS.filter(
-                  (model) =>
-                    model.operations.includes('edit') &&
-                    !model.id.startsWith('nano-banana')
+                {SELECTABLE_CREATIVE_MODELS.filter((model) =>
+                  model.operations.includes('edit')
                 ).map((model) => (
                   <option key={model.id} value={model.id}>
                     {model.label} · {model.credits.edit} credits each
@@ -1836,7 +1836,7 @@ export function DedicatedToolWorkspace({
                   onChange={(event) => setModelId(event.target.value)}
                   className="border-border bg-background mt-2 min-h-11 w-full rounded-xl border px-3"
                 >
-                  {CREATIVE_MODELS.filter((model) =>
+                  {SELECTABLE_CREATIVE_MODELS.filter((model) =>
                     model.operations.includes('relight')
                   ).map((model) => (
                     <option key={model.id} value={model.id}>

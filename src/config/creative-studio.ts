@@ -449,6 +449,17 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
   ),
 ] as const;
 
+/** Shared, owner-enabled image-model directory for every creation surface.
+ * Runtime credentials/availability and operation compatibility are checked separately.
+ */
+export const SELECTABLE_CREATIVE_MODELS = CREATIVE_MODELS.filter(
+  (model) => model.productionEnabled && model.commercialUse === 'approved'
+).sort(
+  (a, b) =>
+    Number(!a.id.startsWith('seedream-')) -
+    Number(!b.id.startsWith('seedream-'))
+);
+
 export const UTILITY_MODELS = {
   removeBackground: 'fal-ai/bria/background/remove',
   upscale: 'fal-ai/clarity-upscaler',

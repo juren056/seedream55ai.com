@@ -238,6 +238,25 @@
 .banana-generator__inline-models .banana-generator__search {
   margin: 0 0 7px;
 }
+.banana-generator__model-list {
+  max-height: min(360px, 45dvh);
+  overflow-y: scroll;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--generator-muted) transparent;
+  padding-right: 4px;
+}
+.banana-generator__model-list::-webkit-scrollbar {
+  width: 8px;
+}
+.banana-generator__model-list::-webkit-scrollbar-thumb {
+  background: var(--generator-muted);
+  border-radius: 8px;
+}
+.banana-generator__model-list::-webkit-scrollbar-track {
+  background: transparent;
+}
 .banana-generator__inline-models .banana-generator__model-option {
   width: 100%;
   min-height: 62px;
