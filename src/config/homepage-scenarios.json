@@ -1,35 +1,35 @@
 [
   {
-    "id": "preview-floating-city",
+    "id": "preview-photo-figurine-20261026",
     "group": "preview",
-    "mode": "generate",
-    "scene": "story",
+    "mode": "edit",
+    "scene": "character",
     "ratio": "16:9",
-    "prompt": "Create a floating city above a sea of clouds, with terracotta roofs, copper observatories, stone bridges and waterfalls descending into mist. Warm sunrise, cool cloud shadows, believable architectural scale and cinematic depth. No words or logos."
+    "prompt": "Use my uploaded adult portrait as the identity reference. Turn the person into an original full-body collectible 3D figurine, keeping recognizable facial features, hairstyle, glasses and outfit. Premium sculpted vinyl and resin materials, a small clear display base, refined navy-and-cyan studio lighting. Show only the finished figurine, not a before-and-after collage. No words, packaging logos or existing franchise characters."
   },
   {
-    "id": "preview-arctic-fox",
+    "id": "preview-pet-explorer-20261026",
     "group": "preview",
-    "mode": "generate",
-    "scene": "portrait",
+    "mode": "edit",
+    "scene": "character",
     "ratio": "16:9",
-    "prompt": "Photograph an arctic fox on a snowy ridge at dawn. Show detailed white winter fur and delicate snow crystals, with soft blue pines in the distance, a natural expression and authentic wildlife photography. No accessories or text."
+    "prompt": "Use my uploaded pet photo as the reference. Preserve its coat markings, eye color, ears and recognizable expression while turning it into a charming space explorer in an original cream-and-silver spacesuit. Clear helmet, a moon ridge, a turquoise ringed planet and cinematic rim light. Show one finished character image, not a comparison collage. No words, agency insignia or brand logos."
   },
   {
-    "id": "preview-forest-whale",
+    "id": "preview-sketch-interior-20261026",
     "group": "preview",
-    "mode": "generate",
-    "scene": "story",
+    "mode": "edit",
+    "scene": "interior",
     "ratio": "16:9",
-    "prompt": "Illustrate a giant gentle blue whale floating through a lush forest above a winding stream. Add ferns and glowing fireflies, with watercolor and gouache textures, emerald foliage and warm storybook light. Original picture-book art, no lettering."
+    "prompt": "Use my uploaded room sketch as the layout and camera reference. Turn it into a photorealistic interior visualization with warm walnut, deep teal upholstery, travertine and soft afternoon light. Preserve the main walls, windows, openings, perspective and furniture arrangement. Add realistic materials and lighting without changing the spatial layout. Show one finished room image, no sketch panels, words or labels."
   },
   {
-    "id": "preview-sneaker-campaign",
+    "id": "preview-photo-restoration-20261026",
     "group": "preview",
-    "mode": "generate",
-    "scene": "product",
+    "mode": "edit",
+    "scene": "character",
     "ratio": "16:9",
-    "prompt": "Create a dynamic sports campaign photograph of one unbranded silver-gray running shoe with an orange sole, suspended diagonally above a dark running track. Crisp rim light, realistic woven fabric and a restrained orange motion trail. Keep the entire shoe visible. No words or logos."
+    "prompt": "Restore my uploaded old photograph and add subtle, plausible natural color. Reduce scratches, creases and fading while preserving the original faces, expressions, pose, clothing, composition and period character. Keep natural skin texture and authentic film grain. Do not change identities, add objects or invent missing facial details. Show only the restored photograph, with no before-and-after panels, captions or watermarks."
   },
   {
     "id": "feature-portrait-figurine",

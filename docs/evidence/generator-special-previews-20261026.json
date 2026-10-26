@@ -1,0 +1,92 @@
+{
+  "createdAt": "2026-10-26",
+  "generator": "built-in image_gen",
+  "purpose": "original editorial use-case concepts, not provider output evidence",
+  "referenceUploads": "user supplied; no comparison artwork is auto-uploaded",
+  "assets": [
+    {
+      "id": "preview-photo-figurine-20261026",
+      "source": "exec-252d3184-a160-495d-9797-deebbacbcdbc.png",
+      "files": [
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-figurine-20261026.webp",
+          "bytes": 96558,
+          "sha256": "9d5b3c693189150f25e21eed03b0d7e910af547e105c0f3bd4b93bbe44493b11"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-figurine-20261026-640.webp",
+          "bytes": 33604,
+          "sha256": "edebe836199a17d147e13c37711746095be8f0a0676393b432b389c85f4e958d"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-figurine-20261026-384.webp",
+          "bytes": 15522,
+          "sha256": "43813c6e35c5d14ec619d23080209278dbea01ea3b4498e93919e04458783efc"
+        }
+      ]
+    },
+    {
+      "id": "preview-pet-explorer-20261026",
+      "source": "exec-afb2e38c-3b7a-4c43-a9af-fe0928ab9e26.png",
+      "files": [
+        {
+          "path": "public/images/seedream55/scenes/preview-pet-explorer-20261026.webp",
+          "bytes": 192110,
+          "sha256": "fca8ae6439dc7b7416cc735a931122ca3b7cff84c7e650c9dd8bfdcb5c026e3a"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-pet-explorer-20261026-640.webp",
+          "bytes": 69748,
+          "sha256": "d1e75ab526254f8166e9f51da73f89d5f447f950497955a2c6b2a3e4050ea4da"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-pet-explorer-20261026-384.webp",
+          "bytes": 30316,
+          "sha256": "c2666c5a7ffd0d44803fb5a09d044c209aed44857be9d7a15a4df535229529fd"
+        }
+      ]
+    },
+    {
+      "id": "preview-sketch-interior-20261026",
+      "source": "exec-53a7f945-a77c-4350-9fc8-8f3052541cbd.png",
+      "files": [
+        {
+          "path": "public/images/seedream55/scenes/preview-sketch-interior-20261026.webp",
+          "bytes": 213084,
+          "sha256": "4ecddbfe7b480746b8dec84a2924117b3063039643d938020d722d3d9f794c86"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-sketch-interior-20261026-640.webp",
+          "bytes": 60368,
+          "sha256": "ba4106387bec124153264d0802bf3a28ddc1e63e713867ebed8e897625aa65f5"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-sketch-interior-20261026-384.webp",
+          "bytes": 23166,
+          "sha256": "f52d9f3852f60afaa790179dfe841d56c94e4704f60161d8552d55169037eff0"
+        }
+      ]
+    },
+    {
+      "id": "preview-photo-restoration-20261026",
+      "source": "exec-a8aa29be-77a0-4034-be22-69cb9b97b613.png",
+      "files": [
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-restoration-20261026.webp",
+          "bytes": 149744,
+          "sha256": "6581b3086b62d47b84fe9b79a5cf6c0d1b8043e68ea3182f1eb3d5fc26d2ea05"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-restoration-20261026-640.webp",
+          "bytes": 46332,
+          "sha256": "e4be8f5d7906c01d4af0acce8a835ba123efec74a5c3459c0a172943b22a240a"
+        },
+        {
+          "path": "public/images/seedream55/scenes/preview-photo-restoration-20261026-384.webp",
+          "bytes": 20460,
+          "sha256": "19e8231d6c5ecb2fbe11c63d117245ab20c58faeedc96f46c1d5ba283e3f651a"
+        }
+      ]
+    }
+  ]
+}

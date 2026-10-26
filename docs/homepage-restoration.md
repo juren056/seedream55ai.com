@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested special-use generator examples (2026-10-26)
+
+Replace only the four generator-preview artworks and their task copy with newly generated concepts: portrait to collectible figurine, pet to astronaut, room sketch to finished interior, and old-photo restoration/colorization. Each click must prepare the matching Seedream 5.5 edit prompt, keep reference URLs empty and require the user to upload their own image. These editorial concept comparisons are not claims of measured provider output. Preserve the lower eleven scenarios, carousel, logo, theme, model parameters, tariffs, auth and payments. Review desktop/mobile and both locales before refreshing the affected baseline sources/copy and new asset hashes.
+
 ## Owner-requested model parameter audit (2026-10-26)
 
 Separate automatic image-size presets from aspect-ratio choices. One Auto shape exposes only its supported output size tiers; fixed shapes use their own provider presets, with standard/high-definition square variants in the size field. Preserve the actual size token, saved drafts, endpoints, tariffs and independent Nano Banana resolution billing. Reject explicitly unsupported API sizes, qualities and output formats rather than silently substituting defaults. This scoped correction preserves the theme and homepage composition. Review desktop/mobile and both locales before updating only the affected baseline hashes.
