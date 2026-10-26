@@ -19,7 +19,7 @@ export function scenarioSelection(
   scenario: HomepageScenario
 ): BananaGeneratorSelection {
   return {
-    model: 'seedream-5-pro',
+    model: 'seedream-5.5',
     mode: scenario.mode,
     prompt: scenario.prompt,
     aspectRatio: scenario.ratio,

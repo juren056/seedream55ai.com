@@ -229,7 +229,7 @@ export function BananaHome({
         >
           <span id="generator" aria-hidden="true" />
           <BananaGenerator
-            initialModel="seedream-5-pro"
+            initialModel="seedream-5.5"
             hideLegacyModels={false}
             copy={{
               ...copy,

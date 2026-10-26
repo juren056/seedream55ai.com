@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-selected homepage default (2026-10-26)
+
+The owner explicitly requests Seedream 5.5 as the homepage generator default. Set the new-visit initial selection and unqualified homepage scene handoffs to 5.5. Preserve explicit model selections and saved user drafts, the approved Pro backend routing, tariffs, runtime availability, layout and all unrelated features. This supersedes the previous Pro homepage default.
+
 ## Owner-authorized 5.5 Pro routing (2026-10-26)
 
 The owner explicitly requests the Seedream 5.5 site selection route to existing Pro generation/editing endpoints, use identical 8/10 credit tariffs and show availability. The owner further requests no interface-alias wording in the UI. Preserve the displayed Seedream 5.5 name and creative-use description; keep backendModelId and actual provider endpoint in internal configuration/task records. Do not claim an independently verified official 5.5 API. Keep existing homepage defaults/layout, other prices, auth, moderation and ledger behavior. This supersedes the earlier disabled 5.5 placeholder requirement.
