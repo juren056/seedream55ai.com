@@ -1,0 +1,13 @@
+# Generator parameter audit — 2026-10-26
+
+Problem: image_size contains automatic size tiers and fixed shape presets. Rendering every entry as an aspect ratio exposed raw auto_1K/auto_1.5K/auto_2K values and duplicate square buttons. It also incorrectly described these models as having only a provider-default resolution.
+
+The shape field now shows one Auto option and unique fixed aspect ratios. When Auto is selected, the size field exposes the model's actual automatic tiers, such as 1K/1.5K/2K on Pro/Flash and 2K/3K/4K on Lite. Fixed ratios keep their provider presets; the square standard/HD variants remain separately accessible in the size field. The backend image_size token is unchanged. No independent resolution+fixed-ratio combination or custom pixel sizing is invented. Nano Banana 2.1 retains its independent resolution parameter and server prices of 8/12/28 credits, multiplied by output count. Other models keep their existing prices, count caps, reference limits and output formats.
+
+Fresh official schemas for 25 distinct generation/editing endpoints are recorded in docs/evidence/generator-model-contracts-20261026.json, from https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=<endpoint>. The 5.5 site choice continues using its approved Pro backend. Fourteen production-eligible model definitions are checked; Nano Banana 2.5 remains without an endpoint.
+
+scripts/verify-generator-parameters.ts checks 284 size/resolution payload combinations against those schemas, including required fields, enum values, numeric bounds, reference limits where specified, count limits, unique UI shapes, every retained size preset and model-switch normalization. Explicitly invalid size, quality and output format inputs now fail on the server instead of silently selecting a different parameter. Existing omission defaults remain compatible; empty legacy quality values still mean unspecified.
+
+No new paid provider task was submitted. Schema and browser acceptance verify parameter mapping, not real output dimensions or quality. Existing auth, storage, ledger/refunds, moderation, availability and Stripe behavior are unchanged.
+
+Production build, TypeScript checking and four browser cases (English desktop/light/dark, Chinese mobile/light/dark) passed in the isolated artifact. The browser cases verify automatic tiers, unique shapes, standard/HD square presets, Lite 4K mapping, independent Nano Banana 4K and two-output 56-credit quote, v3 edit restrictions, model switching, no horizontal overflow and zero paid submissions. Existing 170-page metadata/indexability comparison remains unchanged.

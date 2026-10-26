@@ -3770,5 +3770,10 @@
   "banana.model_seedream_4_summary": "文生图与参考图编辑",
   "banana.model_seedream_3_summary": "文字生成图像",
   "banana.model_flux_summary": "多参考图创作与编辑",
-  "banana.model_image_summary": "图像创作"
+  "banana.model_image_summary": "图像创作",
+  "banana.size_hd": "高清",
+  "banana.size_standard": "标准",
+  "banana.size_preset": "预设尺寸",
+  "banana.size_auto_hint": "选择输出尺寸档位，比例由模型决定。",
+  "banana.size_preset_hint": "固定比例使用模型预设尺寸。"
 }

@@ -64,6 +64,11 @@ import {
   savePreviousGeneratorDraft,
   type GeneratorDraft,
 } from '@/lib/generator-entry';
+import {
+  displaySizeRatio,
+  generatorSizeControls,
+  selectGeneratorShape,
+} from '@/lib/generator-size-controls';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import { GenerationPurchaseDialog } from '@/components/generation-purchase-dialog';
@@ -100,22 +105,8 @@ export type GeneratorExample = {
   selection: BananaGeneratorSelection;
 };
 
-function displayRatio(size: string) {
-  return (
-    (
-      {
-        square_hd: '1:1',
-        square: '1:1',
-        landscape_4_3: '4:3',
-        landscape_16_9: '16:9',
-        portrait_4_3: '3:4',
-        portrait_16_9: '9:16',
-      } as Record<string, string>
-    )[size] || size
-  );
-}
 function RatioIcon({ ratio }: { ratio: string }) {
-  ratio = displayRatio(ratio);
+  ratio = displaySizeRatio(ratio);
   const [width, height] =
     ratio === 'auto' ? [1, 1] : ratio.split(':').map(Number);
   const longest = Math.max(width || 1, height || 1);
@@ -270,17 +261,25 @@ export function BananaGenerator({
     : model.resolutions?.[0];
   const unitCost = getCreativeUnitCredits(model, mode, selectedResolution);
   const cost = unitCost ? unitCost * count : undefined;
-  const commonRatios = model.sizes.filter((size) =>
-    ['auto', '1:1', '16:9', '9:16'].includes(displayRatio(size))
+  const sizeControls = generatorSizeControls(model, ratio);
+  const commonRatios = sizeControls.shapes.filter((shape) =>
+    ['auto', '1:1', '16:9', '9:16'].includes(shape)
   );
   const visibleRatios = showAllRatios
-    ? model.sizes
-    : [
-        ...new Set([
-          ...commonRatios,
-          ...(commonRatios.includes(ratio) ? [] : [ratio]),
-        ]),
-      ];
+    ? sizeControls.shapes
+    : [...new Set([...commonRatios, sizeControls.shape])];
+  const chooseShape = (shape: string) =>
+    setRatio(selectGeneratorShape(model, shape, ratio));
+  const sizeLabel = (value: string) =>
+    value.startsWith('auto_')
+      ? value.slice(5)
+      : value === 'square_hd'
+        ? copy.size_hd
+        : value === 'square'
+          ? copy.size_standard
+          : value === 'auto'
+            ? copy.auto_label
+            : copy.size_preset;
   const balance = useQuery({
     queryKey: ['account-balance', session?.user?.id],
     queryFn: () => apiGet<AccountCreditBalance>('/api/credits'),
@@ -1515,30 +1514,36 @@ export function BananaGenerator({
                 {visibleRatios.map((size) => (
                   <button
                     key={size}
-                    id={ratio === size ? `${fieldId}-shape` : undefined}
+                    id={
+                      sizeControls.shape === size
+                        ? `${fieldId}-shape`
+                        : undefined
+                    }
                     type="button"
                     role="radio"
                     data-value={size}
                     aria-label={
-                      size === 'auto' ? copy.auto_label : displayRatio(size)
+                      size === 'auto' ? copy.auto_label : displaySizeRatio(size)
                     }
-                    aria-checked={ratio === size}
-                    tabIndex={ratio === size ? 0 : -1}
-                    onClick={() => setRatio(size)}
+                    aria-checked={sizeControls.shape === size}
+                    tabIndex={sizeControls.shape === size ? 0 : -1}
+                    onClick={() => chooseShape(size)}
                     onKeyDown={(event) =>
-                      moveChoice(event, visibleRatios, size, setRatio)
+                      moveChoice(event, visibleRatios, size, chooseShape)
                     }
                   >
                     <span className="banana-generator__ratio-drawing">
                       <RatioIcon ratio={size} />
                     </span>
                     <span>
-                      {size === 'auto' ? copy.auto_label : displayRatio(size)}
+                      {size === 'auto'
+                        ? copy.auto_label
+                        : displaySizeRatio(size)}
                     </span>
                   </button>
                 ))}
               </div>
-              {model.sizes.length > commonRatios.length && (
+              {sizeControls.shapes.length > commonRatios.length && (
                 <button
                   type="button"
                   className="banana-generator__more-ratios"
@@ -1590,15 +1595,55 @@ export function BananaGenerator({
                     </button>
                   ))}
                 </div>
+              ) : sizeControls.sizeChoices.length > 1 ? (
+                <div
+                  role="radiogroup"
+                  aria-labelledby={`${fieldId}-resolution-label`}
+                  className="banana-generator__resolution-grid"
+                >
+                  {sizeControls.sizeChoices.map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      data-value={value}
+                      aria-label={sizeLabel(value)}
+                      aria-checked={ratio === value}
+                      tabIndex={ratio === value ? 0 : -1}
+                      onClick={() => setRatio(value)}
+                      onKeyDown={(event) =>
+                        moveChoice(
+                          event,
+                          sizeControls.sizeChoices,
+                          value,
+                          setRatio
+                        )
+                      }
+                    >
+                      <strong>{sizeLabel(value)}</strong>
+                    </button>
+                  ))}
+                </div>
               ) : (
                 <div className="banana-generator__fixed-resolution">
-                  {copy.provider_default}
+                  {model.sizeParameter === 'image_size' &&
+                  sizeControls.shape !== 'auto'
+                    ? copy.size_preset
+                    : copy.provider_default}
                 </div>
               )}
               <p className="banana-generator__option-hint">
                 {model.resolutions?.length
                   ? copy.resolution_hint
-                  : copy.resolution_fixed}
+                  : sizeControls.shape === 'auto'
+                    ? sizeControls.automatic.some((value) =>
+                        value.startsWith('auto_')
+                      )
+                      ? copy.size_auto_hint
+                      : copy.resolution_fixed
+                    : model.sizeParameter === 'image_size'
+                      ? copy.size_preset_hint
+                      : copy.resolution_fixed}
               </p>
             </fieldset>
           </div>

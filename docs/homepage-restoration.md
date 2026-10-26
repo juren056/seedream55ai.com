@@ -1,5 +1,9 @@
 # Homepage restoration boundary
 
+## Owner-requested model parameter audit (2026-10-26)
+
+Separate automatic image-size presets from aspect-ratio choices. One Auto shape exposes only its supported output size tiers; fixed shapes use their own provider presets, with standard/high-definition square variants in the size field. Preserve the actual size token, saved drafts, endpoints, tariffs and independent Nano Banana resolution billing. Reject explicitly unsupported API sizes, qualities and output formats rather than silently substituting defaults. This scoped correction preserves the theme and homepage composition. Review desktop/mobile and both locales before updating only the affected baseline hashes.
+
 ## Owner-requested concise ready status (2026-10-26)
 
 Display only “模型已连接” / “Model connected” for the connected-model status. Remove the additional credit-quote explanation; keep availability and billing behavior unchanged.

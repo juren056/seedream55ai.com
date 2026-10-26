@@ -52,6 +52,12 @@ export const BANANA_GENERATOR_KEYS = [
   'fewer_ratios',
   'resolution_hint',
   'resolution_fixed',
+  'size_hd',
+  'size_standard',
+  'size_preset',
+  'size_auto_hint',
+  'size_preset_hint',
+
   'starter_title',
   'preview_hint',
   'example_label',

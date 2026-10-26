@@ -3770,5 +3770,10 @@
   "banana.model_seedream_4_summary": "Text to image and reference editing",
   "banana.model_seedream_3_summary": "Text-to-image creation",
   "banana.model_flux_summary": "Image creation with multiple references",
-  "banana.model_image_summary": "Image creation"
+  "banana.model_image_summary": "Image creation",
+  "banana.size_hd": "High definition",
+  "banana.size_standard": "Standard",
+  "banana.size_preset": "Preset size",
+  "banana.size_auto_hint": "Choose an output size; the model sets the aspect ratio.",
+  "banana.size_preset_hint": "Fixed aspect ratios use model size presets."
 }

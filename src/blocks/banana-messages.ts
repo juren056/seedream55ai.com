@@ -37,6 +37,16 @@ export function bananaText(key: string, locale: string = getLocale()): string {
       return m['banana.fewer_ratios']({}, { locale: language });
     case 'resolution_hint':
       return m['banana.resolution_hint']({}, { locale: language });
+    case 'size_hd':
+      return m['banana.size_hd']({}, { locale: language });
+    case 'size_standard':
+      return m['banana.size_standard']({}, { locale: language });
+    case 'size_preset':
+      return m['banana.size_preset']({}, { locale: language });
+    case 'size_auto_hint':
+      return m['banana.size_auto_hint']({}, { locale: language });
+    case 'size_preset_hint':
+      return m['banana.size_preset_hint']({}, { locale: language });
     case 'resolution_fixed':
       return m['banana.resolution_fixed']({}, { locale: language });
     case 'starter_title':

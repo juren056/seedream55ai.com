@@ -1,0 +1,3777 @@
+{
+  "checkedAt": "2026-10-26",
+  "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=<endpoint>",
+  "endpoints": [
+    {
+      "endpoint": "bytedance/seedream/v5/flash/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "background": {
+          "type": "string",
+          "enum": ["opaque", "transparent"],
+          "default": "opaque"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K",
+          "x-fal": {
+            "min_area": 921600,
+            "max_aspect_ratio": 16,
+            "min_aspect_ratio": 0.0625,
+            "max_area": 4624220
+          }
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/flash/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K",
+          "x-fal": {
+            "min_area": 921600,
+            "max_aspect_ratio": 16,
+            "min_aspect_ratio": 0.0625,
+            "max_area": 4624220
+          }
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/lite/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 15
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output_format": {
+          "enum": ["jpeg", "png"],
+          "type": "string",
+          "default": "jpeg"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SeedreamLiteImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_3K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sequential_image_generation": {
+          "anyOf": [
+            {
+              "enum": ["auto", "disabled"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "schemas": {
+        "SeedreamLiteImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/lite/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 15
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "output_format": {
+          "enum": ["jpeg", "png"],
+          "type": "string",
+          "default": "jpeg"
+        },
+        "return_byteplus_urls": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SeedreamLiteImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_3K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "auto_2K"
+        },
+        "sequential_image_generation": {
+          "anyOf": [
+            {
+              "enum": ["auto", "disabled"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "schemas": {
+        "SeedreamLiteImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "background": {
+          "type": "string",
+          "enum": ["opaque", "transparent"],
+          "default": "opaque"
+        },
+        "enhance_prompt_mode": {
+          "type": "string",
+          "enum": ["standard", "fast"],
+          "default": "standard"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K",
+          "x-fal": {
+            "min_area": 921600,
+            "max_aspect_ratio": 16,
+            "min_aspect_ratio": 0.0625,
+            "max_area": 4624220
+          }
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5/pro/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "type": "string",
+          "enum": ["jpeg", "png"],
+          "default": "jpeg"
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "watermark": {
+          "type": "boolean",
+          "default": false
+        },
+        "enhance_prompt_mode": {
+          "type": "string",
+          "enum": ["standard", "fast"],
+          "default": "standard"
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_1K",
+                "auto_1.5K",
+                "auto_2K"
+              ]
+            }
+          ],
+          "default": "auto_2K",
+          "x-fal": {
+            "min_area": 921600,
+            "max_aspect_ratio": 16,
+            "min_aspect_ratio": 0.0625,
+            "max_area": 4624220
+          }
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v3/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 4
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guidance_scale": {
+          "type": "number",
+          "minimum": 1,
+          "default": 2.5,
+          "maximum": 10
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "enhance_prompt_mode": {
+          "enum": ["standard", "fast"],
+          "type": "string",
+          "default": "standard"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/bytedance/seedream/v4/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "max_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "type": "boolean",
+          "default": true
+        },
+        "num_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "maximum": 6
+        },
+        "enhance_prompt_mode": {
+          "enum": ["standard", "fast"],
+          "type": "string",
+          "default": "standard"
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_size": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto",
+                "auto_2K",
+                "auto_4K"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": {
+            "height": 2048,
+            "width": 2048
+          }
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "type": "object",
+          "x-fal-order-properties": ["width", "height"],
+          "properties": {
+            "height": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            },
+            "width": {
+              "type": "integer",
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/flux-2-pro",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "default": "jpeg",
+          "type": "string",
+          "enum": ["jpeg", "png"]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "safety_tolerance": {
+          "default": "2",
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5"]
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "image_size": {
+          "default": "landscape_4_3",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9"
+              ]
+            }
+          ],
+          "x-fal": {
+            "max_height": 2560,
+            "min_height": 256,
+            "multiple_of": 16,
+            "max_width": 2560,
+            "max_area": 4194304,
+            "min_width": 256
+          }
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/flux-2-pro/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "default": "jpeg",
+          "type": "string",
+          "enum": ["jpeg", "png"]
+        },
+        "safety_tolerance": {
+          "default": "2",
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5"]
+        },
+        "image_size": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/nano-banana-2",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "enable_web_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 32768,
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GeminiVideoMessage"
+          }
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "aspect_ratio": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "num_images": {
+          "default": 1,
+          "maximum": 4,
+          "type": "integer",
+          "minimum": 1
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system_prompt": {
+          "default": "",
+          "type": "string",
+          "maxLength": 50000
+        },
+        "safety_tolerance": {
+          "default": "4",
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5", "6"]
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["minimal", "high"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "return_history": {
+          "default": false,
+          "type": "boolean"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_image_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "include_thoughts": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50000
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeminiTextPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiImagePart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiDocumentPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiVideoPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiSignaturePart"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "text": "#/components/schemas/GeminiTextPart",
+                "document": "#/components/schemas/GeminiDocumentPart",
+                "image": "#/components/schemas/GeminiImagePart",
+                "video": "#/components/schemas/GeminiVideoPart",
+                "signature": "#/components/schemas/GeminiSignaturePart"
+              }
+            }
+          }
+        },
+        "resolution": {
+          "default": "1K",
+          "type": "string",
+          "enum": ["0.5K", "1K", "2K", "4K"]
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "schemas": {
+        "GeminiVideoMessage": {
+          "x-fal-order-properties": ["role", "parts"],
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": ["user", "model"]
+            },
+            "parts": {
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/GeminiTextPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiImagePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiDocumentPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiVideoPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiSignaturePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiAudioPart"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "text": "#/components/schemas/GeminiTextPart",
+                    "document": "#/components/schemas/GeminiDocumentPart",
+                    "image": "#/components/schemas/GeminiImagePart",
+                    "video": "#/components/schemas/GeminiVideoPart",
+                    "audio": "#/components/schemas/GeminiAudioPart",
+                    "signature": "#/components/schemas/GeminiSignaturePart"
+                  }
+                }
+              },
+              "type": "array",
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": ["role", "parts"]
+        },
+        "GeminiTextPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "text"
+          ],
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "text"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "text"]
+        },
+        "GeminiImagePart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "image_url"
+          ],
+          "type": "object",
+          "properties": {
+            "image_url": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "image"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "image_url"]
+        },
+        "GeminiDocumentPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "file_url",
+            "mime_type"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "document"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_url": {
+              "type": "string"
+            },
+            "mime_type": {
+              "type": "string",
+              "enum": ["application/pdf", "text/plain"]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "file_url", "mime_type"]
+        },
+        "GeminiVideoPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "video_url"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "video"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "video_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "video_url"]
+        },
+        "GeminiSignaturePart": {
+          "x-fal-order-properties": ["thought", "thought_signature", "type"],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "signature"
+            },
+            "thought_signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["thought_signature", "type"]
+        },
+        "GeminiAudioPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "audio_url"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "audio"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "audio_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "audio_url"]
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/nano-banana-2/edit",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_image_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "enable_web_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 32768,
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GeminiVideoMessage"
+          }
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "aspect_ratio": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "num_images": {
+          "default": 1,
+          "maximum": 4,
+          "type": "integer",
+          "minimum": 1
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system_prompt": {
+          "default": "",
+          "type": "string",
+          "maxLength": 50000
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "safety_tolerance": {
+          "default": "4",
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5", "6"]
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["minimal", "high"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "video_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "return_history": {
+          "default": false,
+          "type": "boolean"
+        },
+        "pdf_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50000
+        },
+        "include_thoughts": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeminiTextPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiImagePart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiDocumentPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiVideoPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiSignaturePart"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "text": "#/components/schemas/GeminiTextPart",
+                "document": "#/components/schemas/GeminiDocumentPart",
+                "image": "#/components/schemas/GeminiImagePart",
+                "video": "#/components/schemas/GeminiVideoPart",
+                "signature": "#/components/schemas/GeminiSignaturePart"
+              }
+            }
+          }
+        },
+        "resolution": {
+          "default": "1K",
+          "type": "string",
+          "enum": ["0.5K", "1K", "2K", "4K"]
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "schemas": {
+        "GeminiVideoMessage": {
+          "x-fal-order-properties": ["role", "parts"],
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": ["user", "model"]
+            },
+            "parts": {
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/GeminiTextPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiImagePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiDocumentPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiVideoPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiSignaturePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiAudioPart"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "text": "#/components/schemas/GeminiTextPart",
+                    "document": "#/components/schemas/GeminiDocumentPart",
+                    "image": "#/components/schemas/GeminiImagePart",
+                    "video": "#/components/schemas/GeminiVideoPart",
+                    "audio": "#/components/schemas/GeminiAudioPart",
+                    "signature": "#/components/schemas/GeminiSignaturePart"
+                  }
+                }
+              },
+              "type": "array",
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": ["role", "parts"]
+        },
+        "GeminiTextPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "text"
+          ],
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "text"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "text"]
+        },
+        "GeminiImagePart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "image_url"
+          ],
+          "type": "object",
+          "properties": {
+            "image_url": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "image"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "image_url"]
+        },
+        "GeminiDocumentPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "file_url",
+            "mime_type"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "document"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_url": {
+              "type": "string"
+            },
+            "mime_type": {
+              "type": "string",
+              "enum": ["application/pdf", "text/plain"]
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "file_url", "mime_type"]
+        },
+        "GeminiVideoPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "video_url"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "video"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "video_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "video_url"]
+        },
+        "GeminiSignaturePart": {
+          "x-fal-order-properties": ["thought", "thought_signature", "type"],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "signature"
+            },
+            "thought_signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["thought_signature", "type"]
+        },
+        "GeminiAudioPart": {
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "audio_url"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "audio"
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "audio_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "audio_url"]
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/nano-banana-pro",
+      "required": ["prompt"],
+      "inputs": {
+        "resolution": {
+          "type": "string",
+          "enum": ["1K", "2K", "4K"],
+          "default": "1K"
+        },
+        "system_prompt": {
+          "type": "string",
+          "maxLength": 50000,
+          "default": ""
+        },
+        "output_format": {
+          "type": "string",
+          "default": "png",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "num_images": {
+          "maximum": 4,
+          "type": "integer",
+          "default": 1,
+          "minimum": 1
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aspect_ratio": {
+          "default": "1:1",
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "const": "high",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GeminiMessage"
+          }
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeminiTextPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiImagePart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiDocumentPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiSignaturePart"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "document": "#/components/schemas/GeminiDocumentPart",
+                "text": "#/components/schemas/GeminiTextPart",
+                "image": "#/components/schemas/GeminiImagePart",
+                "signature": "#/components/schemas/GeminiSignaturePart"
+              }
+            }
+          }
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit_generations": {
+          "type": "boolean",
+          "default": true
+        },
+        "safety_tolerance": {
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4"
+        },
+        "include_thoughts": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 50000,
+          "minLength": 3
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "return_history": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_web_search": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "GeminiMessage": {
+          "additionalProperties": false,
+          "x-fal-order-properties": ["role", "parts"],
+          "properties": {
+            "parts": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/GeminiTextPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiImagePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiDocumentPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiSignaturePart"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "document": "#/components/schemas/GeminiDocumentPart",
+                    "text": "#/components/schemas/GeminiTextPart",
+                    "image": "#/components/schemas/GeminiImagePart",
+                    "signature": "#/components/schemas/GeminiSignaturePart"
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "role": {
+              "type": "string",
+              "enum": ["user", "model"]
+            }
+          },
+          "type": "object",
+          "required": ["role", "parts"]
+        },
+        "GeminiTextPart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "text"
+            }
+          },
+          "type": "object",
+          "required": ["type", "text"]
+        },
+        "GeminiImagePart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "image_url"
+          ],
+          "properties": {
+            "image_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "image"
+            }
+          },
+          "type": "object",
+          "required": ["type", "image_url"]
+        },
+        "GeminiDocumentPart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "file_url",
+            "mime_type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "document"
+            },
+            "file_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mime_type": {
+              "type": "string",
+              "enum": ["application/pdf", "text/plain"]
+            }
+          },
+          "type": "object",
+          "required": ["type", "file_url", "mime_type"]
+        },
+        "GeminiSignaturePart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": ["thought", "thought_signature", "type"],
+          "properties": {
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "const": "signature"
+            }
+          },
+          "type": "object",
+          "required": ["thought_signature", "type"]
+        }
+      }
+    },
+    {
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "required": ["prompt"],
+      "inputs": {
+        "resolution": {
+          "type": "string",
+          "enum": ["1K", "2K", "4K"],
+          "default": "1K"
+        },
+        "system_prompt": {
+          "type": "string",
+          "maxLength": 50000,
+          "default": ""
+        },
+        "output_format": {
+          "type": "string",
+          "default": "png",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "num_images": {
+          "maximum": 4,
+          "type": "integer",
+          "default": 1,
+          "minimum": 1
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aspect_ratio": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_passthrough": {
+          "type": "boolean",
+          "default": false
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GeminiMessage"
+          }
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "const": "high",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeminiTextPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiImagePart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiDocumentPart"
+              },
+              {
+                "$ref": "#/components/schemas/GeminiSignaturePart"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "document": "#/components/schemas/GeminiDocumentPart",
+                "text": "#/components/schemas/GeminiTextPart",
+                "image": "#/components/schemas/GeminiImagePart",
+                "signature": "#/components/schemas/GeminiSignaturePart"
+              }
+            }
+          }
+        },
+        "sync_mode": {
+          "type": "boolean",
+          "default": false
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit_generations": {
+          "type": "boolean",
+          "default": true
+        },
+        "safety_tolerance": {
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4"
+        },
+        "include_thoughts": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 50000,
+          "minLength": 3
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "return_history": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_web_search": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "schemas": {
+        "GeminiMessage": {
+          "additionalProperties": false,
+          "x-fal-order-properties": ["role", "parts"],
+          "properties": {
+            "parts": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/GeminiTextPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiImagePart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiDocumentPart"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GeminiSignaturePart"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "document": "#/components/schemas/GeminiDocumentPart",
+                    "text": "#/components/schemas/GeminiTextPart",
+                    "image": "#/components/schemas/GeminiImagePart",
+                    "signature": "#/components/schemas/GeminiSignaturePart"
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "role": {
+              "type": "string",
+              "enum": ["user", "model"]
+            }
+          },
+          "type": "object",
+          "required": ["role", "parts"]
+        },
+        "GeminiTextPart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "text"
+            }
+          },
+          "type": "object",
+          "required": ["type", "text"]
+        },
+        "GeminiImagePart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "image_url"
+          ],
+          "properties": {
+            "image_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "image"
+            }
+          },
+          "type": "object",
+          "required": ["type", "image_url"]
+        },
+        "GeminiDocumentPart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": [
+            "thought",
+            "thought_signature",
+            "type",
+            "file_url",
+            "mime_type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "document"
+            },
+            "file_url": {
+              "type": "string"
+            },
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mime_type": {
+              "type": "string",
+              "enum": ["application/pdf", "text/plain"]
+            }
+          },
+          "type": "object",
+          "required": ["type", "file_url", "mime_type"]
+        },
+        "GeminiSignaturePart": {
+          "additionalProperties": false,
+          "x-fal-order-properties": ["thought", "thought_signature", "type"],
+          "properties": {
+            "thought": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thought_signature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "const": "signature"
+            }
+          },
+          "type": "object",
+          "required": ["thought_signature", "type"]
+        }
+      }
+    },
+    {
+      "endpoint": "google/nano-banana-2-lite",
+      "required": ["prompt"],
+      "inputs": {
+        "safety_tolerance": {
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4",
+          "type": "string"
+        },
+        "prompt": {
+          "minLength": 3,
+          "maxLength": 50000,
+          "type": "string"
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["minimal", "high"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "aspect_ratio": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "auto"
+        },
+        "num_images": {
+          "minimum": 1,
+          "default": 1,
+          "type": "integer",
+          "maximum": 4
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "system_prompt": {
+          "maxLength": 50000,
+          "default": "",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "schemas": {}
+    },
+    {
+      "endpoint": "google/nano-banana-2-lite/edit",
+      "required": ["prompt"],
+      "inputs": {
+        "safety_tolerance": {
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4",
+          "type": "string"
+        },
+        "prompt": {
+          "minLength": 3,
+          "maxLength": 50000,
+          "type": "string"
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["minimal", "high"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "aspect_ratio": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "auto"
+        },
+        "num_images": {
+          "minimum": 1,
+          "default": 1,
+          "type": "integer",
+          "maximum": 4
+        },
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "system_prompt": {
+          "maxLength": 50000,
+          "default": "",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "schemas": {}
+    },
+    {
+      "endpoint": "google/nano-banana-2.1",
+      "required": ["prompt"],
+      "inputs": {
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "safety_tolerance": {
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4",
+          "type": "string"
+        },
+        "num_images": {
+          "maximum": 4,
+          "minimum": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "resolution": {
+          "enum": ["1K", "2K", "4K"],
+          "default": "1K",
+          "type": "string"
+        },
+        "aspect_ratio": {
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "auto"
+        },
+        "prompt": {
+          "maxLength": 50000,
+          "minLength": 3,
+          "type": "string"
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "enum": ["minimal", "medium", "high"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "medium"
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "system_prompt": {
+          "maxLength": 50000,
+          "default": "",
+          "type": "string"
+        },
+        "enable_web_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "output_format": {
+          "enum": ["jpeg", "png", "webp"],
+          "default": "png",
+          "type": "string"
+        }
+      },
+      "schemas": {}
+    },
+    {
+      "endpoint": "google/nano-banana-2.1/edit",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "enum": ["jpeg", "png", "webp"],
+          "default": "png",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": ["1K", "2K", "4K"],
+          "default": "1K",
+          "type": "string"
+        },
+        "pdf_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thinking_level": {
+          "anyOf": [
+            {
+              "enum": ["minimal", "medium", "high"],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "medium"
+        },
+        "enable_web_search": {
+          "default": false,
+          "type": "boolean"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "safety_tolerance": {
+          "enum": ["1", "2", "3", "4", "5", "6"],
+          "default": "4",
+          "type": "string"
+        },
+        "video_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aspect_ratio": {
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "21:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "4:1",
+                "1:4",
+                "8:1",
+                "1:8"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "auto"
+        },
+        "prompt": {
+          "maxLength": 50000,
+          "minLength": 3,
+          "type": "string"
+        },
+        "system_prompt": {
+          "maxLength": 50000,
+          "default": "",
+          "type": "string"
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limit_generations": {
+          "default": true,
+          "type": "boolean"
+        },
+        "num_images": {
+          "maximum": 4,
+          "minimum": 1,
+          "default": 1,
+          "type": "integer"
+        }
+      },
+      "schemas": {}
+    },
+    {
+      "endpoint": "openai/gpt-image-2.5/flare/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "quality": {
+          "default": "high",
+          "type": "string",
+          "enum": ["auto", "low", "medium", "high", "xhigh", "max"]
+        },
+        "mask_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_size": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "background": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "transparent", "opaque"]
+        },
+        "image_urls": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string"
+          }
+        },
+        "num_images": {
+          "default": 1,
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "openai/gpt-image-2.5/flare/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "num_images": {
+          "default": 1,
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1
+        },
+        "quality": {
+          "default": "high",
+          "type": "string",
+          "enum": ["auto", "low", "medium", "high", "xhigh", "max"]
+        },
+        "image_size": {
+          "default": "landscape_4_3",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "background": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "transparent", "opaque"]
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "openai/gpt-image-2.5/sunburst/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "quality": {
+          "default": "high",
+          "type": "string",
+          "enum": ["auto", "low", "medium", "high", "xhigh", "max"]
+        },
+        "mask_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_size": {
+          "default": "auto",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "background": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "transparent", "opaque"]
+        },
+        "image_urls": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string"
+          }
+        },
+        "num_images": {
+          "default": 1,
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "openai/gpt-image-2.5/sunburst/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "output_format": {
+          "default": "png",
+          "type": "string",
+          "enum": ["jpeg", "png", "webp"]
+        },
+        "num_images": {
+          "default": 1,
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1
+        },
+        "quality": {
+          "default": "high",
+          "type": "string",
+          "enum": ["auto", "low", "medium", "high", "xhigh", "max"]
+        },
+        "image_size": {
+          "default": "landscape_4_3",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageSize"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "square_hd",
+                "square",
+                "portrait_4_3",
+                "portrait_16_9",
+                "landscape_4_3",
+                "landscape_16_9",
+                "auto"
+              ]
+            }
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "output_compression": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "type": "boolean"
+        },
+        "background": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "transparent", "opaque"]
+        },
+        "sync_mode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "image_passthrough": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "schemas": {
+        "ImageSize": {
+          "x-fal-order-properties": ["width", "height"],
+          "type": "object",
+          "properties": {
+            "height": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            },
+            "width": {
+              "default": 512,
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

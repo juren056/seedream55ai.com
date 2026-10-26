@@ -567,20 +567,30 @@ export function validateCreativeRequest(input: {
       `${model.label} accepts at most ${model.maxReferences} reference images`
     );
   }
-  const size =
-    typeof input.size === 'string' && model.sizes.includes(input.size as never)
-      ? input.size
-      : model.sizes[0];
+  if (
+    input.size !== undefined &&
+    (typeof input.size !== 'string' || !model.sizes.includes(input.size))
+  )
+    throw new Error(`Unsupported image size for ${model.label}`);
+  if (
+    input.quality !== undefined &&
+    input.quality !== '' &&
+    (typeof input.quality !== 'string' ||
+      !model.qualities.includes(input.quality))
+  )
+    throw new Error(`Unsupported quality for ${model.label}`);
+  if (
+    input.outputFormat !== undefined &&
+    !['png', 'jpeg', 'webp'].includes(String(input.outputFormat))
+  )
+    throw new Error('Unsupported output format');
+  const size = typeof input.size === 'string' ? input.size : model.sizes[0];
   const quality =
-    typeof input.quality === 'string' &&
-    model.qualities.includes(input.quality as never)
+    typeof input.quality === 'string' && input.quality
       ? input.quality
       : model.qualities[0];
-  const outputFormat = ['png', 'jpeg', 'webp'].includes(
-    String(input.outputFormat)
-  )
-    ? String(input.outputFormat)
-    : 'png';
+  const outputFormat =
+    input.outputFormat === undefined ? 'png' : String(input.outputFormat);
   if (seedreamProviderSpec(model.id) && outputFormat === 'webp') {
     throw new Error('Seedream does not support WebP output requests');
   }
