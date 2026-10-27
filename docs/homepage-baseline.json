@@ -52,7 +52,7 @@
     "src/styles/banana-chrome.css": "4997d934c5ae908a29379eb358be4b92dff155b5d793016118adf97b9c2163da",
     "src/styles/globals.css": "76f4a7411e4344c374f491e5ac19c5eb01e087106e723f38f746c0287b743bd1",
     "src/styles/typography.css": "6ec83a244dc32fadf1046f6d4d6cd30711a99894b0b09a9fa1850d630c785b25",
-    "src/routes/__root.tsx": "032f50a00d079de2aef513ec9d940c0d652617c32e99ef35e5e2f2b9db2c6c81",
+    "src/routes/__root.tsx": "a359f786630d09c82d0edf7966db30e9a8c0e3aa45e0896f072eb48b231c341f",
     "src/config/homepage-examples.ts": "020be819dfce775210f40cf87fa08c86b6b3e6b4d71ca23182df90b1662d4b24",
     "src/lib/banana-generator-navigation.ts": "2dfadc1a609748cb6790d74706f427b553a9a01a34c155aa5255b9d28a213680",
     "scripts/verify-homepage-baseline.mjs": "a1cb1ab1040bf0d77cec886f48d114020b7c4190722833342e2008e37191d0fe",
