@@ -1,3 +1,7 @@
+## Owner-requested contact, privacy and HTTP audit (2026-10-27)
+
+The owner requests strict verification and fixes for the contact mailbox, personal email disclosure and HTTP access. Publish the existing verified-forwarding support@seedream55ai.com mailbox on EN/ZH contact pages, preserving the signed-in ticket channel. Clear only the erroneous personal-email value in the production Turnstile site-key setting; filter malformed public identifiers and reject them on future saves. Preserve actual Turnstile validation, valid integrations, auth, billing, model settings and layout. HTTP apex/www redirect chains already return permanent HTTPS redirects with paths and queries preserved; do not mutate zone settings unnecessarily. Review changed contact pages on desktop/mobile before updating only the covered hashes and deploying to the existing Seedream resources.
+
 ## Owner-approved live publication copy (2026-10-27)
 
 The owner requests all public explanations reflect the currently launched service. Update EN/ZH pricing FAQ, the family guide and agent-readable documents to describe the live independent Seedream 5.5 workspace. Remove the false no-relabel assertion and obsolete hypothetical integration wording; do not claim a separately verified native 5.5 provider API. Preserve model routing, runtime checks, safety, prices, credits, existing data and homepage layout. Review the changed articles at desktop/mobile widths before refreshing only their baseline hashes. Publish to the existing Seedream resources automatically.

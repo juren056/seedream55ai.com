@@ -5,6 +5,10 @@ import { envConfigs } from '@/config';
 import { config } from '@/config/db/schema';
 import { decryptSecret, encryptSecret, isEncryptedSecret } from '@/lib/crypto';
 import { validateImageModerationSettings } from '@/lib/image-moderation-config';
+import {
+  isPublishableConfigValue,
+  validatePublicConfigValues,
+} from '@/lib/public-config-values';
 
 import { getSettings } from './settings';
 
@@ -127,6 +131,7 @@ export function isMaskedConfigValue(value: string): boolean {
  */
 export async function saveConfigs(configs: ConfigMap) {
   validateImageModerationSettings(configs);
+  validatePublicConfigValues(configs);
   const entries = await Promise.all(
     Object.entries(configs)
       .filter(
@@ -299,7 +304,7 @@ export function filterPublicConfigs(
   const result: ConfigMap = {};
   for (const key of publicKeys) {
     if (PROTECTED_CONFIG_KEYS.has(key) || isSecretConfigKey(key)) continue;
-    if (key in configs) {
+    if (key in configs && isPublishableConfigValue(key, configs[key])) {
       result[key] = configs[key];
     }
   }

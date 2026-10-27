@@ -81,7 +81,7 @@ async function GET({ request }: { request: Request }) {
       : 'false';
   result.turnstile_enabled =
     configs.turnstile_enabled === 'true' &&
-    !!configs.turnstile_site_key &&
+    !!result.turnstile_site_key &&
     !!configs.turnstile_secret_key
       ? 'true'
       : 'false';
