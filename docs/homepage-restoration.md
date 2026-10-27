@@ -1,3 +1,7 @@
+## Owner-provided Clarity project (2026-10-27)
+
+The owner provides the Microsoft Clarity install snippet for project z43ns58l5l. Replace only the old project ID in the existing shared head integration; preserve its asynchronous loader, GA4, privacy notices, theme and business behavior. Verify EN/ZH pages load exactly one Clarity bootstrap and retain the loader across client navigation before refreshing only the root-shell baseline hash. Build and automatically publish to the existing Seedream resources, then verify the new project tag on production.
+
 ## Owner-requested contact, privacy and HTTP audit (2026-10-27)
 
 The owner requests strict verification and fixes for the contact mailbox, personal email disclosure and HTTP access. Publish the existing verified-forwarding support@seedream55ai.com mailbox on EN/ZH contact pages, preserving the signed-in ticket channel. Clear only the erroneous personal-email value in the production Turnstile site-key setting; filter malformed public identifiers and reject them on future saves. Preserve actual Turnstile validation, valid integrations, auth, billing, model settings and layout. HTTP apex/www redirect chains already return permanent HTTPS redirects with paths and queries preserved; do not mutate zone settings unnecessarily. Review changed contact pages on desktop/mobile before updating only the covered hashes and deploying to the existing Seedream resources.

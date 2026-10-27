@@ -164,7 +164,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     >
       <head>
         <HeadContent />
-        <MicrosoftClarity projectId="yyq48um5e7" />
+        <MicrosoftClarity projectId="z43ns58l5l" />
       </head>
       <body className="font-sans antialiased">
         {children}
