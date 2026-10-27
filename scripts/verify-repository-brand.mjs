@@ -36,11 +36,16 @@ const manifest = JSON.parse(
 );
 for (const item of manifest.cases) {
   for (const reference of [...item.inputs, ...item.referenceOrder]) {
+    const url = new URL(reference);
+    assert.equal(url.origin, 'https://seedream55ai.com');
     assert(
-      reference.startsWith('/images/'),
-      'Evidence must use local references'
+      url.pathname.startsWith('/images/'),
+      'Expected local reference assets'
     );
-    assert(existsSync(path.join('public', reference)), `Missing ${reference}`);
+    assert(
+      existsSync(path.join('public', url.pathname)),
+      `Missing ${reference}`
+    );
   }
 }
 console.log(
