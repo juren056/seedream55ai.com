@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Cloudflare Git deployment
 
-The existing Cloudflare Worker is connected to `juren056/nanobanana21pro.com`,
+The existing Cloudflare Worker is connected to `juren056/legacy-source.invalid`,
 production branch `main`. Its commands are:
 
 - Build: `pnpm cf:ci:build`

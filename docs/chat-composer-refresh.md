@@ -1,3 +1,5 @@
+> Historical source-project record. This is not a current Seedream deployment instruction. Use `wrangler.production.json` for production identity.
+
 # Chat creation entry — 2026-10-11
 
 The user requested a brighter UI for the existing /settings creation composer.
@@ -56,7 +58,7 @@ Local previews use the actual component and account shell with mock APIs under
 - Source and final built homepage baseline passed without any protected hash
   updates. Immutable release: `da30bae24b26`; retained 1488 prompts and 1361 prior
   browser assets.
-- Deployed to `nanobanana21pro-com`, Cloudflare version
+- Deployed to `legacy-source-com`, Cloudflare version
   `a2f9ff2c-c92b-41b9-af7b-edd1c8c63c27`, on 2026-10-11.
 - Eight public URLs returned 200, both locale homepages load the final composer
   styling, and all seven protected homepage image hashes match.

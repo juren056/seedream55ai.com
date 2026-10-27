@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Banana generator reference specification
 
-Reference nanobanana21.com, CUA inspection 2026-10-10. Desktop screenshot: docs/design-references/replica/reference-desktop.png. All values are measured from DOM/computed styles in docs/research/replica-reference.json.
+Reference legacy-source.invalid, CUA inspection 2026-10-10. Desktop screenshot: docs/design-references/replica/reference-desktop.png. All values are measured from DOM/computed styles in docs/research/replica-reference.json.
 
 Replace src/components/nano-workbench.tsx with src/components/banana-generator.tsx. Preserve API/auth/draft/polling logic; do not preserve the old component layout.
 

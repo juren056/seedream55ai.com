@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # On-site Stripe checkout
 
 The owner requested an on-site payment form on 2026-10-11, replacing the previous
@@ -44,8 +46,8 @@ responses, callback parameters, card/Alipay methods, subscription metadata, pric
 preservation and missing publishable-key validation. Provider responses in that
 test are simulated; it does not charge a card or prove webhook delivery.
 
-Production release `601b8124bd6f` is deployed to `nanobanana21pro.com`, Worker
-`nanobanana21pro-com`, version `34d7527c-2d5d-4d20-ba6e-cc67c6dbe5a7`.
+Production release `601b8124bd6f` is deployed to `legacy-source.invalid`, Worker
+`legacy-source-com`, version `34d7527c-2d5d-4d20-ba6e-cc67c6dbe5a7`.
 The Worker/domain/D1 identity assertions passed before upload. No migration was
 needed and no other project's deployment configuration was changed.
 

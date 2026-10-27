@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Original homepage images and generator refresh — 2026-10-11
 
 The owner requested replacement homepage images and a generator redesign within the existing layout, then explicitly authorized strict execution. This supersedes only the image/generator portion of the earlier reference restoration.
@@ -32,7 +34,7 @@ Local mocked CUA checks exercised example selection without generation, one edit
 
 The pre-change source/copy/images are saved under `.artifacts/homepage-refresh/before/`, including the exact previous release configuration (`release-601b8124bd6f`). Approved homepage hashes were updated only after the authorized scope and CUA visual review. Every previously protected file/copy value outside the permitted scope was compared to the previous baseline and required to match. The baseline now also protects the example registry, selection helper, revision/disclosure and guard script. Future builds/deployments must pass `scripts/verify-homepage-baseline.mjs` against both source and built files.
 
-Builds use isolated `.artifacts/homepage-refresh/nitro` and `.artifacts/homepage-refresh/output` directories. Deploy only `nanobanana21pro-com`, `https://nanobanana21pro.com`, D1 `nanobanana21pro-db` / `342759c0-6eec-465f-a80c-717c500ab546`, through `pnpm cf:deploy` with the exact immutable release config. Do not deploy stale build directories or change other projects.
+Builds use isolated `.artifacts/homepage-refresh/nitro` and `.artifacts/homepage-refresh/output` directories. Deploy only `legacy-source-com`, `https://legacy-source.invalid`, D1 `legacy-source-db` / `legacy-database-id`, through `pnpm cf:deploy` with the exact immutable release config. Do not deploy stale build directories or change other projects.
 
 ## Production verification and existing configuration limitation
 
@@ -47,7 +49,7 @@ The live result test also exposed missing homepage-specific CSS for result actio
 ## Final published release
 
 - Immutable release: `648f28ed70c5`.
-- Cloudflare version: `e66aecf8-251a-462d-9b5a-8b0c6160ec2a` on `nanobanana21pro-com`, custom domain `nanobanana21pro.com`.
+- Cloudflare version: `e66aecf8-251a-462d-9b5a-8b0c6160ec2a` on `legacy-source-com`, custom domain `legacy-source.invalid`.
 - Final `pnpm cf:build` passed, including the source/built homepage guard and public prerendering. TypeScript and all 18 locale consistency checks passed. Creative batch and embedded checkout regression checks passed; the scoped security review found no HIGH issues.
 - Post-deploy HTTP checks passed again for all eight checked public URLs and all seven image hashes. The configured Fal model stayed enabled; unauthenticated checkout stayed rejected.
 - Chrome reloaded the final deployment and opened the existing successful coffee result without generating again. The result loaded at 1376×768, with the corrected Download image and View full-size labels. The three result action buttons use separate 40px controls with an 8px gap. Final local mobile verification showed no horizontal overflow, wrapped controls and scrolling to the result after submission.

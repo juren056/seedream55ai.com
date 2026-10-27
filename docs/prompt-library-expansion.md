@@ -1,14 +1,16 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Prompt library expansion — 2026-10-11
 
 The public `/prompts` page and account `/settings/prompts` now share a catalog of **1,488 unique prompts with source-paired example images**, replacing the account's seven placeholder cards. These are credited community examples, not original works of this site.
 
 ## Benchmark and source scope
 
-| Library | Observed inventory | What was used |
-| --- | --- | --- |
-| [NanoBanana21](https://nanobanana21.com/app/prompts) | 24 rendered preview images in the observed view; no authoritative total shown | Interaction reference only. No unlicensed original image imports. |
-| [KenerateAI](https://kenerateai.com/nano-banana-prompts) | Page states 26 prompts | Structure reference only. |
-| [MeiGen.ai](https://github.com/jau123/nanobanana-trending-prompts) | 1,446 complete structured records | 1,365 usable, unique, locally paired examples. |
+| Library                                                                               | Observed inventory                                                                                  | What was used                                                                         |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [NanoBanana21](https://legacy-source.invalid/app/prompts)                             | 24 rendered preview images in the observed view; no authoritative total shown                       | Interaction reference only. No unlicensed original image imports.                     |
+| [KenerateAI](https://kenerateai.com/nano-banana-prompts)                              | Page states 26 prompts                                                                              | Structure reference only.                                                             |
+| [MeiGen.ai](https://github.com/jau123/nanobanana-trending-prompts)                    | 1,446 complete structured records                                                                   | 1,365 usable, unique, locally paired examples.                                        |
 | [YouMind OpenLab](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | Website inventory advertised as 15,768; repository snapshot contains 129 complete featured sections | 123 usable featured examples. The advertised full website inventory was not imported. |
 
 The two imported collections publish CC BY 4.0 licenses. Individual creator, original publication, collection, license, source model, and changes are retained in every record and displayed in the image/prompt dialog. Prompts are not relabeled as results generated on this site. `/data/prompt-library-credits.txt` includes the collections' license notices. Image bytes and watermarks are preserved; only separate WebP previews are resized.
@@ -48,7 +50,7 @@ The template scanner's binary-to-text worktree concatenation is unsuitable for t
 
 ## Production acceptance — 2026-10-11
 
-Published to the existing `nanobanana21pro-com` Worker and `https://nanobanana21pro.com`, version `1bd6d5a0-8b91-445a-9fc3-b248e6c794b7`. The release identity guard verified the domain and existing Nano Banana D1 binding. No database migration was needed.
+Published to the existing `legacy-source-com` Worker and `https://legacy-source.invalid`, version `1bd6d5a0-8b91-445a-9fc3-b248e6c794b7`. The release identity guard verified the domain and existing Nano Banana D1 binding. No database migration was needed.
 
 Production catalog and public page returned HTTP 200 with revision `407869b0f8e8` and 1,488 records. Sample preview/original pairs from all three example models returned HTTP 200 with correct raster content types. The public page has one H1, its existing canonical and no noindex directive.
 

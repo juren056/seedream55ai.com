@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Shared dropdown refresh — 2026-10-12
 
 The owner requested improvement of the generator model dropdown and all similar site selectors. The design preserves the existing system font and black/yellow theme. Neutral panel #1b1b1e, foreground #f4f4f5, secondary #a7a7af, border #38383d and selection accent #facc15 create a readable hierarchy; light mode uses white panels and the same yellow accent. Options are left aligned with clear title/description spacing. Search uses one focus border; selection uses a yellow inset marker and check. Opening/closing motion is restrained and respects reduced motion.
@@ -12,7 +14,7 @@ Validation: TypeScript, the Node production build, the security scan (18 files) 
 
 Additional checks: 22 tablet cases at 768px and 18 option changes passed. Workflow step addition now explicitly resets the controlled selector to its placeholder; both the shared harness and the final compiled workflow page passed repeated selection of the same step (dark/light, desktop/mobile). The final Node and Cloudflare rebuilds passed after this correction.
 
-Release e04bbceeacd1 was deployed to nanobanana21pro-com / nanobanana21pro.com, Worker version 340a72fc-fe0f-4b99-8ebc-99dc611563f7. All 5,173 saved release files match the final Cloudflare build. 1,530 static pages, 90 excluded/noindex pages and 113 sitemap URLs passed. D1 and IMAGE_BUCKET bindings are unchanged. Source and built homepage baselines passed without editing the baseline.
+Release e04bbceeacd1 was deployed to legacy-source-com / legacy-source.invalid, Worker version 340a72fc-fe0f-4b99-8ebc-99dc611563f7. All 5,173 saved release files match the final Cloudflare build. 1,530 static pages, 90 excluded/noindex pages and 113 sitemap URLs passed. D1 and IMAGE_BUCKET bindings are unchanged. Source and built homepage baselines passed without editing the baseline.
 
 The build was isolated from concurrent, unverified moderation changes in the primary checkout. Only these UI files are staged for this release; those backend changes remain intact and outside the deployment. The last deployed login fix (7cf064d) is retained. No production schema, credentials or account links were modified.
 

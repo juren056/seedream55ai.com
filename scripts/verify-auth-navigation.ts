@@ -8,23 +8,23 @@ import {
 } from '../src/lib/auth-navigation';
 import { parseEditorDraft } from '../src/lib/editor-draft';
 
-const origin = 'https://nanobanana21pro.com';
+const origin = 'https://seedream55ai.com';
 
 assert.equal(
   toAbsoluteAuthCallbackURL('/#generator', origin),
-  'https://nanobanana21pro.com/#generator'
+  'https://seedream55ai.com/#generator'
 );
 assert.equal(
   toAbsoluteAuthCallbackURL('/zh/ai-video-generator#tool', origin),
-  'https://nanobanana21pro.com/zh/ai-video-generator#tool'
+  'https://seedream55ai.com/zh/ai-video-generator#tool'
 );
 assert.equal(
   toAbsoluteAuthCallbackURL('/sign-in?authError=oauth', origin),
-  'https://nanobanana21pro.com/settings/generate'
+  'https://seedream55ai.com/settings/generate'
 );
 assert.equal(
   toAbsoluteAuthCallbackURL('https://evil.example/phish', origin),
-  'https://nanobanana21pro.com/settings/generate'
+  'https://seedream55ai.com/settings/generate'
 );
 assert.equal(
   toAbsoluteAuthCallbackURL(
@@ -32,7 +32,7 @@ assert.equal(
     origin,
     '//evil.example'
   ),
-  'https://nanobanana21pro.com/settings/generate'
+  'https://seedream55ai.com/settings/generate'
 );
 assert.equal(safeInternalAuthDestination('/#generator'), '/#generator');
 assert.equal(safeInternalAuthDestination('//evil.example'), null);

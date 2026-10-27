@@ -1,11 +1,13 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # 账户平台与免费静态部署验收
 
 部署日期：2026-10-11（北京时间）。
 
-- 正式站点：https://nanobanana21pro.com/
-- 账户积分：https://nanobanana21pro.com/settings/credits
+- 正式站点：https://legacy-source.invalid/
+- 账户积分：https://legacy-source.invalid/settings/credits
 - Cloudflare 恢复版本：`18ec1e7e-f232-4640-95e8-454a6fc37fbe`（与已验收的 `fb47e527` 使用同一构建产物）。
-- Worker：`nanobanana21pro-com`；D1：`nanobanana21pro-db`。
+- Worker：`legacy-source-com`；D1：`legacy-source-db`。
 
 ## 完成的产品路径
 
@@ -48,6 +50,6 @@ Lighthouse / 实际用户 Core Web Vitals 尚未测量，不宣称相关评分�
 
 使用本仓库已验收的静态构建恢复 Nano Banana 的代码、域名及 D1 绑定；解除错误 Git 关联；仅重发 `calculusmate` 自己的域名 triggers，保留其当前代码和数据库。没有执行数据迁移或更换 secrets。
 
-恢复后 Chrome 两站首页均显示各自内容；HTTP 检查 Nano Banana 首页、prompts、robots、公共配置和 CalculusMate 首页均为 200。Cloudflare 列表显示 `nanobanana21pro-com → nanobanana21pro.com`，`calculusmate → calculusmate.com`，只有后者关联 CalculusMate 仓库。
+恢复后 Chrome 两站首页均显示各自内容；HTTP 检查 Nano Banana 首页、prompts、robots、公共配置和 CalculusMate 首页均为 200。Cloudflare 列表显示 `legacy-source-com → legacy-source.invalid`，`calculusmate → calculusmate.com`，只有后者关联 CalculusMate 仓库。
 
 证据：`.artifacts/account/deploy-recovery.log`、`calculusmate-route-recovery.log`、`cf-projects-separated.png`、`recovered-nanobanana.png`、`recovered-calculusmate.png`。

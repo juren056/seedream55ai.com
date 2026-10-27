@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Banana public header specification
 
-Reference nanobanana21.com measured1440/768/390 CUA. Screenshots docs/design-references/replica/reference-desktop.png and reference-mobile-menu.png; exact DOM in docs/research/replica-reference.json.
+Reference legacy-source.invalid measured1440/768/390 CUA. Screenshots docs/design-references/replica/reference-desktop.png and reference-mobile-menu.png; exact DOM in docs/research/replica-reference.json.
 
 Replace blocks/header.tsx content to configure NEW props-only component components/banana-header.tsx. Do not reuse SiteHeader nor its checkin/gift icon controls. Remove old public frontend nav appearance. Same Header export for all routes. Agent owns both files and dedicated styles/banana-chrome.css (root imports). Also footer handled by same agent as matched public chrome but separate component/spec.
 
@@ -12,4 +14,4 @@ Right: theme32px icon,language32px icon (not old pill),Login plain compact, Star
 
 Top announcement same48px geometry as reference, backdropblur and yellowwash background. Reference30%discount/countdown not configured here: use equally compact real copy announcing 2.1 workspace with Exploreplans CTA; dismiss X40px right, persisted sessionStorage key scoped onlythis banner. No false discounts. On homepage announcement belongs inside ambient wrapper; other publicpages may show same banner without nested themes.
 
-Write bilingual new text fragment .artifacts/replica/chrome-copy.json {en:{key:value},zh:{key:value}}; root will merge and create bananaText helper. Block can import bananaText from blocks/banana-messages (root will create), new keys prefixed chrome.*. Existing old common translationfunctions may be reused. Verify pnpm typecheck, root regenerates new messages later. No commits/deploy/backend mutations.
+Write bilingual new text fragment .artifacts/replica/chrome-copy.json {en:{key:value},zh:{key:value}}; root will merge and create bananaText helper. Block can import bananaText from blocks/banana-messages (root will create), new keys prefixed chrome.\*. Existing old common translationfunctions may be reused. Verify pnpm typecheck, root regenerates new messages later. No commits/deploy/backend mutations.

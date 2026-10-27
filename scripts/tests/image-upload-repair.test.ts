@@ -16,7 +16,7 @@ const bucket: ImageBucket = {
   },
   get: async () => null,
 };
-const provider = new R2BindingProvider(bucket, 'https://nanobanana21pro.com/');
+const provider = new R2BindingProvider(bucket, 'https://seedream55ai.com/');
 const bytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
 const first = await provider.uploadFile({
   body: bytes,
@@ -39,7 +39,7 @@ assert.deepEqual(writes[0].body, bytes);
 assert.equal(writes[0].type, 'image/png');
 assert.equal(
   first.url,
-  `https://nanobanana21pro.com/api/storage/media/${first.key}`
+  `https://seedream55ai.com/api/storage/media/${first.key}`
 );
 assert.equal(
   (
@@ -82,7 +82,7 @@ globalThis.fetch = async (_input, init) => {
   }
   return Response.json({
     code: 0,
-    data: { urls: ['https://nanobanana21pro.com/api/storage/media/test.png'] },
+    data: { urls: ['https://seedream55ai.com/api/storage/media/test.png'] },
   });
 };
 try {

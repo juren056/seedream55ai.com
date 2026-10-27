@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Authentication gallery redesign
 
 The owner approved a black/yellow creative gallery for sign-in and sign-up on
@@ -64,7 +66,7 @@ and both source/built homepage guards passed.
 
 Original-art release: `48bc3607e905`; Cloudflare Worker version:
 `21ec3d4c-29ee-473e-a857-c60fe0d843f2`, deployed to
-`nanobanana21pro-com` / `nanobanana21pro.com`. No database migration or provider
+`legacy-source-com` / `legacy-source.invalid`. No database migration or provider
 configuration change was made.
 
 Production returned HTTP 200 for the homepage and all 11 image files matched

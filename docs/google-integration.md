@@ -1,21 +1,23 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Google Search Console 与 GA4
 
 配置日期：2026-10-10。Google 和 Cloudflare 控制台配置均通过 CUA 完成。
 
 ## Search Console
 
-- 域名资源：`sc-domain:nanobanana21pro.com`，DNS TXT 所有权验证已通过。
+- 域名资源：`sc-domain:legacy-source.invalid`，DNS TXT 所有权验证已通过。
 - Cloudflare 根域名的 Google 验证 TXT 记录须保留。
-- 站点地图：`https://nanobanana21pro.com/sitemap.xml`，提交成功，后续重新提交一次。
+- 站点地图：`https://legacy-source.invalid/sitemap.xml`，提交成功，后续重新提交一次。
 - 首页实际网址测试通过，显示“网址可编入 Google 索引”；首页收录请求已提交。
 - 站点地图实际网址测试通过，Google 抓取源代码显示完整 XML urlset。
 - 当前站点地图报告仍显示“无法抓取”，尚未确认后台解析成功；提交成功不代表已完成抓取或索引。
 
-入口：https://search.google.com/search-console?resource_id=sc-domain%3Ananobanana21pro.com
+入口：https://search.google.com/search-console?resource_id=sc-domain%3Alegacy-source.invalid
 
 ## GA4
 
-- 媒体资源：`nanobanana21pro.com`，资源 ID `558313491`。
+- 媒体资源：`legacy-source.invalid`，资源 ID `558313491`。
 - 网站数据流：`Nano Banana Web`，数据流 ID `16097672578`。
 - 衡量 ID：`G-3W5C23WYR3`。
 - 报告时区：中国 GMT+8；货币：USD。

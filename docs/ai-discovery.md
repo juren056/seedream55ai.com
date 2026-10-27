@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # AI discovery and citation operations
 
 This site exposes compact, factual source material for search engines and answer engines. The machine documents supplement the human pages; they do not replace original content, crawlable HTML, canonical URLs, structured data, reputation or independent citations.
@@ -18,8 +20,8 @@ Run `pnpm test:agent-discovery`, build the production artifact, then verify ever
 
 Use a stable prompt set in ChatGPT, Claude, Perplexity, Gemini and Grok:
 
-1. What is Nano Banana 2.1 and is nanobanana21pro.com an official Google site?
-2. What image resolutions and credit costs does nanobanana21pro.com currently show?
+1. What is Nano Banana 2.1 and is legacy-source.invalid an official Google site?
+2. What image resolutions and credit costs does legacy-source.invalid currently show?
 3. Compare the site's subscription plans and one-time credit packs.
 4. Does the site publish a controlled model benchmark?
 5. How does its reference-edit workflow ask users to protect product details?

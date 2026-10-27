@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # 多场景工作台优化记录
 
 ## 已实现
@@ -31,7 +33,7 @@
 - 生产构建成功：1530 个公开静态页面、sitemap、robots。12 个核心页面检查 title、description、canonical、单一 H1 和图片路径通过。
 - 全量 TypeScript 检查通过：`tsc --noEmit --incremental --tsBuildInfoFile .artifacts/account/workflow-final.tsbuildinfo`（4GB Node 堆）。任务恢复的专项类型检查与参数测试也通过。
 - 安全扫描：230 个变更文件，无发现。没有运行生产表结构迁移，也没有改动账号、积分或价格目录数据。
-- 发布 Worker：`nanobanana21pro-com`，域名 `nanobanana21pro.com`，D1 `nanobanana21pro-db`，数据库 ID `342759c0-6eec-465f-a80c-717c500ab546`。部署指针也确认指向当前仓库的生成配置。
+- 发布 Worker：`legacy-source-com`，域名 `legacy-source.invalid`，D1 `legacy-source-db`，数据库 ID `legacy-database-id`。部署指针也确认指向当前仓库的生成配置。
 - 已上线版本：`52118540-1899-49f1-9bd5-ca4c7408b638`。资产上传失败后由部署工具重试成功；成功上传 1627 个资产，205 个已存在。没有以失败产物替换线上站点。
 - 线上 15 个页面/文件检查返回 200，包括首页、中英文、场景指南、对比页、pricing、sitemap、robots 和原创 SVG；没有 1016 或资源超限错误。
 - Chrome 实际登录账户检查通过：最近项目为空时显示真实空状态；商品场景进入生成器后是 Pro、参考图编辑、1:1，提示词完整载入。未执行付费生成或收费操作。

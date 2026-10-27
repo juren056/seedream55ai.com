@@ -6,7 +6,7 @@
 {
   "triggers": { "crons": ["17 * * * *"] },
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nanobanana21pro-com",
+  "name": "seedream55ai-com",
   "compatibility_date": "2026-06-10",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
@@ -22,7 +22,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "nanobanana21pro-db",
+      "database_name": "seedream55ai-db",
       "database_id": "REPLACE_WITH_OUTPUT_OF_WRANGLER_D1_CREATE",
       "migrations_dir": "drizzle/d1",
     },
@@ -40,5 +40,5 @@
   // "kv_namespaces":  [{ "binding": "CACHE",  "id": "..." }],
   // Image uploads on Workers require a durable bucket (never a local disk fallback).
   // For this site's production release, preserve the binding below:
-  // "r2_buckets": [{ "binding": "IMAGE_BUCKET", "bucket_name": "nanobanana21pro-uploads" }]
+  // "r2_buckets": [{ "binding": "IMAGE_BUCKET", "bucket_name": "seedream55ai-uploads" }]
 }

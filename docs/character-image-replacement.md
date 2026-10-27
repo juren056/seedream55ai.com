@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Character photograph replacement — 2026-10-11
 
 The owner requested a different person in the four-scene Storyboards example.
@@ -36,8 +38,8 @@ locale checks and the source/built homepage guard passed. Security review found
 no HIGH issues. Prerendering produced 1530 public pages. The WebP is 130246 bytes.
 
 Published immutable release: `7080392cf755`; Cloudflare version
-`44c6aedb-0165-4a79-bb2a-8576f0a68e9e` on `nanobanana21pro-com` /
-`nanobanana21pro.com`, with the existing Nano Banana D1 binding. The checked
+`44c6aedb-0165-4a79-bb2a-8576f0a68e9e` on `legacy-source-com` /
+`legacy-source.invalid`, with the existing Nano Banana D1 binding. The checked
 immutable artifact was deployed via `pnpm cf:deploy --prebuilt --release-config`.
 Post-release HTTP checks passed for seven public URLs including English/Chinese
 homepages, and all seven image hashes matched local source. Chrome confirmed the

@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Analytics and image search repair
 
 Scope authorized by the owner on 2026-10-12: strictly verify GA4, correct search
@@ -60,8 +62,8 @@ Keyword ownership and an honest follow-up measurement plan are recorded in
 - Immutable release `2c8628920266`: all 5166 newly built public/server files matched
   the prepared release. Older hashed assets are retained only for open browser
   sessions; new entry points use this build's chunks.
-- Deployed on 2026-10-12 to `nanobanana21pro-com`, domain
-  `nanobanana21pro.com`, D1 `nanobanana21pro-db` and the existing upload bucket.
+- Deployed on 2026-10-12 to `legacy-source-com`, domain
+  `legacy-source.invalid`, D1 `legacy-source-db` and the existing upload bucket.
   Worker version: `76dd5f35-ce2b-46e6-bcef-5b90fd13b978`.
 - Signed-in GA4 property `558313491`, stream `16097672578`, ID `G-3W5C23WYR3`
   was checked directly: enhanced measurement and history navigation collection

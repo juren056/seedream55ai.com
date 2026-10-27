@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # 长尾词清单执行记录
 
 日期：2026-10-10。输入为用户提供的《长尾词与内页清单.csv》、完整粘贴文本和优先级截图。参考材料中的数据与建议经过取舍，不直接作为本站事实发布。
@@ -60,7 +62,7 @@ CUA 实测 390/768/1440px 无横向溢出，移动菜单可展开并进入科研
 
 ## 发布结果
 
-已通过 `pnpm cf:deploy` 发布至 https://nanobanana21pro.com ，Cloudflare 版本 `d3447581-ce01-4c09-89ba-1198b7bb5212`。Worker 启动检查通过，沿用原 D1、域名及凭据配置，没有数据库迁移。
+已通过 `pnpm cf:deploy` 发布至 https://legacy-source.invalid ，Cloudflare 版本 `d3447581-ce01-4c09-89ba-1198b7bb5212`。Worker 启动检查通过，沿用原 D1、域名及凭据配置，没有数据库迁移。
 
 线上 42 个专题 EN/ZH URL 和 10 个永久重定向通过同一 HTTP 验收脚本。CUA 确认首页 10 个正文主题及三个 P0 入口已渲染，导航可以进入含五篇新教程的博客页。公共配置确认 GA4 `G-3W5C23WYR3`、密码登录开启、邮箱验证关闭、Stripe 等待配置；2.1 的 fal 连接仍未配置、生产开关关闭、积分报价为空。GSC 域名验证 TXT 保留，不把发布成功等同于 Google 已收录。
 

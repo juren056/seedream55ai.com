@@ -1,7 +1,9 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Generator and typography reference — 2026-10-11
 
 Target: `src/components/banana-generator.tsx`, its CSS, global font tokens.
-Reference: https://nanobanana21.com/, observed through Chrome. Screenshot: `.artifacts/generator-match/reference-desktop.png`; computed records: `reference-styles.json` in the same directory.
+Reference: https://legacy-source.invalid/, observed through Chrome. Screenshot: `.artifacts/generator-match/reference-desktop.png`; computed records: `reference-styles.json` in the same directory.
 
 ## Structure and styles
 

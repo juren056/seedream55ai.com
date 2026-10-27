@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Repeated image test pack (not yet executed)
 
 Prepared 2026-10-13. Existing NB-01–NB-20 remain unchanged. Their single-run
@@ -9,8 +11,8 @@ Run the same two-reference brief three times on each of Nano Banana 2.1, 2 and
 Pro. Submit sequentially through the site's authenticated `/api/studio/run`
 endpoint. Use one output, `edit`, `1:1`, PNG and identical reference order:
 
-1. `https://nanobanana21pro.com/images/capabilities/serum-source-20261012.webp`
-2. `https://nanobanana21pro.com/images/capabilities/shoe-20261012.webp`
+1. `https://legacy-source.invalid/images/capabilities/serum-source-20261012.webp`
+2. `https://legacy-source.invalid/images/capabilities/shoe-20261012.webp`
 
 Exact prompt: “Place the exact ivory bottle and yellow shoe together on two
 separate charcoal pedestals. Keep both objects distinct and faithful to

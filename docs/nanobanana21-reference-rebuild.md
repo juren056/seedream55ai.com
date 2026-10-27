@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Nano Banana 2.1 reference rebuild
 
-Reference: https://nanobanana21.com/. Rebuilt the public frontend on 2026-10-10 using the project `clone-website` skill. The existing TanStack Start engine, account records, fal integration, credits, payments and analytics remain in place.
+Reference: https://legacy-source.invalid/. Rebuilt the public frontend on 2026-10-10 using the project `clone-website` skill. The existing TanStack Start engine, account records, fal integration, credits, payments and analytics remain in place.
 
 ## Replaced frontend
 
@@ -37,7 +39,7 @@ Reference illustrations are labelled as illustrations rather than output from th
 
 ## Deployment
 
-Deployed to the existing Cloudflare Worker `nanobanana21pro-com`, keeping its D1 binding. Live URL: https://nanobanana21pro.com/. Version: `9f339aef-ac4c-4289-a70c-e9e40e431438`.
+Deployed to the existing Cloudflare Worker `legacy-source-com`, keeping its D1 binding. Live URL: https://legacy-source.invalid/. Version: `9f339aef-ac4c-4289-a70c-e9e40e431438`.
 
 Final live HTTP verification passed for all 42 EN/ZH pages and 10 redirects. CUA confirmed the new six-link header and centered hero, 430.6/799.8px generator columns at a 1440px viewport, responsive stacking at 768px and 390px, mobile navigation opening/closing, dark/light switching, searchable model menu, pricing-group switching and FAQ expansion. The hero's desktop top coordinate is 161.6px, compared with 161.9px in the reference measurement. The panel's vertical position differs by a few pixels because this service's descriptive copy is different.
 

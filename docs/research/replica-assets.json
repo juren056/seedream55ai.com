@@ -1,7 +1,7 @@
 [
   {
     "path": "public/images/banana21/feature-references.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-feat-references-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-feat-references-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 64536,
@@ -9,7 +9,7 @@
   },
   {
     "path": "public/images/banana21/feature-text.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-feat-text-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-feat-text-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 55452,
@@ -17,7 +17,7 @@
   },
   {
     "path": "public/images/banana21/feature-ratios.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-feat-ratios-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-feat-ratios-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 42560,
@@ -25,7 +25,7 @@
   },
   {
     "path": "public/images/banana21/case-product.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-case-product-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-case-product-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 30602,
@@ -33,7 +33,7 @@
   },
   {
     "path": "public/images/banana21/case-character.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-case-character-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-case-character-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 107542,
@@ -41,7 +41,7 @@
   },
   {
     "path": "public/images/banana21/case-localize.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-case-localize-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-case-localize-20260928.webp",
     "width": 800,
     "height": 595,
     "bytes": 54114,
@@ -49,7 +49,7 @@
   },
   {
     "path": "public/images/banana21/case-social.webp",
-    "source": "https://cdn.nanobanana21.com/assets/landing/nanobanana21/index-case-social-20260928.webp",
+    "source": "https://legacy-source.invalid/assets/landing/nanobanana21/index-case-social-20260928.webp",
     "width": 800,
     "height": 600,
     "bytes": 89354,

@@ -73,3 +73,7 @@ package-lock.json
 # Runtime image uploads (no-storage local fallback)
 /public/uploads/
 .env*
+
+# Python verification caches
+__pycache__/
+*.pyc

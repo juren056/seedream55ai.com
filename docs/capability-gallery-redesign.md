@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Photographic capability cards — 2026-10-12
 
 The owner explicitly approved replacing the four capability line drawings with
@@ -78,9 +80,9 @@ responses remained mocked; paid operations were not submitted.
 
 The immutable release `194a7b20c87b` was prepared only after static prerendering
 finished. All 4934 public build files, including 1530 HTML files, matched its
-prepared release by SHA-256. Worker `nanobanana21pro-com`, domain
-`nanobanana21pro.com`, D1 `nanobanana21pro-db` /
-`342759c0-6eec-465f-a80c-717c500ab546`, and the production image R2 binding
+prepared release by SHA-256. Worker `legacy-source-com`, domain
+`legacy-source.invalid`, D1 `legacy-source-db` /
+`legacy-database-id`, and the production image R2 binding
 were verified. The final security scan and manual review found no findings;
 no backend, auth, payment, credit or provider configuration was modified.
 

@@ -1,12 +1,14 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # 2026-10-18 SEO execution and verification
 
-Scope: the owner's `01_NanoBanana21Pro_Analysis_2026-10-18.md` and `02_NanoBanana21Pro_Codex_Tasks_2026-10-18.md`, read before implementation. Repository: `juren056/nanobanana21pro.com`, branch `main`. The worktree was clean at entry. This release covers SEO content and output only. Authentication, payments, generation, credits, subscriptions, popups and analytics business behavior are outside this change.
+Scope: the owner's `01_legacy-source_Analysis_2026-10-18.md` and `02_legacy-source_Codex_Tasks_2026-10-18.md`, read before implementation. Repository: `juren056/legacy-source.invalid`, branch `main`. The worktree was clean at entry. This release covers SEO content and output only. Authentication, payments, generation, credits, subscriptions, popups and analytics business behavior are outside this change.
 
 ## Baseline and live GSC findings
 
 See [120-URL pre-release baseline](baseline.csv), [65 discovered URLs](gsc-discovered.csv), [intent map](intent-map.md), and [source/citation ledger](sources-and-citation-candidates.md). Detailed raw HTML and browser observations are retained locally under `.artifacts/seo-20261018/`; they are not public application assets.
 
-GSC was inspected through CUA in the signed-in Chrome browser, property `sc-domain:nanobanana21pro.com`:
+GSC was inspected through CUA in the signed-in Chrome browser, property `sc-domain:legacy-source.invalid`:
 
 - Index report last updated 12 October: 53 indexed, 72 excluded. The 65 “Discovered – currently not indexed” examples all show last crawl as unavailable. This is an aggregate discovery report, not evidence that Google fetched and rejected the present content. The initial HTTP crawl finds all 65 reachable.
 - Three redirects are the HTTP / www homepage variants; preserve HTTPS apex normalization.
@@ -54,7 +56,7 @@ CUA reviewed the existing composition and new content in English/Chinese, dark/l
 
 Pre-commit security review: the repository `security-scan` worktree scanner returned clean, and the manual diff review found no reachable injection, XSS, privilege or business-rule change. The only endpoint output changed is the public sitemap. Public, fixed evidence paths are rendered as escaped React text and ordinary links. The staged scan is required again immediately before commit.
 
-First application release: commit `2b18da46507714d3be2d0ffde65547ff9dea821a`, pushed to `origin/main`; Cloudflare Git build `8e8fd74e-4a92-43ff-9f3f-52d2834a3311` completed successfully in 6m38s. Deployment completed on 18 October at 18:01:40 Asia/Shanghai, version `78b04498-ec99-4de7-abd0-61e66b2f23cd`, custom domain `nanobanana21pro.com`. Actual build/deploy commands were `pnpm cf:ci:build` / `pnpm cf:ci:deploy`. Production bindings were checked as Nano Banana's D1 and upload bucket, and the built original-photo guard passed.
+First application release: commit `2b18da46507714d3be2d0ffde65547ff9dea821a`, pushed to `origin/main`; Cloudflare Git build `8e8fd74e-4a92-43ff-9f3f-52d2834a3311` completed successfully in 6m38s. Deployment completed on 18 October at 18:01:40 Asia/Shanghai, version `78b04498-ec99-4de7-abd0-61e66b2f23cd`, custom domain `legacy-source.invalid`. Actual build/deploy commands were `pnpm cf:ci:build` / `pnpm cf:ci:deploy`. Production bindings were checked as Nano Banana's D1 and upload bucket, and the built original-photo guard passed.
 
 The [production crawl](production.csv) and both HTTP verification scripts pass for all 120 sitemap URLs, including metadata, H1, canonical, noindex policy and orphan checks. Image sitemap landing pages and original files succeed. The Chinese share image now advertises its actual 640px preview dimensions. GSC accepted the resubmitted sitemap and immediately showed submission/read date 18 October, status **Success**, **120 discovered pages**, zero videos. The success screenshot is retained locally as `.artifacts/seo-20261018/gsc-sitemap-submitted.png`.
 
@@ -62,7 +64,7 @@ The Chinese page's historical inspection still reports an unknown/unindexed URL.
 
 A final reciprocal-language audit detected that the Markdown representation links on home, pricing and prompts also carried `hreflang="en"`, alongside the English HTML language URL. The follow-up removes only that attribute from the Markdown alternate, retaining its `rel`, type and URL, and all actual EN/ZH language alternates. A regression check ensures one English HTML language target and a separate unlabelled-format link. See Google's [localized-version guidance](https://developers.google.com/search/docs/specialty/international/localized-versions). The follow-up is published by Git as well; its exact final commit/build outcome is recorded in the task handoff and the history of this report. No language page is redirected or excluded by this clarification.
 
-Cloudflare dashboard read-only inspection confirms the production Worker, D1 and upload bucket belong to Nano Banana, repository `juren056/nanobanana21pro.com`, production branch `main`, build `pnpm cf:ci:build`, deploy `pnpm cf:ci:deploy`. Builds are enabled. The settings page also displayed a GitHub user/organization lookup warning; actual push/build outcome must be checked before declaring release success.
+Cloudflare dashboard read-only inspection confirms the production Worker, D1 and upload bucket belong to Nano Banana, repository `juren056/legacy-source.invalid`, production branch `main`, build `pnpm cf:ci:build`, deploy `pnpm cf:ci:deploy`. Builds are enabled. The settings page also displayed a GitHub user/organization lookup warning; actual push/build outcome must be checked before declaring release success.
 
 ## Performance evidence
 

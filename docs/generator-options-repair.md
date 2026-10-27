@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Generator option repair — 2026-10-11
 
 The owner reported that generator options could not be selected and explicitly
@@ -75,8 +77,8 @@ logs, `mock-request.json`, `local-desktop.png` and `local-models.png`.
 
 - Immutable release: `1a31fd57d586`.
 - Cloudflare version: `cdb342d5-7ac7-4613-a58b-87f961b18771`.
-- Worker/domain/D1 identity checked: `nanobanana21pro-com`,
-  `nanobanana21pro.com`, `nanobanana21pro-db`.
+- Worker/domain/D1 identity checked: `legacy-source-com`,
+  `legacy-source.invalid`, `legacy-source-db`.
 - `pnpm cf:deploy --prebuilt --release-config` passed both the local and immutable
   artifact guards. Cloudflare completed automatic asset-upload retries.
 - Post-release checks returned 200 for all eight checked public URLs. All seven

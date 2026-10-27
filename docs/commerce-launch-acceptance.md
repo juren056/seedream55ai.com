@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Commerce launch acceptance — 2026-10-11
 
-Deployment: `c95f43f2-4111-4f6e-8ad0-6d4a4982d50e`, Worker `nanobanana21pro-com`, domain `nanobanana21pro.com`, D1 `nanobanana21pro-db`. The approved yellow/black homepage composition is retained. Public pages are static assets on the free Workers deployment.
+Deployment: `c95f43f2-4111-4f6e-8ad0-6d4a4982d50e`, Worker `legacy-source-com`, domain `legacy-source.invalid`, D1 `legacy-source-db`. The approved yellow/black homepage composition is retained. Public pages are static assets on the free Workers deployment.
 
 - Cloudflare production build and TypeScript validation passed.
 - 1,530 rendered public pages passed the targeted unavailable/preview wording scan. Unverified Nano Banana 2.5 is excluded from public choices and its old paths redirect to the homepage.

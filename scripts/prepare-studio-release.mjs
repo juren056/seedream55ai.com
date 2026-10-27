@@ -15,23 +15,23 @@ const build = path.resolve(process.env.NITRO_OUTPUT_DIR || '.output');
 const config = JSON.parse(
   await readFile(path.join(build, 'server/wrangler.json'), 'utf8')
 );
-assert.equal(config.name, 'nanobanana21pro-com');
-assert.equal(config.vars.VITE_APP_URL, 'https://nanobanana21pro.com');
+assert.equal(config.name, 'seedream55ai-com');
+assert.equal(config.vars.VITE_APP_URL, 'https://seedream55ai.com');
 assert(
   config.routes.every(
-    (route) => route.pattern === 'nanobanana21pro.com' && route.custom_domain
+    (route) => route.pattern === 'seedream55ai.com' && route.custom_domain
   )
 );
 assert.equal(
   config.d1_databases[0].database_id,
-  '342759c0-6eec-465f-a80c-717c500ab546'
+  'ba2b4deb-0d46-468a-b9e9-287872b387de'
 );
-assert.equal(config.d1_databases[0].database_name, 'nanobanana21pro-db');
+assert.equal(config.d1_databases[0].database_name, 'seedream55ai-db');
 assert(
   config.r2_buckets?.some(
     (bucket) =>
       bucket.binding === 'IMAGE_BUCKET' &&
-      bucket.bucket_name === 'nanobanana21pro-uploads'
+      bucket.bucket_name === 'seedream55ai-uploads'
   ),
   'The production image upload bucket must be retained in every release'
 );

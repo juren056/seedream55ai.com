@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Homepage card layout and motion — 2026-10-11
 
 The owner requested the four-step cards, model comparison/table banner and four
@@ -57,7 +59,7 @@ Verification and the published release are recorded below when complete.
 
 - Immutable release: `0fd3bbd443b0`.
 - Cloudflare version: `dea117af-bacd-4261-8c5d-5f8a01d32c2f`.
-- Only `nanobanana21pro-com` / `nanobanana21pro.com` was deployed, using its
+- Only `legacy-source-com` / `legacy-source.invalid` was deployed, using its
   existing D1 database identity. No production migration or provider setting change.
 - Eight public URLs returned 200, both homepage locales contain the new layouts,
   one H1 and correct canonicals, all seven image hashes match the approved source.

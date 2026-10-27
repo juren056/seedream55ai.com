@@ -1,3 +1,7 @@
+## Owner-authorized repository brand cleanup (2026-10-28)
+
+Remove unused source-site branding, old domain references and unsafe source-site deployment identities. Preserve every current Seedream image, layout, model ID, supported Nano Banana model choice, retired-URL policy, draft-storage compatibility, payment and credit behavior. Historical evidence retains measured model names/output hashes and uses unchanged local reference assets; anonymized research records are not current deployment instructions. CSS changes in this task remove comments only. Deploy exclusively with the existing Seedream production identity.
+
 ## Owner-provided Clarity project (2026-10-27)
 
 The owner provides the Microsoft Clarity install snippet for project z43ns58l5l. Replace only the old project ID in the existing shared head integration; preserve its asynchronous loader, GA4, privacy notices, theme and business behavior. Verify EN/ZH pages load exactly one Clarity bootstrap and retain the loader across client navigation before refreshing only the root-shell baseline hash. Build and automatically publish to the existing Seedream resources, then verify the new project tag on production.
@@ -164,7 +168,7 @@ described here; its validation and release evidence are recorded separately.
 
 ## Overview
 
-The owner's current instruction is to restore the requested `nanobanana21.com` homepage effect in both local source and production, while retaining the repaired administrator access, payments, Fal generation, tool icon picker and Chat Studio. Restore the approved composition rather than rolling back the entire application.
+The owner's current instruction is to restore the requested `legacy-source.invalid` homepage effect in both local source and production, while retaining the repaired administrator access, payments, Fal generation, tool icon picker and Chat Studio. Restore the approved composition rather than rolling back the entire application.
 
 The homepage uses a dark background, a gold wash behind the hero, yellow primary actions and photographic examples. Its sequence is header, centered hero, embedded generator, yellow introduction, three alternating feature rows, four-step guidance, model comparison, capabilities, use cases, pricing, FAQ and a closing action. The three feature rows show the woman with a dog, the yellow MORNING BLEND poster and framed coastal prints. The four case images show a product scene, a consistent character, localized packaging and a smoothie bowl.
 
@@ -208,7 +212,7 @@ The hero leads directly to the embedded generator. The three feature rows pair a
 - Do verify source, selected locale copy and image hashes with `scripts/verify-homepage-baseline.mjs` before building.
 - Do validate the generated homepage with `--built`; this checks its approved image paths, heading, absence of rejected SVG references and actual image-file hashes. With a prepared release, validate its own asset directory using `--public-dir`, not only the build directory.
 - Do use independent `NITRO_BUILD_DIR` and `NITRO_OUTPUT_DIR` paths when concurrent tasks build the same checkout. This release uses `.artifacts/home-restore/nitro` and `.artifacts/home-restore/output`.
-- Do deploy only Worker `nanobanana21pro-com`, domain `nanobanana21pro.com`, and D1 `nanobanana21pro-db` (`342759c0-6eec-465f-a80c-717c500ab546`). The prepared release identity must match the generated build identity.
+- Do deploy only Worker `legacy-source-com`, domain `legacy-source.invalid`, and D1 `legacy-source-db` (`legacy-database-id`). The prepared release identity must match the generated build identity.
 - Don't silently refresh `docs/homepage-baseline.json` to make a failed gate pass. Updating it requires an explicit homepage request and visual review.
 - Don't restore only an older production Worker while leaving rejected homepage source locally; a later build would bring the rejected changes back.
 - Don't roll back the entire Worker or checkout to recover homepage appearance, since that could discard repaired account, payment, generation and workspace behavior.
@@ -226,8 +230,8 @@ The isolated public artifact and desktop/mobile screenshots demonstrate the rest
 
 The restored release was deployed and checked on 2026-10-11. Prepared release
 `13d54c2f9748` uses Cloudflare version `0387a653-2587-4c6b-b05b-a6cdaacb23dd` on
-`https://nanobanana21pro.com`. The deployment reported Worker
-`nanobanana21pro-com` and binding `nanobanana21pro-db`; no migration or provider
+`https://legacy-source.invalid`. The deployment reported Worker
+`legacy-source-com` and binding `legacy-source-db`; no migration or provider
 credential update was made in this restoration.
 
 Validation completed:

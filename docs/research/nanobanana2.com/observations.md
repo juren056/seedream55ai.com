@@ -1,12 +1,14 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # NanoBanana2 — partial public research
 
-Research attempted 2026-10-10. Requested URLs: https://nanobanana2.com/text-to-image-generator, https://nanobanana2.com/, https://nanobanana2.com/pricing.
+Research attempted 2026-10-10. Requested URLs: https://legacy-source.invalid/text-to-image-generator, https://legacy-source.invalid/, https://legacy-source.invalid/pricing.
 
 ## Access status and evidence
 
-All six native browser navigations at 1440 and 390 widths failed `net::ERR_CONNECTION_CLOSED`; records are `.artifacts/competitors/nanobanana2.com/{generator,home,pricing}-{1440,390}.json`. Supplemental direct HTTPS fetching failed with an unexpected TLS EOF. CUA research also could not initialize a usable browser due to subagent IAB and Chrome header-policy errors. No browser screenshot or computed CSS can be reliably attributed to this site, and no interaction state was verified.
+All six native browser navigations at 1440 and 390 widths failed `net::ERR_CONNECTION_CLOSED`; records are `.artifacts/competitors/legacy-source.invalid/{generator,home,pricing}-{1440,390}.json`. Supplemental direct HTTPS fetching failed with an unexpected TLS EOF. CUA research also could not initialize a usable browser due to subagent IAB and Chrome header-policy errors. No browser screenshot or computed CSS can be reliably attributed to this site, and no interaction state was verified.
 
-The web retrieval service supplied text for https://nanobanana2.com/text-to-image-generator; it identified the page as a cached crawl from five months ago. The homepage fetch timed out. Cached text is **secondary, potentially stale evidence**, not current browser observation. Only its control structure is summarized below. No proprietary assets downloaded for use in the app.
+The web retrieval service supplied text for https://legacy-source.invalid/text-to-image-generator; it identified the page as a cached crawl from five months ago. The homepage fetch timed out. Cached text is **secondary, potentially stale evidence**, not current browser observation. Only its control structure is summarized below. No proprietary assets downloaded for use in the app.
 
 ## Cached page structure (not live-verified)
 

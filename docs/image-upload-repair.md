@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Image upload repair — 2026-10-11
 
 ## Cause and scope
@@ -8,7 +10,7 @@ The same API serves the homepage/account generators, model generators, tool sour
 
 ## Repair
 
-- Dedicated private bucket `nanobanana21pro-uploads`, bound as `IMAGE_BUCKET` to this Worker. No public bucket domain, S3 API credentials or Workers plan change is needed.
+- Dedicated private bucket `legacy-source-uploads`, bound as `IMAGE_BUCKET` to this Worker. No public bucket domain, S3 API credentials or Workers plan change is needed.
 - The storage module uses the native binding when present and retains the existing admin-configured R2 provider otherwise. Local disk fallback now requires development mode and a non-D1 runtime.
 - The image reader `/api/storage/media/$key` streams only JPG/PNG/WebP from the upload prefix. URLs contain random UUIDs, never content hashes, original filenames or account identifiers. They are bearer links so the selected image provider can read references. No listing endpoint is exposed; responses use `nosniff`, private caching and `noindex`.
 - Native uploads skip the former full-image JavaScript MD5 calculation to reduce CPU work on Workers Free. The reference upload path has no extra generation or credit charge.
@@ -30,14 +32,14 @@ The same API serves the homepage/account generators, model generators, tool sour
 
 ## Released version
 
-Immutable release `d811df59ead3` was deployed successfully to `nanobanana21pro-com`, Cloudflare version `c739ea26-1f11-4f90-9c91-33dfc37bdc58`. The release contains the dedicated upload bucket binding and retains the existing domain and D1 database. Deployment guards validate the binding both when preparing and when publishing future releases.
+Immutable release `d811df59ead3` was deployed successfully to `legacy-source-com`, Cloudflare version `c739ea26-1f11-4f90-9c91-33dfc37bdc58`. The release contains the dedicated upload bucket binding and retains the existing domain and D1 database. Deployment guards validate the binding both when preparing and when publishing future releases.
 
 ## Deployment configuration
 
 The gitignored production `wrangler.jsonc` must include:
 
 ```json
-"r2_buckets": [{ "binding": "IMAGE_BUCKET", "bucket_name": "nanobanana21pro-uploads" }]
+"r2_buckets": [{ "binding": "IMAGE_BUCKET", "bucket_name": "legacy-source-uploads" }]
 ```
 
-Keep the existing `nanobanana21pro-com` Worker, `nanobanana21pro.com` custom domain and `nanobanana21pro-db` D1 identity. Do not point this binding at another product's bucket. R2 usage follows the account's existing R2 quotas and billing; creating the bucket does not upgrade Workers to Paid.
+Keep the existing `legacy-source-com` Worker, `legacy-source.invalid` custom domain and `legacy-source-db` D1 identity. Do not point this binding at another product's bucket. R2 usage follows the account's existing R2 quotas and billing; creating the bucket does not upgrade Workers to Paid.

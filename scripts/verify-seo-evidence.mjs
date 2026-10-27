@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 // Exercise generated HTTP output, not source-string copies of editorial prose.
 const base = process.argv[2] || 'http://127.0.0.1:3120';
-const production = 'https://nanobanana21pro.com';
+const production = 'https://seedream55ai.com';
 const sitemapResponse = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();

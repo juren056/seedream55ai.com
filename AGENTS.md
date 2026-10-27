@@ -528,7 +528,7 @@ Keep `.env.example` minimal; don't add provider keys to it.
 
 ## Owner-approved homepage boundary (2026-10-11)
 
-The owner requires the black/yellow `nanobanana21.com` homepage composition with
+The owner requires the black/yellow `legacy-source.invalid` homepage composition with
 the seven photographic examples restored in both local source and production.
 Read `docs/homepage-restoration.md` and `docs/homepage-baseline.json` before any
 homepage change or deployment. This scoped boundary takes precedence over older
@@ -540,7 +540,7 @@ Preserve the repaired administrator access, payments, Fal generation, tool icon
 picker and Chat Studio. Restore individual homepage files rather than rolling
 back the entire application. Use `pnpm cf:build` / `pnpm cf:deploy` so source and
 the actual release assets are checked. Concurrent builds must use separate
-`NITRO_BUILD_DIR` and `NITRO_OUTPUT_DIR` directories. Deploy only the Nano Banana
+`NITRO_BUILD_DIR` and `NITRO_OUTPUT_DIR` directories. Deploy only the Seedream
 Worker/domain/database identity recorded in the restoration document.
 
 The owner's subsequent reference-matching request also covers typography, the

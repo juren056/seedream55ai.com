@@ -1,7 +1,9 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Cloudflare deployment
 
-The production site uses Worker `nanobanana21pro-com`, custom domain
-`nanobanana21pro.com`, and the D1 binding `DB`.
+The production site uses Worker `legacy-source-com`, custom domain
+`legacy-source.invalid`, and the D1 binding `DB`.
 
 Keep the local `wrangler.jsonc` and `.env.production` files: they contain the
 deployment settings and are intentionally ignored by Git. Store runtime secrets

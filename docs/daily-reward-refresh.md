@@ -1,3 +1,5 @@
+> Historical source-project record. This is not a current Seedream deployment instruction. Use `wrangler.production.json` for production identity.
+
 # Daily reward card — 2026-10-11
 
 The owner requested the daily check-in dialog follow the supplied reward-panel
@@ -43,7 +45,7 @@ Any local claim test is a mock, not a production credit grant.
 
 ## Publication
 
-- Published immutable release `8b46c04d96f8` to `nanobanana21pro-com` on
+- Published immutable release `8b46c04d96f8` to `legacy-source-com` on
   2026-10-11. Cloudflare version: `a88cb8cc-7f28-4820-aa4e-e7f6fe857587`.
 - First deployment timed out in the Cloudflare API; retry used the same immutable
   release and completed successfully. No source changes occurred between attempts.

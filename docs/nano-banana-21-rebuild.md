@@ -1,8 +1,10 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Nano Banana 2.1 专题重建
 
 本文记录第一轮专题重建。后续长尾清单扩充、CUA 交互验收和最新部署版本见 [长尾词清单执行记录](nano-banana-longtail-rebuild.md)。
 
-核对日期：2026-10-10。页面结构依据用户提供的 `nanobanana21pro.com 建站页面规划.csv`，保留选定的 D 像素香蕉图标、Cloudflare/D1、登录、fal 和支付基础。
+核对日期：2026-10-10。页面结构依据用户提供的 `legacy-source.invalid 建站页面规划.csv`，保留选定的 D 像素香蕉图标、Cloudflare/D1、登录、fal 和支付基础。
 
 ## 页面分工
 
@@ -27,7 +29,7 @@
 - [Google 模型文档](https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1)已列出 `gemini-nano-banana-2.1`。官网信息优先于对标站的旧版 FAQ。
 - [Google 停用表](https://ai.google.dev/gemini-api/docs/deprecations)没有宣布 `gemini-3.1-flash-image` 在 2026-10-29 关停。因此迁移页不使用该倒计时。
 - fal 的[生成接口](https://fal.ai/models/google/nano-banana-2.1/api)为 `google/nano-banana-2.1`，[编辑接口](https://fal.ai/models/google/nano-banana-2.1/edit/api)为 `google/nano-banana-2.1/edit`。
-- 对标站 [nanobanana.org](https://nanobanana.org/)用于参考“模型页、提示词、价格、工具”的意图分工。正文、范例与界面是本站新写的内容。
+- 对标站 [legacy-source.invalid](https://legacy-source.invalid/)用于参考“模型页、提示词、价格、工具”的意图分工。正文、范例与界面是本站新写的内容。
 - 用户材料中的 KD、引用域门槛、估算流量、收入案例和私有社群原话没有得到独立数据验证，不作为网站事实、用户评价或排名保证发布。
 
 ## 工作台与商业状态
@@ -60,7 +62,7 @@ TDK 的改动属于本次用户明确要求的主词重建。后续应以 GSC �
 
 ## 发布结果
 
-已部署到 https://nanobanana21pro.com 。Cloudflare Worker 版本为 `b7cae202-9eaf-4852-8b21-73416977b0d2`，部署服务的启动校验通过。
+已部署到 https://legacy-source.invalid 。Cloudflare Worker 版本为 `b7cae202-9eaf-4852-8b21-73416977b0d2`，部署服务的启动校验通过。
 
 `pnpm cf:build`、`pnpm typecheck`、`pnpm test:creative-studio`、`pnpm test:public-pages` 和工作区安全扫描通过。生产 HTTP 检查通过 22 个专题页面、54 个内部导航链接和 2.1 未启用计费的状态。公开配置确认 GA4 `G-3W5C23WYR3`、密码登录已启用、邮箱验证关闭、支付等待凭据；域名 GSC 验证 TXT 仍在。
 

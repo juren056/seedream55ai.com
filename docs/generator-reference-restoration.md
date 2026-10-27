@@ -1,10 +1,12 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Generator and typography reference restoration
 
 Recorded on 2026-10-11 from the current source and isolated review artifact under
 `.artifacts/generator-match/`. This is a scoped extension of
 [the homepage restoration boundary](homepage-restoration.md), prompted by the
 owner's explicit request to match the fonts, generator and tables of
-`https://nanobanana21.com/`. It does not authorize another homepage composition
+`https://legacy-source.invalid/`. It does not authorize another homepage composition
 change or replacement of account, payment or generation services.
 
 ## Overview
@@ -145,9 +147,9 @@ The final release and its completed checks are recorded below.
   `13d54c2f9748` was deliberately checked and rejected because it lacks the
   reviewed four-output control. Deployment uses the reviewed isolated artifact,
   not a stale shared `.output` directory.
-- Release `6de4e37a8a28` was deployed to Worker `nanobanana21pro-com`; Cloudflare
+- Release `6de4e37a8a28` was deployed to Worker `legacy-source-com`; Cloudflare
   version `7e5d1ad8-a32a-4048-9bab-0a91751d43c7`. The custom domain remains
-  `https://nanobanana21pro.com/`, with the existing `nanobanana21pro-db` binding.
+  `https://legacy-source.invalid/`, with the existing `legacy-source-db` binding.
   No migration, provider credentials, account grants or CalculusMate resources
   were changed by this release.
 - Production HTTP checks passed for homepage, pricing, prompts, editor, robots,

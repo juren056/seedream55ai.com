@@ -29,6 +29,7 @@
     "test:referrals": "tsx scripts/with-env.ts tsx scripts/verify-referral-purchase-reward.ts",
     "test:credit-migration": "tsx scripts/verify-credit-migration.ts",
     "test:prepaid": "tsx scripts/verify-prepaid-membership.ts",
+    "test:brand": "node scripts/verify-repository-brand.mjs",
     "test:models": "tsx scripts/verify-image-model-catalog.ts",
     "test:media-tools": "tsx scripts/verify-media-tools-provider.ts",
     "test:creative-studio": "tsx scripts/verify-creative-studio.ts",

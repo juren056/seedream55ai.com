@@ -156,7 +156,7 @@ assert.equal(switchedAfterRestore.aspectRatio, '3:2');
 assert.equal(switchedAfterRestore.resolution, '1K');
 assert.equal(switchedAfterRestore.outputCount, 1);
 assert.deepEqual(switchedAfterRestore.imageUrls, [
-  'https://nanobanana21pro.com/images/capabilities/serum-source-20261012.webp',
+  '/images/capabilities/serum-source-20261012.webp',
 ]);
 assert.equal(
   getCreativeUnitCredits(

@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # One Tap recovery and new-user verification — 2026-10-12
 
 ## Scope
@@ -50,7 +52,7 @@ This proves application behavior, not genuine Google-issued credentials.
 
 ## Release and evidence
 
-- Deployed release `4c12b8f73046` to `https://nanobanana21pro.com`.
+- Deployed release `4c12b8f73046` to `https://legacy-source.invalid`.
 - Cloudflare Worker version `210f4859-d02f-4a3a-b95a-6e1bf4b1b71d`.
 - Final `pnpm build`, `pnpm cf:build`, typecheck, locale validation and auth-navigation tests passed. All 1,530 static pages were generated.
 - All 5,169 prepared public/server files match the final Cloudflare build byte for byte. Source and built homepage baselines passed; 90 excluded HTML pages retain noindex and the sitemap has 113 URLs.

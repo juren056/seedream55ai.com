@@ -1,3 +1,5 @@
+> Historical source-project record. This is not a current Seedream deployment instruction. Use `wrangler.production.json` for production identity.
+
 # 上站执行与验收记录
 
 记录日期：2026-10-26。模型接入与上线验收进行中；未通过的商业/真实调用门槛不宣称完成。由 site-launch-operator 的 launch-record 模板填写，凭证不入库。
@@ -153,7 +155,7 @@
 - 生产 1440px 英文和 390px 中文模型选择器检查通过，无 JS 错误和页面溢出；截图位于 .artifacts/seedream-launch-final/production-review/。
 - 生产 Google 管理员会话在发布后仍可访问后台；新模型开放分组与审核模型中英文标签上线。未点击保存或更改生产设置。
 - Stripe 生产 health 通过：Live、charges_enabled=true、公钥模式一致、Signing Secret 已配置、正确本站回调地址有 1 个 enabled endpoint、关键生命周期事件无缺失、列表未截断。真实付款和有效 Webhook 入账仍未测试。
-- 原站 nanobanana21pro-com 发布清单前后完全相同；Seedream Worker Secret 名称清单前后相同，未轮换或覆盖密钥。
+- 原站 legacy-source-com 发布清单前后完全相同；Seedream Worker Secret 名称清单前后相同，未轮换或覆盖密钥。
 - 生产 fal_api_key 与 seeapi_api_key 已配置；SeeAPI 开关开启。生产 creative_paid_models_enabled 仍关闭，creative_enabled_model_ids 仍为空；因此全部 Seedream 生成入口仍未开放。
 - 新增五个模型的接口/参数与 UI 接入已发布，但空计费规则和禁用门槛继续生效。正式开放须先完成定价确认、预算批准、逐端点真实调用、输出审核、扣退积分和存储验收；不能声称当前已全部可用。
 - Pro/Flash 图层拆分两个接口仅做了官方 Schema 核验及目录记录，尚未接入操作或设定积分。

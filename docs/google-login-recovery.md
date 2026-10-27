@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Google login recovery — 2026-10-12
 
 ## Root cause
@@ -80,7 +82,7 @@ once to establish the real association; no personal password is requested in cha
 
 Deployed immutable release: `66bbab8246eb`. Worker version:
 `b3501708-c3f3-4062-a9dd-3a55f2e5eea3`. The successful deployment was confirmed on
-2026-10-12 at 16:36 Asia/Shanghai. Target: `nanobanana21pro-com`, domain
-`nanobanana21pro.com`, existing D1 `nanobanana21pro-db` and upload bucket. There
+2026-10-12 at 16:36 Asia/Shanghai. Target: `legacy-source-com`, domain
+`legacy-source.invalid`, existing D1 `legacy-source-db` and upload bucket. There
 were no migrations or credential changes. Sanitized verification reports and
 screenshots remain in ignored `.artifacts/google-link/`.

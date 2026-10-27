@@ -1,10 +1,12 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Sources and citation materials — checked 18 October 2026
 
 ## Public evidence to cite
 
-- [Methods and all 20 records](https://nanobanana21pro.com/evaluation-method), including expanded NB-05, NB-07, NB-16 and NB-17 records. Each retains the actual prompt, endpoint, date, options, dimensions, credits, input and original links.
-- [Immutable source manifest](https://nanobanana21pro.com/evidence/2026-10-13/results.json); PNG originals are under the same directory. The WebP previews are separate assets. No new paid generation was performed for SEO.
-- [Pro comparison](https://nanobanana21pro.com/posts/nano-banana-21-vs-pro), [Nano Banana 2 comparison](https://nanobanana21pro.com/vs-2), [four Chinese cases](https://nanobanana21pro.com/prompts/chinese), [text tutorial](https://nanobanana21pro.com/blog/readable-text-in-ai-images).
+- [Methods and all 20 records](https://legacy-source.invalid/evaluation-method), including expanded NB-05, NB-07, NB-16 and NB-17 records. Each retains the actual prompt, endpoint, date, options, dimensions, credits, input and original links.
+- [Immutable source manifest](https://legacy-source.invalid/evidence/2026-10-13/results.json); PNG originals are under the same directory. The WebP previews are separate assets. No new paid generation was performed for SEO.
+- [Pro comparison](https://legacy-source.invalid/posts/nano-banana-21-vs-pro), [Nano Banana 2 comparison](https://legacy-source.invalid/vs-2), [four Chinese cases](https://legacy-source.invalid/prompts/chinese), [text tutorial](https://legacy-source.invalid/blog/readable-text-in-ai-images).
 - [Existing public workflow repository](https://github.com/juren056/nano-banana-image-workflows), linked from the site's methods page. Keep illustrative assets separate from recorded website outputs. This release changes the website repository only; it does not post to external repositories.
 
 Every comparison has one output per model, different requested resolution settings, and no repeated or blind-scored sample. The website's credits are not provider API dollar prices. Elapsed task time includes polling; it does not measure inference speed. These limitations travel with any citation.

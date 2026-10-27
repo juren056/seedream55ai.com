@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # Implementation and verification
 
 The homepage now uses its own branded workspace shell: 224px persistent desktop tool rail, mobile drawer, tool search (including keyboard selection and empty state), compact prompt/result workspace, actual model/credit selector with search, aspect selection, inspiration category filters and prompt prefill, task links, compact plans and FAQ. Existing auth, credit quotes, API calls, result management and editing handoff remain in place. Eighteen locales include the new workspace messages.
@@ -17,4 +19,4 @@ Verified with the Cloudflare production bundle in local workerd:
 
 Competitor live limitations are documented per site; NanoBanana2 is cached structure only. The implementation uses existing own-site artwork and route/model catalogs.
 
-Published to https://nanobanana21pro.com on 2026-10-10. Cloudflare version: `277ab605-b9ae-4ba4-9785-e38cf28d9efb`. Live English and Chinese pages, inspiration filtering/prefill, 1440px desktop and 390px mobile dark mode verified with no browser errors or horizontal overflow. Screenshots: `.artifacts/studio-review/live-desktop.jpg` and `live-mobile-dark.jpg`.
+Published to https://legacy-source.invalid on 2026-10-10. Cloudflare version: `277ab605-b9ae-4ba4-9785-e38cf28d9efb`. Live English and Chinese pages, inspiration filtering/prefill, 1440px desktop and 390px mobile dark mode verified with no browser errors or horizontal overflow. Screenshots: `.artifacts/studio-review/live-desktop.jpg` and `live-mobile-dark.jpg`.

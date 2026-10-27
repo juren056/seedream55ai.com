@@ -1,6 +1,8 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # 网站待命配置
 
-站点：https://nanobanana21pro.com
+站点：https://legacy-source.invalid
 
 ## 当前配置
 
@@ -17,7 +19,7 @@
 
 1. AI → Fal：填写 `fal_api_key`，保存。现有模型/工具通过其原有 fal 端点请求，未更换提供商。有效密钥及账户余额仍是实际生成的必要条件；本次未执行付费生成。
 2. Payment → Stripe：填写 `stripe_secret_key`、`stripe_signing_secret`，可同时填写 `stripe_publishable_key`。保持 `stripe_enabled=true`、`default_payment_provider=stripe`。测试和正式环境的密钥与回调密钥应匹配。
-3. Stripe 回调地址：`https://nanobanana21pro.com/api/payment/notify/stripe`。原有签名校验、支付成功积分发放、订阅续费/退款处理继续使用现有代码。
+3. Stripe 回调地址：`https://legacy-source.invalid/api/payment/notify/stripe`。原有签名校验、支付成功积分发放、订阅续费/退款处理继续使用现有代码。
 4. fal 回调地址由服务器自动生成：`/api/images/fal-webhook`，包含任务签名参数；无需手工填写固定任务令牌。
 5. 本地文件上传和长期保存如需 R2，配置 Storage → R2 的 bucket、access key、secret key、endpoint/domain。fal 返回的托管结果可在未配置自有存储时使用；本地上传的持久化仍需存储配置。
 

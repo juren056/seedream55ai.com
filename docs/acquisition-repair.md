@@ -1,3 +1,5 @@
+> Historical source-project record. Legacy addresses are anonymized and are not deployment instructions. Current production identity is defined in `wrangler.production.json`.
+
 # First-experience and public-evidence repair
 
 Owner authorized strict execution of the screenshot plan on 2026-10-13. Local implementation and verification completed on 2026-10-14. Production release 8d0656b4cbbe was deployed on 2026-10-14; Worker version 9301784e-e31e-41c5-b8a4-29084784b970.
@@ -8,7 +10,7 @@ Owner authorized strict execution of the screenshot plan on 2026-10-13. Local im
 - Fresh free briefs use 2.1, 1K and one output. Existing drafts can be continued or replaced explicitly. Signup estimates read public configuration: 20 credits at 8 per image means two requests and four remaining credits. Eligibility, expiry, retry costs and refund boundaries are disclosed.
 - Four original website outputs are beside the homepage generator, with original PNG links, model, settings, costs and dates. The approved seven original homepage photographs, hero, fonts, section order and comparison table remain intact.
 - The Chinese prompt page has four original outputs (NB-05–08), complete prompts, parameters and text limitations. It has localized metadata, en/zh alternates and a sitemap entry. Other untranslated category pages retain their existing indexing restrictions.
-- Contact pages and the footer expose support@nanobanana21pro.com without requiring login. The owner will provision the mailbox later; receiving mail is not verified.
+- Contact pages and the footer expose support@legacy-source.invalid without requiring login. The owner will provision the mailbox later; receiving mail is not verified.
 - Optional referral and pending-plan storage cannot crash the homepage. Failure to remove a stored referral code does not retry an already successful claim.
 
 ## Verification and limits
@@ -31,7 +33,7 @@ The repeated-model test pack in repeated-model-test-plan.md needs fresh budget a
 
 ## Release boundary
 
-Only nanobanana21pro-com / nanobanana21pro.com, D1 nanobanana21pro-db (342759c0-6eec-465f-a80c-717c500ab546), and R2 nanobanana21pro-uploads may be deployed. Use the source and built homepage guards. Update only the four changed protected hashes after visual review; every other protected hash/copy value must match. No database migration, credentials change or paid request is part of this release.
+Only legacy-source-com / legacy-source.invalid, D1 legacy-source-db (legacy-database-id), and R2 legacy-source-uploads may be deployed. Use the source and built homepage guards. Update only the four changed protected hashes after visual review; every other protected hash/copy value must match. No database migration, credentials change or paid request is part of this release.
 
 ## Production verification
 
