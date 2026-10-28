@@ -27,6 +27,7 @@ export interface PricingPlan {
   badge?: string;
   promotionLabel?: string;
   billingNote?: string;
+  billingCompact?: boolean;
   features: PricingFeature[];
   buttonText?: string;
   productId?: string;
@@ -186,17 +187,18 @@ export function PricingTable({
                     data-tour={plan.featured ? 'subscription-plan' : undefined}
                   >
                     {/* Plan name */}
-                    {plan.name && (
-                      <p className="text-foreground mb-2 text-sm font-medium">
-                        {plan.name}
-                      </p>
-                    )}
-
-                    {plan.promotionLabel && (
-                      <p className="text-primary mb-2 text-xs font-semibold tracking-[0.12em] uppercase">
-                        {plan.promotionLabel}
-                      </p>
-                    )}
+                    <div className="membership-plan-heading">
+                      {plan.name && (
+                        <p className="text-foreground text-sm font-medium">
+                          {plan.name}
+                        </p>
+                      )}
+                      {plan.promotionLabel && (
+                        <span className="membership-discount-badge">
+                          {plan.promotionLabel}
+                        </span>
+                      )}
+                    </div>
 
                     {/* Price */}
                     <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -225,7 +227,13 @@ export function PricingTable({
                       </p>
                     )}
                     {plan.billingNote && (
-                      <p className="bg-muted text-foreground mb-8 rounded-lg px-3 py-2 text-xs leading-5">
+                      <p
+                        className={
+                          plan.billingCompact
+                            ? 'membership-billing-line'
+                            : 'bg-muted text-foreground mb-8 rounded-lg px-3 py-2 text-xs leading-5'
+                        }
+                      >
                         {plan.billingNote}
                       </p>
                     )}

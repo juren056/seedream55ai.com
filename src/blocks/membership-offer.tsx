@@ -28,12 +28,7 @@ export function MembershipOfferBanner({
           >
             {offerClock(offer.remainingMs)}
           </span>
-        ) : (
-          <span className="membership-offer-condition">
-            {m['offer.ribbon_condition']()}
-          </span>
-        )}
-        <small>{m['offer.ribbon_exclusion']()}</small>
+        ) : null}
         <span className="membership-offer-cta">
           {signedIn ? m['offer.ribbon_choose']() : m['offer.ribbon_claim']()}{' '}
           <span aria-hidden="true">→</span>

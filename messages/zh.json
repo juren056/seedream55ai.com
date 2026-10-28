@@ -3847,10 +3847,14 @@
   "offer.card_preview": "登录后 24 小时内 · 会员首期五折",
   "offer.card_active": "会员首期五折 · 剩余 {time}",
   "offer.rules": "优惠规则与结账有效期",
-  "offer.ribbon_title": "会员首期五折",
+  "offer.ribbon_title": "限时5折",
   "offer.ribbon_condition": "登录起 24 小时",
   "offer.ribbon_exclusion": "积分包除外",
   "offer.ribbon_choose": "选套餐",
-  "offer.ribbon_claim": "领取优惠",
-  "offer.ribbon_close": "关闭会员优惠横条"
+  "offer.ribbon_claim": "登录解锁",
+  "offer.ribbon_close": "关闭会员优惠横条",
+  "offer.badge": "5折",
+  "offer.renewal_month_short": "之后 {price}/月",
+  "offer.renewal_year_short": "之后 {price}/年",
+  "offer.prepaid_short": "一次付款，不自动续费"
 }

@@ -3847,10 +3847,14 @@
   "offer.card_preview": "Sign in · 24 hours · first membership payment 50% off",
   "offer.card_active": "First membership payment 50% off · {time} left",
   "offer.rules": "Offer terms & checkout validity",
-  "offer.ribbon_title": "First term 50% off",
+  "offer.ribbon_title": "50% OFF",
   "offer.ribbon_condition": "24h after sign-in",
   "offer.ribbon_exclusion": "Packs excluded",
-  "offer.ribbon_choose": "Plans",
-  "offer.ribbon_claim": "Claim",
-  "offer.ribbon_close": "Dismiss membership offer"
+  "offer.ribbon_choose": "View plans",
+  "offer.ribbon_claim": "Unlock offer",
+  "offer.ribbon_close": "Dismiss membership offer",
+  "offer.badge": "Save 50%",
+  "offer.renewal_month_short": "Then {price}/month",
+  "offer.renewal_year_short": "Then {price}/year",
+  "offer.prepaid_short": "Pay once. No auto-renewal."
 }

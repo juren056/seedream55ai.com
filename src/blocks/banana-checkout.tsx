@@ -170,9 +170,12 @@ export function Checkout({
         unavailable: m['checkout.error'](),
         retry: m['checkout.retry'](),
         fallback: m['checkout.fallback'](),
-        offer: m['offer.card_discount'](),
+        offer: m['offer.badge'](),
         offerTerms: m['offer.terms'](),
-        renewalPrice: m['offer.renewal']({
+        offerRules: m['offer.rules'](),
+        renewalPrice: (product?.billingInterval === 'year'
+          ? m['offer.renewal_year_short']
+          : m['offer.renewal_month_short'])({
           price: `$${((product?.listPriceInCents ?? product?.priceInCents ?? 0) / 100).toFixed(2)}`,
         }),
       }}

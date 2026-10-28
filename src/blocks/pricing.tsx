@@ -20,7 +20,6 @@ import { Link, useRouter } from '@/core/i18n/navigation';
 import { pricingCatalog } from '@/config/pricing';
 import { productCredits, welcomeReward } from '@/config/product-facts';
 import { trackFunnelEvent } from '@/lib/analytics-events';
-import { offerClock } from '@/lib/welcome-offer';
 import { m } from '@/paraglide/messages.js';
 import { useMembershipOffer } from '@/hooks/use-membership-offer';
 import { usePublicConfig } from '@/hooks/use-public-config';
@@ -389,19 +388,14 @@ export function Pricing({
         priceInCents: amount,
         credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
         originalPrice: discounted ? original : undefined,
-        promotionLabel: current
-          ? current.offer
-            ? discounted
-              ? current.offer.state === 'preview'
-                ? m['offer.card_preview']()
-                : m['offer.card_active']({
-                    time: offerClock(membershipOffer.offer?.remainingMs ?? 0),
-                  })
-              : m['offer.expired']()
-            : m['offer.excluded']()
-          : undefined,
+        promotionLabel: discounted ? m['offer.badge']() : undefined,
+        billingCompact: discounted,
         billingNote: discounted
-          ? `${plan.billingNote ?? ''} ${current.recurring ? m['offer.renewal']({ price: original }) : m['offer.prepaid']()}`
+          ? current.recurring
+            ? current.billingInterval === 'year'
+              ? m['offer.renewal_year_short']({ price: original })
+              : m['offer.renewal_month_short']({ price: original })
+            : m['offer.prepaid_short']()
           : plan.billingNote,
         // Account credits stay unchanged; model costs are quoted by the server.
         features: [

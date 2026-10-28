@@ -137,12 +137,15 @@ export function BananaCheckout({
             <span>{billing}</span>
           </div>
           {hasDiscount && (
-            <div className="membership-offer-note">
-              <strong className="membership-offer-price-note">
+            <div className="membership-checkout-offer">
+              <strong className="membership-discount-badge">
                 {copy.offer}
               </strong>
               <p>{product?.recurring ? copy.renewalPrice : ''}</p>
-              <p>{copy.offerTerms}</p>
+              <details className="membership-offer-note">
+                <summary>{copy.offerRules}</summary>
+                <p>{copy.offerTerms}</p>
+              </details>
             </div>
           )}
           <div

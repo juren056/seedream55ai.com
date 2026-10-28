@@ -31,7 +31,7 @@
     "src/routes/index.tsx": "54472b3413f999459cff4a25775614141d552654dd3a0359462e20947ff486fd",
     "src/blocks/banana-home.tsx": "c086bdc5c3071ac87a548c9b15bd76816403ff0a2e1bd02fdb8d2f2fa74fcc8c",
     "src/blocks/credit-pack-offer.tsx": "7d2df77649b8ed2ad1718832b53d354f13f5a93f8dc24c66d7771b67ee1f354a",
-    "src/blocks/pricing.tsx": "b45c6d7e6512f676e7ab9e43005296b51876710a058ccc9b7ae1fc64322240d2",
+    "src/blocks/pricing.tsx": "ff55c99c13836134eb1b22f0e1cae9bd1b0b890e8edd330e28f02bedd5f12740",
     "src/config/pricing.ts": "ac1c3e3962a74a3148cf1e2b118d3746d12f0090ac37e1b68cd3ad179aaaf018",
     "src/blocks/banana-features.tsx": "5dc28485d659f7e7fd4f162a0d6f7b8ce88054cf47e5634c01936dc943cb53c0",
     "src/components/banana-home-content.tsx": "a09f1ce1678ea6c4916a0fa071d72b25b112e1676fb7d1644e585b8023c6870c",
@@ -188,8 +188,8 @@
     "src/lib/welcome-offer.ts": "a725ef9f077886597d1eadf6d1a67d273259e4de5a30ec306173c82b3118a29a",
     "src/modules/welcome-offers/service.ts": "e1cee151eb4c9dd988ccac3918564aca0e30948b262199a5d49198d0896718b9",
     "src/hooks/use-membership-offer.ts": "5eeebee92284d443fc99e4a2e6ae5f5851c66a817bdd39eaa694a64700286128",
-    "src/blocks/membership-offer.tsx": "24d81c9a0db8acd1d1f16e37078609b5989477eb12827340301a1b55c610cd6b",
-    "src/styles/membership-offer.css": "82405f61baa72402984abb2c1fcac0b1dcdad8976304067cd8724725ffbe01df"
+    "src/blocks/membership-offer.tsx": "52918cccdbeb5ec28a24a880848f8de55ab1ff4199601cadc92ffb814d6d94c3",
+    "src/styles/membership-offer.css": "b56526b44d62de87aee4feeafe5375effcb7e28232e1687fa1ce777f02ed1216"
   },
   "copy": {
     "en": {

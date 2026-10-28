@@ -2,7 +2,10 @@
   position: relative;
   z-index: 31;
   min-height: 40px;
-  background: #bd2334;
+  background:
+    radial-gradient(ellipse at 18% 0%, #ff957133, transparent 54%),
+    linear-gradient(105deg, #9f1239 0%, #be185d 43%, #9333a8 76%, #5b21b6 100%);
+  border-bottom: 1px solid #ffffff24;
   color: #fff;
 }
 .membership-offer-content {
@@ -24,13 +27,6 @@
 .membership-offer-banner strong {
   font-size: 14px;
   font-weight: 750;
-  white-space: nowrap;
-}
-.membership-offer-banner small {
-  font-size: 11px;
-  white-space: nowrap;
-}
-.membership-offer-condition {
   white-space: nowrap;
 }
 .membership-offer-clock {
@@ -90,6 +86,50 @@ details.membership-offer-note summary {
   color: var(--primary);
   font-weight: 600;
 }
+.membership-plan-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.membership-plan-heading > p {
+  margin: 0;
+}
+.membership-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #c2410c, #be185d 65%, #a21caf);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.membership-billing-line {
+  margin: 0 0 24px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.membership-checkout-offer {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.membership-checkout-offer > p {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+}
+.membership-checkout-offer .membership-offer-note {
+  margin: 8px 0 0;
+  text-align: left;
+}
 @media (max-width: 640px) {
   .membership-offer-content {
     gap: 0 9px;
@@ -99,8 +139,5 @@ details.membership-offer-note summary {
   }
   .membership-offer-banner strong {
     font-size: 13px;
-  }
-  .membership-offer-banner small {
-    font-size: 10px;
   }
 }

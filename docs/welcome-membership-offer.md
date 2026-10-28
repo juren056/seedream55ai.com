@@ -92,3 +92,26 @@ The red ribbon replaces the original announcement slot (40px desktop, about
 42–48px on the tested phones); it does not add another layer above the hero.
 Detailed rules are expandable below pricing, with renewal terms on each card.
 Deployment receipt and screenshots: .artifacts/welcome-offer/.
+
+## Owner-approved visual refinement — 2026-10-29
+
+The later request supersedes the plain red ribbon and repeated descriptive labels
+above. Keep the same announcement slot at 40px desktop / 42px phone, with a static
+berry/coral/rose/violet gradient. Use only “50% OFF” / “限时5折”, a short action,
+and the active account clock. No countdown is fabricated for guests.
+
+Eligible membership names receive an orange-to-pink “Save 50%” / “5折” pill.
+Current and real former prices stay visible. A compact line states the actual
+subsequent monthly/yearly charge; full conditions remain expandable on pricing
+and checkout. Credit packs and expired offers show ordinary prices without promo
+badges or repetitive exclusion/expiry labels. This is a presentation-only change:
+account windows, coupons, rounding, checkout reservations, subscriptions, credits,
+authentication and all server billing rules remain unchanged.
+
+Refinement acceptance: production build / 170 public pages, TypeScript and both
+locale catalogs passed. Sixteen browser cases passed at 390/768/1440px in EN/ZH
+and both themes, including discount/recommendation badge non-overlap, single-slot
+gradient ribbon, pack exclusion, expiry, dismissal and compact checkout disclosures.
+Auth/product states and checkout errors were simulated; no real payment was made.
+The 120-URL SEO snapshot, sitemap/media evidence and startup budgets passed.
+Screenshots and logs: .artifacts/offer-polish/.
