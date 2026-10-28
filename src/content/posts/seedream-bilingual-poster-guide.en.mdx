@@ -3,7 +3,7 @@ export const meta = {
   description:
     'Create English and Chinese poster concepts with a locked copy sheet, one visual hierarchy and character-by-character review.',
   created_at: '2026-10-25',
-  updated_at: '2026-10-25',
+  updated_at: '2026-10-28',
   author_name: 'Seedream55 Editorial',
   image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
 };
@@ -39,6 +39,46 @@ Inspect the final crop and its actual pixel dimensions. Avoid judging tiny text 
 ## Put the brief to work
 
 Choose one observable goal, submit a controlled request and save an accepted baseline before revising.
+
+<section data-content-update="poster-copy-review-workflow">
+
+## Build a bilingual poster from one approved copy sheet
+
+Create the English and Chinese concepts as separate requests, using the same visual brief and each language's approved wording. This makes it easier to inspect one headline at a time. A request for a poster pair does not guarantee two separate output files; set the output count explicitly where the selected model offers that control.
+
+### Inputs to prepare before generating
+
+Keep a copy sheet with the exact headline, supporting line and any confirmed event details. Choose the destination format, a color palette and one visual subject. If an existing logo is essential, retain its original file for the final editable layout rather than relying on generated lettering to reproduce it.
+
+### A practical English-to-Chinese workflow
+
+1. Open text-to-image in the generator. Choose a model and an available aspect ratio suitable for the destination. Check the current credit quote before submitting.
+2. Generate an English concept with a short quoted headline and a simple supporting line. Ask for no additional words.
+3. Repeat the visual brief with the approved Chinese copy. Allow natural Chinese line breaks rather than forcing the English layout onto it.
+4. Compare both images with the copy sheet character by character. Check phone-size readability, margins and the final crop.
+5. Correct important factual text in an editable design layer when needed, then review the exported image again.
+
+### Example brief for one Chinese poster
+
+<pre className="break-words whitespace-pre-wrap">
+  <code>{`Create one portrait-format flower-market poster concept with an illustrated vase of orange and cream flowers on a warm ivory background. Headline exactly "周末花市". Supporting line exactly "周六上午十点". Large readable headline, smaller supporting line, dark teal lettering and generous margins. No English, venue, prices, logos or other words.`}</code>
+</pre>
+
+The illustration at the start of this guide shows an editorial direction for a related poster pair. It is an example of composition and copy placement, not evidence that a particular model will reproduce every character correctly.
+
+### What if the headline is correct but the small text is wrong?
+
+Do not approve the image on the strength of its headline. Check supporting copy, dates and punctuation separately. Reduce the amount of generated text, or add verified small print in an editable layer. A larger export does not fix a misspelled word.
+
+### Can I use a generated poster directly in an advertisement?
+
+Review the copy, image rights, brand assets and destination requirements first. Confirm real dates, places and offers yourself. The example brief is a fictional design exercise, not a real event listing.
+
+### Where can I try the brief?
+
+[Open the generator](/#tool-generator), choose text-to-image and paste the brief. Replace the sample wording with approved copy before generating. Use reference editing only when you have an existing design to upload, and check that its thumbnail is present.
+
+</section>
 
 ## Frequently asked questions
 

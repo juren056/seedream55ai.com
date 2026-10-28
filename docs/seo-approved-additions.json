@@ -34,5 +34,29 @@
       "id": "figurine-input-checklist",
       "htmlSha256": "5073038ffb5900ee6c7dc224695c7add4bd68cefe833eb88a4dbbcd1a4dce960"
     }
+  ],
+  "/blog/seedream-fashion-portrait-prompts": [
+    {
+      "id": "portrait-consistency-workflow",
+      "htmlSha256": "f1e4617f8806ff32a94e4543ec25aa85380eea8794844b4970c9112908bbdd93"
+    }
+  ],
+  "/zh/blog/seedream-fashion-portrait-prompts": [
+    {
+      "id": "portrait-consistency-workflow",
+      "htmlSha256": "1d3001e0de8dc9e9c9a6a6b899d5528650b4fccad901f5d2ba94e64e6e3d85a5"
+    }
+  ],
+  "/blog/seedream-bilingual-poster-guide": [
+    {
+      "id": "poster-copy-review-workflow",
+      "htmlSha256": "f01ef81493d5556c6470adb9f1a0f92c70d6f905af3a9d04daa59e94ef9a735f"
+    }
+  ],
+  "/zh/blog/seedream-bilingual-poster-guide": [
+    {
+      "id": "poster-copy-review-workflow",
+      "htmlSha256": "256f5ecc928354742b5e672816c5108e6050a1758a9a092240ef5bdde4f565c3"
+    }
   ]
 }
