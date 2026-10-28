@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Gift, LoaderCircle, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -19,6 +19,7 @@ import {
 } from '@/lib/auth-navigation';
 import { CREATION_NUDGE_STORAGE_KEY } from '@/lib/creation-nudge-policy';
 import {
+  CREATOR_REWARDS_AUTO_EVENT,
   CREATOR_REWARDS_OPEN_EVENT,
   prepareRewardScenario,
   rewardRequestEstimate,
@@ -57,6 +58,7 @@ export function CreatorRewards() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const authLock = useRef(false);
+  const rewardSource = useRef('header_reward');
   const selected = rewardScenes.find((scene) => scene.id === sceneId);
   const displayed = selected || rewardScenes[0];
   const sceneLabels = [
@@ -66,21 +68,44 @@ export function CreatorRewards() {
   ];
   const google = config.data?.google_auth_enabled === 'true';
 
-  function openRewards() {
-    setSceneId(undefined);
-    window.dispatchEvent(new Event(CREATOR_REWARDS_OPEN_EVENT));
-    try {
-      localStorage.setItem(CREATION_NUDGE_STORAGE_KEY, String(Date.now()));
-    } catch {
-      /* Automatic prompts are suppressed when storage fails. */
-    }
-    trackFunnelEvent('creator_reward_opened', {
-      source: 'header_reward',
-      signed_in: !!session?.user,
-    });
-    if (session?.user) setDailyOpen(true);
-    else setOpen(true);
-  }
+  const openRewards = useCallback(
+    (source = 'header_reward') => {
+      rewardSource.current = source;
+      setSceneId(undefined);
+      window.dispatchEvent(new Event(CREATOR_REWARDS_OPEN_EVENT));
+      try {
+        localStorage.setItem(CREATION_NUDGE_STORAGE_KEY, String(Date.now()));
+      } catch {
+        /* Automatic prompts are suppressed when storage fails. */
+      }
+      trackFunnelEvent('creator_reward_opened', {
+        source,
+        signed_in: !!session?.user,
+      });
+      if (session?.user) setDailyOpen(true);
+      else setOpen(true);
+    },
+    [session?.user]
+  );
+
+  useEffect(() => {
+    const automaticallyOpen = (event: Event) => {
+      if (
+        event.defaultPrevented ||
+        sessionPending ||
+        session?.user ||
+        !config.isSuccess ||
+        document.hidden ||
+        document.querySelector('[role="dialog"]:not([data-closed])')
+      )
+        return;
+      event.preventDefault();
+      openRewards('homepage_auto');
+    };
+    window.addEventListener(CREATOR_REWARDS_AUTO_EVENT, automaticallyOpen);
+    return () =>
+      window.removeEventListener(CREATOR_REWARDS_AUTO_EVENT, automaticallyOpen);
+  }, [sessionPending, session?.user, config.isSuccess, openRewards]);
 
   async function authenticate(method: 'google' | 'email') {
     if (authLock.current || sessionPending || !config.isSuccess) return;
@@ -91,13 +116,15 @@ export function CreatorRewards() {
       if (selected) prepareRewardScenario(homepageExampleSelection(selected));
       const target = localizeHref('/#tool-generator');
       trackFunnelEvent('creator_reward_auth_requested', {
-        source: 'header_reward',
+        source: rewardSource.current,
         method,
         example: selected?.id || 'existing_draft',
       });
       if (method === 'google') {
         rememberAuthIntent('google');
-        trackFunnelEvent('google_signup_clicked', { source: 'header_reward' });
+        trackFunnelEvent('google_signup_clicked', {
+          source: rewardSource.current,
+        });
         const result = await signIn.social({
           provider: 'google',
           callbackURL: toAbsoluteAuthCallbackURL(
@@ -144,7 +171,7 @@ export function CreatorRewards() {
             : m['creator_rewards.entry']()
         }
         disabled={!hydrated}
-        onClick={openRewards}
+        onClick={() => openRewards()}
       >
         <Gift size={19} aria-hidden="true" />
         <span className="sr-only">
@@ -185,7 +212,7 @@ export function CreatorRewards() {
                   onClick={() => {
                     setSceneId(scene.id);
                     trackFunnelEvent('creator_reward_scene_selected', {
-                      source: 'header_reward',
+                      source: rewardSource.current,
                       example: scene.id,
                     });
                   }}

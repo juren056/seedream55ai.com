@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { useSession } from '@/core/auth/client';
 import {
   HOMEPAGE_EXAMPLES,
   homepageExampleSelection,
@@ -24,7 +25,10 @@ import {
   CREATION_NUDGE_DELAY_MS,
   CREATION_NUDGE_STORAGE_KEY,
 } from '@/lib/creation-nudge-policy';
-import { CREATOR_REWARDS_OPEN_EVENT } from '@/lib/creator-rewards';
+import {
+  CREATOR_REWARDS_AUTO_EVENT,
+  CREATOR_REWARDS_OPEN_EVENT,
+} from '@/lib/creator-rewards';
 import {
   wrapShowcaseIndex,
   type CommunityShowcaseItem,
@@ -34,6 +38,7 @@ import { promptHandoff, type PromptCatalog } from '@/lib/prompt-library';
 import { neutralPromptCopy } from '@/lib/public-brand';
 import { m } from '@/paraglide/messages.js';
 import { useEdgeCarousel } from '@/hooks/use-edge-carousel';
+import { usePublicConfig } from '@/hooks/use-public-config';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -66,6 +71,8 @@ type OriginalNudgeItem = {
 type NudgeItem = OriginalNudgeItem | CommunityShowcaseItem;
 
 export function CreationNudge() {
+  const { data: session, isPending: sessionPending } = useSession();
+  const rewardsConfig = usePublicConfig();
   const [open, setOpen] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -73,6 +80,8 @@ export function CreationNudge() {
   const [preparingId, setPreparingId] = useState<string | null>(null);
   const [brokenIds, setBrokenIds] = useState<Set<string>>(() => new Set());
   const shownRef = useRef(false);
+  const interactedRef = useRef(false);
+  const deadlineRef = useRef<number | null>(null);
   const measuredEdges = useRef(new Set<-1 | 1>());
   const dialogRef = useRef<HTMLDivElement>(null);
   const examples = NUDGE_EXAMPLE_IDS.map((id) =>
@@ -154,21 +163,23 @@ export function CreationNudge() {
   }, [edgeDirection, edgeIntensity]);
 
   useEffect(() => {
+    deadlineRef.current ??= Date.now() + CREATION_NUDGE_DELAY_MS;
     let delayElapsed = false;
-    let interacting = false;
     const onInteraction = (event: Event) => {
       if (
         event.target instanceof Element &&
         event.target.closest('.banana-generator')
       )
-        interacting = true;
+        interactedRef.current = true;
     };
     const maybeShow = () => {
       if (
         !delayElapsed ||
         document.visibilityState !== 'visible' ||
         shownRef.current ||
-        interacting ||
+        interactedRef.current ||
+        sessionPending ||
+        (!session?.user && !rewardsConfig.isSuccess) ||
         document.querySelector('[role="dialog"]:not([data-closed])') ||
         window.innerWidth < 768
       ) {
@@ -189,18 +200,30 @@ export function CreationNudge() {
         return;
       }
       shownRef.current = true;
+      if (!session?.user) {
+        const request = new Event(CREATOR_REWARDS_AUTO_EVENT, {
+          cancelable: true,
+        });
+        window.dispatchEvent(request);
+        if (request.defaultPrevented) return;
+        // No ready reward surface: fail closed instead of opening two prompts.
+        return;
+      }
       setOpen(true);
       trackFunnelEvent('creation_nudge_shown', { source: 'homepage_nudge' });
     };
-    const timer = window.setTimeout(() => {
-      delayElapsed = true;
-      maybeShow();
-    }, CREATION_NUDGE_DELAY_MS);
+    const timer = window.setTimeout(
+      () => {
+        delayElapsed = true;
+        maybeShow();
+      },
+      Math.max(0, deadlineRef.current - Date.now())
+    );
     document.addEventListener('visibilitychange', maybeShow);
     document.addEventListener('pointerdown', onInteraction, true);
     document.addEventListener('focusin', onInteraction, true);
     const onRewardsOpen = () => {
-      interacting = true;
+      interactedRef.current = true;
       setOpen(false);
     };
     window.addEventListener(CREATOR_REWARDS_OPEN_EVENT, onRewardsOpen);
@@ -211,7 +234,7 @@ export function CreationNudge() {
       document.removeEventListener('focusin', onInteraction, true);
       window.removeEventListener(CREATOR_REWARDS_OPEN_EVENT, onRewardsOpen);
     };
-  }, []);
+  }, [sessionPending, session?.user, rewardsConfig.isSuccess]);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');

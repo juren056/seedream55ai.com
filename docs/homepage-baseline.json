@@ -30,7 +30,7 @@
     "public/images/seedream55/scenes/preview-photo-restoration-20261026-384.webp": "19e8231d6c5ecb2fbe11c63d117245ab20c58faeedc96f46c1d5ba283e3f651a",
     "src/routes/index.tsx": "54472b3413f999459cff4a25775614141d552654dd3a0359462e20947ff486fd",
     "src/blocks/banana-home.tsx": "c086bdc5c3071ac87a548c9b15bd76816403ff0a2e1bd02fdb8d2f2fa74fcc8c",
-    "src/blocks/credit-pack-offer.tsx": "cf368c28229b067debdabb1ba6e5645b6573f80b1e844997aed11a115229f9d6",
+    "src/blocks/credit-pack-offer.tsx": "7d2df77649b8ed2ad1718832b53d354f13f5a93f8dc24c66d7771b67ee1f354a",
     "src/blocks/pricing.tsx": "ad64b69ba4f88562939b3da798f011d264322dfc959bf849757d4b179b094c42",
     "src/config/pricing.ts": "ac1c3e3962a74a3148cf1e2b118d3746d12f0090ac37e1b68cd3ad179aaaf018",
     "src/blocks/banana-features.tsx": "5dc28485d659f7e7fd4f162a0d6f7b8ce88054cf47e5634c01936dc943cb53c0",
@@ -182,8 +182,8 @@
     "public/images/seedream55/auth/auth-cat-ramen-640.webp": "a0448ed6e7598b0dba4638852c864c4b8afff83fd5322dcec7b2dab4f55fb96c",
     "public/images/seedream55/auth/auth-cat-ramen-384.webp": "f881303d888102e04c73b183ce0b16a2ce5f6cd013b99074e827487dd8b4a247",
     "src/styles/seedream-hero.css": "146e18be6349589b8a743a42bf3a57528a598c151f90a70e18c218b1a0bfa556",
-    "src/blocks/creator-rewards.tsx": "5467185d6bd1cd00477cce367e6da4204cc764c7480c85b1296808bc2c4e51b3",
-    "src/lib/creator-rewards.ts": "4c693a47b9f50a84c32800d4f403c5f9532a01ab957800e76c2a692af90e3b58",
+    "src/blocks/creator-rewards.tsx": "43c4644e4f7a4dd765f4fa395d0547d81411337262bbb14b67ec5d9705b6cce4",
+    "src/lib/creator-rewards.ts": "de3890584138875cc5cd95e0b36dbd1b90a2bff6f14e1e425ebcc946be3345c4",
     "src/styles/creator-rewards.css": "e5e9164e4739974b43c9d550dac22732afb0c813678bcd283b885df7f943d1dd"
   },
   "copy": {

@@ -82,3 +82,33 @@ boundary. A hydration-sensitive disabled entry and the inherited contain-image
 style were repaired before release. Auth errors return to the existing sign-in
 recovery route, retaining the intended generator callback. Evidence resides in
 `.artifacts/creator-rewards/`; production verification is recorded there separately.
+
+## Owner-requested automatic welcome dialog — 2026-10-28
+
+The owner requests the pictured welcome-credit dialog appear automatically.
+The existing homepage scheduler now opens that same reward surface for signed-out
+visitors after five seconds; signed-in visitors retain the creative-scene prompt.
+Both share the existing three-hour browser cooldown. Phone widths below 768px,
+saved prompt drafts, generator interaction, hidden pages and another open dialog
+suppress automatic interruptions. Wait for session/config resolution without
+restarting the five-second deadline or forgetting earlier generator interaction.
+Manual gift opening remains available on phones and all public-header pages.
+
+There is one scheduler; the reward dialog does not introduce a second timer.
+Its cancelable request is acknowledged only by a ready signed-out reward surface.
+Opening either reward path suppresses the creative prompt, and a consumed request
+cannot open multiple reward surfaces. Automatic reward analytics use homepage_auto;
+manual entries retain header_reward. No forced sign-in, automatic generation,
+credit grant, pricing change, new countdown or SEO-content rewrite is introduced.
+The separate cursor effect has been fully reverted in commit 7be7c8641c29.
+
+Automatic-dialog acceptance: the eleven-case clock-controlled popup/submission
+suite verifies the signed-out reward surface, signed-in scene surface, five-second
+minimum, three-hour reload/expiry behavior, phone/draft/interaction suppression,
+one quoted submission and the insufficient-balance purchase path. Four deferred
+session/config cases verify late readiness and retained early interaction; mobile
+manual opening also passes. Four EN/ZH desktop/phone cases confirm the cursor
+canvas, switch and renderer requests are absent and generator input still works.
+The existing 120-URL SEO snapshot, TypeScript, source/built baseline, reward/cooldown
+unit cases, sitemap evidence and startup budgets passed. Browser auth/inference
+responses are simulated; no real payment or paid generation was triggered.

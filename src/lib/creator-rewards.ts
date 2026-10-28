@@ -8,6 +8,8 @@ import {
 } from '@/lib/generator-entry';
 
 export const CREATOR_REWARDS_OPEN_EVENT = 'seedream:creator-rewards-open';
+export const CREATOR_REWARDS_AUTO_EVENT =
+  'seedream:creator-rewards-auto-request';
 
 /** A count of quoted requests, never a promise of usable finished images. */
 export function rewardRequestEstimate(amount: number, cost?: number) {
