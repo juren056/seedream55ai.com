@@ -19,7 +19,7 @@ const normalized = normalizeFunnelEvent('pricing_viewed', {
 });
 
 assert.equal(normalized.event, 'pricing_view');
-assert.deepEqual(normalized.params, { source: 'header' });
+assert.deepEqual(normalized.params, { ui_source: 'header' });
 
 const offerSelection = normalizeFunnelEvent('offer_product_selected', {
   source: 'homepage_plan_offer',
@@ -30,7 +30,7 @@ const offerSelection = normalizeFunnelEvent('offer_product_selected', {
 assert.deepEqual(offerSelection, {
   event: 'offer_product_selected',
   params: {
-    source: 'homepage_plan_offer',
+    ui_source: 'homepage_plan_offer',
     group: 'monthly',
     product: 'creator_monthly',
   },
@@ -46,7 +46,7 @@ const generationPaywall = normalizeFunnelEvent('generation_paywall_shown', {
 assert.deepEqual(generationPaywall, {
   event: 'generation_paywall_shown',
   params: {
-    source: 'generator',
+    ui_source: 'generator',
     model: 'nano-banana-2.1',
     credits: 28,
     shortfall: 8,
@@ -101,3 +101,18 @@ assert.equal(
 browser.gtag?.('event', 'pricing_view', { source: 'test' });
 assert.equal(browser.dataLayer?.length, 3);
 console.log('GA4 delayed initialization, validation and deduplication passed.');
+
+const delayed: AnalyticsWindow = {
+  pendingFunnelEvents: [
+    { event: 'auth_completed', params: { method: 'email' } },
+  ],
+};
+initializeGoogleAnalytics(delayed, 'G-TEST123');
+assert.equal(delayed.dataLayer?.length, 3);
+assert.deepEqual(Array.from(delayed.dataLayer?.[2] as IArguments), [
+  'event',
+  'auth_completed',
+  { method: 'email' },
+]);
+initializeGoogleAnalytics(delayed, 'G-TEST123');
+assert.equal(delayed.dataLayer?.length, 3, 'Queued completion emits once');

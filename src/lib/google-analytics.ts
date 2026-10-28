@@ -2,6 +2,10 @@ export type AnalyticsWindow = {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   initializedGa4Ids?: Set<string>;
+  pendingFunnelEvents?: {
+    event: string;
+    params: Record<string, string | number | boolean>;
+  }[];
 };
 
 export function initializeGoogleAnalytics(
@@ -23,6 +27,9 @@ export function initializeGoogleAnalytics(
     // Enhanced measurement owns History API page views. An additional manual
     // page_view would double-count navigation.
     target.gtag('config', id);
+  }
+  for (const queued of target.pendingFunnelEvents?.splice(0) || []) {
+    target.gtag('event', queued.event, queued.params);
   }
   return true;
 }

@@ -266,3 +266,13 @@ Evidence is under `.artifacts/studio-redesign/`: `build-home-verified.log`,
 `home-restored-production.png`, `restored-preserved-admin.png`,
 `restored-preserved-chat.png`, `restored-preserved-tool-menu.png` and
 `restored-preserved-checkout.png`.
+
+## Owner-authorized SEO-preserving conversion rollout (2026-10-28)
+
+Execute `docs/conversion-rollout.md` in scoped releases. The owner explicitly
+authorizes automatic Seedream deployment after tests and review. This supersedes
+the older requirement to deploy the historical source brand. Preserve existing
+SEO metadata, indexable URLs, substantive copy, internal links, imagery, pricing,
+credits and model routing. The first release changes event measurement and shared
+auth completion only; no visible homepage layout or copy changes. Refresh only
+the hashes of reviewed affected sources after browser and SEO comparison.

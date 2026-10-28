@@ -15,6 +15,7 @@ import { authClient, signIn, useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { trackFunnelEvent } from '@/lib/analytics-events';
+import { rememberAuthIntent } from '@/lib/auth-analytics';
 import { formatAuthError } from '@/lib/auth-error';
 import {
   buildAuthSwitchQuery,
@@ -83,10 +84,6 @@ function SignInPage() {
   useEffect(() => {
     if (sessionPending || navigatingRef.current) return;
     if (session?.user) {
-      if (window.sessionStorage.getItem('image-studio:signup-pending')) {
-        trackFunnelEvent('signup_success');
-        window.sessionStorage.removeItem('image-studio:signup-pending');
-      }
       navigatingRef.current = true;
       if (recoveryTarget) {
         void connectGoogle();
@@ -230,6 +227,7 @@ function SignInPage() {
     setOtpPending(true);
     try {
       const defaultName = otpEmail.split('@')[0]?.slice(0, 64) || 'User';
+      rememberAuthIntent('email_otp');
       const result = await authClient.signIn.emailOtp({
         email: otpEmail,
         otp,
@@ -255,6 +253,7 @@ function SignInPage() {
     onSubmit: async ({ value }) => {
       setError('');
       try {
+        rememberAuthIntent('email');
         const result: any = await signIn.email({
           email: value.email.trim().toLowerCase(),
           password: value.password,
@@ -311,6 +310,7 @@ function SignInPage() {
     if (socialPending) return;
     setError('');
     setSocialPending(provider);
+    rememberAuthIntent(provider);
     if (provider === 'google') {
       trackFunnelEvent('google_signup_clicked', { source: 'auth_page' });
     }

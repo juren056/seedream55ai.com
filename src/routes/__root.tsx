@@ -21,6 +21,7 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
 import { GenerationQuoteDialog } from '@/blocks/generation-quote-dialog';
+import { AuthCompletion } from '@/components/analytics/auth-completion';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { MicrosoftClarity } from '@/components/analytics/microsoft-clarity';
 import { Plausible } from '@/components/analytics/plausible';
@@ -108,6 +109,7 @@ function RootComponent() {
         <GenerationQuoteDialog />
         <GoogleOneTap />
         <ReferralClaimEffect />
+        <AuthCompletion />
         <PublicRuntimeIntegrations />
       </ThemeProvider>
       {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}

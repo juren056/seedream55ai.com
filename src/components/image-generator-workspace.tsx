@@ -592,10 +592,6 @@ export function ImageGeneratorWorkspace({
 
   useEffect(() => {
     if (!session?.user) return;
-    if (window.sessionStorage.getItem('image-studio:signup-pending')) {
-      trackFunnelEvent('signup_success');
-      window.sessionStorage.removeItem('image-studio:signup-pending');
-    }
     const raw = window.sessionStorage.getItem('image-studio:anonymous-claim');
     if (!raw) return;
     try {

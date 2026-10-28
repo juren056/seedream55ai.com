@@ -13,6 +13,9 @@ export type FunnelEvent =
   | 'google_signup_clicked'
   | 'email_signup_clicked'
   | 'signup_success'
+  | 'auth_completed'
+  | 'login_success'
+  | 'generator_auth_requested'
   | 'signup_after_generation'
   | 'second_generation'
   | 'image_edit_started'
@@ -93,9 +96,9 @@ export function normalizeFunnelEvent(
 ) {
   const normalizedEvent = event === 'pricing_viewed' ? 'pricing_view' : event;
   const safeParams = Object.fromEntries(
-    Object.entries(params).filter(
-      ([key]) => !PRIVATE_ANALYTICS_KEYS.has(key.toLowerCase())
-    )
+    Object.entries(params)
+      .filter(([key]) => !PRIVATE_ANALYTICS_KEYS.has(key.toLowerCase()))
+      .map(([key, value]) => [key === 'source' ? 'ui_source' : key, value])
   );
   return { event: normalizedEvent, params: safeParams };
 }
@@ -110,7 +113,18 @@ export function trackFunnelEvent(
     gtag?: (...args: unknown[]) => void;
     plausible?: (...args: unknown[]) => void;
   };
-  analyticsWindow.gtag?.('event', normalized.event, normalized.params);
+  if (analyticsWindow.gtag) {
+    analyticsWindow.gtag('event', normalized.event, normalized.params);
+  } else {
+    // Public analytics config is asynchronous. Preserve early interactions
+    // until its validated loader initializes; cap memory and keep only safe data.
+    const queuedWindow = analyticsWindow as typeof analyticsWindow & {
+      pendingFunnelEvents?: ReturnType<typeof normalizeFunnelEvent>[];
+    };
+    queuedWindow.pendingFunnelEvents ??= [];
+    if (queuedWindow.pendingFunnelEvents.length < 50)
+      queuedWindow.pendingFunnelEvents.push(normalized);
+  }
   analyticsWindow.plausible?.(normalized.event, {
     props: normalized.params,
   });

@@ -8,6 +8,7 @@ import { authClient, signIn, signUp, useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { apiPost } from '@/lib/api-client';
+import { rememberAuthIntent } from '@/lib/auth-analytics';
 import { formatAuthError } from '@/lib/auth-error';
 import {
   buildAuthSwitchQuery,
@@ -154,6 +155,7 @@ function SignUpPage() {
         }
 
         // Try to redeem when feature is enabled.
+        rememberAuthIntent('email', true);
         // - Without email verification: we have a session immediately, redeem now.
         // - With email verification: redeem after sign-in; we still attempt now in
         //   case autoSignIn is on, and silently swallow the unauthorized failure.
@@ -203,6 +205,8 @@ function SignUpPage() {
   });
 
   async function handleSocial(provider: 'google' | 'github') {
+    // OAuth can return an existing account. Do not count it as a new signup.
+    rememberAuthIntent(provider);
     if (provider === 'google') {
       trackFunnelEvent('google_signup_clicked', { source: 'signup_page' });
       window.sessionStorage.setItem('image-studio:signup-pending', '1');

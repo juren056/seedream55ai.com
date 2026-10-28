@@ -232,6 +232,7 @@ export function BananaGenerator({
     scene: string;
   }>();
   const explicitSelection = useRef(false);
+  const promptStarted = useRef(false);
   const applyingDraft = useRef(false);
   const [previousDraft, setPreviousDraft] =
     useState<ReturnType<typeof normalizeGeneratorDraft>>(null);
@@ -1470,7 +1471,17 @@ export function BananaGenerator({
                   aria-label={copy.prompt}
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(e) => field.handleChange(e.target.value)}
+                  onChange={(e) => {
+                    field.handleChange(e.target.value);
+                    if (e.target.value.trim() && !promptStarted.current) {
+                      promptStarted.current = true;
+                      trackFunnelEvent('prompt_started', {
+                        model: modelId,
+                        mode,
+                        ui_source: 'homepage_generator',
+                      });
+                    }
+                  }}
                   placeholder={copy.placeholder}
                   maxLength={model.maxPromptLength}
                   rows={6}
@@ -1758,7 +1769,20 @@ export function BananaGenerator({
                 {!session?.user && prompt.trim() ? (
                   <Link
                     href={`/sign-in?callbackUrl=${encodeURIComponent(returnPath + (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('recipe') ? '?recipe=' + encodeURIComponent(new URLSearchParams(window.location.search).get('recipe')!) : '') + '#generator')}`}
-                    onClick={remember}
+                    onClick={() => {
+                      remember();
+                      trackFunnelEvent('generate_clicked', {
+                        model: modelId,
+                        mode,
+                        scene,
+                        authenticated: false,
+                      });
+                      trackFunnelEvent('generator_auth_requested', {
+                        model: modelId,
+                        mode,
+                        ui_source: 'homepage_generator',
+                      });
+                    }}
                     className="banana-generator__submit"
                   >
                     <Sparkles size={16} aria-hidden />
