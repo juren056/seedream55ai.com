@@ -1,3 +1,5 @@
+import { classifyAnalyticsTraffic } from '@/lib/analytics-traffic';
+
 export type FunnelEvent =
   | 'landing_view'
   | 'prompt_started'
@@ -109,6 +111,17 @@ export function trackFunnelEvent(
 ) {
   if (typeof window === 'undefined') return;
   const normalized = normalizeFunnelEvent(event, params);
+  let traffic: 'internal' | undefined;
+  try {
+    traffic = classifyAnalyticsTraffic(
+      window.location.pathname,
+      window.location.search,
+      window.sessionStorage
+    );
+  } catch {
+    /* Optional analytics must not interrupt a product action. */
+  }
+  if (traffic) normalized.params.traffic_type = traffic;
   const analyticsWindow = window as typeof window & {
     gtag?: (...args: unknown[]) => void;
     plausible?: (...args: unknown[]) => void;

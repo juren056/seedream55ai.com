@@ -87,3 +87,50 @@ interaction. All direct example cards and prompt-library actions remain usable.
 The fifteen current scenes and all 1,488 community prompt handoffs were checked;
 the 12 original edit scenes and 207 community edit entries retain valid source
 references. No new imagery or public search-copy replacement was necessary.
+
+Batch 2 commit `05b36f942932`, Worker version
+`9907ed4c-ccd0-4f49-b9cd-08664ab37bac`. Final browser checks include direct upload
+retry, storage-restriction feedback and same-tab draft restoration. Production
+rendering also passed the simulated auth/upload handoff and the 120-URL SEO guard.
+
+### Batch 3 — task access, purchase estimates and two existing guides
+
+The mobile generator adds an accessible example-jump button; selecting a scene
+still loads its separate original source panel. Header sign-in/sign-up links now
+also preserve selected local photos. The insufficient-credit dialog estimates
+repeated requests using its current server quote; prices, pack credits, billing
+and payment return behavior are unchanged. Existing result/download/edit actions
+remain available; no extra auto-generation was added.
+
+The existing getting-started and photo-to-figurine guides gain one practical
+section in each locale. Original titles, descriptions, intros, FAQs and internal
+links are preserved. Only those four article modification dates change. The new
+prompt wraps on mobile. No new thin pages or locale launches are introduced.
+
+`docs/seo-approved-additions.json` locks exactly six reviewed rendered additions
+(two mobile controls and four article sections). The preservation verifier
+accepts only those exact hashes and compares all original content and metadata
+against the initial 120-URL capture; a changed approval hash is rejected. The
+image-sitemap test now checks all 15 current scenes in both locale homepages,
+rather than requiring a count of source-brand evidence pages retired previously.
+All declared image URLs, current video-page indexing and readable schemas remain
+checked; the sitemap itself is not changed to satisfy an obsolete assertion.
+
+GA4 property 560719842 now has event-scoped `ui_source`, `model`, `mode`, and
+`method` dimensions. Its pre-existing Internal Traffic filter remains in Testing.
+Admin visits and explicit `qa=1` sessions carry `traffic_type=internal` in GA4 and
+Clarity. In GA4, exclude the testing filter's matching data when analyzing users;
+in Clarity, exclude the custom tag. Historical polluted data is not rewritten.
+One Tap success participates in shared authentication measurement. New custom
+dimensions/tags require collection and processing before reports show values.
+
+Reference behavior: [GA4 internal-traffic testing](https://support.google.com/analytics/answer/10104470)
+and [Clarity custom tags](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-api).
+
+## Remaining observation, not a claimed result
+
+No ranking, traffic, signup or paid-conversion uplift is claimed on release day.
+Collect new external-user cohorts before deciding on trial-credit budgets or
+price changes. Live payment charges and paid inference were not executed; mock
+quotes, simulated sessions/uploads and source-level billing tests are labeled as
+such. This rollout needs no database migration and does not change customer data.

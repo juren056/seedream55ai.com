@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { getAuthClient, useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
+import { rememberAuthIntent } from '@/lib/auth-analytics';
 import {
   buildAuthSwitchQuery,
   googleLinkRecoveryDestination,
@@ -51,6 +52,7 @@ export function GoogleOneTap() {
         ),
         fetchOptions: {
           onSuccess: async () => {
+            rememberAuthIntent('google');
             await refetch({ query: { disableCookieCache: true } });
           },
           onError: ({ error }) => setFailure(classifyOneTapFailure(error)),

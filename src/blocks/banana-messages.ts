@@ -11,6 +11,12 @@ export function bananaText(key: string, locale: string = getLocale()): string {
       return m['banana.reference_save_failed']({}, { locale: language });
     case 'upload_retry':
       return m['common.error.retry']({}, { locale: language });
+    case 'choose_example':
+      return m['banana.choose_example']({}, { locale: language });
+    case 'purchase_request_estimate':
+      return m['banana.purchase_request_estimate']({}, { locale: language });
+    case 'purchase_estimate_note':
+      return m['banana.purchase_estimate_note']({}, { locale: language });
     case 'active_preserved':
       return m['banana.active_preserved']({}, { locale: language });
     case 'previous_saved':

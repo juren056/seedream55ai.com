@@ -3801,5 +3801,8 @@
   "checkout.per_month": "per month × 12",
   "checkout.annual_schedule": "One annual payment. Credits arrive monthly and expire at the next monthly anniversary. Cancel renewal anytime; the paid year keeps its monthly allotments. Taxes, if any, appear in Stripe.",
   "checkout.monthly_cycle": "Until the next monthly anniversary",
-  "banana.reference_save_failed": "Your reference photos could not be saved for sign-in. Keep this page open and try again."
+  "banana.reference_save_failed": "Your reference photos could not be saved for sign-in. Keep this page open and try again.",
+  "banana.choose_example": "Choose an example to start",
+  "banana.purchase_request_estimate": "estimated requests at these settings",
+  "banana.purchase_estimate_note": "Based on this task quote. Further edits also use credits."
 }

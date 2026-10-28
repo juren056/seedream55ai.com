@@ -1063,3 +1063,27 @@
     font-size: 16px;
   }
 }
+.banana-generator__example-jump {
+  display: none;
+}
+@media (max-width: 767px) {
+  .banana-generator__example-jump {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 1px solid var(--generator-border);
+    border-radius: 8px;
+    background: var(--generator-field);
+    color: var(--seedream-action);
+    cursor: pointer;
+  }
+  .banana-generator__example-jump:focus-visible {
+    outline: 2px solid var(--seedream-action);
+    outline-offset: 3px;
+  }
+  .banana-generator__example-grid {
+    scroll-margin-top: 100px;
+  }
+}

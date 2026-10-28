@@ -3801,5 +3801,8 @@
   "checkout.per_month": "/ 月，共 12 期",
   "checkout.annual_schedule": "一次支付年费，积分按月到账，并在下个月度发放日到期。可随时取消续费，已付年度内仍按月发放；如适用税费，以 Stripe 结账为准。",
   "checkout.monthly_cycle": "有效至下个月度发放日",
-  "banana.reference_save_failed": "暂时无法保存参考照片以继续登录，请保留当前页面后重试。"
+  "banana.reference_save_failed": "暂时无法保存参考照片以继续登录，请保留当前页面后重试。",
+  "banana.choose_example": "先选一个示例开始",
+  "banana.purchase_request_estimate": "次请求（按当前设置估算）",
+  "banana.purchase_estimate_note": "按本次任务报价估算，继续修改也会消耗积分。"
 }

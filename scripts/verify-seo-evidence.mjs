@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 // Exercise generated HTTP output, not source-string copies of editorial prose.
 const base = process.argv[2] || 'http://127.0.0.1:3120';
@@ -17,6 +18,7 @@ const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 const locs = new Set();
 const images = new Set();
 const pages = new Map();
+const pageImages = new Map();
 let imagePages = 0;
 for (const entry of entries) {
   const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -40,6 +42,10 @@ for (const entry of entries) {
   assert.equal(response.status, 200);
   const html = await response.text();
   pages.set(url.pathname, html);
+  pageImages.set(
+    url.pathname,
+    new Set(imageLocs.map((image) => new URL(image).pathname))
+  );
   for (const image of imageLocs) {
     assert.equal(new URL(image).origin, production);
     const path = new URL(image).pathname;
@@ -50,10 +56,21 @@ for (const entry of entries) {
     images.add(path);
   }
 }
-assert(
-  imagePages >= 10,
-  'Reviewed EN/ZH evidence pages must expose image sitemap entries'
+// Historical source-brand evidence pages are intentionally retired from search.
+// Validate the current image inventory, rather than requiring their old count.
+const scenarios = JSON.parse(
+  await readFile('src/config/homepage-scenarios.json', 'utf8')
 );
+assert.equal(scenarios.length, 15);
+for (const homepage of ['/', '/zh']) {
+  const declared = pageImages.get(homepage);
+  assert(declared, `${homepage}: homepage image sitemap entry missing`);
+  for (const scenario of scenarios)
+    assert(
+      declared.has(`/images/seedream55/scenes/${scenario.id}.webp`),
+      `${homepage}: missing scene ${scenario.id}`
+    );
+}
 for (const image of images) {
   const response = await fetch(base + image, { method: 'HEAD' });
   assert.equal(response.status, 200, `Missing original: ${image}`);

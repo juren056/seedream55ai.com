@@ -10,6 +10,12 @@ assert(
   'Usage: node scripts/verify-seo-preservation.mjs capture|compare BASE SNAPSHOT'
 );
 const digest = (value) => createHash('sha256').update(value).digest('hex');
+const approvalIndex = process.argv.indexOf('--approved-additions');
+const approvals =
+  approvalIndex < 0
+    ? {}
+    : JSON.parse(await readFile(process.argv[approvalIndex + 1], 'utf8'));
+const reviewedAdditions = [];
 const attrs = (tag) =>
   Object.fromEntries(
     [...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map((m) => [
@@ -44,7 +50,33 @@ await Promise.all(
       const metadata = [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map((m) =>
         attrs(m[0])
       );
-      const body = (html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] || '')
+      let protectedHtml = html;
+      for (const addition of approvals[pathname] || []) {
+        assert(
+          /^[a-z0-9-]+$/.test(addition.id),
+          'Invalid approved addition ID'
+        );
+        const pattern = new RegExp(
+          `<(?<tag>section|button)\\b[^>]*data-content-update="${addition.id}"[^>]*>[\\s\\S]*?<\\/\\k<tag>>`,
+          'g'
+        );
+        const matches = [...protectedHtml.matchAll(pattern)];
+        assert.equal(
+          matches.length,
+          1,
+          `${pathname}: approved addition must occur once`
+        );
+        assert.equal(
+          digest(matches[0][0]),
+          addition.htmlSha256,
+          `${pathname}: reviewed addition changed`
+        );
+        protectedHtml = protectedHtml.replace(matches[0][0], '');
+        reviewedAdditions.push(`${pathname}:${addition.id}`);
+      }
+      const body = (
+        protectedHtml.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] || ''
+      )
         .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
         .replace(/<[^>]*>/g, ' ')
         .replace(/\s+/g, ' ')
@@ -98,3 +130,7 @@ if (mode === 'capture') {
 console.log(
   `${mode}: ${paths.length} public URLs; metadata, headings, languages, links, readable text and robots verified.`
 );
+if (reviewedAdditions.length)
+  console.log(
+    `Only explicitly reviewed additions accepted: ${reviewedAdditions.join(', ')}`
+  );

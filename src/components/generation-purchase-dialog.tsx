@@ -1,6 +1,7 @@
 import type { CheckoutProduct } from '@/types/checkout';
 import { Check, CreditCard, Sparkles } from 'lucide-react';
 
+import { estimateQuotedRequests } from '@/lib/quoted-request-estimate';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -87,6 +88,10 @@ export function GenerationPurchaseDialog({
             {products.map((product) => {
               const active = product.productId === selectedProductId;
               const recommended = product.productId === recommendedProductId;
+              const requests = estimateQuotedRequests(
+                product.credits,
+                requiredCredits
+              );
               return (
                 <button
                   key={product.productId}
@@ -116,6 +121,12 @@ export function GenerationPurchaseDialog({
                   <span className="text-muted-foreground mt-1 block text-xs">
                     {product.credits.toLocaleString()} {copy.credits}
                   </span>
+                  {requests !== null && copy.purchase_request_estimate && (
+                    <span className="text-muted-foreground mt-2 block text-xs leading-5">
+                      {requests.toLocaleString()}{' '}
+                      {copy.purchase_request_estimate}
+                    </span>
+                  )}
                   {recommended ? (
                     <span className="bg-primary text-primary-foreground mt-2 inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide uppercase">
                       {copy.purchase_recommended}
@@ -137,6 +148,11 @@ export function GenerationPurchaseDialog({
           <p className="text-muted-foreground mt-4 text-xs leading-5">
             {copy.purchase_validity}
           </p>
+          {copy.purchase_estimate_note && (
+            <p className="text-muted-foreground mt-2 text-xs leading-5">
+              {copy.purchase_estimate_note}
+            </p>
+          )}
 
           <Button
             type="button"

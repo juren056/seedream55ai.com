@@ -1,0 +1,38 @@
+{
+  "/": [
+    {
+      "id": "mobile-example-jump",
+      "htmlSha256": "935c88d6d89997536847e813d0201482e62e467dca541c5c6abb6d9dbe65ce6f"
+    }
+  ],
+  "/zh": [
+    {
+      "id": "mobile-example-jump",
+      "htmlSha256": "5e294a999d7dd50b084baca0cfe74af4f9f5de7f91575ef0af137b6642cac826"
+    }
+  ],
+  "/blog/seedream-getting-started": [
+    {
+      "id": "first-workflow-inputs",
+      "htmlSha256": "005c982a076e7a3497c84f73840076b939aef05989ecdb5785528e7ea41dd7c4"
+    }
+  ],
+  "/zh/blog/seedream-getting-started": [
+    {
+      "id": "first-workflow-inputs",
+      "htmlSha256": "f49f4d85f0d9d7aeeccebd7855790e2e06b4503132334dcedc2d10b92874046e"
+    }
+  ],
+  "/blog/seedream-photo-to-3d-figurine": [
+    {
+      "id": "figurine-input-checklist",
+      "htmlSha256": "b041c6f7582cd2d99ab5dfd8f9cf18f1ec35203ecba20522acfb3ca8c989428f"
+    }
+  ],
+  "/zh/blog/seedream-photo-to-3d-figurine": [
+    {
+      "id": "figurine-input-checklist",
+      "htmlSha256": "5073038ffb5900ee6c7dc224695c7add4bd68cefe833eb88a4dbbcd1a4dce960"
+    }
+  ]
+}

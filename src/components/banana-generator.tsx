@@ -980,6 +980,68 @@ export function BananaGenerator({
       /* the brief can still be downloaded */
     }
   }
+  useEffect(() => {
+    const files = references.flatMap((item) =>
+      item.localFile ? [item.localFile] : []
+    );
+    if (session?.user || mode !== 'edit' || !files.length) return;
+    const saveBeforeAuth = async (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const anchor =
+        event.target instanceof Element ? event.target.closest('a') : null;
+      if (!anchor || anchor.classList.contains('banana-generator__submit'))
+        return;
+      const target = new URL(anchor.href, window.location.origin);
+      if (
+        target.origin !== window.location.origin ||
+        !/^\/(?:zh\/)?sign-(?:in|up)$/.test(target.pathname)
+      )
+        return;
+      event.preventDefault();
+      if (authPreparing) return;
+      setAuthPreparing(true);
+      remember();
+      try {
+        await saveLocalReferences(
+          files,
+          referenceDraftContext(form.state.values.prompt, modelId, mode)
+        );
+        if (!target.searchParams.has('callbackUrl'))
+          target.searchParams.set('callbackUrl', returnPath + '#generator');
+        trackFunnelEvent('generator_auth_requested', {
+          model: modelId,
+          mode,
+          ui_source: 'configured_header_auth',
+        });
+        router.push(
+          target.pathname.replace(/^\/zh(?=\/)/, '') +
+            target.search +
+            target.hash
+        );
+      } catch {
+        toast.error(copy.reference_save_failed);
+      } finally {
+        setAuthPreparing(false);
+      }
+    };
+    document.addEventListener('click', saveBeforeAuth, true);
+    return () => document.removeEventListener('click', saveBeforeAuth, true);
+  }, [
+    references,
+    session?.user?.id,
+    mode,
+    modelId,
+    form,
+    returnPath,
+    authPreparing,
+  ]);
   function savePurchaseIntent() {
     if (!purchaseDraft || !purchaseQuote) return false;
     remember();
@@ -1257,6 +1319,29 @@ export function BananaGenerator({
               <ArrowUpRight size={16} aria-hidden />
             </Link>
           </div>
+          {examples.length > 0 && (
+            <button
+              type="button"
+              data-content-update="mobile-example-jump"
+              className="banana-generator__example-jump"
+              onClick={() => {
+                const target = document.getElementById(`${fieldId}-examples`);
+                target?.focus({ preventScroll: true });
+                target?.scrollIntoView({
+                  behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                  ).matches
+                    ? 'instant'
+                    : 'smooth',
+                  block: 'start',
+                });
+              }}
+            >
+              <Images size={16} aria-hidden />
+              {copy.choose_example}
+              <ArrowUpRight size={16} aria-hidden />
+            </button>
+          )}
           <div className="banana-generator__field">
             <span id={`${fieldId}-model-label`}>{copy.model}</span>
             <button
@@ -2146,7 +2231,13 @@ export function BananaGenerator({
                 <p>{copy.preview_hint}</p>
               </div>
               {examples.length > 0 ? (
-                <div className="banana-generator__example-grid">
+                <div
+                  id={`${fieldId}-examples`}
+                  className="banana-generator__example-grid"
+                  role="group"
+                  aria-label={copy.choose_example}
+                  tabIndex={-1}
+                >
                   {examples.slice(0, 4).map((example) => (
                     <button
                       type="button"

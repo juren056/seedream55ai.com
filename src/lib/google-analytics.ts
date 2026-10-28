@@ -10,7 +10,8 @@ export type AnalyticsWindow = {
 
 export function initializeGoogleAnalytics(
   target: AnalyticsWindow,
-  measurementId: string
+  measurementId: string,
+  trafficType?: 'internal'
 ): boolean {
   const id = measurementId.trim();
   if (!/^G-[A-Z0-9]+$/.test(id)) return false;
@@ -26,8 +27,10 @@ export function initializeGoogleAnalytics(
     target.gtag('js', new Date());
     // Enhanced measurement owns History API page views. An additional manual
     // page_view would double-count navigation.
-    target.gtag('config', id);
+    if (trafficType) target.gtag('config', id, { traffic_type: trafficType });
+    else target.gtag('config', id);
   }
+  if (trafficType) target.gtag('set', { traffic_type: trafficType });
   for (const queued of target.pendingFunnelEvents?.splice(0) || []) {
     target.gtag('event', queued.event, queued.params);
   }
