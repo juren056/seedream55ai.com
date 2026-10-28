@@ -134,3 +134,11 @@ Collect new external-user cohorts before deciding on trial-credit budgets or
 price changes. Live payment charges and paid inference were not executed; mock
 quotes, simulated sessions/uploads and source-level billing tests are labeled as
 such. This rollout needs no database migration and does not change customer data.
+
+### Additional auth-path acceptance
+
+Google One Tap now awaits the mounted generator photo saver before its SDK hard
+redirect. Same-page session transitions also retain the current local selection.
+Persistence failures keep the selection and stop that redirect. This closes the
+third login entry path, alongside the generator CTA and header auth links. No
+visible content, SEO metadata, billing or provider routing changes in this patch.

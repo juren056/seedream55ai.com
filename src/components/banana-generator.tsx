@@ -41,6 +41,7 @@ import {
 } from '@/config/creative-studio';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { apiGet, apiPost } from '@/lib/api-client';
+import { registerAuthDraftSaver } from '@/lib/auth-draft-handoff';
 import {
   prepareBananaGenerator,
   type BananaGeneratorSelection,
@@ -823,6 +824,13 @@ export function BananaGenerator({
       modelId,
       mode
     );
+    const selectedFiles = references.flatMap((item) =>
+      item.localFile ? [item.localFile] : []
+    );
+    if (session?.user && selectedFiles.length) {
+      setRestoredFiles(selectedFiles);
+      return;
+    }
     loadLocalReferences(context)
       .then((files) => {
         if (!canceled && version === referenceSelectionVersion.current)
@@ -1042,6 +1050,24 @@ export function BananaGenerator({
     returnPath,
     authPreparing,
   ]);
+  useEffect(() => {
+    const files = references.flatMap((item) =>
+      item.localFile ? [item.localFile] : []
+    );
+    if (session?.user || mode !== 'edit' || !files.length) return;
+    return registerAuthDraftSaver(async () => {
+      remember();
+      try {
+        await saveLocalReferences(
+          files,
+          referenceDraftContext(form.state.values.prompt, modelId, mode)
+        );
+      } catch (error) {
+        toast.error(copy.reference_save_failed);
+        throw error;
+      }
+    });
+  }, [references, session?.user?.id, mode, modelId, form]);
   function savePurchaseIntent() {
     if (!purchaseDraft || !purchaseQuote) return false;
     remember();

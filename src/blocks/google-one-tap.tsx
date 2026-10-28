@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getAuthClient, useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { rememberAuthIntent } from '@/lib/auth-analytics';
+import { saveAuthDraftBeforeRedirect } from '@/lib/auth-draft-handoff';
 import {
   buildAuthSwitchQuery,
   googleLinkRecoveryDestination,
@@ -19,7 +20,7 @@ import { usePublicConfig } from '@/hooks/use-public-config';
 // /api/config/public, gates on session, and triggers at most once
 // per page load.
 export function GoogleOneTap() {
-  const { data: session, isPending, refetch } = useSession();
+  const { data: session, isPending } = useSession();
   const { data: configs } = usePublicConfig();
   const triggered = useRef(false);
   const [failure, setFailure] = useState<OneTapFailure | null>(null);
@@ -52,8 +53,10 @@ export function GoogleOneTap() {
         ),
         fetchOptions: {
           onSuccess: async () => {
+            await saveAuthDraftBeforeRedirect();
             rememberAuthIntent('google');
-            await refetch({ query: { disableCookieCache: true } });
+            // The SDK navigates to callbackURL next. Refetching here would
+            // start uploads on the page that is about to be discarded.
           },
           onError: ({ error }) => setFailure(classifyOneTapFailure(error)),
         },
@@ -66,7 +69,7 @@ export function GoogleOneTap() {
         if (error instanceof Error && error.name === 'AbortError') return;
         setFailure('network');
       });
-  }, [configs, session, isPending, refetch]);
+  }, [configs, session, isPending]);
 
   if (!failure || session?.user) return null;
   const text =
