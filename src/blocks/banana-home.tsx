@@ -39,6 +39,8 @@ import {
 
 export const BANANA_GENERATOR_KEYS = [
   'prefill_failed',
+  'reference_save_failed',
+  'upload_retry',
   'active_preserved',
   'previous_saved',
   'restore_previous',

@@ -27,6 +27,7 @@ interface ImageUploaderProps {
   emptyHint?: string;
   className?: string;
   defaultPreviews?: string[];
+  initialFiles?: File[];
   copy?: Partial<ImageUploaderCopy>;
   onChange?: (items: ImageUploaderValue[]) => void;
   onFilesSelected?: (files: File[]) => void;
@@ -39,6 +40,7 @@ export interface ImageUploaderCopy {
   replaceImage: string;
   uploading: string;
   failed: string;
+  retry: string;
   removeImage: string;
   upload: string;
   maxSize: (sizeMB: number) => string;
@@ -49,6 +51,7 @@ const defaultCopy: ImageUploaderCopy = {
   replaceImage: 'Replace image',
   uploading: 'Uploading...',
   failed: 'Failed',
+  retry: 'Retry upload',
   removeImage: 'Remove image',
   upload: 'Upload',
   maxSize: (sizeMB) => `Max ${sizeMB}MB`,
@@ -76,6 +79,7 @@ export function ImageUploader({
   emptyHint,
   className,
   defaultPreviews,
+  initialFiles,
   copy: copyOverrides,
   onChange,
   onFilesSelected,
@@ -84,6 +88,7 @@ export function ImageUploader({
 }: ImageUploaderProps) {
   const copy = { ...defaultCopy, ...copyOverrides };
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const initialFilesApplied = useRef<File[] | undefined>(undefined);
   const isInitializedRef = useRef(false);
   const onChangeRef = useRef(onChange);
   const replaceTargetIdRef = useRef<string | null>(null);
@@ -381,6 +386,13 @@ export function ImageUploader({
     handleFiles(selectedFiles);
   };
 
+  useEffect(() => {
+    if (!initialFiles?.length || initialFilesApplied.current === initialFiles)
+      return;
+    initialFilesApplied.current = initialFiles;
+    handleFiles(initialFiles);
+  }, [initialFiles]);
+
   const handlePaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
     const clipboardItems = Array.from(event.clipboardData?.items || []);
     const files = clipboardItems
@@ -573,8 +585,22 @@ export function ImageUploader({
                 </div>
               )}
               {item.status === 'error' && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-red-500/70 text-xs font-medium text-white">
-                  {copy.failed}
+                <div
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-red-500/70 text-xs font-medium text-white"
+                  role="alert"
+                >
+                  <span>{copy.failed}</span>
+                  {item.file && (
+                    <button
+                      type="button"
+                      className="min-h-10 rounded-md bg-black/50 px-3 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
+                      onClick={() =>
+                        replaceItems([{ id: item.id, file: item.file! }])
+                      }
+                    >
+                      {copy.retry}
+                    </button>
+                  )}
                 </div>
               )}
               <Button

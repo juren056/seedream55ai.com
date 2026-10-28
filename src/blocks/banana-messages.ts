@@ -7,6 +7,10 @@ export function bananaText(key: string, locale: string = getLocale()): string {
   switch (key) {
     case 'prefill_failed':
       return m['banana.prefill_failed']({}, { locale: language });
+    case 'reference_save_failed':
+      return m['banana.reference_save_failed']({}, { locale: language });
+    case 'upload_retry':
+      return m['common.error.retry']({}, { locale: language });
     case 'active_preserved':
       return m['banana.active_preserved']({}, { locale: language });
     case 'previous_saved':

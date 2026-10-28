@@ -70,6 +70,12 @@ import {
   generatorSizeControls,
   selectGeneratorShape,
 } from '@/lib/generator-size-controls';
+import {
+  clearLocalReferences,
+  loadLocalReferences,
+  referenceDraftContext,
+  saveLocalReferences,
+} from '@/lib/local-reference-draft';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import { GenerationPurchaseDialog } from '@/components/generation-purchase-dialog';
@@ -217,6 +223,8 @@ export function BananaGenerator({
     height: number;
   }>();
   const [references, setReferences] = useState<ImageUploaderValue[]>([]);
+  const [restoredFiles, setRestoredFiles] = useState<File[]>([]);
+  const [authPreparing, setAuthPreparing] = useState(false);
   const [taskId, setTaskId] = useState<string>();
   const [draftLoaded, setDraftLoaded] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
@@ -233,6 +241,7 @@ export function BananaGenerator({
   }>();
   const explicitSelection = useRef(false);
   const promptStarted = useRef(false);
+  const referenceSelectionVersion = useRef(0);
   const applyingDraft = useRef(false);
   const [previousDraft, setPreviousDraft] =
     useState<ReturnType<typeof normalizeGeneratorDraft>>(null);
@@ -510,6 +519,9 @@ export function BananaGenerator({
         toast.info(copy.active_preserved);
         return false;
       }
+      referenceSelectionVersion.current += 1;
+      setRestoredFiles([]);
+      void clearLocalReferences().catch(() => {});
       const { backupCurrent = true, track = true } = options;
       if (backupCurrent) {
         try {
@@ -802,6 +814,35 @@ export function BananaGenerator({
     count,
     references,
   ]);
+  useEffect(() => {
+    if (!draftLoaded || !ready || mode !== 'edit') return;
+    let canceled = false;
+    const version = referenceSelectionVersion.current;
+    const context = referenceDraftContext(
+      form.state.values.prompt,
+      modelId,
+      mode
+    );
+    loadLocalReferences(context)
+      .then((files) => {
+        if (!canceled && version === referenceSelectionVersion.current)
+          setRestoredFiles(files);
+      })
+      .catch(() => {
+        /* Existing server reference URLs still work without IndexedDB. */
+      });
+    return () => {
+      canceled = true;
+    };
+    // Restore only on entry/auth transition, never over an in-progress selection.
+  }, [draftLoaded, ready, session?.user?.id]);
+  useEffect(() => {
+    if (draftLoaded && mode === 'generate') {
+      referenceSelectionVersion.current += 1;
+      setRestoredFiles([]);
+      void clearLocalReferences().catch(() => {});
+    }
+  }, [draftLoaded, mode]);
   useEffect(() => {
     if (resolution !== selectedResolution) setResolution(selectedResolution);
   }, [resolution, selectedResolution]);
@@ -1366,12 +1407,13 @@ export function BananaGenerator({
           {mode === 'edit' && (
             <div className="banana-generator__uploader">
               <ImageUploader
-                key={`${modelId}:${ready}`}
+                key={`${modelId}:${ready}:${session?.user?.id || 'guest'}`}
                 allowMultiple
                 maxImages={model.maxReferences}
                 maxSizeMB={10}
                 uploadMode={ready && session?.user ? 'server' : 'local'}
                 defaultPreviews={initialReferenceUrls}
+                initialFiles={ready ? restoredFiles : undefined}
                 onChange={(items) => {
                   setReferences(items);
                   // Keep restored/default references in sync after removal or a
@@ -1388,6 +1430,10 @@ export function BananaGenerator({
                         ? current
                         : urls
                     );
+                    if (session?.user && restoredFiles.length) {
+                      setRestoredFiles([]);
+                      void clearLocalReferences().catch(() => {});
+                    }
                   }
                 }}
                 title={copy.reference}
@@ -1397,6 +1443,7 @@ export function BananaGenerator({
                   replaceImage: copy.replace,
                   uploading: copy.uploading,
                   failed: copy.failed,
+                  retry: copy.upload_retry,
                   removeImage: copy.remove,
                   upload: copy.upload,
                   maxSize: () => copy.max_size,
@@ -1769,8 +1816,27 @@ export function BananaGenerator({
                 {!session?.user && prompt.trim() ? (
                   <Link
                     href={`/sign-in?callbackUrl=${encodeURIComponent(returnPath + (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('recipe') ? '?recipe=' + encodeURIComponent(new URLSearchParams(window.location.search).get('recipe')!) : '') + '#generator')}`}
-                    onClick={() => {
+                    aria-busy={authPreparing}
+                    onClick={async (event) => {
+                      event.preventDefault();
+                      if (authPreparing) return;
+                      const destination = new URL(event.currentTarget.href);
+                      setAuthPreparing(true);
                       remember();
+                      try {
+                        await saveLocalReferences(
+                          mode === 'edit'
+                            ? references.flatMap((item) =>
+                                item.localFile ? [item.localFile] : []
+                              )
+                            : [],
+                          referenceDraftContext(prompt, modelId, mode)
+                        );
+                      } catch {
+                        toast.error(copy.reference_save_failed);
+                        setAuthPreparing(false);
+                        return;
+                      }
                       trackFunnelEvent('generate_clicked', {
                         model: modelId,
                         mode,
@@ -1782,6 +1848,11 @@ export function BananaGenerator({
                         mode,
                         ui_source: 'homepage_generator',
                       });
+                      router.push(
+                        destination.pathname.replace(/^\/zh(?=\/)/, '') +
+                          destination.search +
+                          destination.hash
+                      );
                     }}
                     className="banana-generator__submit"
                   >

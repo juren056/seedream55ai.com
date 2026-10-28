@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { useSession } from '@/core/auth/client';
 import {
   HOMEPAGE_EXAMPLES,
   homepageExampleSelection,
@@ -19,6 +20,11 @@ import { PROMPT_LIBRARY_MANIFEST } from '@/config/prompt-library-manifest';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { apiGet } from '@/lib/api-client';
 import { prepareBananaGenerator } from '@/lib/banana-generator-navigation';
+import {
+  canShowCreationNudge,
+  CREATION_NUDGE_DELAY_MS,
+  CREATION_NUDGE_STORAGE_KEY,
+} from '@/lib/creation-nudge-policy';
 import {
   wrapShowcaseIndex,
   type CommunityShowcaseItem,
@@ -38,7 +44,6 @@ import {
 
 import '@/styles/creation-nudge.css';
 
-const NUDGE_DELAY_MS = 5_000;
 const NUDGE_HOLD_MS = 1_600;
 const NUDGE_MOVE_MS = 650;
 const NUDGE_EXAMPLE_IDS = [
@@ -61,6 +66,7 @@ type OriginalNudgeItem = {
 type NudgeItem = OriginalNudgeItem | CommunityShowcaseItem;
 
 export function CreationNudge() {
+  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -142,36 +148,65 @@ export function CreationNudge() {
     if (edgeDirection === 0 || measuredEdges.current.has(edgeDirection)) return;
     measuredEdges.current.add(edgeDirection);
     trackFunnelEvent('carousel_edge_accelerated', {
-      source: 'homepage_5s',
+      source: 'homepage_nudge',
       direction: edgeDirection === -1 ? 'left' : 'right',
       intensity: edgeIntensity,
     });
   }, [edgeDirection, edgeIntensity]);
 
   useEffect(() => {
+    if (session?.user) return;
     let delayElapsed = false;
+    let interacting = false;
+    const onInteraction = (event: Event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('.banana-generator')
+      )
+        interacting = true;
+    };
     const maybeShow = () => {
       if (
         !delayElapsed ||
         document.visibilityState !== 'visible' ||
-        shownRef.current
+        shownRef.current ||
+        interacting ||
+        window.innerWidth < 768
       ) {
+        return;
+      }
+      try {
+        if (
+          !canShowCreationNudge(
+            localStorage.getItem(CREATION_NUDGE_STORAGE_KEY)
+          )
+        )
+          return;
+        const raw = sessionStorage.getItem('nano-site:draft:v2');
+        if (raw && JSON.parse(raw)?.prompt?.trim()) return;
+        localStorage.setItem(CREATION_NUDGE_STORAGE_KEY, String(Date.now()));
+      } catch {
+        // Suppress automatic interruptions when persistence is unavailable.
         return;
       }
       shownRef.current = true;
       setOpen(true);
-      trackFunnelEvent('creation_nudge_shown', { source: 'homepage_5s' });
+      trackFunnelEvent('creation_nudge_shown', { source: 'homepage_nudge' });
     };
     const timer = window.setTimeout(() => {
       delayElapsed = true;
       maybeShow();
-    }, NUDGE_DELAY_MS);
+    }, CREATION_NUDGE_DELAY_MS);
     document.addEventListener('visibilitychange', maybeShow);
+    document.addEventListener('pointerdown', onInteraction, true);
+    document.addEventListener('focusin', onInteraction, true);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', maybeShow);
+      document.removeEventListener('pointerdown', onInteraction, true);
+      document.removeEventListener('focusin', onInteraction, true);
     };
-  }, []);
+  }, [session?.user?.id]);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -191,7 +226,7 @@ export function CreationNudge() {
     setOpen(false);
     prepareBananaGenerator(homepageExampleSelection(item.example));
     trackFunnelEvent('creation_example_selected', {
-      source: 'homepage_5s',
+      source: 'homepage_nudge',
       example: item.example.id,
     });
   }
@@ -226,7 +261,7 @@ export function CreationNudge() {
       imageUrls: handoff.imageUrls,
     });
     trackFunnelEvent('creation_example_selected', {
-      source: 'homepage_5s',
+      source: 'homepage_nudge',
       example: item.id,
     });
   }
@@ -234,7 +269,7 @@ export function CreationNudge() {
   function startBlank() {
     setOpen(false);
     prepareBananaGenerator({ focus: 'prompt' });
-    trackFunnelEvent('generator_focused', { source: 'homepage_5s' });
+    trackFunnelEvent('generator_focused', { source: 'homepage_nudge' });
   }
 
   const slots = [-3, -2, -1, 0, 1, 2, 3];

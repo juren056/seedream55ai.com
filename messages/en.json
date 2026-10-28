@@ -3800,5 +3800,6 @@
   "checkout.yearly": "Renews yearly",
   "checkout.per_month": "per month × 12",
   "checkout.annual_schedule": "One annual payment. Credits arrive monthly and expire at the next monthly anniversary. Cancel renewal anytime; the paid year keeps its monthly allotments. Taxes, if any, appear in Stripe.",
-  "checkout.monthly_cycle": "Until the next monthly anniversary"
+  "checkout.monthly_cycle": "Until the next monthly anniversary",
+  "banana.reference_save_failed": "Your reference photos could not be saved for sign-in. Keep this page open and try again."
 }

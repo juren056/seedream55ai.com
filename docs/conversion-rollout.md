@@ -51,3 +51,39 @@ Local artifacts: `.artifacts/conversion-rollout/`. The original capture contains
 120 public sitemap URLs. Artifacts must not contain credentials or customer PII.
 Each release records commit, tests, screenshots, deployment version and remaining
 checks. Passing a unit test is not evidence of a real payment or provider output.
+
+## Executed releases
+
+### Batch 1 — measurement
+
+Commit `d213f45d1027`, Worker version
+`87b64000-8901-41a7-a8f3-1be165a858c3`. Built 170 public pages. Source tests,
+type checking, security scan, six EN/ZH viewport reviews, simulated shared auth
+completion and production regression passed. All 120 sitemap URLs retained
+identical protected SEO fields, links and readable content. Homepage screenshots
+at 390/768/1440 matched the prior capture without changed pixels above the
+comparison threshold. No real account or paid request was created in browser QA.
+
+GSC baseline captured on October 28: the selected three-month report contained
+six impressions, zero clicks and average position six; populated dates were
+October 24–25. HTTP homepage had four impressions and HTTPS homepage two. Only
+one disclosed query, `seedream`, had one impression. This is insufficient evidence
+for a stable ranking or a content rewrite strategy. Preserve the current homepage
+intent and permanent redirects; do not infer an SEO uplift from this release.
+
+### Batch 2 — references and interruptions
+
+Local photos are stored in IndexedDB under a random tab-scoped handoff ID before
+leaving for sign-in. Only the matching prompt/model/operation can restore them.
+Restoration expires after 24 hours; expired records are cleaned on subsequent
+store access and successfully uploaded references are deleted. Storage failure
+keeps the user on the current page and reports the problem. Login return uploads
+through the existing authenticated storage endpoint; it never submits inference.
+Existing public HTTPS source-panel references remain unchanged.
+
+Automatic creation nudges wait 20 seconds, run at most once per 24 hours, and are
+suppressed for signed-in users, mobile viewports, existing briefs and generator
+interaction. All direct example cards and prompt-library actions remain usable.
+The fifteen current scenes and all 1,488 community prompt handoffs were checked;
+the 12 original edit scenes and 207 community edit entries retain valid source
+references. No new imagery or public search-copy replacement was necessary.
