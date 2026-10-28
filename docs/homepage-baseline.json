@@ -29,7 +29,7 @@
     "public/images/seedream55/scenes/preview-photo-restoration-20261026-640.webp": "e4be8f5d7906c01d4af0acce8a835ba123efec74a5c3459c0a172943b22a240a",
     "public/images/seedream55/scenes/preview-photo-restoration-20261026-384.webp": "19e8231d6c5ecb2fbe11c63d117245ab20c58faeedc96f46c1d5ba283e3f651a",
     "src/routes/index.tsx": "54472b3413f999459cff4a25775614141d552654dd3a0359462e20947ff486fd",
-    "src/blocks/banana-home.tsx": "060f2b17fb664a26e0410cfb96f3ee6a50683a1d691aa12af08e56f360733a3c",
+    "src/blocks/banana-home.tsx": "c086bdc5c3071ac87a548c9b15bd76816403ff0a2e1bd02fdb8d2f2fa74fcc8c",
     "src/blocks/credit-pack-offer.tsx": "cf368c28229b067debdabb1ba6e5645b6573f80b1e844997aed11a115229f9d6",
     "src/blocks/pricing.tsx": "ad64b69ba4f88562939b3da798f011d264322dfc959bf849757d4b179b094c42",
     "src/config/pricing.ts": "ac1c3e3962a74a3148cf1e2b118d3746d12f0090ac37e1b68cd3ad179aaaf018",
@@ -184,10 +184,7 @@
     "src/styles/seedream-hero.css": "146e18be6349589b8a743a42bf3a57528a598c151f90a70e18c218b1a0bfa556",
     "src/blocks/creator-rewards.tsx": "5467185d6bd1cd00477cce367e6da4204cc764c7480c85b1296808bc2c4e51b3",
     "src/lib/creator-rewards.ts": "4c693a47b9f50a84c32800d4f403c5f9532a01ab957800e76c2a692af90e3b58",
-    "src/styles/creator-rewards.css": "e5e9164e4739974b43c9d550dac22732afb0c813678bcd283b885df7f943d1dd",
-    "src/components/seedream-cursor-effect.tsx": "362e47df2056b20c418f839f2001e98163e935fb294aaf93d28a1243f48cddfb",
-    "src/lib/seedream-fluid.ts": "1e6cf6c96ae2e9c39a03968d1dbc0a5335a46e85f12837b40e1bd4988e04f49d",
-    "src/styles/seedream-cursor.css": "dd965b378e33fbed647d8988e92835eabb46e3e4b13230ecbb6f99d9fc5275a2"
+    "src/styles/creator-rewards.css": "e5e9164e4739974b43c9d550dac22732afb0c813678bcd283b885df7f943d1dd"
   },
   "copy": {
     "en": {

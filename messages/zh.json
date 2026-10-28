@@ -3830,7 +3830,5 @@
   "creator_rewards.estimate_note": "最终消耗以提交前报价为准。",
   "creator_rewards.next_cost": "按当前设置，下一次请求预计消耗 {credits} 积分。",
   "creator_rewards.plans": "查看积分包",
-  "creator_rewards.description_generic": "选择一个创作用途，或继续已有草稿。登录后可查看账户积分和每日签到状态。",
-  "cursor_effect.enable": "开启鼠标光效",
-  "cursor_effect.disable": "关闭鼠标光效"
+  "creator_rewards.description_generic": "选择一个创作用途，或继续已有草稿。登录后可查看账户积分和每日签到状态。"
 }

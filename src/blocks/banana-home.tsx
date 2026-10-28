@@ -40,7 +40,6 @@ import {
   BananaUseCases,
   SectionHeading,
 } from '@/components/banana-home-content';
-import { SeedreamCursorEffect } from '@/components/seedream-cursor-effect';
 
 export const BANANA_GENERATOR_KEYS = [
   'prefill_failed',
@@ -225,10 +224,6 @@ export function BananaHome({
   }));
   return (
     <div className="banana-app">
-      <SeedreamCursorEffect
-        enableLabel={m['cursor_effect.enable']()}
-        disableLabel={m['cursor_effect.disable']()}
-      />
       <CreationNudge />
       <div className="banana-ambient">
         <div className="banana-wash" aria-hidden="true">
