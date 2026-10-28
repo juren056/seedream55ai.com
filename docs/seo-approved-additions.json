@@ -3,60 +3,688 @@
     {
       "id": "mobile-example-jump",
       "htmlSha256": "935c88d6d89997536847e813d0201482e62e467dca541c5c6abb6d9dbe65ce6f"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
     }
   ],
   "/zh": [
     {
       "id": "mobile-example-jump",
       "htmlSha256": "5e294a999d7dd50b084baca0cfe74af4f9f5de7f91575ef0af137b6642cac826"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
     }
   ],
   "/blog/seedream-getting-started": [
     {
       "id": "first-workflow-inputs",
       "htmlSha256": "005c982a076e7a3497c84f73840076b939aef05989ecdb5785528e7ea41dd7c4"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
     }
   ],
   "/zh/blog/seedream-getting-started": [
     {
       "id": "first-workflow-inputs",
       "htmlSha256": "f49f4d85f0d9d7aeeccebd7855790e2e06b4503132334dcedc2d10b92874046e"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
     }
   ],
   "/blog/seedream-photo-to-3d-figurine": [
     {
       "id": "figurine-input-checklist",
       "htmlSha256": "b041c6f7582cd2d99ab5dfd8f9cf18f1ec35203ecba20522acfb3ca8c989428f"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
     }
   ],
   "/zh/blog/seedream-photo-to-3d-figurine": [
     {
       "id": "figurine-input-checklist",
       "htmlSha256": "5073038ffb5900ee6c7dc224695c7add4bd68cefe833eb88a4dbbcd1a4dce960"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
     }
   ],
   "/blog/seedream-fashion-portrait-prompts": [
     {
       "id": "portrait-consistency-workflow",
       "htmlSha256": "f1e4617f8806ff32a94e4543ec25aa85380eea8794844b4970c9112908bbdd93"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
     }
   ],
   "/zh/blog/seedream-fashion-portrait-prompts": [
     {
       "id": "portrait-consistency-workflow",
       "htmlSha256": "1d3001e0de8dc9e9c9a6a6b899d5528650b4fccad901f5d2ba94e64e6e3d85a5"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
     }
   ],
   "/blog/seedream-bilingual-poster-guide": [
     {
       "id": "poster-copy-review-workflow",
       "htmlSha256": "f01ef81493d5556c6470adb9f1a0f92c70d6f905af3a9d04daa59e94ef9a735f"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
     }
   ],
   "/zh/blog/seedream-bilingual-poster-guide": [
     {
       "id": "poster-copy-review-workflow",
       "htmlSha256": "256f5ecc928354742b5e672816c5108e6050a1758a9a092240ef5bdde4f565c3"
+    },
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/add-shadow-to-image": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/add-text-to-image": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-image-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-image-extender": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-image-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-image-upscaler": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-inpainting": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-logo-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-poster-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-product-photo-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-relight": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/ai-youtube-thumbnail-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/annotate-image-edit": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/api": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/background-changer": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/batch-image-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/commercial-use-and-watermarks": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/consistent-characters": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/image-export-resolution": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/product-photo-prompts": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/readable-text-in-ai-images": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/seedream-credits-and-plans": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/blog/seedream-model-guide": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/brand-kit": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/flux-2-pro": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/free": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-4k-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-api-pricing": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-flare": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-flare-vs-sunburst": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-poster-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-product-photo-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/gpt-image-2-5-sunburst": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/guide": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/image-background-remover": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/image-layers-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/image-resizer": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/image-to-svg": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/image-workflow-builder": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/logo": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/mcp": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/models": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/online-image-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/pixel-art-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/pricing": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/product-image-set-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompt-builder": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/chinese": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/ecommerce": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/illustration": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/infographic": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/photography": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/poster": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/product": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/typography": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/prompts/ui": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/remove-matcha-filter": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/remove-object-from-photo": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/scientific-figures": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/seedance-2-5-draft-mode": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/seedream-5-pro": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/shirt-mockup-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/sketch-to-image": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/svg-editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/templates": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/tools": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/wan-3-0": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    }
+  ],
+  "/zh/ai-poster-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/ai-product-photo-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/ai-youtube-thumbnail-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/api": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/commercial-use-and-watermarks": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/consistent-characters": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/image-export-resolution": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/product-photo-prompts": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/readable-text-in-ai-images": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/seedream-credits-and-plans": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/blog/seedream-model-guide": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/editor": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/free": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/guide": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/image-background-remover": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/logo": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/mcp": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/pixel-art-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/pricing": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/prompts": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/prompts/chinese": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/remove-matcha-filter": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/scientific-figures": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/seedance-2-5-draft-mode": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/shirt-mockup-generator": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/tools": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/wan-3-0": [
+    {
+      "id": "creator-rewards-entry",
+      "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
     }
   ]
 }

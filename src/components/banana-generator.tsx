@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type ReactNode,
 } from 'react';
 import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -190,6 +191,8 @@ export function BananaGenerator({
   allModels = false,
   examples = [],
   hideLegacyModels = false,
+  rewardContent,
+  resultOffer,
 }: {
   copy: Record<string, string>;
   recipes: NanoRecipe[];
@@ -199,6 +202,12 @@ export function BananaGenerator({
   allModels?: boolean;
   examples?: GeneratorExample[];
   hideLegacyModels?: boolean;
+  rewardContent?: (quote: {
+    cost?: number;
+    ready: boolean;
+    signedIn: boolean;
+  }) => ReactNode;
+  resultOffer?: (quote: { cost?: number; ready: boolean }) => ReactNode;
 }) {
   const { data: session } = useSession();
   const router = useRouter();
@@ -1920,6 +1929,7 @@ export function BananaGenerator({
                 {copy.purchase_final_step}
               </p>
             )}
+            {rewardContent?.({ cost, ready, signedIn: !!session?.user })}
           </section>
           <form.Subscribe selector={(s) => s.values.prompt}>
             {(prompt) => (
@@ -2211,6 +2221,7 @@ export function BananaGenerator({
               <p className="banana-generator__result-hint">
                 {copy.flow_prompt_warning}
               </p>
+              {resultOffer?.({ cost, ready })}
             </>
           ) : working ? (
             <div className="banana-generator__processing" role="status">

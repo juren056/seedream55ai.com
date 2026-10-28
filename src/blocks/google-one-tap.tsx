@@ -88,6 +88,7 @@ export function GoogleOneTap() {
       : destination;
   return (
     <aside
+      data-google-one-tap-feedback
       role="alert"
       aria-label={m['common.sign.one_tap_title']()}
       className="bg-card text-card-foreground border-border fixed right-4 bottom-4 z-50 w-[calc(100%_-_2rem)] max-w-md rounded-2xl border p-5 shadow-xl"

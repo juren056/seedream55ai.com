@@ -14,6 +14,10 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { BananaFeatures } from '@/blocks/banana-features';
 import { bananaText } from '@/blocks/banana-messages';
+import {
+  CreatorResultOffer,
+  CreatorRewardEstimate,
+} from '@/blocks/creator-rewards';
 import { CreationNudge } from '@/blocks/credit-pack-offer';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
@@ -240,6 +244,8 @@ export function BananaHome({
         >
           <span id="generator" aria-hidden="true" />
           <BananaGenerator
+            rewardContent={(quote) => <CreatorRewardEstimate {...quote} />}
+            resultOffer={(quote) => <CreatorResultOffer {...quote} />}
             initialModel="seedream-5.5"
             allModels
             hideLegacyModels={false}

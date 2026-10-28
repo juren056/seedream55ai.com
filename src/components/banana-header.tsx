@@ -37,6 +37,7 @@ type BananaHeaderProps = {
   dark: boolean;
   onThemeChange: () => void;
   account?: ReactNode;
+  rewards?: ReactNode;
 };
 const bannerStorageKey = 'banana21-announcement-dismissed-v1';
 
@@ -188,6 +189,7 @@ export function BananaHeader(props: BananaHeaderProps) {
             ))}
           </nav>
           <div className="banana-header-actions">
+            {props.rewards}
             <div className="banana-mobile-theme">{themeControl}</div>
             <div className="banana-desktop-controls">
               {themeControl}

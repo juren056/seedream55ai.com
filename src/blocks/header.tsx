@@ -6,6 +6,7 @@ import { envConfigs } from '@/config';
 import { localeNames } from '@/config/locale';
 import { getLocale, locales, setLocale } from '@/paraglide/runtime.js';
 import { bananaText } from '@/blocks/banana-messages';
+import { CreatorRewards } from '@/blocks/creator-rewards';
 import { BananaHeader } from '@/components/banana-header';
 import { SiteUserMenu } from '@/components/site-user-menu';
 
@@ -45,6 +46,7 @@ export function Header({ announcement = true }: { announcement?: boolean }) {
       mobileSignupLabel={text('sign_up')}
       openMenuLabel={text('open_menu')}
       closeMenuLabel={text('close_menu')}
+      rewards={<CreatorRewards />}
       languageLabel={text('language')}
       languages={locales.map((code) => ({
         code,

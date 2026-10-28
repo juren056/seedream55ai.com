@@ -24,6 +24,7 @@ import {
   CREATION_NUDGE_DELAY_MS,
   CREATION_NUDGE_STORAGE_KEY,
 } from '@/lib/creation-nudge-policy';
+import { CREATOR_REWARDS_OPEN_EVENT } from '@/lib/creator-rewards';
 import {
   wrapShowcaseIndex,
   type CommunityShowcaseItem,
@@ -168,6 +169,7 @@ export function CreationNudge() {
         document.visibilityState !== 'visible' ||
         shownRef.current ||
         interacting ||
+        document.querySelector('[role="dialog"]:not([data-closed])') ||
         window.innerWidth < 768
       ) {
         return;
@@ -197,11 +199,17 @@ export function CreationNudge() {
     document.addEventListener('visibilitychange', maybeShow);
     document.addEventListener('pointerdown', onInteraction, true);
     document.addEventListener('focusin', onInteraction, true);
+    const onRewardsOpen = () => {
+      interacting = true;
+      setOpen(false);
+    };
+    window.addEventListener(CREATOR_REWARDS_OPEN_EVENT, onRewardsOpen);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', maybeShow);
       document.removeEventListener('pointerdown', onInteraction, true);
       document.removeEventListener('focusin', onInteraction, true);
+      window.removeEventListener(CREATOR_REWARDS_OPEN_EVENT, onRewardsOpen);
     };
   }, []);
 

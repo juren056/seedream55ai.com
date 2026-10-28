@@ -129,7 +129,7 @@ for (const id of ['NB-05', 'NB-06', 'NB-07', 'NB-08', 'NB-16', 'NB-17']) {
       d.operation,
       d.resolution
     ),
-    8
+    d.operation === 'edit' ? 14 : 12
   );
 }
 assert.equal(publicRecipeDraft('NB-18'), null);
@@ -164,7 +164,7 @@ assert.equal(
     switchedAfterRestore.operation,
     switchedAfterRestore.resolution
   ),
-  8
+  14
 );
 const asset = normalizeGeneratorDraft({
   ...old,
