@@ -142,3 +142,19 @@ redirect. Same-page session transitions also retain the current local selection.
 Persistence failures keep the selection and stop that redirect. This closes the
 third login entry path, alongside the generator CTA and header auth links. No
 visible content, SEO metadata, billing or provider routing changes in this patch.
+
+### Owner-requested popup revision — 2026-10-28
+
+The owner replaces the initial interruption policy: homepage creation nudges now
+apply to signed-in and signed-out visitors after five seconds, with one display
+per browser per three hours. Mobile widths below 768px, existing prompt drafts,
+generator interaction and hidden pages remain suppressed. The existing timestamp
+is retained, so changing the policy does not erase browser cooldown history.
+
+The owner also removes the second generation-confirmation dialog. Clicking
+Generate now retrieves the current server quote and submits that quote/version
+without another click. Server quote validation, balance checks, tariffs, refund
+logic and safety checks are unchanged. A failed quote or changed-price rejection
+does not auto-retry generation. The unused dialog and its client handler are
+removed. The homepage boundary refresh is limited to the two authorized behavior
+files; public SEO content and all imagery remain protected by the prior capture.

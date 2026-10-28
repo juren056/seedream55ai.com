@@ -9,20 +9,6 @@ export type GenerationQuote = {
   inputMegapixels: number[];
 };
 
-type Handler = (quote: GenerationQuote) => Promise<boolean>;
-let handler: Handler | undefined;
-export function registerGenerationConfirmation(next: Handler) {
-  handler = next;
-  return () => {
-    if (handler === next) handler = undefined;
-  };
-}
-export async function confirmGenerationQuote(quote: GenerationQuote) {
-  if (!handler)
-    throw new Error('The quote dialog is not ready. Please try again.');
-  return handler(quote);
-}
-
 /** Normalize legacy public tools for the same authoritative pricing engine. */
 export function pricingInput(url: string, body: Record<string, unknown>) {
   if (url === '/api/studio/run') return body;

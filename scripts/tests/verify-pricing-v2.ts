@@ -13,11 +13,7 @@ import {
   isRetiredPricingProduct,
   listPricingProducts,
 } from '../../src/config/pricing';
-import {
-  confirmGenerationQuote,
-  pricingInput,
-  registerGenerationConfirmation,
-} from '../../src/lib/generation-confirmation';
+import { pricingInput } from '../../src/lib/generation-quote';
 import {
   imageDimensions,
   readImageDimensions,
@@ -209,22 +205,8 @@ async function main() {
       imageUrls: [],
     }
   );
-  let charged = false;
-  const unregister = registerGenerationConfirmation(async () => false);
-  const accepted = await confirmGenerationQuote({
-    credits: 12,
-    version: CREATIVE_PRICING_VERSION,
-    model: 'Seedream 5.5',
-    outputCount: 1,
-    inputCount: 0,
-    size: 'auto_1K',
-    inputMegapixels: [],
-  });
-  if (accepted) charged = true;
-  assert.equal(charged, false);
-  unregister();
   console.log(
-    'PASS pricing v2: tier boundaries, references, quality, prompt budgets, batches, legacy/new products, annual gate, quote consent, measured pixels and SSRF rejection. No paid calls or customer mutations.'
+    'PASS pricing v2: tier boundaries, references, quality, prompt budgets, batches, legacy/new products, annual gate, server quote validation, measured pixels and SSRF rejection. No paid calls or customer mutations.'
   );
 }
 void main();

@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { useSession } from '@/core/auth/client';
 import {
   HOMEPAGE_EXAMPLES,
   homepageExampleSelection,
@@ -66,7 +65,6 @@ type OriginalNudgeItem = {
 type NudgeItem = OriginalNudgeItem | CommunityShowcaseItem;
 
 export function CreationNudge() {
-  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -155,7 +153,6 @@ export function CreationNudge() {
   }, [edgeDirection, edgeIntensity]);
 
   useEffect(() => {
-    if (session?.user) return;
     let delayElapsed = false;
     let interacting = false;
     const onInteraction = (event: Event) => {
@@ -206,7 +203,7 @@ export function CreationNudge() {
       document.removeEventListener('pointerdown', onInteraction, true);
       document.removeEventListener('focusin', onInteraction, true);
     };
-  }, [session?.user?.id]);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');

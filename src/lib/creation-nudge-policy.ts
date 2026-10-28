@@ -1,6 +1,6 @@
 export const CREATION_NUDGE_STORAGE_KEY = 'seedream:creation-nudge:last-shown';
-export const CREATION_NUDGE_DELAY_MS = 20_000;
-const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+export const CREATION_NUDGE_DELAY_MS = 5_000;
+const COOLDOWN_MS = 3 * 60 * 60 * 1000;
 
 export function canShowCreationNudge(
   lastShown: string | null,

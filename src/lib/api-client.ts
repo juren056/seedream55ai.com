@@ -59,17 +59,16 @@ export const apiPost = async <T = void>(
       url
     )
   ) {
-    const { confirmGenerationQuote, pricingInput } =
-      await import('@/lib/generation-confirmation');
+    const { pricingInput } = await import('@/lib/generation-quote');
     const input = (body ?? {}) as Record<string, unknown>;
     const quote = await request<
-      import('@/lib/generation-confirmation').GenerationQuote
+      import('@/lib/generation-quote').GenerationQuote
     >('/api/studio/quote', {
       method: 'POST',
       body: JSON.stringify(pricingInput(url, input)),
     });
-    if (!(await confirmGenerationQuote(quote)))
-      throw new ApiError(-1, 'Generation cancelled');
+    // The Generate click authorizes this request. Keep the current server
+    // quote/version so it can reject changed pricing without a second dialog.
     body = {
       ...input,
       confirmedCredits: quote.credits,
