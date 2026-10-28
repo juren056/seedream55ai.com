@@ -3830,5 +3830,7 @@
   "creator_rewards.estimate_note": "Final cost is shown before submission.",
   "creator_rewards.next_cost": "With the current settings, the next request is estimated at {credits} credits.",
   "creator_rewards.plans": "Explore credit packs",
-  "creator_rewards.description_generic": "Choose a creative task or continue your draft. Sign in to view your balance and daily check-in status."
+  "creator_rewards.description_generic": "Choose a creative task or continue your draft. Sign in to view your balance and daily check-in status.",
+  "cursor_effect.enable": "Enable cursor effects",
+  "cursor_effect.disable": "Disable cursor effects"
 }
