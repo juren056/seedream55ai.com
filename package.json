@@ -67,7 +67,10 @@
     "db:generation-feedback:ensure": "tsx scripts/with-env.ts tsx scripts/ensure-generation-feedback-schema.ts",
     "i18n:lookups": "node scripts/generate-dynamic-message-lookups.mjs",
     "test:i18n-lookups": "node scripts/generate-dynamic-message-lookups.mjs --check && tsx scripts/verify-dynamic-message-lookups.ts && tsx scripts/verify-direct-message-imports.ts",
-    "test:startup-js": "node scripts/verify-client-startup.mjs"
+    "test:startup-js": "node scripts/verify-client-startup.mjs",
+    "db:generate:offers": "drizzle-kit generate --config=drizzle.offer.config.ts",
+    "db:migrate:offers": "node scripts/migrate-welcome-offer.mjs",
+    "test:welcome-offer": "tsx scripts/tests/welcome-offer.test.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": "prettier --write",

@@ -24,6 +24,7 @@ type BananaHeaderProps = {
   navLabel: string;
   links: BananaNavLink[];
   announcement?: { text: string; cta: string; dismiss: string };
+  promotion?: (onDismiss: () => void) => ReactNode;
   loginLabel: string;
   signupLabel: string;
   mobileSignupLabel: string;
@@ -39,9 +40,11 @@ type BananaHeaderProps = {
   account?: ReactNode;
   rewards?: ReactNode;
 };
-const bannerStorageKey = 'banana21-announcement-dismissed-v1';
 
 export function BananaHeader(props: BananaHeaderProps) {
+  const bannerStorageKey = props.promotion
+    ? 'seedream:welcome-offer:ribbon-dismissed:v1'
+    : 'banana21-announcement-dismissed-v1';
   const [menuOpen, setMenuOpen] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   useEffect(() => {
@@ -50,7 +53,7 @@ export function BananaHeader(props: BananaHeaderProps) {
     } catch {
       /* Storage is optional. */
     }
-  }, []);
+  }, [bannerStorageKey]);
   const dismissBanner = () => {
     setBannerDismissed(true);
     try {
@@ -102,6 +105,7 @@ export function BananaHeader(props: BananaHeaderProps) {
   );
   return (
     <>
+      {!bannerDismissed && props.promotion?.(dismissBanner)}
       {props.announcement && !bannerDismissed && (
         <aside className="banana-announcement">
           <span>{props.announcement.text}</span>

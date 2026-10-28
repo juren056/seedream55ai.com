@@ -1,0 +1,106 @@
+.membership-offer-banner {
+  position: relative;
+  z-index: 31;
+  min-height: 40px;
+  background: #bd2334;
+  color: #fff;
+}
+.membership-offer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  min-height: 40px;
+  padding: 4px 48px 4px 16px;
+  color: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.membership-offer-banner + .banana-announcement {
+  display: none;
+}
+.membership-offer-banner strong {
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.membership-offer-banner small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.membership-offer-condition {
+  white-space: nowrap;
+}
+.membership-offer-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.membership-offer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.membership-offer-close {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+}
+.membership-offer-close:hover {
+  background: #ffffff1f;
+}
+.membership-offer-content:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.membership-offer-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.membership-offer-note {
+  margin: 16px auto;
+  max-width: 920px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+details.membership-offer-note summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.membership-offer-price-note {
+  color: var(--primary);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .membership-offer-content {
+    gap: 0 9px;
+    padding: 5px 44px 5px 10px;
+    min-height: 42px;
+    line-height: 19px;
+  }
+  .membership-offer-banner strong {
+    font-size: 13px;
+  }
+  .membership-offer-banner small {
+    font-size: 10px;
+  }
+}

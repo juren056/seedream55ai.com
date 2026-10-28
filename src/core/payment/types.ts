@@ -98,6 +98,8 @@ export interface PaymentOrder {
   paymentMethodTypes?: string[];
   /** Stripe's on-site form; hosted checkout remains the default for other callers. */
   checkoutUi?: 'hosted' | 'embedded';
+  /** Server-authorized first-cycle offer; never read from the request body. */
+  welcomeOffer?: { couponId: string; amountOff: number; expiresAt: number };
   customFields?: PaymentCustomField[]; // optional for custom fields
 }
 

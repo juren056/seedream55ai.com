@@ -56,6 +56,14 @@ export function BananaCheckout({
     : product?.prepaidMonths
       ? copy.prepaid
       : copy.once;
+  const hasDiscount =
+    !!product?.offer && product.priceInCents < (product.listPriceInCents ?? 0);
+  const listMoney = product?.listPriceInCents
+    ? new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: product.currency,
+      }).format(product.listPriceInCents / 100)
+    : '';
   const validity = product?.creditSchedule
     ? copy.monthlyCycle
     : product?.recurring || product?.prepaidMonths
@@ -78,6 +86,7 @@ export function BananaCheckout({
           <div className="checkout-product">
             <p>{product?.productName || brand}</p>
             <strong>{money}</strong>
+            {hasDiscount && <del>{listMoney}</del>}
             <span>{billing}</span>
           </div>
           <h2>{copy.details}</h2>
@@ -124,8 +133,18 @@ export function BananaCheckout({
           <div className="checkout-total">
             <span>{product?.productName || '—'}</span>
             <strong>{money}</strong>
+            {hasDiscount && <del>{listMoney}</del>}
             <span>{billing}</span>
           </div>
+          {hasDiscount && (
+            <div className="membership-offer-note">
+              <strong className="membership-offer-price-note">
+                {copy.offer}
+              </strong>
+              <p>{product?.recurring ? copy.renewalPrice : ''}</p>
+              <p>{copy.offerTerms}</p>
+            </div>
+          )}
           <div
             className={`checkout-form${paymentForm ? 'checkout-form-embedded' : ''}`}
           >

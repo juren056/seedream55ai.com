@@ -56,6 +56,7 @@ export function CreatorRewards() {
   const [sceneId, setSceneId] = useState<string>();
   const [pending, setPending] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const signedIn = hydrated && !!session?.user;
   useEffect(() => setHydrated(true), []);
   const authLock = useRef(false);
   const rewardSource = useRef('header_reward');
@@ -161,21 +162,17 @@ export function CreatorRewards() {
         data-content-update="creator-rewards-entry"
         className="banana-chrome-icon creator-rewards-trigger"
         aria-label={
-          session?.user
-            ? m['creator_rewards.daily']()
-            : m['creator_rewards.entry']()
+          signedIn ? m['creator_rewards.daily']() : m['creator_rewards.entry']()
         }
         title={
-          session?.user
-            ? m['creator_rewards.daily']()
-            : m['creator_rewards.entry']()
+          signedIn ? m['creator_rewards.daily']() : m['creator_rewards.entry']()
         }
         disabled={!hydrated}
         onClick={() => openRewards()}
       >
         <Gift size={19} aria-hidden="true" />
         <span className="sr-only">
-          {session?.user
+          {signedIn
             ? m['creator_rewards.daily']()
             : m['creator_rewards.entry']()}
         </span>

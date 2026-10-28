@@ -129,7 +129,49 @@ export class StripeProvider implements PaymentProvider {
       }
 
       // pre-set promotion code
-      if (order.discount && order.discount.code) {
+      if (order.welcomeOffer) {
+        const offer = order.welcomeOffer;
+        if (
+          Date.now() >= offer.expiresAt ||
+          !Number.isSafeInteger(offer.amountOff) ||
+          offer.amountOff <= 0 ||
+          offer.amountOff >= order.price.amount
+        )
+          throw new Error(
+            'Offer expired or invalid. Refresh checkout to review the current price.'
+          );
+        let coupon: Stripe.Coupon;
+        try {
+          coupon = await this.client.coupons.retrieve(offer.couponId);
+        } catch (error) {
+          if ((error as { code?: string }).code !== 'resource_missing')
+            throw error;
+          coupon = await this.client.coupons.create(
+            {
+              id: offer.couponId,
+              name: '24-hour membership offer · first payment',
+              amount_off: offer.amountOff,
+              currency: order.price.currency,
+              duration: 'once',
+              redeem_by: Math.floor(offer.expiresAt / 1000),
+            },
+            { idempotencyKey: offer.couponId }
+          );
+        }
+        if (
+          !coupon.valid ||
+          coupon.duration !== 'once' ||
+          coupon.amount_off !== offer.amountOff ||
+          coupon.currency !== order.price.currency ||
+          coupon.redeem_by !== Math.floor(offer.expiresAt / 1000)
+        )
+          throw new Error('Offer configuration mismatch');
+        if (Date.now() >= offer.expiresAt)
+          throw new Error('Offer expired. Refresh checkout.');
+        sessionParams.discounts = [{ coupon: coupon.id }];
+        // Stripe requires at least 30 minutes; reserve an opened checkout for 31.
+        sessionParams.expires_at = Math.floor(Date.now() / 1000) + 31 * 60;
+      } else if (order.discount && order.discount.code) {
         sessionParams.discounts = [
           {
             promotion_code: order.discount.code,

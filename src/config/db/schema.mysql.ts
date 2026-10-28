@@ -44,6 +44,14 @@ export const user = table(
   ]
 );
 
+export const welcomeOffer = table('welcome_offer', {
+  userId: varchar191('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  startsAt: timestamp('starts_at', { fsp: 3 }).notNull(),
+  expiresAt: timestamp('expires_at', { fsp: 3 }).notNull(),
+});
+
 export const session = table(
   'session',
   {

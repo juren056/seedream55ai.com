@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793204563792,
+      "tag": "0000_account_welcome_offer",
+      "breakpoints": true
+    }
+  ]
+}

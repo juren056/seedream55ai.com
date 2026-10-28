@@ -47,6 +47,14 @@ export const user = table(
   ]
 );
 
+export const welcomeOffer = table('welcome_offer', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  startsAt: integer('starts_at', { mode: 'timestamp_ms' }).notNull(),
+  expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+});
+
 export const session = table(
   'session',
   {

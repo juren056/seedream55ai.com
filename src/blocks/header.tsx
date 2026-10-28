@@ -2,26 +2,37 @@ import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 
 import { useSession } from '@/core/auth/client';
+import { usePathname } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { localeNames } from '@/config/locale';
 import { getLocale, locales, setLocale } from '@/paraglide/runtime.js';
 import { bananaText } from '@/blocks/banana-messages';
 import { CreatorRewards } from '@/blocks/creator-rewards';
+import { MembershipOfferBanner } from '@/blocks/membership-offer';
 import { BananaHeader } from '@/components/banana-header';
 import { SiteUserMenu } from '@/components/site-user-menu';
 
 export function Header({ announcement = true }: { announcement?: boolean }) {
   const locale = getLocale();
+  const pathname =
+    usePathname()
+      .replace(/^\/zh(?=\/|$)/, '')
+      .replace(/\/+$/, '') || '/';
   const text = (key: string) =>
     bananaText(`chrome.${key}`, locale === 'zh' ? 'zh' : 'en');
   const { data: session } = useSession();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const user = session?.user;
+  const user = mounted ? session?.user : undefined;
   return (
     <BananaHeader
       brand={envConfigs.app_name}
+      promotion={
+        announcement && (pathname === '/' || pathname === '/pricing')
+          ? (dismiss) => <MembershipOfferBanner onDismiss={dismiss} />
+          : undefined
+      }
       logo={envConfigs.app_logo}
       navLabel={text('navigation')}
       links={[

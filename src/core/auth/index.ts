@@ -14,6 +14,7 @@ import { getAllConfigs } from '@/modules/config/service';
 import { grantForNewUser } from '@/modules/credits/service';
 import { redeemInviteCode } from '@/modules/invite-codes/service';
 import { grantRoleForNewUser } from '@/modules/rbac/service';
+import { ensureWelcomeOffer } from '@/modules/welcome-offers/service';
 import { applySiteAuthPolicy, SITE_ACCOUNT_LINKING } from '@/lib/auth-policy';
 import { getUuid } from '@/lib/hash';
 
@@ -456,6 +457,13 @@ export function getAuth(configs?: Record<string, string>) {
       session: {
         create: {
           before: async (session) => isAccountAccessAllowed(session.userId),
+          after: async (session) => {
+            try {
+              await ensureWelcomeOffer(session.userId);
+            } catch {
+              console.warn('Welcome offer initialization unavailable');
+            }
+          },
         },
       },
     },

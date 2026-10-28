@@ -6,10 +6,13 @@ import { getPricingProduct, isRetiredPricingProduct } from '@/config/pricing';
 import { getAllConfigs } from '@/modules/config/service';
 import { createCheckout } from '@/modules/payment/service';
 import { getCurrentSubscription } from '@/modules/subscriptions/service';
+import { ensureWelcomeOffer } from '@/modules/welcome-offers/service';
 import { isProduction } from '@/lib/env';
+import { md5 } from '@/lib/hash';
 import { isStripeCheckoutReady } from '@/lib/payment-readiness';
 import { enforceMinIntervalRateLimit } from '@/lib/rate-limit';
 import { respData, respErr } from '@/lib/resp';
+import { membershipOfferPrice } from '@/lib/welcome-offer';
 
 function safeSameOriginPath(
   input: string | undefined | null,
@@ -114,6 +117,35 @@ async function POST({ request }: { request: Request }) {
     const testAmount =
       !isProduction && testAmountRaw ? parseInt(testAmountRaw) : 0;
     const chargeAmount = testAmount > 0 ? testAmount : product.priceInCents;
+    const offer = product.membership
+      ? await ensureWelcomeOffer(session.user.id)
+      : undefined;
+    const netAmount =
+      testAmount > 0 ? chargeAmount : membershipOfferPrice(product, offer);
+    if (
+      body.expected_total !== undefined &&
+      (!Number.isSafeInteger(body.expected_total) ||
+        body.expected_total !== netAmount)
+    ) {
+      return respErr(
+        'Price changed. Refresh checkout to review the current amount.',
+        { status: 409 }
+      );
+    }
+    const welcomeOffer =
+      offer?.state === 'active' &&
+      netAmount < chargeAmount &&
+      providerKey === 'stripe'
+        ? {
+            couponId: `wel50_${md5(`${session.user.id}:${offer.startsAt}:${product.productId}`)}`,
+            amountOff: chargeAmount - netAmount,
+            expiresAt: offer.expiresAt!,
+          }
+        : undefined;
+    if (netAmount < chargeAmount && !welcomeOffer)
+      return respErr('Offer is unavailable with this payment method', {
+        status: 400,
+      });
 
     // Build success/cancel URLs — only accept same-origin redirects.
     const baseUrl = configs.app_url || 'http://localhost:3000';
@@ -155,15 +187,44 @@ async function POST({ request }: { request: Request }) {
           : undefined,
         paymentMethodTypes: product.paymentMethodTypes,
         checkoutUi: ui_mode === 'embedded' ? 'embedded' : 'hosted',
+        welcomeOffer,
+        metadata: welcomeOffer
+          ? {
+              offer: 'welcome-membership-50',
+              offer_started_at: String(offer!.startsAt),
+              offer_expires_at: String(offer!.expiresAt),
+              original_amount: String(chargeAmount),
+              expected_amount: String(netAmount),
+            }
+          : undefined,
       },
       provider: providerKey,
     });
 
+    const productSnapshot = {
+      productId: product.productId,
+      productName: product.productName,
+      priceInCents: netAmount,
+      listPriceInCents: product.priceInCents,
+      currency: product.currency,
+      credits: product.credits,
+      creditsValidDays: product.creditsValidDays,
+      recurring: product.type === PaymentType.SUBSCRIPTION,
+      billingInterval: product.plan?.interval,
+      creditSchedule: product.creditSchedule,
+      prepaidMonths: product.membership?.durationMonths,
+      paymentMethods: product.paymentMethodTypes ?? ['card'],
+      offer,
+      checkoutExpiresAt: checkout.checkoutResult?.expires_at
+        ? Number(checkout.checkoutResult.expires_at) * 1000
+        : undefined,
+    };
     const payload =
       ui_mode === 'embedded'
         ? {
             client_secret: checkout.checkoutInfo.clientSecret,
             publishable_key: configs.stripe_publishable_key,
+            product: productSnapshot,
           }
         : { checkout_url: checkout.checkoutInfo.checkoutUrl };
     return respData(payload, {

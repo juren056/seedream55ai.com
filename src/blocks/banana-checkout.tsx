@@ -4,12 +4,15 @@ import type { CheckoutProduct } from '@/types/checkout';
 import { useSession } from '@/core/auth/client';
 import { envConfigs } from '@/config';
 import { trackFunnelEvent } from '@/lib/analytics-events';
-import { ApiError, apiGet, apiPost } from '@/lib/api-client';
+import { ApiError, apiPost } from '@/lib/api-client';
 import { m } from '@/paraglide/messages.js';
 import { getLocale, localizeHref } from '@/paraglide/runtime.js';
+import { useMembershipOffer } from '@/hooks/use-membership-offer';
 import { usePublicConfig } from '@/hooks/use-public-config';
 import { BananaCheckout } from '@/components/banana-checkout';
 import { StripeEmbeddedCheckout } from '@/components/stripe-embedded-checkout';
+
+import '@/styles/membership-offer.css';
 
 export function Checkout({
   productId,
@@ -20,12 +23,10 @@ export function Checkout({
 }) {
   const { data: session, isPending: sessionPending } = useSession();
   const configs = usePublicConfig();
-  const products = useQuery({
-    queryKey: ['checkout-products'],
-    queryFn: () => apiGet<CheckoutProduct[]>('/api/payment/products'),
-    staleTime: 60_000,
-  });
-  const product = products.data?.find((item) => item.productId === productId);
+  const products = useMembershipOffer();
+  const product = products.products?.find(
+    (item) => item.productId === productId
+  );
   const ready =
     configs.data?.stripe_ready === 'true' &&
     configs.data?.stripe_enabled === 'true';
@@ -36,11 +37,13 @@ export function Checkout({
       const result = await apiPost<{
         client_secret: string;
         publishable_key: string;
+        product?: CheckoutProduct;
       }>('/api/payment/checkout', {
         product_id: productId,
         payment_provider: 'stripe',
         redirect: returnPath,
         ui_mode: 'embedded',
+        expected_total: product?.priceInCents,
       });
       trackFunnelEvent('checkout_started', {
         product: productId,
@@ -70,6 +73,7 @@ export function Checkout({
           payment_provider: 'stripe',
           redirect: returnPath,
           ui_mode: 'hosted',
+          expected_total: product?.priceInCents,
         }
       );
       const checkoutUrl = new URL(result.checkout_url || '');
@@ -108,7 +112,7 @@ export function Checkout({
       brand={envConfigs.app_name}
       logo={envConfigs.app_logo}
       locale={getLocale()}
-      product={product}
+      product={checkout.data?.product ?? product}
       email={session?.user?.email}
       loading={products.isPending || configs.isPending || sessionPending}
       pending={checkout.isFetching}
@@ -166,6 +170,11 @@ export function Checkout({
         unavailable: m['checkout.error'](),
         retry: m['checkout.retry'](),
         fallback: m['checkout.fallback'](),
+        offer: m['offer.card_discount'](),
+        offerTerms: m['offer.terms'](),
+        renewalPrice: m['offer.renewal']({
+          price: `$${((product?.listPriceInCents ?? product?.priceInCents ?? 0) / 100).toFixed(2)}`,
+        }),
       }}
       onCheckout={() => {
         if (!session?.user) {

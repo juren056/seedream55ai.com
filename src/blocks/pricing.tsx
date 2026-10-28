@@ -20,7 +20,9 @@ import { Link, useRouter } from '@/core/i18n/navigation';
 import { pricingCatalog } from '@/config/pricing';
 import { productCredits, welcomeReward } from '@/config/product-facts';
 import { trackFunnelEvent } from '@/lib/analytics-events';
+import { offerClock } from '@/lib/welcome-offer';
 import { m } from '@/paraglide/messages.js';
+import { useMembershipOffer } from '@/hooks/use-membership-offer';
 import { usePublicConfig } from '@/hooks/use-public-config';
 import {
   PricingTable,
@@ -42,6 +44,7 @@ export function Pricing({
   const router = useRouter();
   const { data: session } = useSession();
   const publicConfig = usePublicConfig();
+  const membershipOffer = useMembershipOffer();
   // Prerender has no account config. A warm HTTP cache can resolve the query
   // before hydration reaches this block; reveal runtime-only rewards after mount.
   const [mounted, setMounted] = useState(false);
@@ -365,28 +368,56 @@ export function Pricing({
   ].filter((group): group is PricingGroup => Boolean(group));
   const honestGroups: PricingGroup[] = prioritizedGroups.map((group) => ({
     ...group,
-    plans: group.plans.map((plan) => ({
-      ...plan,
-      price: `$${((pricingCatalog[plan.productId ?? '']?.priceInCents ?? plan.priceInCents ?? 0) / 100).toFixed(2)}`,
-      priceInCents:
-        pricingCatalog[plan.productId ?? '']?.priceInCents ?? plan.priceInCents,
-      credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
-      originalPrice: undefined,
-      promotionLabel: undefined,
-      // Account credits stay unchanged; model costs are quoted by the server.
-      features: [
-        {
-          icon: Sparkles,
-          label: `${productCredits(plan.productId ?? '', plan.credits ?? 0).toLocaleString()} ${m['growth.rewards.credit_unit']()}`,
-        },
-        { icon: Images, label: m['landing.pricing.selected_quote']() },
-        ...plan.features.filter(
-          (feature) =>
-            typeof feature === 'string' ||
-            (feature.icon !== Images && feature.icon !== Sparkles)
-        ),
-      ],
-    })),
+    plans: group.plans.map((plan) => {
+      const regular = pricingCatalog[plan.productId ?? ''];
+      const current = membershipOffer.products?.find(
+        (product) => product.productId === plan.productId
+      );
+      const discounted =
+        current?.offer &&
+        current.offer.state !== 'expired' &&
+        current.priceInCents < (current.listPriceInCents ?? 0);
+      const original = `$${((regular?.priceInCents ?? plan.priceInCents ?? 0) / 100).toFixed(2)}`;
+      const amount =
+        current?.priceInCents ??
+        regular?.priceInCents ??
+        plan.priceInCents ??
+        0;
+      return {
+        ...plan,
+        price: `$${(amount / 100).toFixed(2)}`,
+        priceInCents: amount,
+        credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
+        originalPrice: discounted ? original : undefined,
+        promotionLabel: current
+          ? current.offer
+            ? discounted
+              ? current.offer.state === 'preview'
+                ? m['offer.card_preview']()
+                : m['offer.card_active']({
+                    time: offerClock(membershipOffer.offer?.remainingMs ?? 0),
+                  })
+              : m['offer.expired']()
+            : m['offer.excluded']()
+          : undefined,
+        billingNote: discounted
+          ? `${plan.billingNote ?? ''} ${current.recurring ? m['offer.renewal']({ price: original }) : m['offer.prepaid']()}`
+          : plan.billingNote,
+        // Account credits stay unchanged; model costs are quoted by the server.
+        features: [
+          {
+            icon: Sparkles,
+            label: `${productCredits(plan.productId ?? '', plan.credits ?? 0).toLocaleString()} ${m['growth.rewards.credit_unit']()}`,
+          },
+          { icon: Images, label: m['landing.pricing.selected_quote']() },
+          ...plan.features.filter(
+            (feature) =>
+              typeof feature === 'string' ||
+              (feature.icon !== Images && feature.icon !== Sparkles)
+          ),
+        ],
+      };
+    }),
   }));
   const groups: PricingGroup[] = compact
     ? honestGroups.filter((group) =>
@@ -446,6 +477,12 @@ export function Pricing({
           selectedPlanId={returningPlanId}
           showAllGroups={compact}
         />
+        {membershipOffer.offer && (
+          <details className="membership-offer-note">
+            <summary>{m['offer.rules']()}</summary>
+            <p>{m['offer.terms']()}</p>
+          </details>
+        )}
         <p className="text-muted-foreground mx-auto mt-5 max-w-3xl text-center text-xs leading-5">
           {m['landing.pricing.estimate_conditions']()}{' '}
           <Link href="/refund-policy" className="underline underline-offset-2">

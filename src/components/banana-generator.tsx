@@ -210,6 +210,8 @@ export function BananaGenerator({
   resultOffer?: (quote: { cost?: number; ready: boolean }) => ReactNode;
 }) {
   const { data: session } = useSession();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const router = useRouter();
   const fieldId = useId();
   const [modelId, setModelId] = useState<CreativeModelId>(initialModel);
@@ -274,7 +276,9 @@ export function BananaGenerator({
   });
   const state = availability.data?.find((item) => item.id === modelId);
   const ready =
-    model.productionEnabled && Boolean(state?.configured && state.enabled);
+    hydrated &&
+    model.productionEnabled &&
+    Boolean(state?.configured && state.enabled);
   const supportsBatch = getCreativeOutputLimit(modelId) > 1;
   const count = supportsBatch ? outputCount : 1;
   const selectedResolution = model.resolutions?.includes(resolution || '')
@@ -1162,13 +1166,14 @@ export function BananaGenerator({
       ].includes(key) && ['string', 'number'].includes(typeof value)
   );
   useEffect(() => setResultIndex(0), [taskId, selectedHistory?.id]);
-  const pendingCopy = availability.isPending
-    ? copy.checking
-    : availability.isError
-      ? copy.check_failed
-      : ready
-        ? copy.ready
-        : copy.pending;
+  const pendingCopy =
+    !hydrated || availability.isPending
+      ? copy.checking
+      : availability.isError
+        ? copy.check_failed
+        : ready
+          ? copy.ready
+          : copy.pending;
   const modelOptions = allModels
     ? SELECTABLE_CREATIVE_MODELS
     : WORKBENCH_MODELS.map(
@@ -1907,7 +1912,7 @@ export function BananaGenerator({
                     : copy.flow_unknown}
                 </dd>
               </div>
-              {session?.user && (
+              {hydrated && session?.user && (
                 <>
                   <div>
                     <dt>{copy.balance_label || copy.flow_balance}</dt>
@@ -2311,7 +2316,7 @@ export function BananaGenerator({
               </p>
             </div>
           )}
-          {session?.user && (
+          {hydrated && session?.user && (
             <section className="banana-generator__recent">
               <div className="banana-generator__recent-heading">
                 <h3>{copy.recent}</h3>
