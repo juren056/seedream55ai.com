@@ -116,13 +116,14 @@ export function PricingTable({
       {/* Group tabs — pill toggle */}
       {groups.length > 1 && !showAllGroups && (
         <div className="flex justify-center">
-          <div className="border-border bg-muted/40 inline-flex max-w-full items-center overflow-x-auto rounded-full border p-1">
+          <div className="border-border bg-muted/40 grid w-full grid-cols-2 items-stretch gap-1 rounded-2xl border p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:items-center sm:gap-0 sm:overflow-x-auto sm:rounded-full">
             {groups.map((group) => (
               <button
                 key={group.key}
+                aria-pressed={activeGroup === group.key}
                 onClick={() => setActiveGroup(group.key)}
                 className={cn(
-                  'min-h-10 shrink-0 rounded-full px-5 py-1.5 text-sm font-medium transition-colors',
+                  'min-h-11 min-w-0 rounded-xl px-3 py-2 text-sm leading-snug font-medium whitespace-normal transition-colors sm:min-h-10 sm:shrink-0 sm:rounded-full sm:px-5 sm:py-1.5 sm:whitespace-nowrap',
                   activeGroup === group.key
                     ? 'bg-background text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'

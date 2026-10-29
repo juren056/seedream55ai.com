@@ -1087,3 +1087,19 @@
     scroll-margin-top: 100px;
   }
 }
+
+@media (max-width: 639px) {
+  .banana-generator__recipes button,
+  .banana-generator__starters button,
+  .banana-generator__utilities button,
+  .banana-generator__extras summary,
+  .banana-generator__more-ratios,
+  .banana-generator__outputs button,
+  .banana-generator__select,
+  .banana-generator__retry {
+    min-height: 44px;
+  }
+  .banana-generator__select {
+    height: 44px;
+  }
+}

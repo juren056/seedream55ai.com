@@ -611,3 +611,40 @@
     gap: 40px;
   }
 }
+
+/* Phone-only rhythm: retain every section, image and indexed paragraph. */
+@media (max-width: 639px) {
+  .banana-section {
+    padding-block: 56px;
+  }
+  .banana-section-compact {
+    padding-top: 0;
+  }
+  .banana-faq-grid {
+    gap: 24px;
+  }
+  .nano-site[data-page='pricing'] > main > nav {
+    padding-top: 12px;
+  }
+  .nano-site[data-page='pricing'] > main > header {
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+  .nano-site[data-page='pricing'] > main > header > p {
+    margin-top: 8px;
+  }
+  .nano-site[data-page='pricing'] > main > header > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .nano-site[data-page='pricing'] > main > header > div > a {
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}

@@ -441,21 +441,21 @@ export function Pricing({
   return (
     <section
       id="pricing"
-      className="border-border relative isolate overflow-hidden border-t px-3 py-16 sm:px-4 sm:py-32"
+      className="border-border relative isolate overflow-hidden border-t px-3 py-6 sm:px-4 sm:py-32"
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         {showHeader && (
           <div
             data-tour="subscription-overview"
-            className="mb-9 text-center sm:mb-16"
+            className="mb-4 text-center sm:mb-16"
           >
-            <p className="text-primary mb-3 text-xs font-semibold tracking-[0.2em] uppercase">
+            <p className="text-primary mb-2 text-xs font-semibold tracking-[0.2em] uppercase sm:mb-3">
               {m['landing.pricing.eyebrow']()}
             </p>
-            <Heading className="font-serif text-4xl tracking-tight sm:text-5xl">
+            <Heading className="font-serif text-2xl tracking-tight sm:text-5xl">
               {title ?? m['landing.pricing.title']()}
             </Heading>
-            <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-sm leading-relaxed sm:mt-5 sm:text-base">
+            <p className="text-muted-foreground mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:mt-5 sm:text-base">
               {compact
                 ? m['landing.pricing.homepage_description']()
                 : m['landing.pricing.description']()}

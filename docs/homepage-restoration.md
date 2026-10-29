@@ -1,3 +1,7 @@
+## Owner-approved mobile refinement (2026-10-29)
+
+The owner requests strict execution of the mobile audit plan in `docs/mobile-refinement.md`: improve pricing visibility and billing-option discovery, enlarge mobile touch targets and tighten repeated phone spacing. Preserve all content, metadata, URLs, section order, imagery, desktop layout, business behavior and exact Seedream production identity. Only scoped source hashes are refreshed for this authorized work; built screenshots and SEO preservation must pass before release. No DB migration.
+
 ## Owner-authorized repository brand cleanup (2026-10-28)
 
 Remove unused source-site branding, old domain references and unsafe source-site deployment identities. Preserve every current Seedream image, layout, model ID, supported Nano Banana model choice, retired-URL policy, draft-storage compatibility, payment and credit behavior. Historical evidence retains measured model names/output hashes and uses unchanged local reference assets; anonymized research records are not current deployment instructions. CSS changes in this task remove comments only. Deploy exclusively with the existing Seedream production identity.

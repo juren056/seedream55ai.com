@@ -44,7 +44,10 @@ export function NanoSitePage({
   if (id === 'home')
     return <BananaHome page={page} copy={copy} recipes={recipes} />;
   return (
-    <div className="nano-site bg-background text-foreground min-h-screen">
+    <div
+      className="nano-site bg-background text-foreground min-h-screen"
+      data-page={id}
+    >
       <Header />
       <BananaArticle
         page={page}

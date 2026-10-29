@@ -419,3 +419,44 @@
     margin-top: 32px;
   }
 }
+
+/* Mobile touch targets keep the existing compact header height. */
+@media (max-width: 639px) {
+  .banana-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .banana-header-brand-group {
+    gap: 4px;
+  }
+  .banana-header-brand {
+    min-width: 0;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .banana-header-brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .banana-header-brand > span {
+    min-width: 0;
+  }
+  .banana-chrome-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .banana-header-signup {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  .banana-announcement {
+    min-height: 44px;
+  }
+  .banana-announcement-close {
+    width: 44px;
+    height: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
