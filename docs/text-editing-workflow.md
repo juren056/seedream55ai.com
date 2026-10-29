@@ -98,3 +98,11 @@ original links and remaining content were preserved. Sitemap/media evidence and
 startup resource budgets passed. GSC was read privately: early query samples are
 mainly branded and too small to infer OCR demand. No private analytics are put
 on public pages or in the committed evidence.
+
+## Owner-requested homepage entry removal — 2026-10-29
+
+The owner explicitly removes the homepage text-editing comparison/CTA entry.
+Remove only its composition and homepage scoped SEO approvals, retaining the
+existing feature rows, articles, four genuine cases, source-only recipes, tool
+notes and original evidence. This supersedes the homepage-entry portion above;
+no generation, payment, model, locale or URL changes are authorized by this removal.

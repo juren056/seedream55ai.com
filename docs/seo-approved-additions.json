@@ -7,10 +7,6 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
-    },
-    {
-      "id": "text-editing-entry",
-      "htmlSha256": "c559f0fae1990d0ff64876b30c12551e343afb2b08d272ac33a41e0739e6f80a"
     }
   ],
   "/zh": [
@@ -21,10 +17,6 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
-    },
-    {
-      "id": "text-editing-entry",
-      "htmlSha256": "1269c3f9f266dfa83a30e04c2b80d881f8cee441cd868be4e0145cbcca4f4bd3"
     }
   ],
   "/blog/seedream-getting-started": [
