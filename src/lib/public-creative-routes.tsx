@@ -6,6 +6,7 @@ import { seoHead } from '@/lib/seo';
 import { getLocale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { TextEditingToolNotes } from '@/blocks/text-editing-guide';
 import { DedicatedToolPage } from '@/components/dedicated-tool-workspace';
 import { PublicModelPage } from '@/components/public-model-generator';
 
@@ -88,6 +89,9 @@ export function publicToolRouteOptions(toolId: CreativeToolId) {
       <div className="bg-background text-foreground flex min-h-screen flex-col">
         <Header />
         <DedicatedToolPage toolId={toolId} />
+        {(toolId === 'T11' || toolId === 'T12') && (
+          <TextEditingToolNotes layers={toolId === 'T11'} />
+        )}
         <Footer />
       </div>
     ),

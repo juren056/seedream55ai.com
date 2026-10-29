@@ -5,6 +5,7 @@ import {
 } from '@/config/homepage-examples';
 import { getLocale } from '@/paraglide/runtime.js';
 import { bananaText } from '@/blocks/banana-messages';
+import { TextEditingEntry } from '@/blocks/text-editing-guide';
 import {
   BananaFeaturesSection,
   type BananaFeature,
@@ -50,11 +51,14 @@ export function BananaFeatures() {
   ];
 
   return (
-    <BananaFeaturesSection
-      eyebrow={text('eyebrow')}
-      heading={text('heading')}
-      subtitle={text('subtitle')}
-      features={features}
-    />
+    <>
+      <BananaFeaturesSection
+        eyebrow={text('eyebrow')}
+        heading={text('heading')}
+        subtitle={text('subtitle')}
+        features={features}
+      />
+      <TextEditingEntry />
+    </>
   );
 }

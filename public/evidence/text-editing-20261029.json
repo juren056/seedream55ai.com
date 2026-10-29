@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-29",
+  "method": "Original flat graphic inputs; one reference and first output per case. No output retouching; WebP previews are resized encodings of original PNGs. Not a native 5.5 OCR benchmark.",
+  "records": [
+    {
+      "id": "sale",
+      "date": "2026-10-29",
+      "model": "Seedream 5.0 Pro",
+      "provider": "fal",
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "providerRequestId": "01a185a4-961b-7a50-85bd-88905934016a",
+      "prompt": "Edit the supplied sale poster. Change only \"20% OFF\" to \"30% OFF\" and \"JUN 14\" to \"JUN 21\". Preserve WEEKEND SALE, ONLINE ONLY, the font style, layout, decorative shapes and all other pixels as closely as possible. No extra text.",
+      "parameters": {
+        "image_size": "auto_1K",
+        "outputCount": 1
+      },
+      "credits": 14,
+      "input": "/images/seedream55/text-editing/sale-input.png",
+      "output": "/images/seedream55/text-editing/sale-output.png",
+      "inputSha256": "1fc0efa8014f682c5485ba1fe4e7cc700cbaa81fc5b8778d9ae008b88749d538",
+      "outputSha256": "886347a5135b8d1b564e5ebbc9a45185deabc310a588b79c7c28e01350e9eb07",
+      "dimensions": {
+        "width": 1248,
+        "height": 832
+      }
+    },
+    {
+      "id": "bilingual",
+      "date": "2026-10-29",
+      "model": "Seedream 5.0 Pro",
+      "provider": "fal",
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "providerRequestId": "01a185ac-08cd-71d2-bcc4-b78262918494",
+      "prompt": "Create an English localized version of the supplied Chinese coffee poster. Replace 春日咖啡 with SPRING COFFEE, 限时新品 with NEW THIS SEASON, and 周末见 with SEE YOU THIS WEEKEND. Preserve the green cream palette and cup illustration. Adjust line breaks to fit; no new factual claims or extra text.",
+      "parameters": {
+        "image_size": "auto_1K",
+        "outputCount": 1
+      },
+      "credits": 14,
+      "input": "/images/seedream55/text-editing/bilingual-input.png",
+      "output": "/images/seedream55/text-editing/bilingual-output.png",
+      "inputSha256": "311f68b2b9204360947330c4c1babffe83774a0cd103d45bd700a4c4030ba570",
+      "outputSha256": "0dbb2d67c578919e8ddfdb379ece0c145051554826fc9d3fad46e7d7501a5880",
+      "dimensions": {
+        "width": 1248,
+        "height": 832
+      }
+    },
+    {
+      "id": "packaging",
+      "date": "2026-10-29",
+      "model": "Seedream 5.0 Pro",
+      "provider": "fal",
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "providerRequestId": "01a185ae-1564-7511-b125-a71dfee0c45e",
+      "prompt": "Edit only the product brand name LUMA to NOVA on the supplied packaging concept. Preserve the letter style, box edges, color, BOTANICAL CARE, 50 ml, DAILY FORMULA and the surrounding graphics. Do not redesign the packaging or introduce additional wording.",
+      "parameters": {
+        "image_size": "auto_1K",
+        "outputCount": 1
+      },
+      "credits": 14,
+      "input": "/images/seedream55/text-editing/packaging-input.png",
+      "output": "/images/seedream55/text-editing/packaging-output.png",
+      "inputSha256": "6a50384c403ed1474f511449217f7154b03506e7fee189ac689e56a6266fa801",
+      "outputSha256": "50423ec8ecf4c0cbce040479a6a83c22cb4c07fa90a8ae9ad39e499d9fd14a05",
+      "dimensions": {
+        "width": 1248,
+        "height": 832
+      }
+    },
+    {
+      "id": "complex",
+      "date": "2026-10-29",
+      "model": "Seedream 5.0 Pro",
+      "provider": "fal",
+      "endpoint": "bytedance/seedream/v5/pro/edit",
+      "providerRequestId": "01a185af-86b8-7fc1-b13c-43723bb74451",
+      "prompt": "In the supplied event poster replace only MUSIC NIGHT with JAZZ NIGHT. Preserve the existing typography style, LIVE SESSIONS, FRIDAY, 8 PM, the overlapping curved decorative shapes and colors. Do not add instruments, logos or any new words.",
+      "parameters": {
+        "image_size": "auto_1K",
+        "outputCount": 1
+      },
+      "credits": 14,
+      "input": "/images/seedream55/text-editing/complex-input.png",
+      "output": "/images/seedream55/text-editing/complex-output.png",
+      "inputSha256": "2011843ed669a94e814c0bf4dd8177b5766ca71c1cab7bfff71a82124ba66ada",
+      "outputSha256": "80598128806c429a7cf8d56bb4a3804115e4b77ad539cd1d271dfe847c7fbfad",
+      "dimensions": {
+        "width": 1248,
+        "height": 832
+      }
+    }
+  ]
+}

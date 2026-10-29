@@ -16,6 +16,12 @@ const approvals =
     ? {}
     : JSON.parse(await readFile(process.argv[approvalIndex + 1], 'utf8'));
 const reviewedAdditions = [];
+const replacementIndex = process.argv.indexOf('--approved-text-replacements');
+const approvedTextReplacements =
+  replacementIndex < 0
+    ? {}
+    : JSON.parse(await readFile(process.argv[replacementIndex + 1], 'utf8'));
+const reviewedReplacements = [];
 const attrs = (tag) =>
   Object.fromEntries(
     [...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map((m) => [
@@ -74,13 +80,36 @@ await Promise.all(
         protectedHtml = protectedHtml.replace(matches[0][0], '');
         reviewedAdditions.push(`${pathname}:${addition.id}`);
       }
-      const body = (
+      let body = (
         protectedHtml.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] || ''
       )
         .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
         .replace(/<[^>]*>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+      // Normalize only owner-reviewed visible text changes; all other content
+      // must still match the original snapshot after approved additions are removed.
+      for (const replacement of approvedTextReplacements[pathname] || []) {
+        assert(
+          typeof replacement.before === 'string' &&
+            replacement.before.length > 0
+        );
+        assert(
+          typeof replacement.after === 'string' && replacement.after.length > 0
+        );
+        assert.notEqual(replacement.before, replacement.after);
+        assert.equal(
+          body.split(replacement.after).length,
+          2,
+          `${pathname}: reviewed replacement must occur once`
+        );
+        assert(
+          !body.includes(replacement.before),
+          `${pathname}: old reviewed text remains`
+        );
+        body = body.replace(replacement.after, replacement.before);
+        reviewedReplacements.push(pathname);
+      }
       records[pathname] = {
         title: html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1],
         description: metadata.find((a) => a.name === 'description')?.content,
@@ -95,7 +124,7 @@ await Promise.all(
         ),
         internalLinks: [
           ...new Set(
-            [...html.matchAll(/<a\b[^>]*>/gi)]
+            [...protectedHtml.matchAll(/<a\b[^>]*>/gi)]
               .map((m) => attrs(m[0]).href)
               .filter(
                 (href) =>
@@ -133,4 +162,8 @@ console.log(
 if (reviewedAdditions.length)
   console.log(
     `Only explicitly reviewed additions accepted: ${reviewedAdditions.join(', ')}`
+  );
+if (reviewedReplacements.length)
+  console.log(
+    `Only explicitly reviewed text replacements accepted: ${reviewedReplacements.join(', ')}`
   );

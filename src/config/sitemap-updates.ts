@@ -43,6 +43,15 @@ const contentUpdates = new Map<string, string>([
   ]
     .filter((path) => !isSearchExcludedPath(path))
     .map((path): [string, string] => [path, '2026-10-26']),
+  // Owner-approved image-text workflow, verified source cases and guides.
+  ...[
+    '/',
+    '/blog/readable-text-in-ai-images',
+    '/blog/seedream-model-guide',
+    '/blog/seedream-bilingual-poster-guide',
+    '/add-text-to-image',
+    '/image-layers-editor',
+  ].map((path): [string, string] => [path, '2026-10-29']),
 ]);
 
 export function sitemapLastModified(

@@ -3,7 +3,7 @@ export const meta = {
   description:
     '先锁定中英文文案，再安排海报层级、构图与逐字检查，让画面服务于真实信息。',
   created_at: '2026-10-25',
-  updated_at: '2026-10-28',
+  updated_at: '2026-10-29',
   author_name: 'Seedream55 Editorial',
   image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
 };
@@ -108,3 +108,23 @@ export const meta = {
 - [Seedream 5.0 Pro](https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro)
 - [Seedream 5.0 Lite](https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite)
 - [Seedream 4.5](https://seed.bytedance.com/en/seedream4_5)
+
+<section data-content-update="text-editing-localization">
+
+## 已有中文海报怎么换成英文版本
+
+不要只写“改成国际化风格”，而应先准备确认过的英文文案。逐项列出替换关系，说明需要保留的产品、背景与配色。英文长度可能需要重新断行；日期、折扣等事实字段应与风格要求分开，避免模型自行补充。
+
+使用有权编辑的原图，在参考图编辑模式中上传，先做一次范围明确的修改。提示词可以从“把引号中的标题替换为确认过的译文，保留主体与配色，不添加其他文字”开始。提交之前，核对所选模型的参考图上限、尺寸选项和积分报价。
+
+[中文咖啡海报换英文实测](/blog/readable-text-in-ai-images#text-case-bilingual)提供原始输入、完整请求与首次输出。把文字、字距与画面一起检查；字写清楚了，不代表背景被逐像素保留。如果结果接近要求，但最终价格、日期或名称必须准确，可以回到原始分层设计，或在干净底图上[添加可编辑文字](/add-text-to-image)。这通常比为一个字反复重生成整张广告更便于最终交付。
+
+### 翻译后能保持原来的字体吗？
+
+不一定。不同文字系统的字形范围与比例不同，可以要求视觉风格协调，但仍需检查输出。准确字体需要对应的设计源文件和有权使用的字体文件。
+
+### 生成的海报还能直接编辑文字吗？
+
+生成图片通常是合并后的画面。另加文字层，可以在工作过程中修改文案；但导出PNG后，最终画面仍会合并。请单独保存可编辑源文件。
+
+</section>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sale",
+    "prompt": "Edit the supplied sale poster. Change only \"20% OFF\" to \"30% OFF\" and \"JUN 14\" to \"JUN 21\". Preserve WEEKEND SALE, ONLINE ONLY, the font style, layout, decorative shapes and all other pixels as closely as possible. No extra text.",
+    "input": "/images/seedream55/text-editing/sale-input.webp",
+    "output": "/images/seedream55/text-editing/sale-output.webp",
+    "model": "Seedream 5.0 Pro",
+    "date": "2026-10-29"
+  },
+  {
+    "id": "bilingual",
+    "prompt": "Create an English localized version of the supplied Chinese coffee poster. Replace 春日咖啡 with SPRING COFFEE, 限时新品 with NEW THIS SEASON, and 周末见 with SEE YOU THIS WEEKEND. Preserve the green cream palette and cup illustration. Adjust line breaks to fit; no new factual claims or extra text.",
+    "input": "/images/seedream55/text-editing/bilingual-input.webp",
+    "output": "/images/seedream55/text-editing/bilingual-output.webp",
+    "model": "Seedream 5.0 Pro",
+    "date": "2026-10-29"
+  },
+  {
+    "id": "packaging",
+    "prompt": "Edit only the product brand name LUMA to NOVA on the supplied packaging concept. Preserve the letter style, box edges, color, BOTANICAL CARE, 50 ml, DAILY FORMULA and the surrounding graphics. Do not redesign the packaging or introduce additional wording.",
+    "input": "/images/seedream55/text-editing/packaging-input.webp",
+    "output": "/images/seedream55/text-editing/packaging-output.webp",
+    "model": "Seedream 5.0 Pro",
+    "date": "2026-10-29"
+  },
+  {
+    "id": "complex",
+    "prompt": "In the supplied event poster replace only MUSIC NIGHT with JAZZ NIGHT. Preserve the existing typography style, LIVE SESSIONS, FRIDAY, 8 PM, the overlapping curved decorative shapes and colors. Do not add instruments, logos or any new words.",
+    "input": "/images/seedream55/text-editing/complex-input.webp",
+    "output": "/images/seedream55/text-editing/complex-output.webp",
+    "model": "Seedream 5.0 Pro",
+    "date": "2026-10-29"
+  }
+]

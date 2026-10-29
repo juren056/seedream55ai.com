@@ -7,6 +7,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-entry",
+      "htmlSha256": "c559f0fae1990d0ff64876b30c12551e343afb2b08d272ac33a41e0739e6f80a"
     }
   ],
   "/zh": [
@@ -17,6 +21,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    },
+    {
+      "id": "text-editing-entry",
+      "htmlSha256": "1269c3f9f266dfa83a30e04c2b80d881f8cee441cd868be4e0145cbcca4f4bd3"
     }
   ],
   "/blog/seedream-getting-started": [
@@ -87,6 +95,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-localization",
+      "htmlSha256": "fcd8c52d566a498f42131da5da79485fc2f37663acaeaedafecb3850e35f4890"
     }
   ],
   "/zh/blog/seedream-bilingual-poster-guide": [
@@ -97,6 +109,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    },
+    {
+      "id": "text-editing-localization",
+      "htmlSha256": "afe8062473762b93890b17cf72dc2f1e22ad749abddae3598cb28b6d6575713a"
     }
   ],
   "/add-shadow-to-image": [
@@ -109,6 +125,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-tool-notes",
+      "htmlSha256": "43f00b8549ac43b9630373aa1b40f22ebbbb39c02078f8c4a60b82310e4dc61b"
     }
   ],
   "/ai-image-editor": [
@@ -229,6 +249,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-workflow",
+      "htmlSha256": "547f7661d208dc7e1f6920ad972f859bb99e801ae5b312aaf59cc30c0eedbb96"
     }
   ],
   "/blog/seedream-credits-and-plans": [
@@ -241,6 +265,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-version-evidence",
+      "htmlSha256": "882a5515dae228268ad3723b2297a5d981210db7ac2e268cd02b9a9c34baee8d"
     }
   ],
   "/brand-kit": [
@@ -325,6 +353,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "2087d712ad9db890bf765a8575955366f1df90dda7f59ada237ce4eeefae3d8e"
+    },
+    {
+      "id": "text-editing-tool-notes",
+      "htmlSha256": "c3eb1e5959062f9a66c0de323aa75159ee5ef7ac1e4f3a9ebe779f16a263da6b"
     }
   ],
   "/image-resizer": [
@@ -577,6 +609,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    },
+    {
+      "id": "text-editing-workflow",
+      "htmlSha256": "1d10dfff1feab361958f4d00208127789ccd83e7ae5561f4390fc3d2fdb8eb87"
     }
   ],
   "/zh/blog/seedream-credits-and-plans": [
@@ -589,6 +625,10 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    },
+    {
+      "id": "text-editing-version-evidence",
+      "htmlSha256": "22ee1090dba14e2dca9c28c5a8668178485d8aec3be151c58a245ca36cc9a59b"
     }
   ],
   "/zh/editor": [
@@ -685,6 +725,18 @@
     {
       "id": "creator-rewards-entry",
       "htmlSha256": "3f2f5526c2659b5fc27b1d4310caae82edcbaeb6c25f6bb4655788badb641635"
+    }
+  ],
+  "/zh/add-text-to-image": [
+    {
+      "id": "text-editing-tool-notes",
+      "htmlSha256": "8476196bbd1fc134c19804bc5b3638bc51f30ac8c03ee943f4771edb3482c8e6"
+    }
+  ],
+  "/zh/image-layers-editor": [
+    {
+      "id": "text-editing-tool-notes",
+      "htmlSha256": "09d279c6d436151405245d16504112737ee12f577fa6405c8e1109a0bf489e1e"
     }
   ]
 }

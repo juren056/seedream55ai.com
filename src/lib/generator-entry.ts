@@ -1,7 +1,9 @@
+import { envConfigs } from '@/config';
 import {
   CREATIVE_MODELS,
   getCreativeOutputLimit,
 } from '@/config/creative-studio';
+import textEditingCases from '@/config/text-editing-cases.json';
 import { VERIFIED_OUTPUTS } from '@/config/verified-examples';
 import { STUDIO_PROMPTS } from '@/content/studio-prompts';
 
@@ -136,6 +138,22 @@ export function generatorDraftFromSelection(
   );
 }
 export function publicRecipeDraft(id: string): GeneratorDraft | null {
+  const textCase = textEditingCases.find(
+    (item) => `text-edit-${item.id}` === id
+  );
+  if (textCase)
+    return normalizeGeneratorDraft({
+      prompt: textCase.prompt,
+      model: 'seedream-5-pro',
+      operation: 'edit',
+      aspectRatio: 'auto_1K',
+      outputCount: 1,
+      // Reproduce the exact uploaded input, not its lossy display preview.
+      imageUrls: [
+        new URL(textCase.input.replace('.webp', '.png'), envConfigs.app_url)
+          .href,
+      ],
+    });
   const recipe = STUDIO_PROMPTS.find((item) => item.slug === id);
   if (!recipe) {
     const output = VERIFIED_OUTPUTS.find(

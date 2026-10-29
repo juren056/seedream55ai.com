@@ -3,7 +3,7 @@ export const meta = {
   description:
     '在已上线的 Seedream 工作台生成和编辑图片，根据参考图、输出设置与实时积分报价选择已连接模型。',
   created_at: '2026-10-25',
-  updated_at: '2026-10-27',
+  updated_at: '2026-10-29',
   author_name: 'Seedream55 Editorial',
   image: '/images/seedream55/scenes/feature-sketch-interior.webp',
 };
@@ -62,3 +62,15 @@ export const meta = {
 - [Seedream 5.0 Pro](https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro)
 - [Seedream 5.0 Lite](https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite)
 - [Seedream 4.5](https://seed.bytedance.com/en/seedream4_5)
+
+<section data-content-update="text-editing-version-evidence">
+
+## 规划OCR流程之前，先核对版本与输出格式
+
+截至2026年10月29日本次核查，[字节官方模型目录](https://seed.bytedance.com/en/models)列出Seedream 5.0 Pro。本次查阅的资料未能证实原生Seedream 5.5 OCR／字体API或准确发布日期。这是对指定来源的日期化核查，不代表排除了其他渠道。文档标题或第三方截图不能单独证明模型ID、可调用参数或本站已经接入。
+
+[BytePlus图片API参考](https://docs.byteplus.com/en/docs/ModelArk/image-generation-api)介绍图片生成和特定模型的图层拆分。服务商返回的图片图层，并不自动等于恢复了原字体的可编辑文字对象。承诺PSD、原始字体或精确排版之前，需要检查实际返回格式。
+
+实际创作中，应区分识别字符、生成替换字形与添加可编辑文字。[图片改字案例](/blog/readable-text-in-ai-images#text-editing-guide)标明实际使用的模型。必须准确的最终文案，可以用[添加文字工具](/add-text-to-image)排版；已有图片素材则可以用[图层编辑器](/image-layers-editor)排列组合。
+
+</section>

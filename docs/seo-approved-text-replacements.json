@@ -1,0 +1,8 @@
+{
+  "/blog/readable-text-in-ai-images": [
+    { "before": "Reviewed 2026-10-26", "after": "Reviewed 2026-10-29" }
+  ],
+  "/zh/blog/readable-text-in-ai-images": [
+    { "before": "核对日期：2026-10-26", "after": "核对日期：2026-10-29" }
+  ]
+}

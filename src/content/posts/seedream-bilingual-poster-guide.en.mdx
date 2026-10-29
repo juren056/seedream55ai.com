@@ -3,7 +3,7 @@ export const meta = {
   description:
     'Create English and Chinese poster concepts with a locked copy sheet, one visual hierarchy and character-by-character review.',
   created_at: '2026-10-25',
-  updated_at: '2026-10-28',
+  updated_at: '2026-10-29',
   author_name: 'Seedream55 Editorial',
   image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
 };
@@ -108,3 +108,23 @@ Not by itself. Final dimensions, bleed, color and printer requirements still nee
 - [Seedream 5.0 Pro](https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro)
 - [Seedream 5.0 Lite](https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite)
 - [Seedream 4.5](https://seed.bytedance.com/en/seedream4_5)
+
+<section data-content-update="text-editing-localization">
+
+## Localize an existing poster without inventing the message
+
+An existing Chinese poster needs approved English copy, not a request to “make it international.” List each replacement and specify which product, background and color relationships to retain. English line length may require different breaks. Keep factual fields such as dates and discounts separate from style instructions.
+
+Use an image you have permission to edit. In reference-edit mode, upload that source and request one controlled change. A useful first prompt is: replace the quoted headline with the approved translation, preserve the main subject and palette, and add no other words. Before submitting, check the selected model's reference limit, size options and credit quote.
+
+Our [Chinese-to-English coffee poster test](/blog/readable-text-in-ai-images#text-case-bilingual) provides its input, exact request and first output. Inspect the text, spacing and image together; a clear word does not establish pixel-identical background preservation. If the result is close but the final price, date or name must be exact, return to the original layered design or add [editable text](/add-text-to-image) to a clean background. This is often a better final production step than regenerating a complete advertisement for a one-character correction.
+
+### Does translated text keep the original font?
+
+Not necessarily. Different scripts have different glyph coverage and proportions. Ask for a compatible visual style, then verify the output. Exact type requires the appropriate source design and usable font files.
+
+### Can a generated poster remain editable?
+
+A generated image is usually flattened artwork. Adding a separate text layer lets you revise copy while working, but a PNG export flattens the final composition. Save the editable source separately.
+
+</section>
