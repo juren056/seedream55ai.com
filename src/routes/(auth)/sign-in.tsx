@@ -26,7 +26,7 @@ import {
   validateAuthSearch,
 } from '@/lib/auth-navigation';
 import { m } from '@/paraglide/messages.js';
-import { localizeHref } from '@/paraglide/runtime.js';
+import { getLocale, localizeHref } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
 import { AuthMarketingShell } from '@/blocks/auth-marketing-shell';
 import { AuthConfigFeedback } from '@/components/auth-config-feedback';
@@ -584,7 +584,9 @@ function SignInPage() {
               {emailEnabled && showPassword && (
                 <>
                   {(emailOtpEnabled || hasSocial) && (
-                    <FieldSeparator>
+                    <FieldSeparator
+                      className={getLocale() === 'ja' ? 'my-2' : undefined}
+                    >
                       {m['common.sign.password_sign_in']()}
                     </FieldSeparator>
                   )}

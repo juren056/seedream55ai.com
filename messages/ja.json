@@ -88,7 +88,7 @@
   "common.sign.resend_code_countdown": "{seconds} で再送信します",
   "common.sign.use_different_email": "別のメールアドレスを使用する",
   "common.sign.show_other_options": "他のオプションを表示する",
-  "common.sign.password_sign_in": "パスワードを使用してログインする",
+  "common.sign.password_sign_in": "パスワードでログイン",
   "common.sign.oauth_failed": "ソーシャルログインを完了できませんでした。もう一度試すか、電子メールを使用してください。",
   "common.sign.no_methods_title": "利用可能なログイン方法がありません",
   "common.sign.no_methods_description": "管理者はまだログイン方法を有効にしていません。後でもう一度確認してください。",
