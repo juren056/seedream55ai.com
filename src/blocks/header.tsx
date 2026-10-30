@@ -5,6 +5,7 @@ import { useSession } from '@/core/auth/client';
 import { usePathname } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { localeNames } from '@/config/locale';
+import { contentLocale as resolveContentLocale } from '@/config/locale/content';
 import { getLocale, locales, setLocale } from '@/paraglide/runtime.js';
 import { bananaText } from '@/blocks/banana-messages';
 import { CreatorRewards } from '@/blocks/creator-rewards';
@@ -16,10 +17,10 @@ export function Header({ announcement = true }: { announcement?: boolean }) {
   const locale = getLocale();
   const pathname =
     usePathname()
-      .replace(/^\/zh(?=\/|$)/, '')
+      .replace(/^\/(?:zh|ja)(?=\/|$)/, '')
       .replace(/\/+$/, '') || '/';
   const text = (key: string) =>
-    bananaText(`chrome.${key}`, locale === 'zh' ? 'zh' : 'en');
+    bananaText(`chrome.${key}`, resolveContentLocale(locale));
   const { data: session } = useSession();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);

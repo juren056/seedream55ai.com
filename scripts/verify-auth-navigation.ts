@@ -120,3 +120,17 @@ assert.equal(policy.email_verification_enabled, 'false');
 assert.equal(policy.github_auth_enabled, 'false');
 assert.equal(policy.google_auth_enabled, 'true');
 assert.equal(policy.google_one_tap_enabled, 'true');
+
+for (const path of [
+  '/ja/sign-in',
+  '/ja/sign-up?callbackUrl=/ja',
+  '/ja/verify-email',
+])
+  assert.equal(safeInternalAuthDestination(path), null);
+assert.equal(
+  toAbsoluteAuthCallbackURL('/ja/#tool-generator', origin),
+  'https://seedream55ai.com/ja/#tool-generator'
+);
+
+for (const path of ['/sign-in#tool', '/zh/sign-in#tool', '/ja/sign-in#tool'])
+  assert.equal(safeInternalAuthDestination(path), null);

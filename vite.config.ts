@@ -89,6 +89,7 @@ export default defineConfig(({ command }) => ({
           localized: [
             ['en', '/api'],
             ['zh', '/zh/api'],
+            ['ja', '/ja/api'],
           ],
         },
         // API endpoints are never locale-prefixed.
@@ -97,6 +98,7 @@ export default defineConfig(({ command }) => ({
           localized: [
             ['en', '/api/:path*'],
             ['zh', '/api/:path*'],
+            ['ja', '/api/:path*'],
           ],
         },
         // Bare locale homes match without a trailing-slash redirect.
@@ -105,6 +107,7 @@ export default defineConfig(({ command }) => ({
           localized: [
             ['en', '/'],
             ['zh', '/zh'],
+            ['ja', '/ja'],
           ],
         },
         // "as-needed" prefix: non-default locales are prefixed; English stays unprefixed.
@@ -112,6 +115,7 @@ export default defineConfig(({ command }) => ({
           pattern: '/:path*',
           localized: [
             ['zh', '/zh/:path*'],
+            ['ja', '/ja/:path*'],
             // The base-locale catch-all must stay last: it also matches
             // localized paths such as /zh/pricing.
             ['en', '/:path*'],

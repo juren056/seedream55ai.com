@@ -6,9 +6,9 @@ import archived from '../src/config/locale/archived-locales.json';
 import { unpublishedLocaleTarget } from '../src/config/locale/publication';
 import publicPaths from '../src/config/public-prerender-paths.json';
 
-assert.deepEqual(settings.locales, ['en', 'zh']);
-assert.equal(archived.length, 16);
-assert.equal(publicPaths.length, 170);
+assert.deepEqual(settings.locales, ['en', 'zh', 'ja']);
+assert.equal(archived.length, 15);
+assert.equal(publicPaths.length, 255);
 for (const locale of archived) {
   assert(
     existsSync(`messages/${locale}.json`),
@@ -33,6 +33,8 @@ for (const path of [
   '/',
   '/zh',
   '/zh/pricing',
+  '/ja',
+  '/ja/pricing',
   '/api/studio/run',
   '/settings',
   '/%zz',
@@ -46,5 +48,5 @@ const vite = readFileSync('vite.config.ts', 'utf8');
 for (const locale of archived)
   assert(!vite.includes(`['${locale}',`), `Inactive compiler URL: ${locale}`);
 console.log(
-  'English/Chinese publication, 16 recoverable translations and safe temporary targets verified.'
+  'English/Chinese/Japanese publication, 15 recoverable translations and safe temporary targets verified.'
 );

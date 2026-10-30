@@ -15,6 +15,18 @@ const approvals =
   approvalIndex < 0
     ? {}
     : JSON.parse(await readFile(process.argv[approvalIndex + 1], 'utf8'));
+const addedLocaleIndex = process.argv.indexOf('--added-locale');
+const addedLocale =
+  addedLocaleIndex < 0 ? null : process.argv[addedLocaleIndex + 1];
+if (addedLocale)
+  assert.equal(
+    addedLocale,
+    'ja',
+    'Only the owner-approved Japanese expansion is supported'
+  );
+const japanesePaths = JSON.parse(
+  await readFile('src/config/locale/japanese-indexable-paths.json', 'utf8')
+);
 const reviewedAdditions = [];
 const replacementIndex = process.argv.indexOf('--approved-text-replacements');
 const approvedTextReplacements =
@@ -38,7 +50,7 @@ async function get(url) {
   return response.text();
 }
 const sitemap = await get(`${base}/sitemap.xml`);
-const paths = [
+let paths = [
   ...new Set(
     [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (m) => new URL(m[1]).pathname
@@ -46,6 +58,17 @@ const paths = [
   ),
 ].sort();
 assert(paths.length > 0, 'Empty sitemap');
+if (addedLocale) {
+  const addedPaths = paths.filter((value) => /^\/ja(?:\/|$)/.test(value));
+  assert.deepEqual(
+    addedPaths,
+    japanesePaths
+      .map((value) => (value === '/' ? '/ja' : '/ja' + value))
+      .sort(),
+    'Unexpected Japanese sitemap expansion'
+  );
+  paths = paths.filter((value) => !addedPaths.includes(value));
+}
 const records = {};
 let cursor = 0;
 await Promise.all(
@@ -79,6 +102,13 @@ await Promise.all(
         );
         protectedHtml = protectedHtml.replace(matches[0][0], '');
         reviewedAdditions.push(`${pathname}:${addition.id}`);
+      }
+      if (addedLocale) {
+        // Remove only the newly enabled language choice; original visible content remains protected.
+        protectedHtml = protectedHtml.replace(
+          /<button\b[^>]*\blang="ja"[^>]*>[\s\S]*?<\/button>/g,
+          ''
+        );
       }
       let body = (
         protectedHtml.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] || ''
@@ -116,7 +146,12 @@ await Promise.all(
         canonical: metadata.find((a) => a.rel === 'canonical')?.href,
         robots: metadata.find((a) => a.name === 'robots')?.content || '',
         alternates: metadata
-          .filter((a) => a.rel === 'alternate' && a.hreflang)
+          .filter(
+            (a) =>
+              a.rel === 'alternate' &&
+              a.hreflang &&
+              !(addedLocale && a.hreflang === addedLocale)
+          )
           .map((a) => `${a.hreflang}:${a.href}`)
           .sort(),
         h1: [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) =>
@@ -144,7 +179,13 @@ await Promise.all(
     }
   })
 );
-const result = { paths, robots: await get(`${base}/robots.txt`), records };
+let robots = await get(`${base}/robots.txt`);
+if (addedLocale)
+  robots = robots.replace(
+    /^(?:Disallow: \/ja\/(?:admin|settings|api\/)|Allow: \/ja\/api\/\$)\r?\n/gm,
+    ''
+  );
+const result = { paths, robots, records };
 if (mode === 'capture') {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, JSON.stringify(result, null, 2));

@@ -10,7 +10,11 @@ import {
 } from '@/config/public-creative';
 import { isSearchExcludedPath } from '@/config/search-indexing';
 import { sitemapLastModified } from '@/config/sitemap-updates';
-import { INDEXABLE_LOCALES, seoLanguageTag } from '@/lib/seo';
+import {
+  INDEXABLE_LOCALES,
+  publishedIndexableLocales,
+  seoLanguageTag,
+} from '@/lib/seo';
 import { baseLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 import { getLocalPosts, mergePosts } from '@/content/posts';
 
@@ -199,7 +203,7 @@ const STATIC_PATHS: Array<
     lastModified: '2026-10-13',
     changeFrequency: 'monthly',
     priority: 0.7,
-    indexableLocales: ['en', 'zh'],
+    indexableLocales: ['en', 'zh', 'ja'],
   },
 ];
 
@@ -227,7 +231,10 @@ function escapeXml(value: string): string {
 }
 
 function entryXml(e: Entry, locale: string): string {
-  const indexableLocales = e.indexableLocales ?? INDEXABLE_LOCALES;
+  const indexableLocales = publishedIndexableLocales(
+    e.path,
+    e.indexableLocales ?? INDEXABLE_LOCALES
+  );
   const alternates = indexableLocales
     .map(
       (loc) =>
@@ -319,9 +326,10 @@ export const Route = createFileRoute('/sitemap.xml')({
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
           ...uniqueEntries.flatMap((entry) =>
-            (entry.indexableLocales ?? INDEXABLE_LOCALES).map((locale) =>
-              entryXml(entry, locale)
-            )
+            publishedIndexableLocales(
+              entry.path,
+              entry.indexableLocales ?? INDEXABLE_LOCALES
+            ).map((locale) => entryXml(entry, locale))
           ),
           '</urlset>',
           '',

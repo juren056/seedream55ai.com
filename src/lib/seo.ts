@@ -1,5 +1,6 @@
 import { envConfigs } from '@/config';
 import { brandAssetUrl } from '@/config/brand';
+import japanesePaths from '@/config/locale/japanese-indexable-paths.json';
 import { isSearchExcludedPath } from '@/config/search-indexing';
 import { locales, localizeUrl } from '@/paraglide/runtime.js';
 
@@ -29,7 +30,19 @@ export function organizationSchema() {
 export const INDEXABLE_LOCALES = [
   'en',
   'zh',
+  'ja',
 ] as const satisfies readonly (typeof locales)[number][];
+
+/** Only advertise Japanese translations whose visible content is ready. */
+export function publishedIndexableLocales(
+  path: string,
+  requested: readonly string[] = INDEXABLE_LOCALES
+): readonly string[] {
+  const normalized = path.replace(/\/$/, '') || '/';
+  return requested.filter(
+    (locale) => locale !== 'ja' || japanesePaths.includes(normalized)
+  );
+}
 
 export function isIndexableLocale(locale: string): boolean {
   return INDEXABLE_LOCALES.some((candidate) => candidate === locale);
@@ -115,9 +128,10 @@ export function seoHead(params: {
     dateModified,
     faqItems = [],
     extraSchemas = [],
-    indexableLocales = INDEXABLE_LOCALES,
+    indexableLocales: requestedLocales = INDEXABLE_LOCALES,
     markdownPath,
   } = params;
+  const indexableLocales = publishedIndexableLocales(path, requestedLocales);
   const socialImage = socialImageUrl(image);
   const excluded = isSearchExcludedPath(path);
   const allowIndexing = indexableLocales.includes(locale) && !excluded;

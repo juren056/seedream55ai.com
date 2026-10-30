@@ -1,3 +1,4 @@
+import { contentLocale as resolveContentLocale } from '@/config/locale/content';
 import { NANO_SITE_PAGES, type NanoPageId } from '@/config/nano-site';
 import seedreamGuides from '@/config/seedream-guides.json';
 import type { getLocale } from '@/paraglide/runtime.js';
@@ -9,7 +10,7 @@ import type { NanoPageCopy } from '@/components/banana-article';
 
 export function getNanoPageCopy(id: NanoPageId, locale: string): NanoPageCopy {
   const config = NANO_SITE_PAGES[id];
-  const contentLocale = locale === 'zh' ? 'zh' : 'en';
+  const contentLocale = resolveContentLocale(locale);
   const text = (key: string) => nanoSiteText(`${id}.${key}`, contentLocale);
   return {
     path: config.path,
@@ -85,7 +86,7 @@ const SHARED_KEYS = [
 ] as const;
 
 export function getNanoGeneratorContent(locale: string) {
-  const contentLocale = locale === 'zh' ? 'zh' : 'en';
+  const contentLocale = resolveContentLocale(locale);
   return {
     copy: {
       ...Object.fromEntries(
@@ -187,8 +188,8 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
   const blogs =
     id === 'blog'
       ? seedreamGuides.map((guide) => ({
-          ...guide[locale === 'zh' ? 'zh' : 'en'],
-          heading: guide[locale === 'zh' ? 'zh' : 'en'].title,
+          ...guide[resolveContentLocale(locale)],
+          heading: guide[resolveContentLocale(locale)].title,
           path: `/blog/${guide.slug}`,
         }))
       : [];
@@ -203,7 +204,7 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
       'photography',
     ].map((category) => [
       category,
-      nanoSiteText(`category.${category}`, locale === 'zh' ? 'zh' : 'en'),
+      nanoSiteText(`category.${category}`, resolveContentLocale(locale)),
     ])
   );
   const currentRelated = [
@@ -216,8 +217,8 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
     ? related
     : seedreamGuides.map((guide) => ({
         href: `/blog/${guide.slug}`,
-        label: guide[locale === 'zh' ? 'zh' : 'en'].title,
-        description: guide[locale === 'zh' ? 'zh' : 'en'].description,
+        label: guide[resolveContentLocale(locale)].title,
+        description: guide[resolveContentLocale(locale)].description,
       }));
   return {
     locale,

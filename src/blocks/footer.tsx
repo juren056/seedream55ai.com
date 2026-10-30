@@ -1,4 +1,5 @@
 import { envConfigs } from '@/config';
+import { contentLocale as resolveContentLocale } from '@/config/locale/content';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { bananaText } from '@/blocks/banana-messages';
@@ -6,7 +7,7 @@ import { BananaFooter } from '@/components/banana-footer';
 import { FooterLocaleLinks } from '@/components/locale-selector';
 
 export function Footer() {
-  const locale = getLocale() === 'zh' ? 'zh' : 'en';
+  const locale = resolveContentLocale(getLocale());
   const text = (key: string) => bananaText(`chrome.${key}`, locale);
   const link = (href: string, key: string) => ({ href, label: text(key) });
   const agentQuestion = encodeURIComponent(
@@ -63,12 +64,18 @@ export function Footer() {
         },
       ]}
       agentActionTitle={
-        locale === 'zh' ? '让 AI 查证本站' : 'Ask AI about this site'
+        locale === 'ja'
+          ? 'AIでこのサイトの情報を確認'
+          : locale === 'zh'
+            ? '让 AI 查证本站'
+            : 'Ask AI about this site'
       }
       agentActionDescription={
-        locale === 'zh'
-          ? '打开预填问题，让常用 AI 检索本站公开资料并给出引用。'
-          : 'Open a prepared question and ask a leading AI to check the public sources.'
+        locale === 'ja'
+          ? '準備した質問を開き、公開資料の確認と出典の提示をAIに依頼できます。'
+          : locale === 'zh'
+            ? '打开预填问题，让常用 AI 检索本站公开资料并给出引用。'
+            : 'Open a prepared question and ask a leading AI to check the public sources.'
       }
       agentActions={[
         {

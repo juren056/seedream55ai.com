@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Link } from '@/core/i18n/navigation';
+import { contentLocale as resolveContentLocale } from '@/config/locale/content';
 import {
   NANO_API_SAMPLE,
   NANO_PAGE_SOURCES,
@@ -32,7 +33,7 @@ export function NanoSitePage({
   presentation: NanoSitePresentation;
 }) {
   const { locale, copy, recipes, page, related, blogs } = presentation;
-  const contentLocale = locale === 'zh' ? 'zh' : 'en';
+  const contentLocale = resolveContentLocale(locale);
   const hasWorkbench = [
     'home',
     'free',

@@ -1,3 +1,7 @@
+## Owner-approved Japanese publication (2026-10-30)
+
+Add Japanese to the retained English/Chinese release, including locale routing, core page/UI copy, six Japanese guides and legal/contact translations. Preserve EN/ZH content, URLs, theme, layouts, model routing, payments and credits. Only explicitly translated Japanese pages enter sitemap/hreflang; existing untranslated tool/archive pages keep noindex. Refresh scoped translation accessors/guide metadata hashes only; verify EN/ZH SEO with an explicit Japanese-addition exception, all three language menus and mobile/desktop before automatic Seedream deployment. No migration or credential changes.
+
 ## Owner-approved mobile refinement (2026-10-29)
 
 The owner requests strict execution of the mobile audit plan in `docs/mobile-refinement.md`: improve pricing visibility and billing-option discovery, enlarge mobile touch targets and tighten repeated phone spacing. Preserve all content, metadata, URLs, section order, imagery, desktop layout, business behavior and exact Seedream production identity. Only scoped source hashes are refreshed for this authorized work; built screenshots and SEO preservation must pass before release. No DB migration.

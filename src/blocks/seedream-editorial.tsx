@@ -1,4 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
+import { contentLocale as resolveContentLocale } from '@/config/locale/content';
 import { SEEDREAM_SOURCES } from '@/config/seedream-family';
 import guides from '@/config/seedream-guides.json';
 import { m } from '@/paraglide/messages.js';
@@ -6,7 +7,7 @@ import { getLocale } from '@/paraglide/runtime.js';
 
 /** Current brand guidance, separate from archived named-model test evidence. */
 export function SeedreamEditorial({ pricing = false }: { pricing?: boolean }) {
-  const locale = getLocale() === 'zh' ? 'zh' : 'en';
+  const locale = resolveContentLocale(getLocale());
   return (
     <section
       className="mx-auto my-12 max-w-5xl space-y-6 px-4 leading-8"
