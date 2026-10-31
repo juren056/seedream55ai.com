@@ -16,6 +16,7 @@ import { AccountPromptLibrary } from '@/blocks/banana-prompt-library';
 import { Footer } from '@/blocks/footer';
 import { FreeExperience } from '@/blocks/free-experience';
 import { Header } from '@/blocks/header';
+import { IdentityReview } from '@/blocks/identity-review';
 import { ModelPricing } from '@/blocks/model-pricing';
 import type { NanoSitePresentation } from '@/blocks/nano-site-content';
 import { Pricing } from '@/blocks/pricing';
@@ -65,6 +66,15 @@ export function NanoSitePage({
         related={related}
         sample={id === 'api' ? NANO_API_SAMPLE : undefined}
       >
+        {id === 'blogReferences' && <IdentityReview />}
+        {id === 'editor' && (
+          <p className="text-muted-foreground my-6 leading-7">
+            {m['seo.editor.scope']()}{' '}
+            <Link href="/ai-image-editor" className="text-primary underline">
+              {m['nano_site.nav_editor']()}
+            </Link>
+          </p>
+        )}
         {id === 'prompts' && <AccountPromptLibrary publicView />}
         {id === 'free' && <FreeExperience />}
         {hasWorkbench && (

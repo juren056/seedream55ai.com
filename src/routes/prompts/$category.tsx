@@ -5,7 +5,9 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { hasPromptCollection } from '@/blocks/prompt-collection';
 import { PromptDirectory } from '@/blocks/prompt-directory';
+import collections from '@/content/prompt-collections.json';
 import {
   PROMPT_CATEGORIES,
   type PromptCategory,
@@ -24,15 +26,17 @@ export const Route = createFileRoute('/prompts/$category')({
     seoHead({
       locale: loaderData?.locale ?? 'en',
       path: `/prompts/${loaderData?.category}`,
-      title:
-        loaderData?.category === 'chinese'
+      title: hasPromptCollection(loaderData?.category)
+        ? collections[loaderData.category].title
+        : loaderData?.category === 'chinese'
           ? m['prompts.chinese.title']({}, { locale: loaderData.locale })
           : m['prompts.category_meta_title'](
               { category: loaderData?.category ?? '' },
               { locale: loaderData?.locale ?? 'en' }
             ),
-      description:
-        loaderData?.category === 'chinese'
+      description: hasPromptCollection(loaderData?.category)
+        ? collections[loaderData.category].description
+        : loaderData?.category === 'chinese'
           ? m['prompts.chinese.description']({}, { locale: loaderData.locale })
           : (loaderData?.category ?? 'AI image') +
             ' prompt examples with copy-ready instructions, reference images, and practical generation workflows.',
@@ -43,8 +47,11 @@ export const Route = createFileRoute('/prompts/$category')({
             imageHeight: 853,
           }
         : {}),
-      dateModified:
-        loaderData?.category === 'chinese' ? '2026-10-26' : '2026-09-20',
+      dateModified: hasPromptCollection(loaderData?.category)
+        ? '2026-10-31'
+        : loaderData?.category === 'chinese'
+          ? '2026-10-26'
+          : '2026-09-20',
       indexableLocales:
         loaderData?.category === 'chinese' ? ['en', 'zh'] : ['en'],
     }),

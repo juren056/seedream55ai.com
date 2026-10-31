@@ -1,0 +1,407 @@
+{
+  "poster": {
+    "title": "Seedream Poster Prompts: Events, Menus & Ad Examples",
+    "description": "Copy Seedream poster prompts for event flyers, café menus, book covers and product ads. Review exact wording, aspect ratios and labeled editing examples.",
+    "intro": "Start with the information a viewer must read: headline, date, place and next action. These six briefs separate reference editing from new compositions; each has its own review checklist.",
+    "tool": "/ai-poster-generator",
+    "guide": "/blog/seedream-bilingual-poster-guide",
+    "cases": [
+      {
+        "id": "seo-poster-edit-sale",
+        "title": "Sale text edit",
+        "image": "/images/seedream55/text-editing/sale-output.webp",
+        "prompt": "Edit the supplied sale poster. Change only \"20% OFF\" to \"30% OFF\" and \"JUN 14\" to \"JUN 21\". Preserve WEEKEND SALE, ONLINE ONLY, the font style, layout, decorative shapes and all other pixels as closely as possible. No extra text.",
+        "ratio": "auto_1K",
+        "note": "An existing sale poster is the input. This recorded edit changes a discount and date while asking to preserve the rest.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/sale-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-poster-edit-complex",
+        "title": "Complex text edit",
+        "image": "/images/seedream55/text-editing/complex-output.webp",
+        "prompt": "In the supplied event poster replace only MUSIC NIGHT with JAZZ NIGHT. Preserve the existing typography style, LIVE SESSIONS, FRIDAY, 8 PM, the overlapping curved decorative shapes and colors. Do not add instruments, logos or any new words.",
+        "ratio": "auto_1K",
+        "note": "An event headline edit tests whether decorative shapes and small schedule labels survive a limited change.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/complex-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-poster-edit-bilingual",
+        "title": "Bilingual text edit",
+        "image": "/images/seedream55/text-editing/bilingual-output.webp",
+        "prompt": "Create an English localized version of the supplied Chinese coffee poster. Replace 春日咖啡 with SPRING COFFEE, 限时新品 with NEW THIS SEASON, and 周末见 with SEE YOU THIS WEEKEND. Preserve the green cream palette and cup illustration. Adjust line breaks to fit; no new factual claims or extra text.",
+        "ratio": "auto_1K",
+        "note": "Use an authorized Chinese source poster to prepare an English campaign layout; check line breaks rather than expecting identical letter widths.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/bilingual-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-poster-menu",
+        "title": "Café menu with a short reading order",
+        "image": "/images/seedream55/feature-text.webp",
+        "prompt": "Create a vertical café menu. Exact heading \"COFFEE MENU\". Under \"HOT\": \"Espresso\", \"Americano\", \"Latte\". Under \"ICED\": \"Iced Latte\", \"Cold Brew\". Cream paper, deep teal typography, one small cup illustration. Do not invent prices, addresses or extra menu items. Leave space for a price column to be added in a design editor.",
+        "ratio": "3:4",
+        "note": "The coffee artwork is a composition reference; this menu brief is a new variation.",
+        "check": "Check all five item names and the HOT/ICED grouping; add verified prices manually.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-poster-cover",
+        "title": "Novel launch poster",
+        "image": "/images/seedream55/scenes/usecase-novel-cover.webp",
+        "prompt": "Design a vertical promotional poster for a fictional novel named \"THE GLASS HARBOR\". Exact small line \"A NOVEL\". Lighthouse at dusk, deep blue water, one amber light, large readable serif title, generous safe margins. Do not add an author name, review quote, publisher or release date.",
+        "ratio": "3:4",
+        "note": "Use book-cover hierarchy to build a poster without inventing endorsements.",
+        "check": "Inspect title spelling, contrast and whether the title remains readable at phone size.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-poster-ad",
+        "title": "Sneaker campaign with caption space",
+        "image": "/images/seedream55/scenes/preview-sneaker-campaign.webp",
+        "prompt": "Create a wide running-shoe campaign concept. One unbranded charcoal shoe moving left to right, restrained orange light trail, believable sole and stitching. Keep the left quarter dark and uncluttered for a separately typeset headline. No logos, performance claims, price or generated text.",
+        "ratio": "16:9",
+        "note": "A visual-first ad leaves exact campaign language to a design editor.",
+        "check": "Check sole geometry and ensure lighting does not obscure the product silhouette.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      }
+    ]
+  },
+  "product": {
+    "title": "Seedream Product Photography Prompts: Light & Materials",
+    "description": "Plan Seedream product photography with six briefs for jewelry, glass, shoes, packaging and studio scenes. Compare reference edits with new product concepts.",
+    "intro": "A product concept can be invented; a listing photo must preserve the actual product. State the material, light source and preservation list separately, then compare against the source.",
+    "tool": "/ai-product-photo-generator",
+    "guide": "/blog/product-photo-prompts",
+    "cases": [
+      {
+        "id": "seo-product-jewelry",
+        "title": "Emerald and polished metal",
+        "image": "/images/seedream55/scenes/usecase-jewelry-campaign.webp",
+        "prompt": "Photograph an unbranded emerald ring on charcoal velvet. One soft overhead strip and a narrow rim light reveal the stone facets and polished metal. Macro product composition, shallow depth of field with the entire center stone in focus. No price, hallmark, certification or extra gemstones.",
+        "ratio": "4:3",
+        "note": "Specify reflection behavior rather than asking for vague luxury.",
+        "check": "Check prongs, stone count, metal color and exaggerated gemstone transparency.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-product-glass",
+        "title": "Frosted glass in daylight",
+        "image": "/images/seedream55/case-product.webp",
+        "prompt": "Create an unbranded frosted teal cylindrical bottle with a plain silver cap on pale limestone. Soft side-window light, botanical shadow behind the bottle, controlled reflection, realistic contact shadow. No text or invented ingredient claims.",
+        "ratio": "4:3",
+        "note": "Diffuse glass should still show thickness and a grounded base.",
+        "check": "Look for melted cap edges, a floating base and labels that were not requested.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-product-shoe",
+        "title": "Footwear detail study",
+        "image": "/images/seedream55/scenes/preview-sneaker-campaign.webp",
+        "prompt": "Create a close product study of an unbranded charcoal running shoe on matte gray. Show knit fibers, stitching and the side profile of the sole. Large softbox above left, neutral fill on right, no motion effects, no text or logos.",
+        "ratio": "4:3",
+        "note": "Remove cinematic effects when material inspection is the goal.",
+        "check": "Count lace holes and inspect repeated stitching; compare geometry to your real SKU before using an edit.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-product-preserve",
+        "title": "Change a product setting from a reference",
+        "image": "/images/seedream55/feature-references.webp",
+        "prompt": "Use the uploaded bottle photo as the only product identity reference. Preserve bottle outline, cap shape, color and all existing label words. Replace only the background with pale stone and soft botanical shadows. Keep a realistic contact shadow; add no props or new lettering.",
+        "ratio": "4:3",
+        "note": "Upload your own product photo. The editorial diptych illustrates the task; it is not a measured reference edit.",
+        "check": "Compare outline, cap dimensions and every label character to the upload.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-product-edit-packaging",
+        "title": "Packaging text edit",
+        "image": "/images/seedream55/text-editing/packaging-output.webp",
+        "prompt": "Edit only the product brand name LUMA to NOVA on the supplied packaging concept. Preserve the letter style, box edges, color, BOTANICAL CARE, 50 ml, DAILY FORMULA and the surrounding graphics. Do not redesign the packaging or introduce additional wording.",
+        "ratio": "auto_1K",
+        "note": "A recorded packaging edit replaces only the fictional brand name; it is useful for inspecting label preservation, not proving SKU fidelity.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/packaging-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-product-variants",
+        "title": "Three destination crops",
+        "image": "/images/seedream55/feature-ratios.webp",
+        "prompt": "Use the uploaded product image. Prepare one square product composition with the entire item visible and generous neutral margins for later crops. Preserve the product and label exactly as far as possible. Soft daylight, no new props, text or duplicate products.",
+        "ratio": "1:1",
+        "note": "Generate one canvas first; create the other ratios as separate explicit tasks.",
+        "check": "Inspect the product before cropping; ensure each destination retains the cap, base and label.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      }
+    ]
+  },
+  "typography": {
+    "title": "Seedream Typography Prompts: Hierarchy & Text Checks",
+    "description": "Use Seedream typography prompts for headline changes, bilingual layouts, packaging and display lettering. Copy briefs and check every word before publishing.",
+    "intro": "Image lettering is raster artwork. Supply exact words in quotation marks, assign each line a role, and leave legal text or tiny labels to a design editor.",
+    "tool": "/add-text-to-image",
+    "guide": "/blog/readable-text-in-ai-images",
+    "cases": [
+      {
+        "id": "seo-typography-edit-sale",
+        "title": "Sale text edit",
+        "image": "/images/seedream55/text-editing/sale-output.webp",
+        "prompt": "Edit the supplied sale poster. Change only \"20% OFF\" to \"30% OFF\" and \"JUN 14\" to \"JUN 21\". Preserve WEEKEND SALE, ONLINE ONLY, the font style, layout, decorative shapes and all other pixels as closely as possible. No extra text.",
+        "ratio": "auto_1K",
+        "note": "Changing one short numeric line is a different task from composing a complete poster. Inspect the original and replacement price/date separately.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/sale-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-typography-edit-bilingual",
+        "title": "Bilingual text edit",
+        "image": "/images/seedream55/text-editing/bilingual-output.webp",
+        "prompt": "Create an English localized version of the supplied Chinese coffee poster. Replace 春日咖啡 with SPRING COFFEE, 限时新品 with NEW THIS SEASON, and 周末见 with SEE YOU THIS WEEKEND. Preserve the green cream palette and cup illustration. Adjust line breaks to fit; no new factual claims or extra text.",
+        "ratio": "auto_1K",
+        "note": "Translation changes word length and line wrapping. The recorded example asks for a new reading order while retaining a cup illustration.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/bilingual-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-typography-edit-packaging",
+        "title": "Packaging text edit",
+        "image": "/images/seedream55/text-editing/packaging-output.webp",
+        "prompt": "Edit only the product brand name LUMA to NOVA on the supplied packaging concept. Preserve the letter style, box edges, color, BOTANICAL CARE, 50 ml, DAILY FORMULA and the surrounding graphics. Do not redesign the packaging or introduce additional wording.",
+        "ratio": "auto_1K",
+        "note": "A short brand-name edit lets you inspect spacing, retained capacity text and edge deformation.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/packaging-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-typography-edit-complex",
+        "title": "Complex text edit",
+        "image": "/images/seedream55/text-editing/complex-output.webp",
+        "prompt": "In the supplied event poster replace only MUSIC NIGHT with JAZZ NIGHT. Preserve the existing typography style, LIVE SESSIONS, FRIDAY, 8 PM, the overlapping curved decorative shapes and colors. Do not add instruments, logos or any new words.",
+        "ratio": "auto_1K",
+        "note": "Decorative shapes overlapping lettering can reveal unintended changes outside the requested headline.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/complex-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-typography-hierarchy",
+        "title": "One headline, one supporting line",
+        "image": "/images/seedream55/feature-text.webp",
+        "prompt": "Create a landscape typographic coffee poster. Exact headline \"FRESH COFFEE\". Exact supporting line \"A better morning.\" Oversized dark teal headline on warm cream, small supporting line below, one cup at right, generous margins, no extra words.",
+        "ratio": "4:3",
+        "note": "The existing coffee illustration supplies an art direction; the brief below is a new variation.",
+        "check": "Read the image character by character at 100% zoom and check punctuation and apostrophes.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-typography-symbol",
+        "title": "Symbol and wordmark kept separate",
+        "image": "/images/seedream55/scenes/capability-logo-materials.webp",
+        "prompt": "Create one flat geometric leaf symbol for an independent creative studio. Teal on cream, simple silhouette, balanced negative space, no gradients, mockups, lettering or trademark claims. Leave the wordmark to a separate editable type layer.",
+        "ratio": "1:1",
+        "note": "A raster concept is a starting point for human vector reconstruction.",
+        "check": "Check the silhouette at favicon size; do not treat an AI concept as trademark clearance.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      }
+    ]
+  },
+  "ecommerce": {
+    "title": "Seedream Ecommerce Prompts: Listings, Details & Ads",
+    "description": "Copy six Seedream ecommerce briefs for product listings, detail crops, seasonal ads and packaging localization. Preserve your SKU and verify every claim.",
+    "intro": "Separate factual listing assets from creative campaign art. Reuse one authorized SKU reference, keep a preservation checklist and add verified prices and claims only after review.",
+    "tool": "/ai-product-photo-generator",
+    "guide": "/blog/product-photo-prompts",
+    "cases": [
+      {
+        "id": "seo-ecommerce-listing",
+        "title": "Plain-background product listing",
+        "image": "/images/seedream55/case-product.webp",
+        "prompt": "Use the uploaded product photo. Place the single item on a clean warm-white background. Preserve the outline, label, cap and surface color. Show the complete item with a subtle contact shadow, no props, badges, text overlays or extra products.",
+        "ratio": "1:1",
+        "note": "Your product upload defines the SKU; the illustrative bottle is not a real merchant listing.",
+        "check": "Check marketplace image rules separately and compare the full item to the source.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-ecommerce-detail",
+        "title": "Close material detail",
+        "image": "/images/seedream55/scenes/usecase-jewelry-campaign.webp",
+        "prompt": "Use the uploaded jewelry product reference. Create a tight detail composition of the setting, stone and clasp as present in the source. Soft neutral light, believable reflections, no added stones, engravings or certification marks.",
+        "ratio": "4:3",
+        "note": "Ask for details already visible in the upload; the model cannot verify hidden construction.",
+        "check": "Reject invented clasps, altered stone counts or misleading material appearance.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-ecommerce-campaign",
+        "title": "Motion campaign without product claims",
+        "image": "/images/seedream55/scenes/preview-sneaker-campaign.webp",
+        "prompt": "Use the uploaded shoe as the product reference. Create a wide campaign scene with an orange light trail behind it, dark clean ground and clear space for a caption. Preserve shoe silhouette, laces, sole and markings; do not add speed, health or durability claims.",
+        "ratio": "16:9",
+        "note": "A campaign image can suggest movement without asserting a measured product benefit.",
+        "check": "Compare brand markings, sole tread and color before adding approved copy.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-ecommerce-edit-packaging",
+        "title": "Packaging text edit",
+        "image": "/images/seedream55/text-editing/packaging-output.webp",
+        "prompt": "Edit only the product brand name LUMA to NOVA on the supplied packaging concept. Preserve the letter style, box edges, color, BOTANICAL CARE, 50 ml, DAILY FORMULA and the surrounding graphics. Do not redesign the packaging or introduce additional wording.",
+        "ratio": "auto_1K",
+        "note": "This recorded fictional label replacement demonstrates a narrow packaging-edit brief. Do not use it to alter safety or regulated product information.",
+        "check": "Compare every retained word, line break, edge and decorative shape with the input; a successful request does not establish a pixel-identical edit.",
+        "mode": "edit",
+        "reference": "/images/seedream55/text-editing/packaging-input.png",
+        "evidence": "/evidence/text-editing-20261029.json"
+      },
+      {
+        "id": "seo-ecommerce-seasonal",
+        "title": "Seasonal background, same SKU",
+        "image": "/images/seedream55/feature-references.webp",
+        "prompt": "Use the uploaded bottle as the only SKU reference. Keep bottle geometry, liquid color, cap and label words. Replace the scene with warm stone, soft autumn light and one dry leaf behind the product. No new label, promotional text, certification or ingredients.",
+        "ratio": "4:3",
+        "note": "Seasonal props belong behind the product and should not imply a changed formulation.",
+        "check": "Check that foliage does not cover required packaging details.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-ecommerce-social",
+        "title": "Social crop with space for copy",
+        "image": "/images/seedream55/case-social.webp",
+        "prompt": "Use the uploaded product reference to compose a vertical social campaign. Keep the item fully visible in the lower two thirds, with uncluttered cream space above for separately typeset copy. Soft morning light, quiet fabric texture, no generated claims or text.",
+        "ratio": "9:16",
+        "note": "Plan for interface overlays and caption space before generating.",
+        "check": "Preview the destination crop and verify the source label remains readable.",
+        "mode": "edit",
+        "reference": null,
+        "evidence": null
+      }
+    ]
+  },
+  "infographic": {
+    "title": "Seedream Infographic Prompts: Processes & Teaching Cards",
+    "description": "Build Seedream infographic prompts from supplied facts: six process, classroom and comparison briefs with exact labels, copyable prompts and accuracy checks.",
+    "intro": "Supply the labels and their relationships before asking for a visual layout. These six original input diagrams demonstrate information structure; none is presented as an AI-generated factual result.",
+    "tool": "/scientific-figures",
+    "guide": "/evaluation-method",
+    "cases": [
+      {
+        "id": "seo-infographic-cycle",
+        "title": "Water-cycle teaching diagram",
+        "image": "/images/seedream55/prompt-briefs/cycle.svg",
+        "prompt": "Draw a four-stage water-cycle teaching diagram with the exact labels \"Evaporation\", \"Condensation\", \"Precipitation\", \"Collection\". Use arrows in that order, with collection feeding evaporation. Include water, cloud and rain icons, no percentages or extra scientific claims.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Check arrow direction and explain that this is a simplified cycle, not an exhaustive climate model.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-infographic-workflow",
+        "title": "Image production checklist",
+        "image": "/images/seedream55/prompt-briefs/workflow.svg",
+        "prompt": "Design a four-step workflow infographic with the exact labels \"Brief\", \"Reference\", \"Generate\", \"Review\". One numbered panel per step, left-to-right arrows, restrained teal and cream palette, no claims about speed or success rate.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Check step order and keep credit approval before any billable submission.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-infographic-plant",
+        "title": "Plant needs education card",
+        "image": "/images/seedream55/prompt-briefs/plant.svg",
+        "prompt": "Create a classroom information card with four equally weighted sections labeled \"Light\", \"Water\", \"Air\", \"Nutrients\". One simple plant icon in the center and one icon per section. No percentages, growth promises or invented experimental results.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Review the biology with a teacher; this is a needs checklist, not an equation for photosynthesis.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-infographic-review",
+        "title": "Poster proofreading flow",
+        "image": "/images/seedream55/prompt-briefs/review.svg",
+        "prompt": "Create a horizontal proofreading flow with exactly four labels: \"Words\", \"Dates\", \"Layout\", \"Approval\". Distinguish spelling review from layout review. Use one clean icon per step and generous margins, no invented statistics.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Confirm that approval is the final step and every label is legible at phone size.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-infographic-comparison",
+        "title": "Two-column source table",
+        "image": "/images/seedream55/prompt-briefs/comparison.svg",
+        "prompt": "Create a two-column comparison worksheet headed \"Source A\" and \"Source B\". Use identical empty rows labeled \"Input\", \"Settings\", \"Observed issue\". Put \"No score assigned\" below. Do not invent test results, percentages, model names or winners.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Fill factual observations after a controlled run; an attractive table does not constitute a benchmark.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      },
+      {
+        "id": "seo-infographic-care",
+        "title": "Garment-care information layout",
+        "image": "/images/seedream55/prompt-briefs/care.svg",
+        "prompt": "Design a four-panel garment-care layout with exact headings \"Read label\", \"Sort\", \"Wash\", \"Dry\". Leave a blank line beneath each heading for instructions copied from the actual garment label. Do not invent temperatures, fabric properties or care symbols.",
+        "ratio": "16:9",
+        "note": "Original editorial input diagram, drawn in code. The prompt is a proposed generation brief, not a recorded result.",
+        "check": "Use the actual label for all temperatures and restrictions; leave unprovided values blank.",
+        "mode": "generate",
+        "reference": null,
+        "evidence": null
+      }
+    ]
+  }
+}

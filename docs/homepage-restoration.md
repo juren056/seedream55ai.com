@@ -1,3 +1,7 @@
+## Owner-approved SEO content work (2026-10-31)
+
+Execute the supplied SEO task list, with the owner's later explicit instruction to leave current model names, state explanations and mappings unchanged. Preserve homepage composition, protected copy, imagery, icons, tariffs, auth and payment behavior. Scope is five existing English prompt collections, supporting workflow links/content, responsive article images and privacy-safe funnel coverage. Refresh only generator telemetry, supporting NanoSite composition and figurine-article source hashes after scoped review; no native-model identity relabel, new status/comparison URL, migration or credential change. Validation and limitations are in `docs/seo-2026-10-31/`.
+
 ## Owner-approved Japanese publication (2026-10-30)
 
 Add Japanese to the retained English/Chinese release, including locale routing, core page/UI copy, six Japanese guides and legal/contact translations. Preserve EN/ZH content, URLs, theme, layouts, model routing, payments and credits. Only explicitly translated Japanese pages enter sitemap/hreflang; existing untranslated tool/archive pages keep noindex. Refresh scoped translation accessors/guide metadata hashes only; verify EN/ZH SEO with an explicit Japanese-addition exception, all three language menus and mobile/desktop before automatic Seedream deployment. No migration or credential changes.

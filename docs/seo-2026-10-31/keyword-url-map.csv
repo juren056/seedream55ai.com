@@ -1,0 +1,23 @@
+﻿query_family,primary_url,status,intent,priority,owner,gsc_or_evidence_note
+seedream 5.5 image generator; seedream online,/,existing,create image,P0,Seedream55 Editorial,Owner: preserve current model status and homepage composition
+seedream prompts; seedream prompt examples,/prompts,existing,browse briefs,P0,Seedream55 Editorial,55 total property impressions: sample too small for query demand estimates
+seedream poster prompts,/prompts/poster,upgraded,event/menu/ad templates,P0,Seedream55 Editorial,No stable GSC category query signal yet
+seedream product photography prompts,/prompts/product,upgraded,material/light/reference briefs,P0,Seedream55 Editorial,No stable GSC category query signal yet
+seedream typography prompts,/prompts/typography,upgraded,text hierarchy and editing,P0,Seedream55 Editorial,No stable GSC category query signal yet
+seedream infographic prompts,/prompts/infographic,upgraded,supplied-fact visual layouts,P0,Seedream55 Editorial,No stable GSC category query signal yet
+seedream ecommerce prompts,/prompts/ecommerce,upgraded,listing/detail/campaign briefs,P0,Seedream55 Editorial,No stable GSC category query signal yet
+seedream chinese text prompts,/prompts/chinese,existing,copy templates,P1,Seedream55 Editorial,Separate from tutorial intent
+seedream bilingual poster guide,/blog/seedream-bilingual-poster-guide,existing,step-by-step localization,P1,Seedream55 Editorial,Separate from prompt template intent
+seedream reference edit workflow,/editor,upgraded,brief and preservation guide,P1,Seedream55 Editorial,9 impressions; no merge without evidence
+seedream ai image editor,/ai-image-editor,existing,operate editor,P1,Seedream55 Editorial,Operational primary URL
+seedream product photo generator,/ai-product-photo-generator,upgraded links,operate product workflow,P1,Seedream55 Editorial,Link product brief category
+seedream poster generator,/ai-poster-generator,upgraded links,operate poster workflow,P1,Seedream55 Editorial,Link poster brief category
+seedream free; seedream free credits,/free,existing,reward eligibility and cost boundary,P0,Seedream55 Editorial,8 impressions; existing configured rewards retained
+seedream pricing; seedream credit cost,/pricing,upgraded,catalog and quote explanation,P0,Seedream55 Editorial,4 impressions; no price change
+seedream api; seedream api model id,/api,existing / preserve status,integration checklist,P0,Seedream55 Editorial,1 query impression; owner excludes status changes
+seedream consistent character prompt,/blog/consistent-characters,upgraded,identity review,P1,Seedream55 Editorial,Concepts explicitly distinguished from recorded tests
+seedream photo to 3d figurine,/blog/seedream-photo-to-3d-figurine,upgraded,portrait transformation brief,P1,Seedream55 Editorial,1 impression; no printable mesh claim
+seedream model guide,/blog/seedream-model-guide,existing,model selection evidence,P1,Seedream55 Editorial,4 impressions; model identity copy preserved
+seedream 5.5 release date,/seedream-5-5-release-date,deferred / NOT published,official status,P1,Seedream55 Editorial,Owner latest scope excludes model-status changes
+seedream 5.5 vs 5.0 pro,/compare/seedream-5-5-vs-5-0-pro,deferred / NOT published,version evidence comparison,P1,Seedream55 Editorial,Owner latest scope excludes model-status changes
+seedream vs nano banana pro,/compare/seedream-vs-nano-banana-pro,conditional / NOT published,controlled comparison,P1,Seedream55 Editorial,Requires matched real runs; no quality winner inferred

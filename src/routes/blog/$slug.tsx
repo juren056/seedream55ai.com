@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import imageSrcsets from '@/config/editorial-image-srcsets.json';
 import { seoHead } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
@@ -94,6 +95,8 @@ function BlogPostPage() {
           {post.image && (
             <img
               src={post.image}
+              srcSet={imageSrcsets[post.image as keyof typeof imageSrcsets]}
+              sizes="(max-width: 816px) calc(100vw - 48px), 768px"
               alt={post.title}
               width={1280}
               height={853}

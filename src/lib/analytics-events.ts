@@ -1,6 +1,11 @@
 import { classifyAnalyticsTraffic } from '@/lib/analytics-traffic';
 
 export type FunnelEvent =
+  | 'cta_click'
+  | 'prompt_copy'
+  | 'prompt_apply'
+  | 'model_status_ready'
+  | 'quote_view'
   | 'landing_view'
   | 'prompt_started'
   | 'generate_clicked'

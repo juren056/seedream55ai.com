@@ -1,7 +1,12 @@
 import { Link } from '@/core/i18n/navigation';
 import { m } from '@/paraglide/messages.js';
+import {
+  hasPromptCollection,
+  PromptCollection,
+} from '@/blocks/prompt-collection';
 import { PromptLibrary } from '@/blocks/prompt-library';
 import { SeoEditorial } from '@/blocks/seo-editorial';
+import collections from '@/content/prompt-collections.json';
 import {
   PROMPT_CATEGORIES,
   type PromptCategory,
@@ -16,16 +21,20 @@ export function PromptDirectory({ category }: { category?: PromptCategory }) {
             {m['prompts.eyebrow']()}
           </p>
           <h1 className="mt-4 font-serif text-4xl tracking-tight sm:text-6xl">
-            {category === 'chinese'
-              ? m['prompts.chinese.title']()
-              : category
-                ? m['prompts.category_title']({ category })
-                : m['prompts.title']()}
+            {hasPromptCollection(category)
+              ? collections[category].title
+              : category === 'chinese'
+                ? m['prompts.chinese.title']()
+                : category
+                  ? m['prompts.category_title']({ category })
+                  : m['prompts.title']()}
           </h1>
           <p className="text-muted-foreground mt-5 max-w-2xl leading-7">
-            {category === 'chinese'
-              ? m['prompts.chinese.intro']()
-              : m['prompts.description']()}
+            {hasPromptCollection(category)
+              ? collections[category].intro
+              : category === 'chinese'
+                ? m['prompts.chinese.intro']()
+                : m['prompts.description']()}
           </p>
           {!category ? (
             <nav
@@ -55,9 +64,21 @@ export function PromptDirectory({ category }: { category?: PromptCategory }) {
           <p className="text-muted-foreground mt-6 max-w-3xl text-sm leading-7">
             {m['prompts.chinese.guidance']()}
           </p>
+          <nav className="text-primary mt-4 flex flex-wrap gap-5 underline">
+            <Link href="/blog/seedream-bilingual-poster-guide">
+              {m['seo.links.poster_guide']()}
+            </Link>
+            <Link href="/add-text-to-image">{m['nano_site.nav_editor']()}</Link>
+          </nav>
         </div>
       )}
-      <PromptLibrary showIntro={false} category={category} />
+      {hasPromptCollection(category) ? (
+        <div className="mx-auto max-w-7xl">
+          <PromptCollection category={category} />
+        </div>
+      ) : (
+        <PromptLibrary showIntro={false} category={category} />
+      )}
     </main>
   );
 }

@@ -3910,5 +3910,18 @@
   "text_edit.tool_layers_title": "排列图层与自动还原图层不同",
   "text_edit.tool_layers_body": "这里用于排列你添加的图片图层、隐藏或锁定图层、调整透明度。扁平图片不会自动还原成原始文字与背景。模型拆层是另一条流程，拆出图片层也不等于获得可编辑字体对象或PSD文件。",
   "text_edit.original_output": "下载原始输出",
-  "text_edit.records": "查看测试记录与原始文件哈希"
+  "text_edit.records": "查看测试记录与原始文件哈希",
+  "seo.price.example": "Mini Pack：单次支付 {price} 美元获得 {credits} 积分，无自动续费。每积分约 {unit} 美元；报价 {cost} 积分的任务，按此包折算约 {estimate} 美元。这是请求费用估算，不保证成品数量；参数及批量张数会改变费用。",
+  "seo.tools.core": "Seedream 图片工作流",
+  "seo.tools.core_body": "优先从图片生成、参考图编辑、商品摄影和海报开始。视频和其他模型选项保留在下方分类目录。",
+  "seo.links.product": "商品提示词案例（英文）",
+  "seo.links.poster": "海报提示词案例（英文）",
+  "seo.editor.scope": "本页用于准备参考图编辑简报；图片编辑工具提供操作控件，指南解释保留要素及结果核对。",
+  "seo.figurine.evidence": "证据与身份核对清单",
+  "seo.identity.title": "人物身份核对与证据边界",
+  "seo.identity.alt": "人物到角色的原创示意对比，并非 Seedream 实测",
+  "seo.identity.disclosure": "由内置图片生成工具制作的创意示意图，不是 Pro 同人像对照测试，也不是原生 5.5 输出。",
+  "seo.identity.checks": "在相同显示尺寸下比对脸宽、眼距、发际线、眼镜、肤色和可见配饰；另行检查姿态与服装。即使图片好看，改变人物身份也应弃用。",
+  "seo.identity.repeat": "应用提示词后上传自己有权使用的人像。后续做对比时保存源图、完整提示词、真实接口、参数及失败样本。这个自有人像任务不会自动附加示例图。",
+  "seo.links.poster_guide": "双语海报操作指南"
 }

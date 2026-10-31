@@ -1,4 +1,5 @@
 import { tDynamic } from '@/core/i18n/lookups/tools';
+import { Link } from '@/core/i18n/navigation';
 import { PUBLIC_TOOL_PAGES } from '@/config/public-creative';
 import {
   TOOL_IMAGES,
@@ -167,8 +168,11 @@ function contentFor(kind: ScenarioToolKind): ToolLandingPageProps {
         label: tDynamic(`tools.${otherKind}.link_label`),
       },
       {
-        href: '/prompts',
-        label: m['seo.prompts.link_label'](),
+        href: kind === 'poster' ? '/prompts/poster' : '/prompts/product',
+        label:
+          kind === 'poster'
+            ? m['seo.links.poster']()
+            : m['seo.links.product'](),
       },
     ],
     ctaTitle: tDynamic(`tools.${kind}.cta_title`),
@@ -333,9 +337,33 @@ export function ToolsDirectory() {
     },
   ];
   const items = [...existingItems, ...publicItems, ...keywordItems];
+  const corePaths = [
+    '/ai-image-generator',
+    '/ai-image-editor',
+    '/ai-product-photo-generator',
+    '/ai-poster-generator',
+    '/image-background-remover',
+  ];
+  for (const item of items) {
+    const rank = corePaths.indexOf(item.href);
+    if (rank >= 0) item.directoryRank = rank;
+  }
 
   return (
     <>
+      <section
+        className="mx-auto w-full max-w-7xl px-4 pt-10"
+        data-content-update="seedream-core-workflows"
+      >
+        <h2 className="text-xl font-semibold">{m['seo.tools.core']()}</h2>
+        <p className="text-muted-foreground mt-3 max-w-3xl leading-7">
+          {m['seo.tools.core_body']()}
+        </p>
+        <nav className="text-primary mt-4 flex flex-wrap gap-5 underline">
+          <Link href="/prompts/product">{m['seo.links.product']()}</Link>
+          <Link href="/prompts/poster">{m['seo.links.poster']()}</Link>
+        </nav>
+      </section>
       <ToolsDirectoryPage
         eyebrow={m['tools.directory.eyebrow']()}
         title={m['tools.directory.title']()}

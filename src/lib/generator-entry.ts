@@ -5,6 +5,7 @@ import {
 } from '@/config/creative-studio';
 import textEditingCases from '@/config/text-editing-cases.json';
 import { VERIFIED_OUTPUTS } from '@/config/verified-examples';
+import promptCollections from '@/content/prompt-collections.json';
 import { STUDIO_PROMPTS } from '@/content/studio-prompts';
 
 export const GENERATOR_DRAFT_KEY = 'nano-site:draft:v2';
@@ -138,6 +139,21 @@ export function generatorDraftFromSelection(
   );
 }
 export function publicRecipeDraft(id: string): GeneratorDraft | null {
+  const collectionCase = Object.values(promptCollections)
+    .flatMap((collection) => collection.cases)
+    .find((item) => item.id === id);
+  if (collectionCase)
+    return normalizeGeneratorDraft({
+      prompt: collectionCase.prompt,
+      model: 'seedream-5-pro',
+      operation: collectionCase.mode,
+      aspectRatio: collectionCase.ratio,
+      outputCount: 1,
+      imageUrls: collectionCase.reference
+        ? [new URL(collectionCase.reference, envConfigs.app_url).href]
+        : [],
+    });
+
   const textCase = textEditingCases.find(
     (item) => `text-edit-${item.id}` === id
   );

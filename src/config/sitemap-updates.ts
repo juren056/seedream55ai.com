@@ -52,6 +52,13 @@ const contentUpdates = new Map<string, string>([
     '/add-text-to-image',
     '/image-layers-editor',
   ].map((path): [string, string] => [path, '2026-10-29']),
+  ...[
+    '/prompts/poster',
+    '/prompts/product',
+    '/prompts/typography',
+    '/prompts/infographic',
+    '/prompts/ecommerce',
+  ].map((path): [string, string] => [path, '2026-10-31']),
 ]);
 
 export function sitemapLastModified(

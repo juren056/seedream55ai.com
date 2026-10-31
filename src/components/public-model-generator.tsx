@@ -631,48 +631,58 @@ export function ModelsDirectory() {
           limits, and server-side billing. Your choice is never silently
           replaced.
         </p>
+        <nav className="text-primary mt-6 flex flex-wrap gap-5 underline">
+          <Link href="/prompts/product">Product briefs</Link>
+          <Link href="/prompts/poster">Poster briefs</Link>
+        </nav>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PUBLIC_MODEL_PAGES.map((item) => (
-            <article
-              key={item.id}
-              className="border-border bg-card overflow-hidden rounded-3xl border"
-            >
-              <Link href={item.path} className="relative block">
-                <img
-                  src={item.image}
-                  alt={`${item.useCase} illustration`}
-                  width={640}
-                  height={400}
-                  className="aspect-[16/10] w-full object-cover"
-                />
-                {item.availability ? (
-                  <span className="absolute top-3 left-3 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-semibold text-amber-900">
-                    {item.availability === 'preview'
-                      ? 'API preview'
-                      : 'Coming soon'}
-                  </span>
-                ) : null}
-                <ModelBrandTile
-                  modelId={item.id}
-                  className="absolute right-3 bottom-3 shadow-sm"
-                />
-              </Link>
-              <div className="p-5">
-                <h2 className="text-lg font-semibold">{item.name}</h2>
-                <p className="text-muted-foreground mt-2 text-sm leading-6">
-                  {item.summary}
-                </p>
-                <Link
-                  href={item.path}
-                  className="text-primary mt-4 inline-flex min-h-10 items-center font-semibold"
-                >
-                  {item.availability
-                    ? `Preview ${item.name}`
-                    : `Try ${item.name}`}
+          {[...PUBLIC_MODEL_PAGES]
+            .sort(
+              (a, b) =>
+                Number(b.id.startsWith('seedream-')) -
+                Number(a.id.startsWith('seedream-'))
+            )
+            .map((item) => (
+              <article
+                key={item.id}
+                className="border-border bg-card overflow-hidden rounded-3xl border"
+              >
+                <Link href={item.path} className="relative block">
+                  <img
+                    src={item.image}
+                    alt={`${item.useCase} illustration`}
+                    width={640}
+                    height={400}
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  {item.availability ? (
+                    <span className="absolute top-3 left-3 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-semibold text-amber-900">
+                      {item.availability === 'preview'
+                        ? 'API preview'
+                        : 'Coming soon'}
+                    </span>
+                  ) : null}
+                  <ModelBrandTile
+                    modelId={item.id}
+                    className="absolute right-3 bottom-3 shadow-sm"
+                  />
                 </Link>
-              </div>
-            </article>
-          ))}
+                <div className="p-5">
+                  <h2 className="text-lg font-semibold">{item.name}</h2>
+                  <p className="text-muted-foreground mt-2 text-sm leading-6">
+                    {item.summary}
+                  </p>
+                  <Link
+                    href={item.path}
+                    className="text-primary mt-4 inline-flex min-h-10 items-center font-semibold"
+                  >
+                    {item.availability
+                      ? `Preview ${item.name}`
+                      : `Try ${item.name}`}
+                  </Link>
+                </div>
+              </article>
+            ))}
         </div>
       </div>
     </main>

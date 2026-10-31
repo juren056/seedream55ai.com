@@ -2932,7 +2932,7 @@
   "nano_site.nav_logo": "ロゴのアイデア",
   "nano_site.nav_mcp": "MCP・Claudeのワークフロー",
   "nano_site.prompt_logo": "特徴のあるロゴのアイデア",
-  "nano_site.prompt_logo_body": "Create three separate flat logo concept sketches for an independent image studio named [BRAND]. Use one simple banana-inspired geometric symbol, a clear silhouette, and a two-color palette with [PRIMARY] and [SECONDARY]. Present each concept on a plain background, without mockups, gradients or fake trademarks. Leave typography out of the symbol. These are raster concepts for human review and later vector reconstruction; do not imply trademark clearance.",
+  "nano_site.prompt_logo_body": "Create three separate flat logo concept sketches for an independent image studio named [BRAND]. Use one simple leaf-inspired geometric symbol, a clear silhouette, and a two-color palette with [PRIMARY] and [SECONDARY]. Present each concept on a plain background, without mockups, gradients or fake trademarks. Leave typography out of the symbol. These are raster concepts for human review and later vector reconstruction; do not imply trademark clearance.",
   "banana.hero.badge": "Seedream 5.5 · 言葉と参考画像から創作",
   "banana.hero.name": "Seedream 5.5",
   "banana.hero.heading": "AI画像生成・編集",
@@ -3910,5 +3910,18 @@
   "text_edit.tool_layers_title": "Composing layers is different from recovering them",
   "text_edit.tool_layers_body": "Use this editor to arrange the image layers you supply, hide or lock layers and adjust opacity. A flattened image is not automatically separated into its original text and background. Model layer decomposition is a separate workflow and does not itself guarantee editable font objects or a PSD file.",
   "text_edit.original_output": "Download original output",
-  "text_edit.records": "Read test records and file hashes"
+  "text_edit.records": "Read test records and file hashes",
+  "seo.price.example": "Mini Pack：{price} USD の一回払いで {credits} クレジット。自動更新なし。1 クレジットあたり約 {unit} USD。{cost} クレジットのタスクはこのパック換算で約 {estimate} USD です。これはリクエスト費用の目安で、完成画像数の保証ではありません。設定とバッチ数で費用は変わります。",
+  "seo.tools.core": "Seedream の画像ワークフロー",
+  "seo.tools.core_body": "画像生成、参照画像の編集、商品撮影、ポスターから始めましょう。動画と他モデルは下のディレクトリで分類しています。",
+  "seo.links.product": "商品プロンプト例（英語）",
+  "seo.links.poster": "ポスタープロンプト例（英語）",
+  "seo.editor.scope": "このページでは参照編集の指示を準備します。画像エディターで操作し、ガイドで保持条件と結果の確認方法を読めます。",
+  "seo.figurine.evidence": "根拠と人物の確認チェックリスト",
+  "seo.identity.title": "人物の確認項目と根拠の範囲",
+  "seo.identity.alt": "人物からキャラクターへの編集イメージ。Seedream 実測ではありません",
+  "seo.identity.disclosure": "内蔵画像生成ツールで制作したイメージです。同じ人物での Pro 比較テストやネイティブ 5.5 の出力ではありません。",
+  "seo.identity.checks": "同じ表示サイズで顔幅、目の間隔、生え際、眼鏡、肌の色、アクセサリーを比べます。ポーズと服装は別に確認し、本人らしさが変わった画像は採用しません。",
+  "seo.identity.repeat": "プロンプトを適用したら、使用権のある人物写真をアップロードしてください。比較用には元画像、プロンプト、実際のエンドポイント、設定、失敗例も保存します。このタスクには参考画像を自動添付しません。",
+  "seo.links.poster_guide": "二言語ポスターの手順ガイド"
 }

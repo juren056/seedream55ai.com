@@ -2,9 +2,18 @@ import {
   getCreativeUnitCredits,
   SELECTABLE_CREATIVE_MODELS,
 } from '@/config/creative-studio';
+import { pricingCatalog } from '@/config/pricing';
 import { m } from '@/paraglide/messages.js';
 
 export function ModelPricing() {
+  const pack = pricingCatalog.credits_boost;
+  const cost =
+    getCreativeUnitCredits(
+      SELECTABLE_CREATIVE_MODELS.find(
+        (model) => model.id === 'seedream-5-pro'
+      )!,
+      'generate'
+    ) ?? 12;
   return (
     <section
       className="mx-auto max-w-6xl px-4 pb-16"
@@ -56,6 +65,20 @@ export function ModelPricing() {
       </div>
       <p className="text-muted-foreground mt-4 max-w-3xl text-xs leading-relaxed">
         {m['pricing.models.terms']()}
+      </p>
+      <p
+        className="text-muted-foreground mt-4 max-w-3xl text-sm leading-7"
+        data-content-update="credit-cost-example"
+      >
+        {m['seo.price.example']({
+          price: (pack.priceInCents / 100).toFixed(2),
+          credits: pack.credits,
+          unit: (pack.priceInCents / 100 / pack.credits).toFixed(4),
+          cost,
+          estimate: ((pack.priceInCents / 100 / pack.credits) * cost).toFixed(
+            2
+          ),
+        })}
       </p>
     </section>
   );

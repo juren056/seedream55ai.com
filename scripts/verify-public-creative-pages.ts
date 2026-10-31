@@ -9,6 +9,10 @@ import { CREATIVE_EXAMPLES } from '../src/config/creative-examples';
 import { CREATIVE_MODELS } from '../src/config/creative-studio';
 import { CREATIVE_TOOLS } from '../src/config/creative-tools';
 import {
+  HOMEPAGE_PREVIEW_EXAMPLES,
+  homepageImage,
+} from '../src/config/homepage-examples';
+import {
   PUBLIC_MODEL_PAGES,
   PUBLIC_TOOL_PAGES,
 } from '../src/config/public-creative';
@@ -59,7 +63,20 @@ for (const page of PUBLIC_MODEL_PAGES) {
   );
   assert(existsSync(route), `Missing explicit route ${page.path}`);
   assert(
-    page.availability === 'preview' ||
+    (page.path === '/' &&
+      HOMEPAGE_PREVIEW_EXAMPLES.length === 4 &&
+      HOMEPAGE_PREVIEW_EXAMPLES.every(
+        (example) =>
+          example.prompt.length > 20 &&
+          existsSync(
+            join(
+              process.cwd(),
+              'public',
+              homepageImage(example.imageId).split('?')[0]
+            )
+          )
+      )) ||
+      page.availability === 'preview' ||
       CREATIVE_EXAMPLES.some(
         (example) =>
           example.modelId === page.id &&

@@ -520,6 +520,31 @@ export function BananaGenerator({
         : 0,
   });
   const cost = unitCost ? unitCost * count : undefined;
+  const reportedModelStates = useRef(new Set<string>());
+  const reportedQuotes = useRef(new Set<string>());
+  useEffect(() => {
+    if (!hydrated || !ready) return;
+    if (!reportedModelStates.current.has(modelId)) {
+      reportedModelStates.current.add(modelId);
+      trackFunnelEvent('model_status_ready', {
+        model: modelId,
+        source: 'generator',
+      });
+    }
+    if (cost === undefined) return;
+    const key = [modelId, mode, ratio, selectedResolution, count, cost].join(
+      ':'
+    );
+    if (reportedQuotes.current.has(key)) return;
+    reportedQuotes.current.add(key);
+    trackFunnelEvent('quote_view', {
+      model: modelId,
+      mode,
+      credits: cost,
+      output_count: count,
+      source: 'generator',
+    });
+  }, [hydrated, ready, modelId, mode, ratio, selectedResolution, count, cost]);
   const insufficient =
     typeof cost === 'number' &&
     typeof balance.data?.balance === 'number' &&
