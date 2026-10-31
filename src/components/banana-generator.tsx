@@ -522,6 +522,18 @@ export function BananaGenerator({
   const cost = unitCost ? unitCost * count : undefined;
   const reportedModelStates = useRef(new Set<string>());
   const reportedQuotes = useRef(new Set<string>());
+  const [quoteElement, setQuoteElement] = useState<HTMLElement | null>(null);
+  const [quoteVisible, setQuoteVisible] = useState(false);
+  useEffect(() => {
+    if (!quoteElement || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setQuoteVisible(entry.isIntersecting && entry.intersectionRatio >= 0.5),
+      { threshold: 0.5 }
+    );
+    observer.observe(quoteElement);
+    return () => observer.disconnect();
+  }, [quoteElement]);
   useEffect(() => {
     if (!hydrated || !ready) return;
     if (!reportedModelStates.current.has(modelId)) {
@@ -531,7 +543,7 @@ export function BananaGenerator({
         source: 'generator',
       });
     }
-    if (cost === undefined) return;
+    if (!quoteVisible || cost === undefined) return;
     const key = [modelId, mode, ratio, selectedResolution, count, cost].join(
       ':'
     );
@@ -544,7 +556,17 @@ export function BananaGenerator({
       output_count: count,
       source: 'generator',
     });
-  }, [hydrated, ready, modelId, mode, ratio, selectedResolution, count, cost]);
+  }, [
+    hydrated,
+    ready,
+    quoteVisible,
+    modelId,
+    mode,
+    ratio,
+    selectedResolution,
+    count,
+    cost,
+  ]);
   const insufficient =
     typeof cost === 'number' &&
     typeof balance.data?.balance === 'number' &&
@@ -1925,6 +1947,7 @@ export function BananaGenerator({
             </div>
           </div>
           <section
+            ref={setQuoteElement}
             className="banana-generator__quote"
             aria-label={copy.flow_quote}
           >
