@@ -15,7 +15,7 @@ Scope follows the task documents and the owner's later exclusion of model identi
 - SEO comparison of all original 136 sitemap URLs: same URL set, canonical, robots and hreflang; unchanged title/description/H1 outside the five authorized category pages; visible changes confined to the documented content/link scopes. The existing homepage readable text and machine-readable identity documents are unchanged.
 - All 85 Japanese built HTML pages checked: exactly sixteen indexable core URLs and sixty-nine noindex fallbacks; no added untranslated hreflang target.
 - 242 internal link targets checked against the final preview: 240 returned 200, `/zh/` and `/ja/` returned the existing 307 normalization to their 200 canonical routes. Seventeen external targets checked: twelve returned 200; AI-assistant handoff pages and Reddit produced access restrictions/network errors, not verified 404s. Do not delete those links on the basis of a blocked automated request.
-- Startup JavaScript gzip budgets passed: homepage 449,756 → 460,139 bytes; model-guide article 534,715 → 546,159; Chinese prompt page 494,974 → 506,032. The small case-handoff data increase remains below existing budgets; this is not a claim that all unused-JS work is complete.
+- Startup JavaScript gzip budgets passed: homepage 449,756 → 460,168 bytes; model-guide article 534,715 → 546,193; Chinese prompt page 494,974 → 506,070. The small case-handoff data increase remains below existing budgets; this is not a claim that all unused-JS work is complete.
 - Scoped Prettier checks/formatting and the deterministic worktree security scan passed. Manual review found no new SQL/command execution, untrusted HTML, secret exposure, arbitrary remote image URL, auth bypass or client-authoritative billing path. Staged scan is repeated before the release commit.
 
 ## Performance evidence and limits
@@ -40,4 +40,16 @@ The article-cover resource was identified as the article's LCP; its existing res
 - Initial complete responsive test: `.artifacts/seo-20261031/local/report.json` and `qa.log`.
 - Final screenshots: `.artifacts/seo-20261031/final-local/390-poster.png`, `1440-poster.png`, article and home images; failure fixture is separately named.
 - Full HTML snapshots, original model/product payloads, Lighthouse JSON and GSC CSV exports remain ignored local evidence, not public user/account data.
-- After deployment, check the release header, the same live model/product payloads, all 136 URLs and production screenshots. Preserve the resulting receipt separately so its immutable app version can be compared with the code commit.
+- Production release headers, unchanged model/product payloads, all 136 URLs and production screenshots were verified against the immutable release receipt.
+
+## Final production acceptance
+
+- Live application commit: `8f1d92c21920`; Cloudflare Worker version: `5da4c81c-31a1-41c1-ab22-95aee9036068`, Worker `seedream55ai-com`. The earlier content release was `182d525076af`. Report-only commits do not change the live application version.
+- Production sitemap: all 136 URLs return 200. The downloaded live HTML passes the original URL/canonical/robots/hreflang and scoped metadata/body comparisons. Live models and product payloads match the original snapshots, excluding only the increasing offer server clock. No migration occurred.
+- Live Chromium at 390/1440: five collections and selected EN/ZH/JA core pages pass layout, schema and default-model checks. No page errors or generation/payment mutations occurred. Screenshots are in `.artifacts/seo-20261031/production/`.
+- Live quote exposure: zero events while offscreen, one when at least half the quote is visible, still one after repeat scrolling, two after changing to an allowed 16:9 setting and viewing the new quote. Existing guest batch restrictions remain intact.
+- Live handoff on mobile: the documented poster reference loads and decodes; the subsequent own-photo brief clears that reference; a text-generation brief selects the correct operation. Exact prompt and Pro choice survive scrolling. No task is submitted.
+- Final isolated production build, TypeScript and staged security checks passed after the quote visibility correction. This correction changes telemetry only.
+- Full measurements, including slower repeat runs, are recorded in [performance-results.md](performance-results.md). Responsive cover delivery reduces image bytes but does not establish a consistent overall LCP improvement. Core Web Vitals are not accepted as fully green.
+
+GSC follow-up: retain the existing 136-URL sitemap and review the five changed category URLs after the indexing report finishes processing. Suggested review dates are 2026-11-07, 2026-11-14 and 2026-11-28; these are recommendations, not scheduled automations or indexing guarantees.

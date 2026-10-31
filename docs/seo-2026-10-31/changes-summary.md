@@ -29,14 +29,14 @@ Sources checked: [Dreamina](https://dreamina.capcut.com/seedream/seedream-5-5), 
 
 ## Analytics contract
 
-| Requested meaning            | Existing/new canonical event                                | Boundary                                                                                           |
-| ---------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Copy / apply prompt          | `prompt_copy`, `prompt_apply`                               | Recipe/category identifiers only; no prompt or image URL                                           |
-| Model loaded ready           | `model_status_ready`                                        | Once per selected model per mount, only after actual availability is ready                         |
-| Quote viewed                 | `quote_view`                                                | Deduplicated model/operation/settings/count/credit tuple; not a purchase                           |
-| Signup complete              | existing `signup_success` / `auth_completed`                | Preserve existing auth deduplication; do not emit an alias twice                                   |
-| Generation start / success   | existing `generate_started`, `generate_success`             | Accepted-task and completed-task behavior retained                                                 |
-| Pack / subscription purchase | existing `purchase_success` plus GA4 `purchase`             | Product class derived from product ID; preserve transaction deduplication; no second revenue event |
-| Other CTA intent             | existing `lab_to_generator`, `offer_product_selected`, etc. | Preserve established dashboard semantics rather than duplicate every click                         |
+| Requested meaning            | Existing/new canonical event                                | Boundary                                                                                                |
+| ---------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Copy / apply prompt          | `prompt_copy`, `prompt_apply`                               | Recipe/category identifiers only; no prompt or image URL                                                |
+| Model loaded ready           | `model_status_ready`                                        | Once per selected model per mount, only after actual availability is ready                              |
+| Quote viewed                 | `quote_view`                                                | At least 50% of quote visible; deduplicated model/operation/settings/count/credit tuple; not a purchase |
+| Signup complete              | existing `signup_success` / `auth_completed`                | Preserve existing auth deduplication; do not emit an alias twice                                        |
+| Generation start / success   | existing `generate_started`, `generate_success`             | Accepted-task and completed-task behavior retained                                                      |
+| Pack / subscription purchase | existing `purchase_success` plus GA4 `purchase`             | Product class derived from product ID; preserve transaction deduplication; no second revenue event      |
+| Other CTA intent             | existing `lab_to_generator`, `offer_product_selected`, etc. | Preserve established dashboard semantics rather than duplicate every click                              |
 
 No GSC ranking, indexed URL count, conversion rate, future traffic uplift or revenue increase is promised. See the audit and QA report for measured scope and remaining verification.
