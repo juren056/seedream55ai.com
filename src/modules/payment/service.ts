@@ -36,6 +36,7 @@ import {
   revokeByOrder,
 } from '@/modules/credits/service';
 import { fulfillAnnualD1, refundAnnualD1 } from '@/modules/payment/annual-d1';
+import { notifyPaidOrder } from '@/modules/payment/notifications';
 import {
   addCalendarMonths,
   findByProviderSubscriptionId,
@@ -537,14 +538,14 @@ async function handleCheckoutSuccess(session: any, provider: string) {
 
   if (!existingOrder) return;
 
-  if (
+  const annual =
     isMonthlyTrancheAnnual(existingOrder.productId) &&
     session.paymentStatus === PaymentStatus.SUCCESS &&
     [OrderStatus.CREATED, OrderStatus.PENDING, OrderStatus.PAID].includes(
       existingOrder.status as OrderStatus
     ) &&
-    (await fulfillAnnualD1({ source: existingOrder, session, provider }))
-  ) {
+    (await fulfillAnnualD1({ source: existingOrder, session, provider }));
+  if (annual) {
     await db().transaction((tx: any) =>
       rewardPendingReferralAfterFirstPurchase({
         tx,
@@ -556,6 +557,15 @@ async function handleCheckoutSuccess(session: any, provider: string) {
         ),
       })
     );
+    if (annual.recorded) {
+      await notifyPaidOrder({
+        orderNo: annual.orderNo,
+        productName: existingOrder.productName || '',
+        kind: 'subscription',
+        provider,
+        paymentInfo: session.paymentInfo,
+      });
+    }
     return;
   }
 
@@ -596,7 +606,7 @@ async function handleCheckoutSuccess(session: any, provider: string) {
     };
 
     // Atomically update order + create subscription + grant credits
-    await db().transaction(async (tx: any) => {
+    const recorded = await db().transaction(async (tx: any) => {
       // Claim the order inside the transaction. The callback and webhook can
       // arrive concurrently; only one is allowed to create benefits.
       const [claimed] = await tx
@@ -609,7 +619,7 @@ async function handleCheckoutSuccess(session: any, provider: string) {
           )
         )
         .returning({ id: order.id });
-      if (!claimed) return;
+      if (!claimed) return false;
 
       let benefitPeriodEnd = subscriptionInfo?.currentPeriodEnd;
 
@@ -760,7 +770,17 @@ async function handleCheckoutSuccess(session: any, provider: string) {
         .update(order)
         .set(orderUpdate)
         .where(eq(order.id, existingOrder.id));
+      return true;
     });
+    if (recorded) {
+      await notifyPaidOrder({
+        orderNo: existingOrder.orderNo,
+        productName: existingOrder.productName || '',
+        kind: orderUpdate.subscriptionNo ? 'subscription' : 'pack',
+        provider,
+        paymentInfo,
+      });
+    }
   } else if (
     session.paymentStatus === PaymentStatus.FAILED ||
     session.paymentStatus === PaymentStatus.CANCELED
@@ -799,15 +819,24 @@ export async function handleSubscriptionRenewal(
   if (session.paymentStatus !== PaymentStatus.SUCCESS) return;
 
   const paymentInfo = session.paymentInfo;
-  if (
-    await fulfillAnnualD1({
-      source: existingSub,
-      session,
-      provider,
-      renewal: true,
-    })
-  )
+  const annual = await fulfillAnnualD1({
+    source: existingSub,
+    session,
+    provider,
+    renewal: true,
+  });
+  if (annual) {
+    if (annual.recorded) {
+      await notifyPaidOrder({
+        orderNo: annual.orderNo,
+        productName: existingSub.productName || '',
+        kind: 'renewal',
+        provider,
+        paymentInfo,
+      });
+    }
     return;
+  }
 
   // Idempotency: drop duplicate renewals for the same provider transaction.
   if (paymentInfo?.transactionId) {
@@ -907,6 +936,13 @@ export async function handleSubscriptionRenewal(
         tx,
       });
     }
+  });
+  await notifyPaidOrder({
+    orderNo: renewalOrderNo,
+    productName: existingSub.productName || '',
+    kind: 'renewal',
+    provider,
+    paymentInfo,
   });
 }
 

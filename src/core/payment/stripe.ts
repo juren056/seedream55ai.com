@@ -316,7 +316,8 @@ export class StripeProvider implements PaymentProvider {
         throw new Error('Signing Secret not configured');
       }
 
-      const event = this.client.webhooks.constructEvent(
+      // Cloudflare's SubtleCrypto provider verifies webhook signatures asynchronously.
+      const event = await this.client.webhooks.constructEventAsync(
         rawBody,
         signature,
         this.configs.signingSecret

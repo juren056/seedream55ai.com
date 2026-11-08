@@ -112,6 +112,14 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.openai_api_key'],
   'admin.settings.fields.openai_base_url':
     m['admin.settings.fields.openai_base_url'],
+  'admin.settings.fields.payment_notice_feishu_secret':
+    m['admin.settings.fields.payment_notice_feishu_secret'],
+  'admin.settings.fields.payment_notice_feishu_signing_secret':
+    m['admin.settings.fields.payment_notice_feishu_signing_secret'],
+  'admin.settings.fields.payment_notice_template':
+    m['admin.settings.fields.payment_notice_template'],
+  'admin.settings.fields.payment_notice_wecom_secret':
+    m['admin.settings.fields.payment_notice_wecom_secret'],
   'admin.settings.fields.paypal_client_id':
     m['admin.settings.fields.paypal_client_id'],
   'admin.settings.fields.paypal_client_secret':
@@ -239,6 +247,8 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
   'admin.settings.groups.openai.description':
     m['admin.settings.groups.openai.description'],
   'admin.settings.groups.openai.title': m['admin.settings.groups.openai.title'],
+  'admin.settings.groups.payment_notifications.title':
+    m['admin.settings.groups.payment_notifications.title'],
   'admin.settings.groups.paypal.description':
     m['admin.settings.groups.paypal.description'],
   'admin.settings.groups.paypal.title': m['admin.settings.groups.paypal.title'],
@@ -272,6 +282,17 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
   'admin.settings.groups.wechat.description':
     m['admin.settings.groups.wechat.description'],
   'admin.settings.groups.wechat.title': m['admin.settings.groups.wechat.title'],
+  'admin.settings.payment_notice.help': m['admin.settings.payment_notice.help'],
+  'admin.settings.payment_notice.preview':
+    m['admin.settings.payment_notice.preview'],
+  'admin.settings.payment_notice.test_failed':
+    m['admin.settings.payment_notice.test_failed'],
+  'admin.settings.payment_notice.test_feishu':
+    m['admin.settings.payment_notice.test_feishu'],
+  'admin.settings.payment_notice.test_sent':
+    m['admin.settings.payment_notice.test_sent'],
+  'admin.settings.payment_notice.test_wecom':
+    m['admin.settings.payment_notice.test_wecom'],
   'admin.settings.placeholders.alipay_test_amount':
     m['admin.settings.placeholders.alipay_test_amount'],
   'admin.settings.placeholders.creem_product_ids_mapping':

@@ -210,8 +210,8 @@ export async function fulfillAnnualD1(p: {
         expectedPaymentResult: result,
       })
     );
-  await binding.batch(queries);
-  return true;
+  const [orderWrite] = await binding.batch(queries);
+  return { orderNo, recorded: (orderWrite?.meta?.changes ?? 0) > 0 };
 }
 
 /** Refund claim, unused monthly-credit adjustment and order state are atomic.

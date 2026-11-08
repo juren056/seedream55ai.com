@@ -6,6 +6,10 @@ import { config } from '@/config/db/schema';
 import { decryptSecret, encryptSecret, isEncryptedSecret } from '@/lib/crypto';
 import { validateImageModerationSettings } from '@/lib/image-moderation-config';
 import {
+  PAYMENT_NOTIFICATION_SETTINGS,
+  validatePaymentNotificationSettings,
+} from '@/lib/payment-notification-config';
+import {
   isPublishableConfigValue,
   validatePublicConfigValues,
 } from '@/lib/public-config-values';
@@ -22,9 +26,9 @@ const CACHE_TTL = 60_000; // Pick up provider/auth settings promptly across Work
 /**
  * Get all configs from database.
  */
-export async function getDbConfigs(): Promise<ConfigMap> {
+export async function getDbConfigs(fresh = false): Promise<ConfigMap> {
   const now = Date.now();
-  if (cachedConfigs && now - cacheTime < CACHE_TTL) {
+  if (!fresh && cachedConfigs && now - cacheTime < CACHE_TTL) {
     return cachedConfigs;
   }
 
@@ -62,8 +66,8 @@ export async function getDbConfigs(): Promise<ConfigMap> {
 /**
  * Get all configs merged: env + database (database overrides env).
  */
-export async function getAllConfigs(): Promise<ConfigMap> {
-  const dbConfigs = await getDbConfigs();
+export async function getAllConfigs(fresh = false): Promise<ConfigMap> {
+  const dbConfigs = await getDbConfigs(fresh);
   return { ...envConfigs, ...dbConfigs };
 }
 
@@ -132,6 +136,25 @@ export function isMaskedConfigValue(value: string): boolean {
 export async function saveConfigs(configs: ConfigMap) {
   validateImageModerationSettings(configs);
   validatePublicConfigValues(configs);
+  const noticeSettings = Object.fromEntries(
+    Object.values(PAYMENT_NOTIFICATION_SETTINGS)
+      .filter((key) => configs[key] !== undefined)
+      .filter(
+        (key) =>
+          typeof configs[key] !== 'string' || !isMaskedConfigValue(configs[key])
+      )
+      .map((key) => [key, configs[key]])
+  );
+  validatePaymentNotificationSettings(noticeSettings);
+  const { wecom, feishu, sign } = PAYMENT_NOTIFICATION_SETTINGS;
+  if (
+    [wecom, feishu, sign].some((key) => noticeSettings[key]?.trim()) &&
+    !process.env.CONFIG_ENCRYPTION_KEY
+  ) {
+    throw new Error(
+      'Payment notification credentials require CONFIG_ENCRYPTION_KEY'
+    );
+  }
   const entries = await Promise.all(
     Object.entries(configs)
       .filter(

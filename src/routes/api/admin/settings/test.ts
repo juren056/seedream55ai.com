@@ -4,6 +4,8 @@ import { getAuth } from '@/core/auth';
 import { getAllConfigs, isMaskedConfigValue } from '@/modules/config/service';
 import { getTestSpec, runTest } from '@/modules/config/settings-test';
 import { hasPermission } from '@/modules/rbac/service';
+import { sendPaymentNotification } from '@/lib/payment-notification-delivery';
+import { PAYMENT_NOTIFICATION_SAMPLE } from '@/lib/payment-notification-template';
 import { respData, respErr } from '@/lib/resp';
 
 async function POST({ request }: { request: Request }) {
@@ -23,6 +25,20 @@ async function POST({ request }: { request: Request }) {
     const inputs: Record<string, string> = body?.inputs || {};
     const overrides: Record<string, string> = body?.configs || {};
     if (!group) return respErr('group is required');
+
+    if (group === 'payment_notifications') {
+      const channel = inputs.channel;
+      if (channel !== 'wecom' && channel !== 'feishu')
+        return respErr('Invalid notification channel');
+      // Test the saved configuration, including the saved template, only.
+      await sendPaymentNotification(
+        channel,
+        await getAllConfigs(true),
+        PAYMENT_NOTIFICATION_SAMPLE,
+        true
+      );
+      return respData({ success: true });
+    }
 
     const spec = getTestSpec(group);
     if (!spec) return respErr(`No test available for "${group}"`);

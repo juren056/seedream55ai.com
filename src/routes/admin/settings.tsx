@@ -13,6 +13,14 @@ import {
 } from '@/modules/config/settings';
 import { getTestSpec } from '@/modules/config/settings-test-specs';
 import { apiGet, apiPost } from '@/lib/api-client';
+import { PAYMENT_NOTIFICATION_SETTINGS } from '@/lib/payment-notification-config';
+import {
+  PAYMENT_NOTIFICATION_CHANNELS,
+  PAYMENT_NOTIFICATION_SAMPLE,
+  PAYMENT_NOTIFICATION_TEMPLATE_LIMIT,
+  renderPaymentNotification,
+  type PaymentNotificationChannel,
+} from '@/lib/payment-notification-template';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { SettingsTestDialog } from '@/components/admin/settings-test-dialog';
@@ -124,6 +132,21 @@ function AdminSettingsPage() {
       toast.error(err?.message || m['admin.settings.save_error']());
     },
   });
+
+  const notificationTest = useMutation({
+    mutationFn: (channel: PaymentNotificationChannel) =>
+      apiPost('/api/admin/settings/test', {
+        group: 'payment_notifications',
+        inputs: { channel },
+      }),
+    onSuccess: () =>
+      toast.success(m['admin.settings.payment_notice.test_sent']()),
+    onError: () =>
+      toast.error(m['admin.settings.payment_notice.test_failed']()),
+  });
+  const notificationDirty = Object.values(PAYMENT_NOTIFICATION_SETTINGS).some(
+    (key) => (configs[key] ?? '') !== (loadedConfigs?.[key] ?? '')
+  );
 
   const saving = saveMutation.isPending || customSaveMutation.isPending;
 
@@ -291,6 +314,52 @@ function AdminSettingsPage() {
                       onChange={(v) => handleChange(setting.name, v)}
                     />
                   ))}
+                  {group.name === 'payment_notifications' && (
+                    <div className="space-y-3">
+                      <p className="text-muted-foreground text-sm">
+                        {m['admin.settings.payment_notice.help']()}
+                      </p>
+                      <p className="text-muted-foreground text-sm break-words">
+                        {Object.keys(PAYMENT_NOTIFICATION_SAMPLE)
+                          .map((key) => `{${key}}`)
+                          .join(' · ')}
+                      </p>
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-medium">
+                          {m['admin.settings.payment_notice.preview']()}
+                        </h3>
+                        <pre className="bg-muted rounded-md p-3 font-sans text-sm break-words whitespace-pre-wrap">
+                          {renderPaymentNotification(
+                            configs[PAYMENT_NOTIFICATION_SETTINGS.template],
+                            PAYMENT_NOTIFICATION_SAMPLE
+                          )}
+                        </pre>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {PAYMENT_NOTIFICATION_CHANNELS.map((channel) => (
+                          <Button
+                            key={channel}
+                            variant="outline"
+                            disabled={
+                              notificationDirty ||
+                              saving ||
+                              notificationTest.isPending ||
+                              !loadedConfigs?.[
+                                PAYMENT_NOTIFICATION_SETTINGS[channel]
+                              ]?.trim()
+                            }
+                            onClick={() => notificationTest.mutate(channel)}
+                          >
+                            {channel === 'wecom'
+                              ? m['admin.settings.payment_notice.test_wecom']()
+                              : m[
+                                  'admin.settings.payment_notice.test_feishu'
+                                ]()}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               )}
             </Card>
@@ -375,7 +444,12 @@ function SettingField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          rows={3}
+          rows={setting.name === PAYMENT_NOTIFICATION_SETTINGS.template ? 5 : 3}
+          maxLength={
+            setting.name === PAYMENT_NOTIFICATION_SETTINGS.template
+              ? PAYMENT_NOTIFICATION_TEMPLATE_LIMIT
+              : undefined
+          }
           className="border-input placeholder:text-muted-foreground focus-visible:ring-ring flex w-full rounded-md border bg-transparent px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none"
         />
       </div>

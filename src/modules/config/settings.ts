@@ -5,6 +5,9 @@
  * and they'll automatically appear in the admin panel.
  */
 
+import { PAYMENT_NOTIFICATION_SETTINGS } from '@/lib/payment-notification-config';
+import { DEFAULT_PAYMENT_NOTIFICATION_TEMPLATE } from '@/lib/payment-notification-template';
+
 export interface Setting {
   name: string;
   title: string;
@@ -92,6 +95,11 @@ export function getSettingGroups(): SettingGroup[] {
     },
 
     // Payment
+    {
+      name: 'payment_notifications',
+      title: 'Payment notifications',
+      tab: 'payment',
+    },
     {
       name: 'basic_payment',
       title: 'Basic',
@@ -229,6 +237,35 @@ export function getSettingGroups(): SettingGroup[] {
 
 export function getSettings(): Setting[] {
   return [
+    ...(
+      [
+        {
+          name: PAYMENT_NOTIFICATION_SETTINGS.wecom,
+          title: 'WeCom Webhook',
+          type: 'password',
+        },
+        {
+          name: PAYMENT_NOTIFICATION_SETTINGS.feishu,
+          title: 'Feishu Webhook',
+          type: 'password',
+        },
+        {
+          name: PAYMENT_NOTIFICATION_SETTINGS.sign,
+          title: 'Feishu signing secret',
+          type: 'password',
+        },
+        {
+          name: PAYMENT_NOTIFICATION_SETTINGS.template,
+          title: 'Message template',
+          type: 'textarea',
+          defaultValue: DEFAULT_PAYMENT_NOTIFICATION_TEMPLATE,
+        },
+      ] satisfies Omit<Setting, 'group' | 'tab'>[]
+    ).map((field) => ({
+      ...field,
+      group: 'payment_notifications',
+      tab: 'payment',
+    })),
     // ─── General / App Info ──────────────────────────────────────────
     {
       name: 'app_name',

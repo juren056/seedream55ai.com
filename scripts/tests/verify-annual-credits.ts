@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { mock } from 'node:test';
@@ -12,9 +13,19 @@ import {
   annualCronSignature,
   verifyAnnualCronSignature,
 } from '../../src/lib/annual-cron-auth';
+import {
+  PAYMENT_NOTIFICATION_SETTINGS,
+  paymentNotificationEndpoint,
+} from '../../src/lib/payment-notification-config';
+import { sendPaymentNotification } from '../../src/lib/payment-notification-delivery';
+import { PAYMENT_NOTIFICATION_SAMPLE } from '../../src/lib/payment-notification-template';
 
 async function main() {
   process.env.DATABASE_PROVIDER = 'd1';
+  process.env.CONFIG_ENCRYPTION_KEY = 'fixture-only-config-encryption';
+  process.env.STRIPE_SECRET_KEY = 'sk_test_fixture';
+  const signingKey = 'fixture-only-stripe-signing';
+  process.env.STRIPE_SIGNING_SECRET = signingKey;
   const sqlite = new DatabaseSync(':memory:');
   for (const file of readdirSync('drizzle/d1')
     .filter((f) => f.endsWith('.sql'))
@@ -155,7 +166,10 @@ async function main() {
   assert.equal(count('credit'), 0);
   assert.equal(row().status, 'created');
   failBatch = false;
-  await fulfillAnnualD1({ source, session, provider: 'stripe' });
+  assert.deepEqual(
+    await fulfillAnnualD1({ source, session, provider: 'stripe' }),
+    { orderNo: source.orderNo, recorded: true }
+  );
   assert.equal(count('subscription'), 1);
   assert.equal(
     (
@@ -167,10 +181,11 @@ async function main() {
   );
   assert.equal(count('credit'), 1);
   assert.equal(spendable(), 400);
-  await Promise.all([
+  const duplicateAnnual = await Promise.all([
     fulfillAnnualD1({ source, session, provider: 'stripe' }),
     fulfillAnnualD1({ source, session, provider: 'stripe' }),
   ]);
+  assert(duplicateAnnual.every((outcome) => outcome && !outcome.recorded));
   assert.equal(count('credit'), 1);
   assert.equal(spendable(), 400);
   assert.equal(
@@ -282,9 +297,209 @@ async function main() {
     ))
   );
   mock.timers.reset();
+
+  const { getAllConfigs, getAdminConfigs, saveConfigs } =
+    await import('../../src/modules/config/service');
+  const { handleWebhook, handleSubscriptionRenewal } =
+    await import('../../src/modules/payment/service');
+  const { notifyPaidOrder } =
+    await import('../../src/modules/payment/notifications');
+  const { wecom, feishu, sign, template } = PAYMENT_NOTIFICATION_SETTINGS;
+  const fixtureConfigs = {
+    [wecom]:
+      'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=fixture-only-wecom',
+    [feishu]:
+      'https://open.feishu.cn/open-apis/bot/v2/hook/fixture-only-feishu',
+    [sign]: 'fixture-only-feishu-signing',
+    [template]: '{订单号}\n{订单类型} · {商品名称}\n{币种} {实收金额}',
+  };
+  await saveConfigs(fixtureConfigs);
+  const admin = await getAdminConfigs();
+  const stored = sqlite
+    .prepare('SELECT value FROM config WHERE name = ?')
+    .get(wecom);
+  assert.match(String(stored?.value), /^enc:v1:/);
+  assert.match(admin[wecom], /^••••••••/);
+  await saveConfigs(admin);
+  assert.equal((await getAllConfigs(true))[wecom], fixtureConfigs[wecom]);
+  await assert.rejects(saveConfigs({ [template]: '{email}' }), /Unknown/);
+  for (const invalid of [
+    'http://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=fixture-only-wecom',
+    'https://qyapi.weixin.qq.com.evil.invalid/cgi-bin/webhook/send?key=fixture-only-wecom',
+    'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=fixture-only-wecom&key=another',
+  ])
+    assert.throws(
+      () => paymentNotificationEndpoint('wecom', invalid),
+      /Invalid/
+    );
+
+  const sends: { channel: string; message: string }[] = [];
+  const transport = mock.method(
+    globalThis,
+    'fetch',
+    async (url: string, options: RequestInit) => {
+      const body = JSON.parse(String(options.body));
+      assert.equal(options.redirect, 'manual');
+      if (url === fixtureConfigs[wecom]) {
+        assert.equal(body.msgtype, 'text');
+        sends.push({ channel: 'wecom', message: body.text.content });
+        return Response.json({
+          errcode: body.text.content.includes('FAIL-QA') ? 93000 : 0,
+        });
+      }
+      assert.equal(url, fixtureConfigs[feishu]);
+      assert.equal(body.msg_type, 'text');
+      assert.equal(
+        body.sign,
+        createHmac(
+          'sha256',
+          `${body.timestamp}\n${fixtureConfigs[sign]}`
+        ).digest('base64')
+      );
+      sends.push({ channel: 'feishu', message: body.content.text });
+      return Response.json({ code: 0 });
+    }
+  );
+  try {
+    for (const channel of ['wecom', 'feishu'] as const) {
+      await sendPaymentNotification(
+        channel,
+        await getAllConfigs(true),
+        PAYMENT_NOTIFICATION_SAMPLE,
+        true
+      );
+    }
+    assert.equal(sends.length, 2);
+    assert(
+      sends.every(({ message }) => message.startsWith('【测试 · TEST】\nDEMO-'))
+    );
+    assert.equal(count('payment_event'), 0);
+    sends.length = 0;
+
+    sqlite
+      .prepare(
+        `INSERT INTO "order" (id,order_no,user_id,status,amount,currency,product_id,product_name,payment_type,payment_provider,payment_session_id,checkout_info,credits_amount) VALUES ('pack-qa','PACK-QA',?,'created',999,'usd','mini','Mini','one-time','stripe','cs_pack_qa','{}',100)`
+      )
+      .run(source.userId);
+    function signedCheckout(eventId: string, paymentStatus: 'paid' | 'unpaid') {
+      const payload = JSON.stringify({
+        id: eventId,
+        type: 'checkout.session.completed',
+        data: {
+          object: {
+            id: 'cs_pack_qa',
+            status: 'complete',
+            payment_status: paymentStatus,
+            amount_total: 499,
+            currency: 'usd',
+          },
+        },
+      });
+      const time = Math.floor(Date.now() / 1000);
+      const sig = createHmac('sha256', signingKey)
+        .update(`${time}.${payload}`)
+        .digest('hex');
+      return new Request('https://seedream55ai.com/api/payment/notify/stripe', {
+        method: 'POST',
+        body: payload,
+        headers: { 'stripe-signature': `t=${time},v1=${sig}` },
+      });
+    }
+    const checkout = (id: string, status: 'paid' | 'unpaid' = 'paid') =>
+      handleWebhook({ provider: 'stripe', req: signedCheckout(id, status) });
+    await checkout('evt_unpaid', 'unpaid');
+    assert.equal(sends.length, 0);
+    await Promise.all([checkout('evt_pack_one'), checkout('evt_pack_two')]);
+    await checkout('evt_pack_one');
+    assert.equal(sends.length, 2);
+    assert.deepEqual(sends.map(({ channel }) => channel).sort(), [
+      'feishu',
+      'wecom',
+    ]);
+    assert(
+      sends.every(
+        ({ message }) => message === 'PACK-QA\n积分包购买 · Mini\nUSD 4.99'
+      )
+    );
+    assert.deepEqual(
+      sqlite
+        .prepare(
+          `SELECT status, payment_amount FROM "order" WHERE order_no='PACK-QA'`
+        )
+        .get(),
+      Object.assign(Object.create(null), {
+        status: 'paid',
+        payment_amount: 499,
+      })
+    );
+    assert.equal(
+      sqlite
+        .prepare(`SELECT COUNT(*) AS n FROM credit WHERE order_no='PACK-QA'`)
+        .get()?.n,
+      1
+    );
+
+    sends.length = 0;
+    mock.timers.enable({ apis: ['Date'], now: nextEnd.getTime() });
+    try {
+      const renewal = {
+        ...renewed,
+        subscriptionInfo: {
+          currentPeriodStart: nextEnd,
+          currentPeriodEnd: annualAnniversary(nextEnd, 12),
+        },
+        paymentInfo: {
+          ...renewed.paymentInfo,
+          transactionId: 'invoice_annual_notification_qa',
+        },
+      };
+      await handleSubscriptionRenewal(renewal, 'stripe');
+      await handleSubscriptionRenewal(renewal, 'stripe');
+      assert.equal(sends.length, 2);
+      assert(
+        sends.every(({ message }) =>
+          message.endsWith('续费 · Starter\nUSD 91.70')
+        )
+      );
+    } finally {
+      mock.timers.reset();
+    }
+
+    sends.length = 0;
+    const failed = {
+      orderNo: 'FAIL-QA',
+      productName: 'Mini',
+      kind: 'pack' as const,
+      provider: 'stripe',
+    };
+    await Promise.all([notifyPaidOrder(failed), notifyPaidOrder(failed)]);
+    await notifyPaidOrder(failed);
+    assert.equal(sends.length, 2);
+    assert.equal(
+      sqlite
+        .prepare(
+          `SELECT status FROM payment_event WHERE id='pay-notice:wecom:FAIL-QA'`
+        )
+        .get()?.status,
+      'notification_failed'
+    );
+    assert.equal(
+      sqlite
+        .prepare(
+          `SELECT status FROM payment_event WHERE id='pay-notice:feishu:FAIL-QA'`
+        )
+        .get()?.status,
+      'notification_sent'
+    );
+  } finally {
+    transport.mock.restore();
+  }
   sqlite.close();
   console.log(
     'PASS annual D1 acceptance: atomic rollback, concurrent callbacks, month-end/leap-day boundaries, monthly expiry, missed-month handling, cancel-renewal entitlement, partial/full refund and replay, annual renewal, signed scheduler. In-memory database only; no paid calls.'
+  );
+  console.log(
+    'PASS payment notifications: encrypted/masked settings, signed test messages, verified Stripe checkout, actual charge amount, concurrent callback deduplication and independent delivery failure. No external messages or payments.'
   );
 }
 void main();
