@@ -561,6 +561,8 @@ async function handleCheckoutSuccess(session: any, provider: string) {
       await notifyPaidOrder({
         orderNo: annual.orderNo,
         productName: existingOrder.productName || '',
+        creditsAmount: existingOrder.creditsAmount,
+        monthlyCredits: true,
         kind: 'subscription',
         provider,
         paymentInfo: session.paymentInfo,
@@ -776,6 +778,8 @@ async function handleCheckoutSuccess(session: any, provider: string) {
       await notifyPaidOrder({
         orderNo: existingOrder.orderNo,
         productName: existingOrder.productName || '',
+        creditsAmount: existingOrder.creditsAmount,
+        monthlyCredits: isMonthlyTrancheAnnual(existingOrder.productId),
         kind: orderUpdate.subscriptionNo ? 'subscription' : 'pack',
         provider,
         paymentInfo,
@@ -830,6 +834,8 @@ export async function handleSubscriptionRenewal(
       await notifyPaidOrder({
         orderNo: annual.orderNo,
         productName: existingSub.productName || '',
+        creditsAmount: existingSub.creditsAmount,
+        monthlyCredits: true,
         kind: 'renewal',
         provider,
         paymentInfo,
@@ -940,6 +946,8 @@ export async function handleSubscriptionRenewal(
   await notifyPaidOrder({
     orderNo: renewalOrderNo,
     productName: existingSub.productName || '',
+    creditsAmount: existingSub.creditsAmount,
+    monthlyCredits: isMonthlyTrancheAnnual(existingSub.productId),
     kind: 'renewal',
     provider,
     paymentInfo,

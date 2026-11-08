@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { db } from '@/core/db';
 import type { PaymentSession } from '@/core/payment/types';
+import { envConfigs } from '@/config';
 import { paymentEvent } from '@/config/db/schema';
 import { getAllConfigs } from '@/modules/config/service';
 import { PAYMENT_NOTIFICATION_SETTINGS } from '@/lib/payment-notification-config';
@@ -49,6 +50,8 @@ async function claimNotification(
 export async function notifyPaidOrder(input: {
   orderNo: string;
   productName: string;
+  creditsAmount?: number | null;
+  monthlyCredits?: boolean;
   kind: 'subscription' | 'renewal' | 'pack';
   provider: string;
   paymentInfo?: PaymentSession['paymentInfo'];
@@ -70,7 +73,23 @@ export async function notifyPaidOrder(input: {
     // Stripe represents ISK/UGX with two decimal places in API amounts.
     const unitDigits =
       provider === 'stripe' && ['ISK', 'UGX'].includes(currency) ? 2 : digits;
+    const paidAmount =
+      typeof amount === 'number' && Number.isSafeInteger(amount) && amount >= 0
+        ? amount / 10 ** unitDigits
+        : undefined;
+    const { creditsAmount } = input;
     const values = {
+      网站: URL.parse(envConfigs.app_url)?.hostname || envConfigs.app_name,
+      金额:
+        paidAmount === undefined
+          ? '—'
+          : (format?.format(paidAmount) ?? paidAmount.toFixed(digits)),
+      积分:
+        typeof creditsAmount === 'number' &&
+        Number.isSafeInteger(creditsAmount) &&
+        creditsAmount >= 0
+          ? `${creditsAmount.toLocaleString('en-US')} Credits${input.monthlyCredits ? ' / 月' : ''}`
+          : '—',
       订单类型: {
         subscription: '首次订阅',
         renewal: '续费',
@@ -78,12 +97,7 @@ export async function notifyPaidOrder(input: {
       }[kind],
       商品名称: productName || '—',
       币种: currency || '—',
-      实收金额:
-        typeof amount === 'number' &&
-        Number.isSafeInteger(amount) &&
-        amount >= 0
-          ? (amount / 10 ** unitDigits).toFixed(digits)
-          : '—',
+      实收金额: paidAmount?.toFixed(digits) ?? '—',
       支付渠道: providers[provider] || provider,
       订单号: orderNo,
     };

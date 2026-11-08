@@ -22,6 +22,7 @@ import { PAYMENT_NOTIFICATION_SAMPLE } from '../../src/lib/payment-notification-
 
 async function main() {
   process.env.DATABASE_PROVIDER = 'd1';
+  process.env.VITE_APP_URL = 'https://seedream55ai.com';
   process.env.CONFIG_ENCRYPTION_KEY = 'fixture-only-config-encryption';
   process.env.STRIPE_SECRET_KEY = 'sk_test_fixture';
   const signingKey = 'fixture-only-stripe-signing';
@@ -374,6 +375,7 @@ async function main() {
       sends.every(({ message }) => message.startsWith('【测试 · TEST】\nDEMO-'))
     );
     assert.equal(count('payment_event'), 0);
+    await saveConfigs({ [template]: '' });
     sends.length = 0;
 
     sqlite
@@ -418,7 +420,18 @@ async function main() {
     ]);
     assert(
       sends.every(
-        ({ message }) => message === 'PACK-QA\n积分包购买 · Mini\nUSD 4.99'
+        ({ message }) =>
+          message ===
+          [
+            '✅ 新订单收款成功',
+            '🌐 网站：seedream55ai.com',
+            '💰 金额：$4.99 USD',
+            '📦 套餐：Mini',
+            '🪙 积分：100 Credits',
+            '🧾 类型：积分包购买',
+            '💳 渠道：Stripe',
+            '🔖 订单号：PACK-QA',
+          ].join('\n')
       )
     );
     assert.deepEqual(
@@ -458,7 +471,9 @@ async function main() {
       assert.equal(sends.length, 2);
       assert(
         sends.every(({ message }) =>
-          message.endsWith('续费 · Starter\nUSD 91.70')
+          message.includes(
+            '💰 金额：$91.70 USD\n📦 套餐：Starter\n🪙 积分：400 Credits / 月\n🧾 类型：续费'
+          )
         )
       );
     } finally {
