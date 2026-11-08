@@ -560,6 +560,8 @@ async function handleCheckoutSuccess(session: any, provider: string) {
     if (annual.recorded) {
       await notifyPaidOrder({
         orderNo: annual.orderNo,
+        userId: existingOrder.userId,
+        userEmail: existingOrder.userEmail,
         productName: existingOrder.productName || '',
         creditsAmount: existingOrder.creditsAmount,
         monthlyCredits: true,
@@ -777,6 +779,8 @@ async function handleCheckoutSuccess(session: any, provider: string) {
     if (recorded) {
       await notifyPaidOrder({
         orderNo: existingOrder.orderNo,
+        userId: existingOrder.userId,
+        userEmail: existingOrder.userEmail,
         productName: existingOrder.productName || '',
         creditsAmount: existingOrder.creditsAmount,
         monthlyCredits: isMonthlyTrancheAnnual(existingOrder.productId),
@@ -833,6 +837,8 @@ export async function handleSubscriptionRenewal(
     if (annual.recorded) {
       await notifyPaidOrder({
         orderNo: annual.orderNo,
+        userId: existingSub.userId,
+        userEmail: existingSub.userEmail,
         productName: existingSub.productName || '',
         creditsAmount: existingSub.creditsAmount,
         monthlyCredits: true,
@@ -945,6 +951,8 @@ export async function handleSubscriptionRenewal(
   });
   await notifyPaidOrder({
     orderNo: renewalOrderNo,
+    userId: existingSub.userId,
+    userEmail: existingSub.userEmail,
     productName: existingSub.productName || '',
     creditsAmount: existingSub.creditsAmount,
     monthlyCredits: isMonthlyTrancheAnnual(existingSub.productId),

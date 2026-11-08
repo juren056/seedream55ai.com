@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/core/db';
 import type { PaymentSession } from '@/core/payment/types';
 import { envConfigs } from '@/config';
-import { paymentEvent } from '@/config/db/schema';
+import { paymentEvent, user } from '@/config/db/schema';
 import { getAllConfigs } from '@/modules/config/service';
 import { PAYMENT_NOTIFICATION_SETTINGS } from '@/lib/payment-notification-config';
 import { sendPaymentNotification } from '@/lib/payment-notification-delivery';
@@ -49,6 +49,8 @@ async function claimNotification(
 
 export async function notifyPaidOrder(input: {
   orderNo: string;
+  userId?: string;
+  userEmail?: string | null;
   productName: string;
   creditsAmount?: number | null;
   monthlyCredits?: boolean;
@@ -78,6 +80,15 @@ export async function notifyPaidOrder(input: {
         ? amount / 10 ** unitDigits
         : undefined;
     const { creditsAmount } = input;
+    let email = input.userEmail?.trim();
+    if (!email && input.userId) {
+      const [account] = await db()
+        .select({ email: user.email })
+        .from(user)
+        .where(eq(user.id, input.userId))
+        .limit(1);
+      email = account?.email?.trim();
+    }
     const values = {
       网站: URL.parse(envConfigs.app_url)?.hostname || envConfigs.app_name,
       金额:
@@ -99,6 +110,7 @@ export async function notifyPaidOrder(input: {
       币种: currency || '—',
       实收金额: paidAmount?.toFixed(digits) ?? '—',
       支付渠道: providers[provider] || provider,
+      用户邮箱: email && !/[\r\n]/.test(email) ? email : '—',
       订单号: orderNo,
     };
 

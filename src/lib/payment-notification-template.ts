@@ -10,6 +10,7 @@ export const DEFAULT_PAYMENT_NOTIFICATION_TEMPLATE = `✅ 新订单收款成功
 🪙 积分：{积分}
 🧾 类型：{订单类型}
 💳 渠道：{支付渠道}
+📧 邮箱：{用户邮箱}
 🔖 订单号：{订单号}`;
 
 export const PAYMENT_NOTIFICATION_SAMPLE = {
@@ -21,6 +22,7 @@ export const PAYMENT_NOTIFICATION_SAMPLE = {
   币种: 'USD',
   实收金额: '10.99',
   支付渠道: 'Stripe',
+  用户邮箱: 'buyer@example.com',
   订单号: 'DEMO-20261108',
 };
 

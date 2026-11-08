@@ -394,6 +394,7 @@ async function main() {
             payment_status: paymentStatus,
             amount_total: 499,
             currency: 'usd',
+            customer_email: 'billing@example.test',
           },
         },
       });
@@ -430,6 +431,7 @@ async function main() {
             '🪙 积分：100 Credits',
             '🧾 类型：积分包购买',
             '💳 渠道：Stripe',
+            '📧 邮箱：annual@example.test',
             '🔖 订单号：PACK-QA',
           ].join('\n')
       )
@@ -470,10 +472,12 @@ async function main() {
       await handleSubscriptionRenewal(renewal, 'stripe');
       assert.equal(sends.length, 2);
       assert(
-        sends.every(({ message }) =>
-          message.includes(
-            '💰 金额：$91.70 USD\n📦 套餐：Starter\n🪙 积分：400 Credits / 月\n🧾 类型：续费'
-          )
+        sends.every(
+          ({ message }) =>
+            message.includes('📧 邮箱：annual@example.test') &&
+            message.includes(
+              '💰 金额：$91.70 USD\n📦 套餐：Starter\n🪙 积分：400 Credits / 月\n🧾 类型：续费'
+            )
         )
       );
     } finally {
