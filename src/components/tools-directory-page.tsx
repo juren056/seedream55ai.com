@@ -1,4 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
+
+import '@/styles/sitewide-vitality.css';
+
 import { ArrowRight, CheckCircle2, Search, Sparkles } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -74,6 +79,7 @@ export function ToolsDirectoryPage({
   principleDescription,
   items,
   copy,
+  freeTools,
 }: {
   eyebrow: string;
   title: string;
@@ -82,6 +88,7 @@ export function ToolsDirectoryPage({
   principleDescription: string;
   items: ToolsDirectoryItem[];
   copy: DirectoryCopy;
+  freeTools?: ReactNode;
 }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -124,23 +131,25 @@ export function ToolsDirectoryPage({
   }, [category, items, query, status]);
 
   return (
-    <main className="flex-1 px-4 py-14 sm:py-20">
+    <main className="tools-directory flex-1 px-4 py-8 sm:py-10">
       <div className="mx-auto max-w-7xl">
+        <PageBreadcrumbs current={title} className="mb-5" />
         <div className="max-w-4xl">
           <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
             {eyebrow}
           </p>
-          <h1 className="mt-5 font-serif text-4xl leading-[1.04] tracking-tight text-balance sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
             {title}
           </h1>
-          <p className="text-muted-foreground mt-6 max-w-3xl text-lg leading-8">
+          <p className="text-muted-foreground mt-4 max-w-3xl text-base leading-7">
             {description}
           </p>
         </div>
 
+        {freeTools}
         <section
           aria-label={title}
-          className="border-border bg-card/80 mt-10 rounded-[1.75rem] border p-3 shadow-sm sm:p-5"
+          className="directory-controls border-border mt-6 border-b pb-5"
         >
           <label className="relative block">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2" />
@@ -149,6 +158,7 @@ export function ToolsDirectoryPage({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={copy.searchPlaceholder}
+              aria-label={copy.searchPlaceholder}
               className="border-border bg-background focus:border-primary/45 focus:ring-primary/12 h-12 w-full rounded-2xl border pr-4 pl-11 text-sm shadow-sm outline-none focus:ring-2"
             />
           </label>
@@ -161,6 +171,7 @@ export function ToolsDirectoryPage({
                     key={value}
                     type="button"
                     onClick={() => setCategory(value)}
+                    aria-pressed={category === value}
                     className={cn(
                       'min-h-9 shrink-0 rounded-full px-4 text-xs font-semibold transition-colors',
                       category === value
@@ -186,6 +197,7 @@ export function ToolsDirectoryPage({
                   key={value}
                   type="button"
                   onClick={() => setStatus(value)}
+                  aria-pressed={status === value}
                   className={cn(
                     'min-h-8 rounded-full px-3 text-[11px] font-semibold transition-colors',
                     status === value
@@ -201,7 +213,7 @@ export function ToolsDirectoryPage({
         </section>
 
         {visibleItems.length ? (
-          <section className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <section className="directory-results mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visibleItems.map((item) => (
               <article
                 key={item.href}

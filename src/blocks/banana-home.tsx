@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import {
   CAPABILITY_EXAMPLES,
   capabilityExampleSelection,
@@ -10,6 +12,7 @@ import {
   homepageImage,
 } from '@/config/homepage-examples';
 import { SEEDREAM_FAMILY } from '@/config/seedream-family';
+import { trackFunnelEvent } from '@/lib/analytics-events';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { BananaFeatures } from '@/blocks/banana-features';
@@ -21,14 +24,17 @@ import {
 import { CreationNudge } from '@/blocks/credit-pack-offer';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { HomeGenerator } from '@/blocks/home-generator';
+import { PaymentTrust } from '@/blocks/payment-trust';
 import { Pricing } from '@/blocks/pricing';
+import { LaunchDemo } from '@/blocks/seedream-launch';
 import { SeoEditorial } from '@/blocks/seo-editorial';
 import { VerifiedExamples } from '@/blocks/verified-examples';
 import type { NanoPageCopy } from '@/components/banana-article';
-import {
-  BananaGenerator,
-  type NanoRecipe,
-} from '@/components/banana-generator';
+import { type NanoRecipe } from '@/components/banana-generator';
+
+import '@/styles/uiux-refinement.css';
+
 import {
   BananaCapabilities,
   BananaClosing,
@@ -150,6 +156,22 @@ export function BananaHome({
   recipes: NanoRecipe[];
 }) {
   const locale = getLocale();
+  const reportedLanding = useRef(false);
+  useEffect(() => {
+    if (reportedLanding.current) return;
+    reportedLanding.current = true;
+    let source = 'direct';
+    if (document.referrer) {
+      try {
+        const hostname = new URL(document.referrer).hostname;
+        source =
+          hostname === window.location.hostname ? 'internal' : 'referral';
+      } catch {
+        source = 'unknown';
+      }
+    }
+    trackFunnelEvent('landing_view', { page_type: 'homepage', locale, source });
+  }, [locale]);
   const text = (key: string) => bananaText(key, locale);
   const capabilityAlts = [
     m['banana.capabilities.0.alt'](),
@@ -243,7 +265,7 @@ export function BananaHome({
           className="banana-generator-wrap banana-container"
         >
           <span id="generator" aria-hidden="true" />
-          <BananaGenerator
+          <HomeGenerator
             rewardContent={(quote) => <CreatorRewardEstimate {...quote} />}
             resultOffer={(quote) => <CreatorResultOffer {...quote} />}
             initialModel="seedream-5.5"
@@ -264,6 +286,7 @@ export function BananaHome({
               alt: previewAlts[index],
             }))}
           />
+          <LaunchDemo />
           <VerifiedExamples />
         </div>
       </div>
@@ -336,6 +359,7 @@ export function BananaHome({
               intro={text('pricing.intro')}
             />
             <Pricing title={text('pricing.title')} compact showHeader={false} />
+            <PaymentTrust />
           </div>
         </section>
         <SeoEditorial id="home" />

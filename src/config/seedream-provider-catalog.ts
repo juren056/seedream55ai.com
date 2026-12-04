@@ -14,6 +14,18 @@ const STANDARD_SIZES = [
 
 export const SEEDREAM_PROVIDER_CATALOG = [
   {
+    id: 'seedream-5.5',
+    generationCredits: 12,
+    editingCredits: 14,
+    acceptanceId: 'M11',
+    label: 'Seedream 5.5',
+    base: 'bytedance/seedream/v5.5',
+    maxReferences: 10,
+    sizes: ['auto_1K', 'auto_1.5K', 'auto_2K', ...STANDARD_SIZES],
+    outputFormatParameter: true,
+    maxImagesParameter: false,
+  },
+  {
     id: 'seedream-5-pro',
     generationCredits: 12,
     editingCredits: 14,
@@ -96,7 +108,5 @@ export const SEEDREAM_PROVIDER_CATALOG = [
 ] as const;
 
 export function seedreamProviderSpec(id: string) {
-  // Site alias inherits the real Pro adapter, never a guessed 5.5 endpoint.
-  const backendId = id === 'seedream-5.5' ? 'seedream-5-pro' : id;
-  return SEEDREAM_PROVIDER_CATALOG.find((model) => model.id === backendId);
+  return SEEDREAM_PROVIDER_CATALOG.find((model) => model.id === id);
 }

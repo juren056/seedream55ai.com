@@ -1,0 +1,63 @@
+{
+  "url": "https://seedream55ai.com/robots.txt",
+  "status_code": 200,
+  "content": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: OAI-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: ChatGPT-User\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: GPTBot\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nSitemap: https://seedream55ai.com/sitemap.xml\n",
+  "raw_content": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: OAI-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: ChatGPT-User\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nUser-Agent: GPTBot\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisallow: /zh/settings\nDisallow: /zh/api/\nDisallow: /ja/admin\nDisallow: /ja/settings\nDisallow: /ja/api/\nAllow: /api/$\nAllow: /zh/api/$\nAllow: /ja/api/$\n\nSitemap: https://seedream55ai.com/sitemap.xml\n",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:12:53 GMT",
+    "Content-Type": "text/plain; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "HIT",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\", cfEdge;dur=22,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pN%2F3P09OPR6sVCBBGATPiCknemzDjdYEf1vL7R7FfM5teK290bL8KwXGls%2BJJW%2BD9pu%2FAQKDJGDuXiB4sQNitCRp2ajYbF1OviZzdxoYl2yDEiSjawmB4Mhxui6CR9CjauF6\"}]}",
+    "ETag": "W/\"ecdb8617640ee69f4e7ae3ee7f7d43a9\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bd211f224881-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 457,
+  "response_time_ms": 458,
+  "fetch_duration_ms": 471,
+  "content_bytes": 1070,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": null,
+    "fields": {
+      "content": {
+        "original_chars": 1070,
+        "returned_chars": 1070,
+        "truncated": false
+      },
+      "raw_content": {
+        "original_chars": 1070,
+        "returned_chars": 1070,
+        "truncated": false
+      }
+    }
+  },
+  "output_written": false
+}

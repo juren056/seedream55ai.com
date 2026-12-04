@@ -1,5 +1,7 @@
 // Typed client for the app's REST endpoints (src/routes/api/**).
 // Unwraps the resp.ts envelope: { code: 0 | -1, message, data? }.
+import { notifyDownloadLimit } from '@/lib/download-events';
+import { seedreamWorkflowsV2Enabled } from '@/lib/seedream-workflow-flags';
 
 export class ApiError extends Error {
   constructor(
@@ -50,9 +52,58 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 export const apiGet = <T>(url: string, init?: RequestInit) =>
   request<T>(url, init);
 
+const studioIntents = new Map<
+  string,
+  { id: string; pending?: Promise<unknown> }
+>();
+
 export const apiPost = async <T = void>(
   url: string,
-  body?: unknown
+  body?: unknown,
+  signal?: AbortSignal
+): Promise<T> => {
+  if (url !== '/api/studio/run' || !seedreamWorkflowsV2Enabled)
+    return postRequest<T>(url, body, signal);
+  const input = (body ?? {}) as Record<string, unknown>;
+  const requestKey = JSON.stringify(input);
+  let intent = studioIntents.get(requestKey);
+  if (intent?.pending) return intent.pending as Promise<T>;
+  if (!intent) {
+    if (studioIntents.size >= 100)
+      throw new ApiError(
+        -1,
+        'Too many unresolved requests. Review your task history before retrying.'
+      );
+    intent = {
+      id:
+        typeof input.clientIntentId === 'string'
+          ? input.clientIntentId
+          : crypto.randomUUID(),
+    };
+    studioIntents.set(requestKey, intent);
+  }
+  const current = intent;
+  const pending = postRequest<T>(
+    url,
+    { ...input, clientIntentId: current.id },
+    signal
+  );
+  current.pending = pending;
+  try {
+    const result = await pending;
+    studioIntents.delete(requestKey);
+    return result;
+  } finally {
+    // Keep the same intent after an ambiguous network failure. A retry must
+    // recover the existing task, not buy another generation.
+    current.pending = undefined;
+  }
+};
+
+const postRequest = async <T = void>(
+  url: string,
+  body?: unknown,
+  signal?: AbortSignal
 ): Promise<T> => {
   if (
     ['/api/studio/run', '/api/images/generate', '/api/images/edit'].includes(
@@ -66,11 +117,23 @@ export const apiPost = async <T = void>(
     >('/api/studio/quote', {
       method: 'POST',
       body: JSON.stringify(pricingInput(url, input)),
+      signal: AbortSignal.timeout(15_000),
     });
+    if (
+      typeof input.confirmedCredits === 'number' &&
+      (input.confirmedCredits !== quote.credits ||
+        (input.pricingVersion !== undefined &&
+          input.pricingVersion !== quote.version))
+    )
+      throw new ApiError(
+        -1,
+        'The quote changed. Review the new price before generating.'
+      );
     // The Generate click authorizes this request. Keep the current server
     // quote/version so it can reject changed pricing without a second dialog.
     body = {
       ...input,
+      ...(quote.quoteToken ? { quoteToken: quote.quoteToken } : {}),
       confirmedCredits: quote.credits,
       pricingVersion: quote.version,
     };
@@ -78,6 +141,9 @@ export const apiPost = async <T = void>(
   return request<T>(url, {
     method: 'POST',
     body: body == null ? undefined : JSON.stringify(body),
+    signal,
+    keepalive:
+      url === '/api/conversion' || url === '/api/notifications/task-watch',
   });
 };
 
@@ -94,19 +160,41 @@ export const apiPatch = <T = void>(url: string, body?: unknown) =>
 export const apiDelete = <T = void>(url: string) =>
   request<T>(url, { method: 'DELETE' });
 
-/** Same-origin binary download for tool pipelines; auth cookies stay in browser. */
-export async function apiGetBlob(url: string): Promise<Blob> {
+/** Tool pipelines require an image; official downloads may also contain video or an archive. */
+async function readBlob(url: string, download: boolean): Promise<Blob> {
   const response = await fetch(url);
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new ApiError(-1, error?.message || 'Download failed');
+    if (error?.code === 40201) notifyDownloadLimit();
+    throw new ApiError(
+      error?.code ?? -1,
+      error?.message || 'Download failed',
+      error?.data
+    );
   }
-  const contentType = response.headers.get('content-type') || '';
-  if (!contentType.startsWith('image/')) {
-    throw new ApiError(-1, 'The result was not an image');
+  const contentType = (response.headers.get('content-type') || '')
+    .split(';')[0]
+    .trim()
+    .toLowerCase();
+  if (
+    !contentType.startsWith('image/') &&
+    !(
+      download &&
+      (contentType.startsWith('video/') || contentType === 'application/zip')
+    )
+  ) {
+    throw new ApiError(
+      -1,
+      download
+        ? 'The result was not a downloadable artwork'
+        : 'The result was not an image'
+    );
   }
   return response.blob();
 }
+export const apiGetBlob = (url: string): Promise<Blob> => readBlob(url, false);
+export const apiDownloadBlob = (url: string): Promise<Blob> =>
+  readBlob(url, true);
 
 // Query-string builder for paginated list endpoints.
 export function pageQuery(base: string, p: PageParams) {

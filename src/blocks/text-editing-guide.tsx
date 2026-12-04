@@ -1,4 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import cases from '@/config/text-editing-cases.json';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { prepareBananaGenerator } from '@/lib/banana-generator-navigation';
@@ -6,7 +7,7 @@ import { publicRecipeHref } from '@/lib/generator-entry';
 import { m } from '@/paraglide/messages.js';
 
 const ownImageHref = () =>
-  `/?mode=edit&model=seedream-5-pro&prompt=${encodeURIComponent(cases[0].prompt)}#tool-generator`;
+  `/?mode=edit&model=${TARGET_IMAGE_MODEL_ID}&resolution=1K&prompt=${encodeURIComponent(cases[0].prompt)}#tool-generator`;
 
 function useTextEditingCopy() {
   return {
@@ -86,10 +87,11 @@ export function TextEditingEntry() {
                   return;
                 event.preventDefault();
                 prepareBananaGenerator({
-                  model: 'seedream-5-pro',
+                  model: TARGET_IMAGE_MODEL_ID,
                   mode: 'edit',
                   prompt: cases[0].prompt,
                   aspectRatio: 'auto_1K',
+                  resolution: '1K',
                   imageUrls: [],
                   outputCount: 1,
                   focus: 'prompt',

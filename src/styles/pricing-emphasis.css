@@ -1,0 +1,220 @@
+/* Preserve the existing card and cyan offer price; emphasize comparison and renewal amounts only. */
+.pricing-original-price {
+  text-decoration-color: #d2aa62;
+  text-decoration-thickness: 1.5px;
+}
+.pricing-original-price .pricing-original-number {
+  color: #f4c77e;
+  font-size: 16px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.membership-billing-line .pricing-renewal-number {
+  display: inline;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: #b7a0ff16;
+  color: #cfbcff;
+  font-size: 18px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+html:not(.dark) .pricing-original-price .pricing-original-number {
+  color: #946000;
+}
+html:not(.dark) .membership-billing-line .pricing-renewal-number {
+  color: #6840b5;
+  background: #7c4dc410;
+}
+
+/* Tier comparison: colored purchase actions for every enabled plan. */
+html body .seedream-pricing-cards {
+  --pricing-violet: #7951cf;
+  --pricing-cyan: #087b99;
+  --pricing-amber: #986009;
+}
+html.dark body .seedream-pricing-cards {
+  --pricing-violet: #c0a0ff;
+  --pricing-cyan: #67e8f9;
+  --pricing-amber: #f5c66d;
+}
+html body .seedream-pricing-cards .seedream-price-card {
+  --tier-color: var(--pricing-violet);
+  --tier-button: #6d42be;
+  --tier-button-text: #fff;
+  border: 1px solid
+    color-mix(in srgb, var(--tier-color) 32%, var(--seedream-line));
+  border-radius: 22px;
+  padding: 28px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--tier-color) 10%, var(--seedream-panel)),
+    var(--seedream-panel) 55%
+  );
+  box-shadow: none;
+  gap: 0;
+}
+html body .seedream-pricing-cards .seedream-price-card[data-plan-tone='1'] {
+  --tier-color: var(--pricing-cyan);
+  --tier-button: #087b99;
+}
+html body .seedream-pricing-cards .seedream-price-card[data-plan-tone='2'] {
+  --tier-color: var(--pricing-amber);
+  --tier-button: #986009;
+}
+html.dark body .seedream-pricing-cards .seedream-price-card {
+  --tier-button: #b495f5;
+  --tier-button-text: #211436;
+}
+html.dark
+  body
+  .seedream-pricing-cards
+  .seedream-price-card[data-plan-tone='1'] {
+  --tier-button: #67e8f9;
+  --tier-button-text: #06202a;
+}
+html.dark
+  body
+  .seedream-pricing-cards
+  .seedream-price-card[data-plan-tone='2'] {
+  --tier-button: #f5c66d;
+  --tier-button-text: #302009;
+}
+html
+  body
+  .seedream-pricing-cards
+  .seedream-price-card[data-plan-featured='true'] {
+  border-color: var(--tier-color);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--tier-color) 18%, var(--seedream-panel)),
+    var(--seedream-panel) 70%
+  );
+  box-shadow:
+    inset 0 3px 0 var(--tier-color),
+    0 12px 36px color-mix(in srgb, var(--tier-color) 10%, transparent);
+}
+html body .seedream-pricing-cards .seedream-price-heading {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+html body .seedream-pricing-cards .seedream-price-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--seedream-text);
+}
+html body .seedream-pricing-cards .seedream-price-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: var(--tier-color);
+  background: color-mix(in srgb, var(--tier-color) 13%, var(--seedream-panel));
+  border: 1px solid color-mix(in srgb, var(--tier-color) 26%, transparent);
+}
+html body .seedream-pricing-cards .seedream-price-heading > span {
+  background: var(--tier-button);
+  color: var(--tier-button-text);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+}
+html body .seedream-pricing-cards .seedream-price-amount {
+  font-family: var(--font-body);
+  color: var(--seedream-text);
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+html body .seedream-pricing-cards .seedream-price-description {
+  margin-top: 12px;
+  color: var(--seedream-muted);
+}
+html body .seedream-pricing-cards .nov-pricing-range {
+  margin: 20px 0 16px;
+  padding: 16px;
+  border-radius: 14px;
+  border-color: color-mix(in srgb, var(--tier-color) 25%, var(--seedream-line));
+  background: color-mix(in srgb, var(--tier-color) 7%, var(--seedream-panel));
+  --primary: var(--tier-color);
+}
+html body .seedream-pricing-cards .nov-pricing-range > span:first-child {
+  color: var(--tier-color);
+  font-size: 17px;
+  line-height: 1.4;
+}
+html body .seedream-pricing-cards .nov-pricing-range input {
+  min-height: 36px;
+  accent-color: var(--tier-color);
+}
+html body .seedream-pricing-cards .seedream-price-cta {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--tier-button);
+  color: var(--tier-button-text);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: normal;
+  gap: 10px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tier-button) 15%, transparent);
+  transition:
+    filter 150ms ease,
+    box-shadow 150ms ease;
+}
+html body .seedream-pricing-cards .seedream-price-cta:not(:disabled):hover {
+  background: var(--tier-button);
+  color: var(--tier-button-text);
+  filter: brightness(1.08);
+}
+html body .seedream-pricing-cards .seedream-price-cta:focus-visible,
+html body .seedream-pricing-cards .nov-pricing-range input:focus-visible {
+  outline: 3px solid var(--tier-color);
+  outline-offset: 4px;
+}
+html body .seedream-pricing-cards .seedream-price-cta:disabled {
+  opacity: 0.5;
+}
+html body .seedream-pricing-cards .seedream-price-features {
+  padding-top: 24px;
+  border-top: 1px solid var(--seedream-line);
+  margin-top: 24px;
+}
+html body .seedream-pricing-cards .seedream-price-features li {
+  align-items: flex-start;
+  line-height: 1.5;
+}
+html body .seedream-pricing-cards .seedream-price-features svg {
+  margin-top: 3px;
+  color: var(--tier-color);
+}
+@media (max-width: 639px) {
+  html body .seedream-pricing-cards .seedream-price-card {
+    padding: 22px;
+  }
+  html body .seedream-pricing-cards .seedream-price-heading {
+    margin-bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .seedream-pricing-cards .seedream-price-cta {
+    transition: none;
+  }
+}

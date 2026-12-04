@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { getAllConfigs } from '@/modules/config/service';
 import { handlePaymentCallback } from '@/modules/payment/service';
+import { PAYMENT_ANALYTICS_COOKIE } from '@/lib/payment-analytics';
 
 /**
  * GET /api/payment/callback?order_no=xxx&redirect=xxx
@@ -47,6 +48,11 @@ async function GET({ request }: { request: Request }) {
     status: 302,
     headers: {
       Location: resolveSameOriginRedirect(redirect, fallback, appUrl),
+      ...(orderNo && /^[a-zA-Z0-9_-]{6,120}$/.test(orderNo)
+        ? {
+            'Set-Cookie': `${PAYMENT_ANALYTICS_COOKIE}=${orderNo}; Path=/api/payment/analytics; Max-Age=1800; HttpOnly; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}`,
+          }
+        : {}),
     },
   });
 }

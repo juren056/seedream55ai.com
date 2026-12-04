@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMatches } from '@tanstack/react-router';
 
 import { getAuthClient, useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
@@ -20,6 +21,9 @@ import { usePublicConfig } from '@/hooks/use-public-config';
 // /api/config/public, gates on session, and triggers at most once
 // per page load.
 export function GoogleOneTap() {
+  const onAuthPage = useMatches({
+    select: (matches) => matches.some((match) => match.routeId === '/(auth)'),
+  });
   const { data: session, isPending } = useSession();
   const { data: configs } = usePublicConfig();
   const triggered = useRef(false);
@@ -27,7 +31,7 @@ export function GoogleOneTap() {
   const [destination, setDestination] = useState('/settings/generate');
 
   useEffect(() => {
-    if (triggered.current) return;
+    if (onAuthPage || triggered.current) return;
     if (!configs) return;
     if (isPending) return;
     if (session?.user) return;
@@ -65,13 +69,13 @@ export function GoogleOneTap() {
           // sign in via the normal /sign-in page.
         },
       })
-      .catch((error: unknown) => {
-        if (error instanceof Error && error.name === 'AbortError') return;
-        setFailure('network');
+      .catch(() => {
+        // A failed automatic prompt should leave the page usable. Errors from
+        // an actual credential submission still go through onError above.
       });
-  }, [configs, session, isPending]);
+  }, [configs, session, isPending, onAuthPage]);
 
-  if (!failure || session?.user) return null;
+  if (onAuthPage || !failure || session?.user) return null;
   const text =
     failure === 'not-linked'
       ? m['common.sign.oauth_account_not_linked']()

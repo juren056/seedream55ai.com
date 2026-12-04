@@ -1,0 +1,9 @@
+# Purchase activity demo — 2026-11-17
+
+Owner-approved separate demonstration at /demos/purchase-activity/. 200 synthetic records are embedded in the static HTML; every card prominently says DEMO and non-real purchase. Immediate shuffled playback, 5-second default, adjustable 3/5/8 seconds, manual pause/next/shuffle/close/reopen. No API calls, real orders, payment actions, analytics or storage writes. Meta robots noindex,nofollow. Not linked from the production marketing page or sitemap. Locally hosted Inter subset only.
+
+Local acceptance: 200 unique fixture IDs, immediate display, timed rotation, pause, no repeats in each cycle, closing/reopening, desktop plus 390/320px without overflow. Existing source additionally retains the owner's authorized homepage carousel override, pending deployment from the prior task.
+
+Deployment verified: 2026-11-17, Cloudflare version a948eb55-2170-43e4-941b-07b2403691d3 (100%). URL https://seedream55ai.com/demos/purchase-activity/. Production build and baseline passed; security worktree scan clean. Live HTTP 200, noindex, 200 labeled unique fixtures, immediate/random playback, pause, next, close/reopen, and 1440/390/320 layouts passed. Sitemap excludes demo; real purchase API remains available. Homepage carousel also passed live desktop/mobile reduced-motion playback with 0.8s/0.36s transitions, manual pause/resume and arrows, no page errors.
+
+Withdrawn at owner's request on 2026-11-17. Removed the demo HTML/font from public source and the verified release assets; local .artifacts preview retained only. Deployed version 1ecd7d78-8f5f-4fee-bb48-a7c5f53bbf5c. Live browser verified demo directory, index.html and font all return HTTP 404; homepage HTTP 200. Application bundles and other functionality unchanged. Do not republish this demo without a new explicit owner request.

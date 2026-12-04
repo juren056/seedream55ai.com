@@ -12,16 +12,17 @@ import {
   Upload,
   WandSparkles,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { useRouter } from '@/core/i18n/navigation';
 import {
   DEFAULT_IMAGE_MODEL_ID,
+  findImageModel,
   IMAGE_GENERATION_COST,
   SIMPLE_TOOL_IMAGE_MODEL_ID,
 } from '@/config/image-models';
 import { apiGet, apiPost } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import type { ScenarioToolKind } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
@@ -148,8 +149,8 @@ export function ScenarioGeneratorWorkspace({
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const generationModel =
     kind === 'poster' ? SIMPLE_TOOL_IMAGE_MODEL_ID : DEFAULT_IMAGE_MODEL_ID;
-  const generationCost =
-    kind === 'poster' ? IMAGE_GENERATION_COST : IMAGE_GENERATION_COST;
+  const generationCost = IMAGE_GENERATION_COST;
+  const generationModelLabel = findImageModel(generationModel)?.label;
 
   useEffect(() => setMounted(true), []);
 
@@ -697,6 +698,7 @@ export function ScenarioGeneratorWorkspace({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
               <Sparkles className="size-3.5" />
+              {generationModelLabel && <span>{generationModelLabel} · </span>}
               {copy.cost.replace('{credits}', String(generationCost))}
             </p>
             <Button

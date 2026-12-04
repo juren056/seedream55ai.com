@@ -52,7 +52,10 @@ assert.match(
   docs['/product.md'],
   /Actual task identity, supported settings and price/
 );
-assert.match(docs['/product.md'], /not an official ByteDance website/);
+assert.match(
+  docs['/product.md'],
+  /Independent site, not affiliated with ByteDance/
+);
 assert.match(
   docs['/evaluation-method.md'],
   /raw outputs and recorded test conditions/

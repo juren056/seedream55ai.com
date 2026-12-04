@@ -1,0 +1,15 @@
+# Ordinary reference uploads — 2026-11-19
+
+Owner explicitly requested removing private reference uploads after the production failure investigation. Scope: homepage generator, dedicated tool workspaces and character kit reference uploads. These now use the existing ordinary uploader with random R2 capability URLs, readable by moderation/model providers without a user session. Existing authentication, MIME/size checks, upload rate limits and media noindex headers remain.
+
+Historical private references in drafts are not bulk-publicized. `moderateAndEnforce` validates ownership through `signCreativeAssetUrl` before handing a short-lived link to the detector. Foreign assets are rejected before detector requests. Failure records retain the original asset URL, not the access token. Existing generated outputs/projects and the unreleased Layerize implementation retain their separate private storage boundaries.
+
+Changed production source: `banana-generator.tsx`, `dedicated-tool-workspace.tsx`, `character-kit-workspace.tsx`, and `modules/images/content-safety.ts`. No database migration, stored-asset conversion, tariff change or moderation bypass. The protected generator source hash is refreshed only for removal of the privateUpload prop, explicitly authorized by this request; homepage layout and content are unchanged.
+
+Verification evidence: `.artifacts/reference-upload-removal/`. D1/task/project/private-storage regressions plus the new owner-only detector access regression pass with mocked external responses. Ordinary-upload tests verify no private_workflow flag, random URLs, bytes/MIME, queue/rate-limit recovery, public GET/HEAD, noindex and path traversal rejection. No paid moderation or generation call is used for testing. Release status is recorded after the build/deployment checks.
+
+## Release result
+
+Published `78029072-4c9b-4ee9-945f-59eb84e9b292` to seedream55ai.com on 2026-11-19, 100% traffic. Previous/rollback version: `af8fea08-5131-4104-bdf8-3b8125a1f520`. Release isolated from the prior production snapshot; only the four production files above changed. Unreleased Layerize billing code was not included. The source snapshot additionally records the existing server plugin, previously omitted from manifests; it was not modified.
+
+Cloudflare build, 307-page prerender, source/built homepage baseline, and deterministic security scan passed. An initial build exhausted local memory; lower-concurrency retry passed. In-memory regressions also passed against the exact isolated release source. Published desktop/mobile homepage was tested with a fixture login and intercepted upload response: both emitted multipart uploads without `private_workflow`. No actual user/upload record or paid task was created. Earlier browser-script attempts used the wrong tab role, then awaited a badge that is intentionally hidden on mobile; corrected selectors/hydration wait passed. Evidence: `live-upload-results.json` and screenshots. No database migration or historical public conversion.

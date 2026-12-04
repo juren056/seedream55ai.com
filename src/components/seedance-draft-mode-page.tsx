@@ -10,6 +10,7 @@ import {
 
 import { Link } from '@/core/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { SeedanceDraftCalculator } from '@/components/seedance-draft-calculator';
 import type { SeedanceDraftModeCopy } from '@/components/seedance-draft-types';
 import { SeedanceDraftWorkspace } from '@/components/seedance-draft-workspace';
@@ -25,13 +26,12 @@ export function SeedanceDraftModePage({
       <section className="relative overflow-hidden border-b px-4 py-12 sm:py-20">
         <div className="bg-primary/10 absolute top-0 left-1/2 -z-10 size-[32rem] -translate-x-1/2 rounded-full blur-3xl" />
         <div className="mx-auto max-w-6xl">
-          <nav className="text-muted-foreground flex gap-2 text-xs">
-            <Link href="/">{copy.breadcrumbHome}</Link>
-            <span>/</span>
-            <Link href="/seedance-2-5">{copy.breadcrumbSeedance}</Link>
-            <span>/</span>
-            <span className="text-foreground">Draft Mode</span>
-          </nav>
+          <PageBreadcrumbs
+            current={copy.title}
+            parents={[
+              { href: '/seedance-2-5', label: copy.breadcrumbSeedance },
+            ]}
+          />
           <div className="mx-auto mt-10 max-w-4xl text-center">
             <p className="text-primary text-xs font-bold tracking-[.2em] uppercase">
               {copy.eyebrow}

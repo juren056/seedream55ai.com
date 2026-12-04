@@ -1,7 +1,7 @@
 /** Website tariffs, versioned independently of provider invoices. All amounts
  * are integer account credits. Token-priced models use published parameter
  * budgets, not an assertion about the provider's eventual token usage. */
-export const CREATIVE_PRICING_VERSION = '2026-10-26-v2';
+export const CREATIVE_PRICING_VERSION = '2026-12-01-size-state-v3';
 
 export const OUTPUT_PIXELS: Readonly<Record<string, number>> = {
   square: 512 * 512,
@@ -35,7 +35,9 @@ export function parameterUnitCredits(
   const refs = Math.max(edit ? 1 : 0, params.referenceCount ?? 0);
   if (modelId === 'seedream-5.5' || modelId === 'seedream-5-pro') {
     const large =
-      (OUTPUT_PIXELS[params.size ?? 'auto_1K'] ?? 2048 ** 2) > 1536 ** 2;
+      modelId === 'seedream-5.5' && resolution
+        ? resolution === '2K'
+        : (OUTPUT_PIXELS[params.size ?? 'auto_1K'] ?? 2048 ** 2) > 1536 ** 2;
     return (large ? 24 : 12) + (edit ? 2 + Math.max(0, refs - 1) : 0);
   }
   // A 4,000-character prompt block and each reference consume a separately

@@ -1,0 +1,132 @@
+/* Shared creation surfaces. Billing, admin and authentication keep their layout. */
+:root {
+  --creation-control-radius: 10px;
+  --creation-card-radius: 14px;
+  --creation-panel-radius: 18px;
+  --creation-feedback-duration: 160ms;
+}
+body:has(.banana-header) main,
+:is(.nano-site, .banana-assets, .studio-desk, .banana-prompt-library) {
+  font-family: var(--font-body);
+}
+:is(
+    .banana-app,
+    .nano-site,
+    .tools-directory,
+    .tool-landing,
+    .studio-desk,
+    .banana-assets,
+    .banana-prompt-library
+  )
+  :is(button, input, textarea, select) {
+  font-family: var(--font-body);
+}
+:is(
+    .banana-app,
+    .nano-site,
+    .tools-directory,
+    .tool-landing,
+    .studio-desk,
+    .banana-assets,
+    .banana-prompt-library
+  )
+  :is(button, a, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 3px;
+}
+:is(
+    .tools-directory,
+    .tool-landing,
+    .studio-desk,
+    .banana-assets,
+    .banana-prompt-library
+  )
+  :is(
+    button:not(.banana-prompt-preview):not(.banana-asset-open),
+    input:not([type='checkbox']):not([type='radio']),
+    select:not(.site-select-native)
+  ) {
+  min-height: 44px;
+  border-radius: var(--creation-control-radius);
+}
+:is(.banana-prompt-library, .banana-assets) .banana-assets-search {
+  min-height: 44px;
+  border-radius: var(--creation-control-radius);
+}
+:is(
+    .tools-directory,
+    .tool-landing,
+    .studio-desk,
+    .banana-assets,
+    .banana-prompt-library
+  )
+  button:not(:disabled) {
+  transition:
+    background-color var(--creation-feedback-duration),
+    border-color var(--creation-feedback-duration),
+    color var(--creation-feedback-duration);
+}
+/* Offers remain legible and actionable without a page-wide moving gradient. */
+html .nov-promo-slot .membership-offer-banner,
+html .nov-promo-slot .membership-offer-banner[data-image-pack] {
+  --seedream-panel: inherit;
+  --seedream-text: inherit;
+  --seedream-muted: inherit;
+  --seedream-action: inherit;
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  border-bottom: 1px solid var(--seedream-line);
+}
+html .nov-promo-slot .membership-offer-banner::before {
+  display: none;
+}
+html .nov-promo-slot :is(.membership-offer-cta, .membership-offer-close) {
+  color: inherit;
+}
+html .nov-promo-slot .membership-offer-banner strong {
+  background: var(--seedream-inset);
+  color: var(--seedream-text);
+  box-shadow: none;
+}
+body:has(:is(.banana-header, .banana-account-shell)) [data-sonner-toast] {
+  font-family: var(--font-body);
+  border-radius: var(--creation-card-radius);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.creation-feedback {
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --creation-feedback-duration: 0ms;
+  }
+  .studio-inspiration img {
+    transition: none;
+  }
+}
+
+.creation-tool-hero h1 {
+  font-family: var(--font-body);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+.creation-tool-hero p {
+  line-height: 1.65;
+}
+.creation-tool-hero > .relative {
+  padding-block: 32px;
+}
+.creation-tool-hero a[href='#generator'] {
+  border-radius: var(--creation-control-radius);
+  box-shadow: none;
+}
+html .nov-promo-slot .membership-offer-clock {
+  color: inherit;
+  background: transparent;
+  animation: none;
+}

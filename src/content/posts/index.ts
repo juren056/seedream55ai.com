@@ -1,6 +1,10 @@
 import type { ComponentType } from 'react';
 
 import { SEEDREAM_GUIDE_SLUGS } from '@/config/seedream-family';
+import {
+  formatEditorialDate,
+  normalizeEditorialDate,
+} from '@/lib/localized-format';
 import { baseLocale } from '@/paraglide/runtime.js';
 
 /**
@@ -70,9 +74,9 @@ function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
     title: meta.title,
     description: meta.description,
     image: meta.image,
-    createdAt: new Date(meta.created_at).toISOString(),
+    createdAt: normalizeEditorialDate(meta.created_at),
     updatedAt: meta.updated_at
-      ? new Date(meta.updated_at).toISOString()
+      ? normalizeEditorialDate(meta.updated_at)
       : undefined,
     authorName: meta.author_name,
     authorImage: meta.author_image,
@@ -130,9 +134,5 @@ export function formatPostDate(dateIso: string, locale: string): string {
     hu: 'hu-HU',
   };
   const dateLocale = dateLocales[locale] ?? locale;
-  return new Intl.DateTimeFormat(dateLocale, {
-    year: 'numeric',
-    month: locale === 'en' ? 'short' : 'long',
-    day: 'numeric',
-  }).format(new Date(dateIso));
+  return formatEditorialDate(dateIso, dateLocale);
 }

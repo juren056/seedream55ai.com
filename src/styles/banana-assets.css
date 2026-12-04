@@ -10,7 +10,7 @@
 }
 .banana-assets {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr) 320px;
+  grid-template-columns: 176px minmax(0, 1fr) 288px;
   min-height: calc(100dvh - 64px);
 }
 .banana-assets.is-history {
@@ -148,25 +148,28 @@
   align-items: start;
 }
 .banana-asset-card {
+  min-width: 0;
   position: relative;
   overflow: hidden;
   border-radius: 12px;
   border: 2px solid transparent;
   background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  max-width: 260px;
+  width: 100%;
 }
 .banana-asset-card.selected {
   border-color: var(--foreground);
 }
 .banana-asset-open {
   display: block;
+  min-width: 0;
   width: 100%;
   text-align: left;
 }
 .banana-asset-open img {
   display: block;
   aspect-ratio: 1;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   width: 100%;
 }
 .banana-asset-card-caption {
@@ -243,7 +246,7 @@
   border-radius: 7px;
 }
 .banana-assets-primary:hover {
-  background: #eabb08;
+  filter: brightness(0.94);
 }
 .banana-assets button:disabled {
   opacity: 0.45;
@@ -269,6 +272,7 @@
   overflow: hidden;
 }
 .banana-assets-preview > img {
+  display: block;
   width: 100%;
   height: 260px;
   object-fit: contain;

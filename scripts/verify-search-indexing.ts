@@ -4,7 +4,7 @@ import {
   isSearchExcludedPath,
   SEARCH_EXCLUDED_PATHS,
 } from '../src/config/search-indexing';
-import { seoHead } from '../src/lib/seo';
+import { publishedIndexableLocales, seoHead } from '../src/lib/seo';
 import { locales } from '../src/paraglide/runtime.js';
 
 for (const path of SEARCH_EXCLUDED_PATHS) {
@@ -35,29 +35,35 @@ for (const path of SEARCH_EXCLUDED_PATHS) {
     );
   }
 }
-for (const path of [
-  '/',
-  '/nano-banana-pro',
-  '/ai-image-generator',
-  '/ai-image-editor',
-  '/ai-image-upscaler',
-  '/image-background-remover',
-  '/prompts',
-  '/wan-3-0',
-  '/seedance-2-5-draft-mode',
-]) {
+const indexablePages = [
+  { path: '/', locales: ['en', 'zh', 'ja'] },
+  { path: '/prompts', locales: ['en', 'zh', 'ja'] },
+  { path: '/models', locales: ['en', 'zh', 'ja'] },
+  { path: '/seedream-5-5-pro', locales: ['en', 'zh', 'ja'] },
+  { path: '/ai-image-upscaler', locales: ['en'] },
+  { path: '/image-background-remover', locales: ['en', 'zh', 'ja'] },
+  { path: '/pixel-art-generator', locales: ['en', 'zh', 'ja'] },
+  { path: '/remove-matcha-filter', locales: ['en', 'zh', 'ja'] },
+  { path: '/terms-of-service', locales: ['en', 'zh', 'ja'] },
+];
+for (const { path, locales: indexableLocales } of indexablePages) {
   assert(!isSearchExcludedPath(path));
-  for (const locale of ['en', 'zh']) {
+  assert.deepEqual(
+    publishedIndexableLocales(path, indexableLocales),
+    indexableLocales
+  );
+  for (const locale of indexableLocales) {
     const head = seoHead({
       locale,
       path,
+      indexableLocales,
       title: 'Image workspace',
       description: 'Image generation and editing.',
     });
     assert(!head.meta.some((item) => 'name' in item && item.name === 'robots'));
     assert.equal(
       head.links.filter((item) => item.rel === 'alternate').length,
-      3
+      indexableLocales.length + 1
     );
   }
 }
@@ -80,5 +86,5 @@ const markdownLink = markdownHead.links.find(
 );
 assert(markdownLink && !('hreflang' in markdownLink));
 console.log(
-  `Search policy passed: ${SEARCH_EXCLUDED_PATHS.size} legacy paths × ${locales.length} locales; 9 public paths × 2 reviewed locales.`
+  `Search policy passed: ${SEARCH_EXCLUDED_PATHS.size} legacy paths × ${locales.length} locales; ${indexablePages.length} public paths across their published locales.`
 );

@@ -1,0 +1,205 @@
+.generation-upgrade.banana-upgrade-dialog {
+  width: min(1060px, calc(100vw - 32px));
+  max-width: min(1060px, calc(100vw - 32px));
+  padding: 28px;
+  gap: 20px;
+  scroll-padding-block: 24px;
+}
+.generation-upgrade .banana-upgrade-heading {
+  grid-template-columns: 40px 1fr;
+  justify-items: start;
+  column-gap: 16px;
+  padding: 0 36px 0 0;
+  text-align: start;
+}
+.generation-upgrade .banana-upgrade-icon {
+  grid-row: span 2;
+  align-self: start;
+}
+.generation-upgrade .banana-upgrade-heading [data-slot='dialog-title'] {
+  max-width: 100%;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.generation-upgrade .banana-upgrade-heading [data-slot='dialog-description'] {
+  max-width: 70ch;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.generation-upgrade-context {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.generation-upgrade-summary {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--account-border);
+  padding: 14px 0;
+}
+.generation-upgrade-summary > div {
+  min-width: 0;
+  text-align: center;
+  padding: 0 8px;
+}
+.generation-upgrade-summary > div + div {
+  border-inline-start: 1px solid var(--account-border);
+}
+.generation-upgrade-summary dt {
+  font-size: 12px;
+  color: var(--account-muted);
+  line-height: 1.5;
+}
+.generation-upgrade-summary dd {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.generation-upgrade-summary [data-shortfall] dd {
+  color: var(--seedream-action);
+}
+.generation-upgrade-switch {
+  display: flex;
+  justify-self: center;
+  max-width: 100%;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--account-border);
+  border-radius: 12px;
+  background: var(--account-bg);
+}
+.generation-upgrade-switch button {
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  color: var(--account-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.generation-upgrade-switch button[aria-pressed='true'] {
+  background: var(--account-hover);
+  color: var(--account-fg);
+  box-shadow: 0 2px 4px #00000018;
+}
+.generation-upgrade-switch button:focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 2px;
+}
+.generation-upgrade .banana-upgrade-card-inner {
+  gap: 14px;
+}
+.generation-upgrade .banana-upgrade-card-heading {
+  min-height: 68px;
+  align-content: start;
+  align-items: start;
+}
+.generation-upgrade .banana-upgrade-price {
+  margin: 0;
+  min-height: 70px;
+}
+.generation-upgrade .banana-upgrade-credit-amount {
+  margin: 0;
+}
+.generation-upgrade .banana-upgrade-billing {
+  flex: none;
+  padding: 0;
+  min-height: 36px;
+}
+.generation-upgrade .generation-upgrade-estimate {
+  margin-top: auto;
+}
+.generation-upgrade .banana-upgrade-price {
+  font-size: clamp(24px, 3vw, 36px);
+}
+.generation-upgrade .banana-upgrade-price .reference-price small {
+  font-size: 11px;
+  line-height: 1.5;
+  max-width: 100%;
+}
+.generation-upgrade .banana-upgrade-price .reference-price-main {
+  line-height: 1.2;
+}
+.generation-upgrade .banana-upgrade-card button {
+  min-height: 48px;
+}
+.generation-upgrade-estimate {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--account-muted);
+}
+.generation-upgrade .banana-upgrade-features {
+  margin: 0;
+  padding: 14px 16px;
+}
+.generation-upgrade .banana-upgrade-footer {
+  position: sticky;
+  bottom: -28px;
+  margin: 0 -28px -28px;
+  padding: 12px 28px max(12px, env(safe-area-inset-bottom));
+  background: var(--account-panel);
+  z-index: 2;
+}
+@media (max-width: 640px) {
+  .generation-upgrade .banana-upgrade-card-heading {
+    min-height: 0;
+  }
+  .generation-upgrade .banana-upgrade-price {
+    min-height: 0;
+  }
+  .generation-upgrade.banana-upgrade-dialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 20px 16px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+  .generation-upgrade .banana-upgrade-heading {
+    grid-template-columns: 1fr;
+    padding-inline-end: 30px;
+    gap: 8px;
+  }
+  .generation-upgrade .banana-upgrade-icon {
+    display: none;
+  }
+  .generation-upgrade .banana-upgrade-heading [data-slot='dialog-title'] {
+    font-size: 25px;
+  }
+  .generation-upgrade .banana-upgrade-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .generation-upgrade .banana-upgrade-card-inner {
+    padding: 18px;
+    gap: 12px;
+  }
+  .generation-upgrade .banana-upgrade-price {
+    font-size: 32px;
+  }
+  .generation-upgrade .banana-upgrade-credit-amount {
+    padding: 12px;
+  }
+  .generation-upgrade .banana-upgrade-credit-amount strong {
+    font-size: 25px;
+  }
+  .generation-upgrade-switch {
+    width: 100%;
+  }
+  .generation-upgrade-switch button {
+    flex: 1;
+    padding: 10px 8px;
+  }
+  .generation-upgrade .banana-upgrade-footer {
+    bottom: -20px;
+    margin: 0 -16px -20px;
+    padding-inline: 16px;
+  }
+  .generation-upgrade .banana-upgrade-features {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

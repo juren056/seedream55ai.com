@@ -3,11 +3,13 @@ import path from 'node:path';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { persistCreativeAsset } from '@/core/storage/creative-assets';
 import { envConfigs } from '@/config';
 import { getStorage } from '@/modules/storage/service';
 import { md5 } from '@/lib/hash';
 import { enforceMinIntervalRateLimit } from '@/lib/rate-limit';
 import { respData, respErr } from '@/lib/resp';
+import { seedreamWorkflowsV2Enabled } from '@/lib/seedream-workflow-flags';
 
 const extFromMime = (mimeType: string) => {
   const map: Record<string, string> = {
@@ -76,6 +78,9 @@ async function POST({ request }: { request: Request }) {
     }
 
     const formData = await request.formData();
+    const privateWorkflow = formData.get('private_workflow') === '1';
+    if (privateWorkflow && !seedreamWorkflowsV2Enabled)
+      return respErr('Private workflow uploads are not enabled');
     const entries = formData.getAll('files');
     if (entries.some((entry) => typeof entry === 'string'))
       return respErr('Invalid file upload');
@@ -88,8 +93,9 @@ async function POST({ request }: { request: Request }) {
       return respErr('Upload at most 14 images and 30MB per request');
     }
 
-    const storage = await getStorage();
+    const storage = privateWorkflow ? undefined : await getStorage();
     if (
+      !privateWorkflow &&
       !storage &&
       (process.env.NODE_ENV !== 'development' ||
         envConfigs.database_provider === 'd1')
@@ -119,6 +125,22 @@ async function POST({ request }: { request: Request }) {
         return respErr(
           `File ${file.name} does not match its declared image type`
         );
+      }
+      if (privateWorkflow) {
+        const asset = await persistCreativeAsset({
+          userId: session.user.id,
+          taskId: `upload_${crypto.randomUUID()}`,
+          index: 0,
+          model: 'user-upload',
+          load: async () => body,
+        });
+        uploadResults.push({
+          url: asset.url,
+          key: asset.id,
+          filename: file.name,
+          deduped: false,
+        });
+        continue;
       }
 
       // Native R2 uses random capability URLs. Avoid hashing megabytes in JS on

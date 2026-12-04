@@ -8,7 +8,6 @@ import {
 } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
 import {
@@ -19,6 +18,7 @@ import {
   pageQuery,
   type PageResult,
 } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
 import { DataTable, type Column } from '@/components/data-table';
 import { TextField } from '@/components/form-field';

@@ -5,7 +5,8 @@ export function brandAssetUrl(path: string) {
   return `${path}?v=${BRAND_ASSET_VERSION}`;
 }
 
-export const DEFAULT_APP_LOGO = brandAssetUrl('/logo.svg');
+// Optimized rendition of the same approved artwork; retain the original asset.
+export const DEFAULT_APP_LOGO = brandAssetUrl('/brand/seedream55-mark.webp');
 
 // Product identity is separate from the provider registry and its readiness.
 export const TARGET_IMAGE_MODEL_ID = 'seedream-5.5' as const;

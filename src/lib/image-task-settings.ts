@@ -4,8 +4,11 @@ const STRING_SETTINGS = [
   'resolution',
   'quality',
   'output_format',
+  'edit_parent',
+  'edit_root',
+  'edit_branch',
 ] as const;
-const NUMBER_SETTINGS = ['num_images', 'seed'] as const;
+const NUMBER_SETTINGS = ['num_images', 'seed', 'edit_round'] as const;
 
 /** Public recorded settings; never infer missing values or return references. */
 export function publicImageTaskSettings(

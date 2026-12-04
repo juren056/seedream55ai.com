@@ -1,0 +1,63 @@
+{
+  "url": "https://seedream55ai.com/robots.txt",
+  "status_code": 200,
+  "content": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisa",
+  "raw_content": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /settings\nDisallow: /api/\nDisallow: /zh/admin\nDisa",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:14:00 GMT",
+    "Content-Type": "text/plain; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "HIT",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\", cfEdge;dur=36,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=BzdKEKdOcnf%2B8gsJzSSi2k%2BhpZ2DDwByhOid9SgUI7OveyaX%2BquqIm6zWg9%2FM26tsK79U4Qa2iVUPbeGUN3Ct8px%2BcHo3zq7MZ7kWUIx6HcgkR47uWRQcX20HUBh40004xj4\"}]}",
+    "ETag": "W/\"ecdb8617640ee69f4e7ae3ee7f7d43a9\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bec2c8aad521-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 788,
+  "response_time_ms": 789,
+  "fetch_duration_ms": 815,
+  "content_bytes": 1070,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": 100,
+    "fields": {
+      "content": {
+        "original_chars": 1070,
+        "returned_chars": 100,
+        "truncated": true
+      },
+      "raw_content": {
+        "original_chars": 1070,
+        "returned_chars": 100,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

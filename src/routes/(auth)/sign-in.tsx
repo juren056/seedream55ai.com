@@ -25,6 +25,7 @@ import {
   toAbsoluteAuthCallbackURL,
   validateAuthSearch,
 } from '@/lib/auth-navigation';
+import { localizeNotice } from '@/lib/localized-notice';
 import { m } from '@/paraglide/messages.js';
 import { getLocale, localizeHref } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
@@ -50,7 +51,7 @@ function SignInPage() {
   const { data: session, isPending: sessionPending } = useSession();
   const navigatingRef = useRef(false);
   const [error, setError] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(true);
   const [otpStage, setOtpStage] = useState<'email' | 'code'>('email');
   const [otpEmail, setOtpEmail] = useState('');
   const [otp, setOtp] = useState('');
@@ -341,7 +342,7 @@ function SignInPage() {
 
   return (
     <AuthMarketingShell starterCredits={starterCredits} mode="sign-in">
-      <section className="w-full" aria-labelledby="sign-in-title">
+      <section className="auth-login w-full" aria-labelledby="sign-in-title">
         <div className="auth-form-heading">
           <h1 id="sign-in-title">{m['common.sign.sign_in_title']()}</h1>
           <p>
@@ -381,7 +382,7 @@ function SignInPage() {
                   role="alert"
                   className="bg-destructive/10 text-destructive rounded-lg p-3 text-sm"
                 >
-                  {error}
+                  {localizeNotice(error, undefined, 'error')}
                   {search.authError === 'oauth' &&
                     search.error === 'account_not_linked' &&
                     googleEnabled && (
@@ -472,7 +473,7 @@ function SignInPage() {
                   role="alert"
                   className="bg-destructive/10 text-destructive rounded-lg p-3 text-sm"
                 >
-                  {error}
+                  {localizeNotice(error, undefined, 'error')}
                   {search.authError === 'oauth' &&
                     search.error === 'account_not_linked' &&
                     googleEnabled && (
@@ -526,10 +527,34 @@ function SignInPage() {
               )}
 
               {emailOtpEnabled && hasSocial && (
-                <FieldSeparator>{m['common.sign.or']()}</FieldSeparator>
+                <FieldSeparator className="auth-login-divider">
+                  {m['common.sign.or']()}
+                </FieldSeparator>
               )}
 
-              {emailOtpEnabled && (
+              {emailEnabled && emailOtpEnabled && (
+                <div
+                  className="auth-login-methods"
+                  role="group"
+                  aria-label={m['settings.profile.login_methods']()}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword(true)}
+                  >
+                    {m['common.sign.password_tab']()}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!showPassword}
+                    onClick={() => setShowPassword(false)}
+                  >
+                    {m['common.sign.code_sign_in']()}
+                  </button>
+                </div>
+              )}
+              {emailOtpEnabled && !showPassword && (
                 <div className="space-y-3">
                   <label htmlFor="auth-otp-email" className="auth-email-label">
                     {m['common.sign.email_title']()}
@@ -568,22 +593,9 @@ function SignInPage() {
                 </div>
               )}
 
-              {emailEnabled && emailOtpEnabled && !showPassword && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  data-auth-variant="ghost"
-                  className="mt-2 w-full"
-                  onClick={() => setShowPassword(true)}
-                >
-                  {m['common.sign.show_other_options']()}
-                  <ChevronDown className="size-4" />
-                </Button>
-              )}
-
               {emailEnabled && showPassword && (
                 <>
-                  {(emailOtpEnabled || hasSocial) && (
+                  {!emailOtpEnabled && hasSocial && (
                     <FieldSeparator
                       className={getLocale() === 'ja' ? 'my-2' : undefined}
                     >
@@ -668,7 +680,7 @@ function SignInPage() {
                             {isSubmitting ? (
                               <Loader2 className="size-4 animate-spin" />
                             ) : (
-                              m['common.sign.password_sign_in']()
+                              m['common.sign.sign_in_title']()
                             )}
                           </Button>
                         )}

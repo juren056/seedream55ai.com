@@ -1,0 +1,140 @@
+.official-editing {
+  padding-block: 48px;
+}
+.official-editing__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.official-editing__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+  font-weight: 700;
+}
+.official-editing h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+}
+.official-editing__header p,
+.official-editing footer {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.official-editing__controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.official-editing__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  cursor: pointer;
+}
+.official-editing__controls button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.official-editing :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.official-editing__rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+.official-editing__card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.official-editing__media {
+  aspect-ratio: 3/4;
+  background: #080d14;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.official-editing video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.official-editing__caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 2px;
+}
+.official-editing__caption span {
+  font-size: 11px;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.official-editing__caption h3 {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+}
+.official-editing__caption > svg {
+  opacity: 0.5;
+}
+.official-editing footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.official-editing footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .official-editing__card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .official-editing {
+    padding-block: 32px;
+  }
+  .official-editing__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .official-editing__card {
+    flex-basis: 86%;
+  }
+  .official-editing__rail {
+    gap: 14px;
+  }
+  .official-editing footer {
+    flex-direction: column;
+  }
+  .official-editing__header p {
+    line-height: 1.6;
+  }
+  .official-editing__media {
+    border-radius: 14px;
+  }
+}

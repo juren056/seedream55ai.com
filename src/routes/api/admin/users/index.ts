@@ -1,12 +1,33 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { and, count, desc, eq, gte, like, or, type SQL } from 'drizzle-orm';
+import {
+  and,
+  count,
+  desc,
+  eq,
+  getTableColumns,
+  gte,
+  type SQL,
+} from 'drizzle-orm';
 
+import { adminUserSearch } from '@/core/admin-user-search';
 import { getAuth } from '@/core/auth';
 import { db } from '@/core/db';
-import { user, userAccountState, userSafetyState } from '@/config/db/schema';
+import {
+  user,
+  userAccountState,
+  userAcquisition,
+  userRegistrationLocation,
+  userSafetyState,
+} from '@/config/db/schema';
+import {
+  acquisitionFilters,
+  acquisitionView,
+} from '@/modules/acquisition/service';
 import { getBalance } from '@/modules/credits/service';
+import { getUserViolationCooldowns } from '@/modules/images/content-safety';
 import { hasPermission } from '@/modules/rbac/service';
-import { respErr, respPage } from '@/lib/resp';
+import { effectiveGenerationStatus } from '@/lib/account-status-view';
+import { respData, respErr } from '@/lib/resp';
 
 async function GET({ request }: { request: Request }) {
   try {
@@ -14,7 +35,7 @@ async function GET({ request }: { request: Request }) {
     const session = await auth.api.getSession({ headers: request.headers });
     if (!session?.user) return respErr('Unauthorized');
 
-    const isAdmin = await hasPermission(session.user.id, "admin.users.read");
+    const isAdmin = await hasPermission(session.user.id, 'admin.users.read');
     if (!isAdmin) return respErr('Forbidden');
 
     const { searchParams } = new URL(request.url);
@@ -33,16 +54,20 @@ async function GET({ request }: { request: Request }) {
     if (Number.isFinite(createdAfter) && createdAfter > 0) {
       conditions.push(gte(user.createdAt, new Date(createdAfter)));
     }
-    if (search) {
-      conditions.push(
-        or(like(user.email, `%${search}%`), like(user.name, `%${search}%`))!
-      );
-    }
+    const searchWhere = await adminUserSearch(search || '');
+    if (searchWhere) conditions.push(searchWhere);
+    const acquisitionWhere = acquisitionFilters(searchParams);
+    if (acquisitionWhere) conditions.push(acquisitionWhere);
     const where = conditions.length > 0 ? and(...conditions) : undefined;
 
     const [totalResult] = await db()
       .select({ count: count() })
       .from(user)
+      .leftJoin(userAcquisition, eq(userAcquisition.userId, user.id))
+      .leftJoin(
+        userRegistrationLocation,
+        eq(userRegistrationLocation.userId, user.id)
+      )
       .where(where);
     const total = totalResult.count;
 
@@ -54,6 +79,9 @@ async function GET({ request }: { request: Request }) {
         emailVerified: user.emailVerified,
         image: user.image,
         createdAt: user.createdAt,
+        acquisition: getTableColumns(userAcquisition),
+        registrationCountry: userRegistrationLocation.countryCode,
+        registrationIp: userRegistrationLocation.ipAddress,
         accountStatus: userAccountState.status,
         accountReasonCode: userAccountState.reasonCode,
         accountSuspendedUntil: userAccountState.suspendedUntil,
@@ -64,6 +92,11 @@ async function GET({ request }: { request: Request }) {
         warningCount: userSafetyState.warningCount,
       })
       .from(user)
+      .leftJoin(userAcquisition, eq(userAcquisition.userId, user.id))
+      .leftJoin(
+        userRegistrationLocation,
+        eq(userRegistrationLocation.userId, user.id)
+      )
       .leftJoin(userAccountState, eq(userAccountState.userId, user.id))
       .leftJoin(userSafetyState, eq(userSafetyState.userId, user.id))
       .where(where)
@@ -71,22 +104,40 @@ async function GET({ request }: { request: Request }) {
       .limit(pageSize)
       .offset(offset);
 
+    const now = new Date();
+    const cooldowns = await getUserViolationCooldowns(
+      users.map((u: (typeof users)[number]) => u.id),
+      now.getTime()
+    );
+    const generationFor = (u: (typeof users)[number]) =>
+      effectiveGenerationStatus(
+        {
+          status: u.generationStatus ?? 'active',
+          restrictedUntil: u.generationRestrictedUntil,
+        },
+        cooldowns.get(u.id)?.restrictedUntil ?? null,
+        now
+      );
     const withCredits = await Promise.all(
       users.map(async (u: (typeof users)[number]) => ({
         ...u,
+        acquisition: acquisitionView(u.acquisition),
         accountStatus: u.accountStatus ?? 'active',
         accountReasonCode: u.accountReasonCode ?? '',
         accountSuspendedUntil: u.accountSuspendedUntil ?? null,
         accountVersion: u.accountVersion ?? 0,
-        generationStatus: u.generationStatus ?? 'active',
-        generationRestrictedUntil: u.generationRestrictedUntil ?? null,
+        generationStatus: generationFor(u).status,
+        generationRestrictedUntil: generationFor(u).until,
         strikePoints: u.strikePoints ?? 0,
         warningCount: u.warningCount ?? 0,
         credits: await getBalance(u.id),
       }))
     );
 
-    return respPage(withCredits, total);
+    return respData(
+      { items: withCredits, total },
+      { headers: { 'Cache-Control': 'private, no-store' } }
+    );
   } catch (error: any) {
     return respErr(error.message || 'Internal error');
   }

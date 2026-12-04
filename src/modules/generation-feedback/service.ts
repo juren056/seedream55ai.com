@@ -1,6 +1,7 @@
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, asc, eq, isNull, ne } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { configuredD1Binding } from '@/core/db/d1';
 import {
   aiTask,
   generationFeedback,
@@ -9,6 +10,7 @@ import {
   user,
 } from '@/config/db/schema';
 import { CreditTransactionScene, grant } from '@/modules/credits/service';
+import { feedbackQuality } from '@/lib/feedback-quality';
 import { getUuid } from '@/lib/hash';
 
 export const FEEDBACK_OPTIONS = [
@@ -103,6 +105,23 @@ export async function checkEligibility(params: EligibilityParams) {
   };
 }
 
+export async function isFirstSuccessfulImage(userId: string, taskId: string) {
+  const [first] = await db()
+    .select({ id: aiTask.id })
+    .from(aiTask)
+    .where(
+      and(
+        eq(aiTask.userId, userId),
+        eq(aiTask.mediaType, 'image'),
+        eq(aiTask.status, 'success'),
+        ne(aiTask.taskResult, '')
+      )
+    )
+    .orderBy(asc(aiTask.updatedAt), asc(aiTask.id))
+    .limit(1);
+  return first?.id === taskId;
+}
+
 export async function claimImpression(
   params: EligibilityParams & {
     modelId?: string;
@@ -180,7 +199,6 @@ export async function submitFeedback(params: {
   rewardValidDays: number;
 }) {
   const customText = (params.customText || '').trim();
-  if (customText.length > 2000) throw new Error('Feedback is too long');
 
   return db().transaction(async (tx: any) => {
     const [feedback] = await tx
@@ -202,12 +220,21 @@ export async function submitFeedback(params: {
         alreadyRewarded: true,
       };
     }
+    if (feedback.status === 'pending')
+      return {
+        ticketId: feedback.ticketId,
+        rewardCredits: feedback.rewardCredits,
+        status: 'pending',
+        alreadyRewarded: false,
+      };
     if (feedback.status !== 'shown')
       throw new Error('Feedback invitation is no longer available');
+    const quality = feedbackQuality(customText);
+    if (quality) throw new Error(`feedback_quality_${quality}`);
 
     const now = new Date();
     const ticketId = getUuid();
-    const transactionNo = `feedback:first-generation:${params.userId}`;
+
     const metadata = JSON.stringify({
       source: 'first_generation_feedback',
       taskId: feedback.taskId,
@@ -217,6 +244,9 @@ export async function submitFeedback(params: {
       usageScene: params.usageScene,
       feedbackOption: params.feedbackOption,
       rewardCredits: feedback.rewardCredits,
+      rewardValidDays: params.rewardValidDays,
+      reviewPolicy: 'manual-v1',
+      reviewStatus: 'pending',
     });
     const content = [
       `Usage scene: ${params.usageScene}`,
@@ -225,6 +255,50 @@ export async function submitFeedback(params: {
       `Task: ${feedback.taskId}`,
       customText ? `Comment: ${customText}` : 'Comment: (none)',
     ].join('\n');
+
+    const binding = configuredD1Binding();
+    if (binding) {
+      const stamp = Math.floor(now.getTime() / 1000);
+      await binding.batch([
+        binding
+          .prepare(
+            `INSERT INTO ticket(id,user_id,title,status,category,metadata,created_at,updated_at) SELECT ?,?,'[Product feedback] First successful generation','open','feedback',?,?,? WHERE EXISTS(SELECT 1 FROM generation_feedback WHERE id=? AND status='shown')`
+          )
+          .bind(ticketId, params.userId, metadata, stamp, stamp, feedback.id),
+        binding
+          .prepare(
+            `INSERT INTO ticket_message(id,ticket_id,user_id,role,content,attachments,created_at) SELECT ?,?,?,'user',?,'[]',? WHERE EXISTS(SELECT 1 FROM ticket WHERE id=?)`
+          )
+          .bind(getUuid(), ticketId, params.userId, content, stamp, ticketId),
+        binding
+          .prepare(
+            `UPDATE generation_feedback SET status='pending',usage_scene=?,feedback_option=?,custom_text=?,ticket_id=?,submitted_at=?,updated_at=? WHERE id=? AND status='shown' AND EXISTS(SELECT 1 FROM ticket WHERE id=?)`
+          )
+          .bind(
+            params.usageScene,
+            params.feedbackOption,
+            customText,
+            ticketId,
+            stamp,
+            stamp,
+            feedback.id,
+            ticketId
+          ),
+      ]);
+      const [saved] = await tx
+        .select()
+        .from(generationFeedback)
+        .where(eq(generationFeedback.id, feedback.id))
+        .limit(1);
+      if (saved?.status !== 'pending')
+        throw new Error('Feedback invitation is no longer available');
+      return {
+        ticketId: saved.ticketId,
+        rewardCredits: saved.rewardCredits,
+        status: 'pending',
+        alreadyRewarded: false,
+      };
+    }
 
     await tx.insert(ticket).values({
       id: ticketId,
@@ -246,31 +320,17 @@ export async function submitFeedback(params: {
       createdAt: now,
     });
 
-    const expiresAt = new Date(now);
-    expiresAt.setDate(expiresAt.getDate() + params.rewardValidDays);
-    const reward = await grant({
-      userId: params.userId,
-      userEmail: params.userEmail || '',
-      transactionNo,
-      credits: feedback.rewardCredits,
-      description: 'Product feedback reward',
-      scene: CreditTransactionScene.REWARD,
-      expiresAt,
-      metadata,
-      tx,
-    });
-
     await tx
       .update(generationFeedback)
       .set({
-        status: 'rewarded',
+        status: 'pending',
         usageScene: params.usageScene,
         feedbackOption: params.feedbackOption,
         customText,
         ticketId,
-        rewardTransactionNo: transactionNo,
+        rewardTransactionNo: null,
         submittedAt: now,
-        rewardedAt: now,
+        rewardedAt: null,
         updatedAt: now,
       })
       .where(eq(generationFeedback.id, feedback.id));
@@ -278,8 +338,315 @@ export async function submitFeedback(params: {
     return {
       ticketId,
       rewardCredits: feedback.rewardCredits,
-      balanceAfter: reward.balanceAfter,
+      status: 'pending',
       alreadyRewarded: false,
     };
   });
+}
+
+export async function feedbackForTicket(ticketId: string, ownerId?: string) {
+  const [row] = await db()
+    .select()
+    .from(generationFeedback)
+    .where(
+      and(
+        eq(generationFeedback.ticketId, ticketId),
+        ownerId ? eq(generationFeedback.userId, ownerId) : undefined,
+        isNull(generationFeedback.deletedAt)
+      )
+    )
+    .limit(1);
+  if (!row) return null;
+  const [t] = await db()
+    .select({ metadata: ticket.metadata })
+    .from(ticket)
+    .where(eq(ticket.id, ticketId))
+    .limit(1);
+  let note = '';
+  try {
+    const meta = JSON.parse(t?.metadata || '{}');
+    if (meta.reviewStatus === row.status && typeof meta.reviewNote === 'string')
+      note = meta.reviewNote;
+  } catch {}
+  return {
+    status: row.status,
+    rewardCredits: row.rewardCredits,
+    customText: row.customText,
+    note,
+  };
+}
+
+export async function reviewFeedback(params: {
+  ticketId: string;
+  actorId: string;
+  action: 'approve' | 'needs_changes' | 'reject' | 'supplement';
+  text: string;
+  ownerId?: string;
+  expectedText?: string;
+}) {
+  return db().transaction(async (tx: any) => {
+    const [row] = await tx
+      .select()
+      .from(generationFeedback)
+      .where(
+        and(
+          eq(generationFeedback.ticketId, params.ticketId),
+          isNull(generationFeedback.deletedAt)
+        )
+      )
+      .limit(1);
+    if (!row || (params.ownerId && row.userId !== params.ownerId))
+      throw new Error('Feedback not found');
+    if (row.status === 'rewarded') {
+      if (params.action === 'approve' && !params.ownerId)
+        return { status: 'rewarded', alreadyRewarded: true };
+      throw new Error('Reward already issued');
+    }
+    if (
+      params.expectedText !== undefined &&
+      params.expectedText !== row.customText
+    )
+      throw new Error('Feedback changed; refresh before reviewing');
+    if (!Number.isInteger(row.rewardCredits) || row.rewardCredits <= 0)
+      throw new Error('Invalid reward amount');
+    const supplement = params.action === 'supplement';
+    if (supplement && (!params.ownerId || row.status !== 'needs_changes'))
+      throw new Error('Supplement is not available');
+    if (!supplement && row.status !== 'pending')
+      throw new Error('Feedback is not awaiting review');
+    if (supplement || params.action === 'approve') {
+      const quality = feedbackQuality(
+        supplement ? params.text : row.customText
+      );
+      if (quality) throw new Error(`feedback_quality_${quality}`);
+    }
+    if (!supplement && params.text.trim().length < 4)
+      throw new Error('A review reason is required');
+    const now = new Date();
+    const status = supplement
+      ? 'pending'
+      : params.action === 'approve'
+        ? 'rewarded'
+        : params.action === 'reject'
+          ? 'rejected'
+          : 'needs_changes';
+    const binding = configuredD1Binding();
+    if (binding) return reviewFeedbackD1(binding, row, params, status, now);
+    const [claimed] = await tx
+      .update(generationFeedback)
+      .set({
+        status,
+        updatedAt: now,
+        ...(supplement
+          ? { customText: params.text.trim(), submittedAt: now }
+          : {}),
+        ...(status === 'rewarded'
+          ? {
+              rewardedAt: now,
+              rewardTransactionNo: `feedback:first-generation:${row.userId}`,
+            }
+          : {}),
+      })
+      .where(
+        and(
+          eq(generationFeedback.id, row.id),
+          eq(generationFeedback.status, row.status),
+          eq(generationFeedback.customText, row.customText)
+        )
+      )
+      .returning();
+    if (!claimed) throw new Error('Feedback changed; refresh before reviewing');
+    const [ticketRow] = await tx
+      .select()
+      .from(ticket)
+      .where(eq(ticket.id, params.ticketId))
+      .limit(1);
+    if (!ticketRow) throw new Error('Ticket not found');
+    let metadata: Record<string, unknown> = {};
+    try {
+      metadata = JSON.parse(ticketRow.metadata || '{}');
+    } catch {}
+    if (status === 'rewarded') {
+      const [owner] = await tx
+        .select({ email: user.email })
+        .from(user)
+        .where(eq(user.id, row.userId))
+        .limit(1);
+      const days = Number(metadata.rewardValidDays);
+      const validDays =
+        Number.isInteger(days) && days >= 1 && days <= 365 ? days : 30;
+      const expiresAt = new Date(now.getTime() + validDays * 86400000);
+      await grant({
+        userId: row.userId,
+        userEmail: owner?.email || '',
+        transactionNo: `feedback:first-generation:${row.userId}`,
+        credits: row.rewardCredits,
+        description: 'Product feedback reward',
+        scene: CreditTransactionScene.REWARD,
+        expiresAt,
+        metadata: JSON.stringify({
+          ...metadata,
+          reviewedBy: params.actorId,
+          reviewedAt: now.toISOString(),
+        }),
+        tx,
+      });
+    }
+    await tx.insert(ticketMessage).values({
+      id: getUuid(),
+      ticketId: params.ticketId,
+      userId: params.actorId,
+      role: supplement ? 'user' : 'admin',
+      content: supplement
+        ? params.text.trim()
+        : `[Feedback reward review: ${status}] ${params.text.trim()}`,
+      attachments: '[]',
+      createdAt: now,
+    });
+    await tx
+      .update(ticket)
+      .set({ updatedAt: now, ...(supplement ? { status: 'open' } : {}) })
+      .where(eq(ticket.id, params.ticketId));
+    return { status, alreadyRewarded: false };
+  });
+}
+
+// D1's compatibility transaction callback is not an actual transaction. Use a
+// single atomic batch for credit, audit and state changes on the deployed DB.
+async function reviewFeedbackD1(
+  binding: NonNullable<ReturnType<typeof configuredD1Binding>>,
+  row: any,
+  params: Parameters<typeof reviewFeedback>[0],
+  status: string,
+  now: Date
+) {
+  const [t] = await db()
+    .select()
+    .from(ticket)
+    .where(eq(ticket.id, params.ticketId))
+    .limit(1);
+  if (!t) throw new Error('Ticket not found');
+  let metadata: Record<string, unknown> = {};
+  try {
+    metadata = JSON.parse(t.metadata || '{}');
+  } catch {}
+  const days = Number(metadata.rewardValidDays);
+  const validDays =
+    Number.isInteger(days) && days >= 1 && days <= 365 ? days : 30;
+  const stamp = now.getTime(),
+    seconds = Math.floor(stamp / 1000),
+    rewardId = getUuid();
+  const transactionNo = `feedback:first-generation:${row.userId}`;
+  const statements: any[] = [];
+  const gate = `EXISTS (SELECT 1 FROM generation_feedback WHERE id=? AND status=? AND custom_text=?)`;
+  if (status === 'rewarded') {
+    const { freeCreditsBlocked } = await import('@/core/credit-geo');
+    if (await freeCreditsBlocked(row.userId))
+      throw new Error('This reward is unavailable');
+    const balance = `COALESCE((SELECT SUM(remaining_credits) FROM credit WHERE user_id=? AND status='active' AND transaction_type='grant' AND remaining_credits>0 AND (transaction_scene IS NULL OR transaction_scene!='seedream_55_image_pack') AND (expires_at IS NULL OR expires_at>?)),0)`;
+    statements.push(
+      binding
+        .prepare(
+          `INSERT INTO credit (id,user_id,user_email,transaction_no,transaction_type,transaction_scene,credits,remaining_credits,balance_before,balance_after,description,expires_at,status,created_at,updated_at,metadata) SELECT ?,?,(SELECT email FROM user WHERE id=?),?,'grant','reward',?,?,${balance},${balance}+?,'Product feedback reward',?,'active',?,?,? WHERE ${gate} ON CONFLICT(transaction_no) DO NOTHING`
+        )
+        .bind(
+          rewardId,
+          row.userId,
+          row.userId,
+          transactionNo,
+          row.rewardCredits,
+          row.rewardCredits,
+          row.userId,
+          stamp,
+          row.userId,
+          stamp,
+          row.rewardCredits,
+          stamp + validDays * 86400000,
+          stamp,
+          stamp,
+          JSON.stringify({
+            ...metadata,
+            reviewedBy: params.actorId,
+            reviewedAt: now.toISOString(),
+          }),
+          row.id,
+          row.status,
+          row.customText
+        )
+    );
+  }
+  const rewardGate =
+    status === 'rewarded' ? ` AND EXISTS(SELECT 1 FROM credit WHERE id=?)` : '';
+  const args = status === 'rewarded' ? [rewardId] : [];
+  statements.push(
+    binding
+      .prepare(
+        `INSERT INTO ticket_message(id,ticket_id,user_id,role,content,attachments,created_at) SELECT ?,?,?,?,?, '[]',? WHERE ${gate}${rewardGate}`
+      )
+      .bind(
+        getUuid(),
+        params.ticketId,
+        params.actorId,
+        params.action === 'supplement' ? 'user' : 'admin',
+        params.action === 'supplement'
+          ? params.text.trim()
+          : `[Feedback reward review: ${status}] ${params.text.trim()}`,
+        seconds,
+        row.id,
+        row.status,
+        row.customText,
+        ...args
+      )
+  );
+  statements.push(
+    binding
+      .prepare(
+        `UPDATE ticket SET metadata=?, updated_at=? ${params.action === 'supplement' ? ", status='open'" : ''} WHERE id=? AND ${gate}${rewardGate}`
+      )
+      .bind(
+        JSON.stringify({
+          ...metadata,
+          reviewStatus: status,
+          reviewNote: params.text.trim(),
+          reviewedBy: params.actorId,
+          reviewedAt: now.toISOString(),
+        }),
+        seconds,
+        params.ticketId,
+        row.id,
+        row.status,
+        row.customText,
+        ...args
+      )
+  );
+  statements.push(
+    binding
+      .prepare(
+        `UPDATE generation_feedback SET status=?,updated_at=?,custom_text=?,submitted_at=?,rewarded_at=?,reward_transaction_no=? WHERE id=? AND status=? AND custom_text=?${rewardGate}`
+      )
+      .bind(
+        status,
+        seconds,
+        params.action === 'supplement' ? params.text.trim() : row.customText,
+        params.action === 'supplement'
+          ? seconds
+          : row.submittedAt
+            ? Math.floor(+row.submittedAt / 1000)
+            : null,
+        status === 'rewarded' ? seconds : null,
+        status === 'rewarded' ? transactionNo : null,
+        row.id,
+        row.status,
+        row.customText,
+        ...args
+      )
+  );
+  const result = await binding.batch(statements);
+  if (!result.at(-1)?.meta?.changes) {
+    const current = await feedbackForTicket(params.ticketId, params.ownerId);
+    if (current?.status === 'rewarded' && params.action === 'approve')
+      return { status: 'rewarded', alreadyRewarded: true };
+    throw new Error('Feedback changed; refresh before reviewing');
+  }
+  return { status, alreadyRewarded: false };
 }

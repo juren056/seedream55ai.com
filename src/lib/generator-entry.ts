@@ -1,8 +1,23 @@
 import { envConfigs } from '@/config';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import {
   CREATIVE_MODELS,
   getCreativeOutputLimit,
 } from '@/config/creative-studio';
+import {
+  launchImageRoot,
+  launchRecipes,
+  type LaunchRecipe,
+} from '@/config/seedream-launch';
+import {
+  launchPromptGroups,
+  launchPromptModels,
+  type LaunchPromptGroup,
+} from '@/config/seedream-launch-prompts';
+import {
+  normalizeSeedream55Size,
+  SEEDREAM55_RESOLUTIONS,
+} from '@/config/seedream55-size';
 import textEditingCases from '@/config/text-editing-cases.json';
 import { VERIFIED_OUTPUTS } from '@/config/verified-examples';
 import promptCollections from '@/content/prompt-collections.json';
@@ -64,6 +79,21 @@ export function normalizeGeneratorDraft(
       ? 'generate'
       : requestedOperation;
   const requestedRatio = data.aspectRatio ?? data.ratio;
+  const nativeSize =
+    model.id === 'seedream-5.5'
+      ? normalizeSeedream55Size(
+          typeof requestedRatio === 'string' &&
+            model.sizes.includes(requestedRatio)
+            ? requestedRatio
+            : 'auto',
+          typeof data.resolution === 'string' &&
+            (SEEDREAM55_RESOLUTIONS as readonly string[]).includes(
+              data.resolution
+            )
+            ? data.resolution
+            : undefined
+        )
+      : undefined;
   const presetRatio =
     typeof requestedRatio === 'string'
       ? (
@@ -81,16 +111,19 @@ export function normalizeGeneratorDraft(
     model: model.id,
     operation,
     aspectRatio:
-      typeof requestedRatio === 'string' && model.sizes.includes(requestedRatio)
+      nativeSize?.aspectRatio ??
+      (typeof requestedRatio === 'string' &&
+      model.sizes.includes(requestedRatio)
         ? requestedRatio
         : presetRatio && model.sizes.includes(presetRatio)
           ? presetRatio
-          : model.sizes[0],
+          : model.sizes[0]),
     resolution:
-      typeof data.resolution === 'string' &&
+      nativeSize?.resolution ??
+      (typeof data.resolution === 'string' &&
       model.resolutions?.includes(data.resolution)
         ? data.resolution
-        : model.resolutions?.[0],
+        : model.resolutions?.[0]),
     outputCount:
       typeof data.outputCount === 'number' &&
       Number.isInteger(data.outputCount) &&
@@ -110,6 +143,27 @@ export function normalizeGeneratorDraft(
   };
 }
 
+/** New Seedream Prompt applications use the current workbench; saved drafts,
+ * task resumption and asset reuse keep their original model. */
+export function normalizePromptGeneratorDraft(
+  raw: unknown,
+  fallback: string = TARGET_IMAGE_MODEL_ID,
+  allModels = false
+): GeneratorDraft | null {
+  const draft = normalizeGeneratorDraft(raw, fallback, allModels);
+  if (
+    !draft ||
+    draft.model === TARGET_IMAGE_MODEL_ID ||
+    !draft.model.startsWith('seedream-')
+  )
+    return draft;
+  return normalizeGeneratorDraft(
+    { ...(raw as Record<string, unknown>), model: TARGET_IMAGE_MODEL_ID },
+    TARGET_IMAGE_MODEL_ID,
+    allModels
+  );
+}
+
 /** Build one complete draft before applying a UI selection. */
 export function generatorDraftFromSelection(
   current: GeneratorDraft,
@@ -118,7 +172,9 @@ export function generatorDraftFromSelection(
   allModels = false
 ) {
   const replacesPrompt = typeof selection.prompt === 'string';
-  return normalizeGeneratorDraft(
+  return (
+    replacesPrompt ? normalizePromptGeneratorDraft : normalizeGeneratorDraft
+  )(
     {
       prompt: replacesPrompt ? selection.prompt : current.prompt,
       model: selection.model || current.model,
@@ -139,13 +195,42 @@ export function generatorDraftFromSelection(
   );
 }
 export function publicRecipeDraft(id: string): GeneratorDraft | null {
+  const launchKey = id.startsWith('launch-') ? id.slice(7) : '';
+  const promptMatch =
+    /^(transparent-assets|multi-round-editing|small-text)-(\d{1,2})$/.exec(
+      launchKey
+    );
+  const promptGroup = promptMatch?.[1] as LaunchPromptGroup | undefined;
+  const groupPrompt = promptGroup
+    ? launchPromptGroups[promptGroup][Number(promptMatch?.[2]) - 1]
+    : undefined;
+  if (promptGroup && !groupPrompt) return null;
+  if (promptGroup || Object.hasOwn(launchRecipes, launchKey)) {
+    const recipe =
+      launchRecipes[
+        promptGroup
+          ? launchPromptModels[promptGroup]
+          : (launchKey as LaunchRecipe)
+      ];
+    const reference = 'reference' in recipe ? recipe.reference : undefined;
+    return normalizePromptGeneratorDraft({
+      prompt: groupPrompt ?? recipe.prompt,
+      model: TARGET_IMAGE_MODEL_ID,
+      operation: reference ? 'edit' : 'generate',
+      aspectRatio: launchKey === 'listing' ? 'square_hd' : 'landscape_4_3',
+      outputCount: 1,
+      imageUrls: reference
+        ? [new URL(`${launchImageRoot}/${reference}`, envConfigs.app_url).href]
+        : [],
+    });
+  }
   const collectionCase = Object.values(promptCollections)
     .flatMap((collection) => collection.cases)
     .find((item) => item.id === id);
   if (collectionCase)
-    return normalizeGeneratorDraft({
+    return normalizePromptGeneratorDraft({
       prompt: collectionCase.prompt,
-      model: 'seedream-5-pro',
+      model: TARGET_IMAGE_MODEL_ID,
       operation: collectionCase.mode,
       aspectRatio: collectionCase.ratio,
       outputCount: 1,
@@ -158,7 +243,7 @@ export function publicRecipeDraft(id: string): GeneratorDraft | null {
     (item) => `text-edit-${item.id}` === id
   );
   if (textCase)
-    return normalizeGeneratorDraft({
+    return normalizePromptGeneratorDraft({
       prompt: textCase.prompt,
       model: 'seedream-5-pro',
       operation: 'edit',
@@ -179,7 +264,7 @@ export function publicRecipeDraft(id: string): GeneratorDraft | null {
         ) && item.caseId === id
     );
     return output
-      ? normalizeGeneratorDraft({
+      ? normalizePromptGeneratorDraft({
           prompt: output.prompt,
           model: 'nano-banana-2.1',
           operation: output.operation,
@@ -191,9 +276,9 @@ export function publicRecipeDraft(id: string): GeneratorDraft | null {
       : null;
   }
   return recipe
-    ? normalizeGeneratorDraft({
+    ? normalizePromptGeneratorDraft({
         ...recipe,
-        model: 'seedream-5-pro',
+        model: TARGET_IMAGE_MODEL_ID,
         operation: 'generate',
         aspectRatio: recipe.ratio,
         outputCount: 1,
@@ -231,7 +316,7 @@ export function resolveGeneratorEntry(
       explicit: true,
       missing: false,
       source: 'query',
-      draft: normalizeGeneratorDraft(
+      draft: normalizePromptGeneratorDraft(
         {
           prompt: params.get('prompt'),
           model: params.get('model') || initialModel,
@@ -245,7 +330,10 @@ export function resolveGeneratorEntry(
       ),
     };
   if (['recipe', 'asset'].includes(params.get('resume') || '')) {
-    const draft = normalizeGeneratorDraft(handoff, initialModel, allModels);
+    const draft =
+      params.get('resume') === 'recipe'
+        ? normalizePromptGeneratorDraft(handoff, initialModel, allModels)
+        : normalizeGeneratorDraft(handoff, initialModel, allModels);
     return {
       explicit: true,
       draft,

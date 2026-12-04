@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
+  Bell,
   BookOpen,
   Boxes,
   History,
@@ -11,6 +12,7 @@ import {
   Plus,
   Shapes,
   Sparkles,
+  UserRound,
 } from 'lucide-react';
 
 import { useSession } from '@/core/auth/client';
@@ -19,16 +21,28 @@ import { envConfigs } from '@/config';
 import { apiGet } from '@/lib/api-client';
 import { isSigningOut } from '@/lib/auth-transition';
 import { m } from '@/paraglide/messages.js';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import {
   AccountDailyReward,
   AccountUpgrade,
   AccountUserMenu,
 } from '@/blocks/banana-account-menu';
-import { BananaAccountShell } from '@/components/banana-account-shell';
+import { NotificationBell } from '@/blocks/notification-bell';
+import {
+  BananaAccountShell,
+  type AccountNavItem,
+} from '@/components/banana-account-shell';
 
 /** Mirrors the engine's authenticated membership gate without touching the admin shell. */
 export function AccountShell({ children }: { children: ReactNode }) {
   const { data: session, isPending } = useSession();
+  const showRewards = useRewardVisibility();
+  // Passive cache observer: the existing notification bell owns refreshes.
+  const unread = useQuery({
+    queryKey: ['notifications', session?.user?.id, 'unread'],
+    queryFn: () => apiGet<{ unread: number }>('/api/notifications?summary=1'),
+    enabled: false,
+  });
   const router = useRouter();
   const pathname = usePathname();
   const redirecting = useRef(false);
@@ -94,8 +108,21 @@ export function AccountShell({ children }: { children: ReactNode }) {
       </div>
     );
   const name = session.user.name || session.user.email;
-  const nav = [
+  const nav: AccountNavItem[] = [
     { href: '/settings/generate', label: m['account.shell.new'](), icon: Plus },
+    {
+      href: '/settings/profile',
+      label: m['account.shell.information'](),
+      icon: UserRound,
+      activePaths: [
+        '/settings/profile',
+        '/settings/credits',
+        '/settings/billing',
+        '/settings/referrals',
+        '/settings/payments',
+        '/settings/account-status',
+      ],
+    },
     { href: '/settings', label: m['account.shell.studio'](), icon: Shapes },
     {
       href: '/settings/prompts',
@@ -111,7 +138,6 @@ export function AccountShell({ children }: { children: ReactNode }) {
       href: '/settings/tools',
       label: m['account.shell.tools'](),
       icon: LayoutGrid,
-      badge: m['account.shell.new_badge'](),
     },
     {
       href: '/settings/assets',
@@ -119,9 +145,15 @@ export function AccountShell({ children }: { children: ReactNode }) {
       icon: Images,
     },
     {
-      href: '/settings/tickets',
-      label: m['settings.nav.tickets'](),
-      icon: LifeBuoy,
+      href: '/settings/notifications',
+      label: m['notifications.title'](),
+      icon: Bell,
+      badge: unread.data?.unread ? String(unread.data.unread) : undefined,
+    },
+    {
+      href: '/settings/studio',
+      label: m['account.shell.editor'](),
+      icon: Boxes,
     },
     {
       href: '/settings/apikeys',
@@ -129,20 +161,37 @@ export function AccountShell({ children }: { children: ReactNode }) {
       icon: KeyRound,
     },
     {
-      href: '/settings/studio',
-      label: m['account.shell.editor'](),
-      icon: Boxes,
+      href: '/settings/tickets',
+      label: m['settings.nav.tickets'](),
+      icon: LifeBuoy,
     },
-  ];
+  ].map(
+    (item): AccountNavItem => ({
+      ...item,
+      group:
+        item.href === '/settings/generate'
+          ? 'primary'
+          : ['/settings/profile', '/settings/notifications'].includes(item.href)
+            ? 'account'
+            : [
+                  '/settings/studio',
+                  '/settings/apikeys',
+                  '/settings/tickets',
+                ].includes(item.href)
+              ? 'more'
+              : 'create',
+    })
+  );
   const accountRoutes = [
     '/settings/profile',
     '/settings/credits',
     '/settings/billing',
     '/settings/referrals',
     '/settings/payments',
+    '/settings/account-status',
   ];
   const title = accountRoutes.includes(pathname)
-    ? m['account.menu.account']()
+    ? m['account.shell.information']()
     : nav.find((item) => item.href === pathname)?.label ||
       m['account.shell.history']();
   const tabs = accountRoutes.includes(pathname)
@@ -151,6 +200,10 @@ export function AccountShell({ children }: { children: ReactNode }) {
         { href: '/settings/credits', label: m['settings.nav.credits']() },
         { href: '/settings/billing', label: m['settings.nav.billing']() },
         { href: '/settings/referrals', label: m['account.shell.referral']() },
+        {
+          href: '/settings/account-status',
+          label: m['account_status.title'](),
+        },
       ]
     : [];
   return (
@@ -160,13 +213,17 @@ export function AccountShell({ children }: { children: ReactNode }) {
         logo={envConfigs.app_logo || '/logo.png'}
         nav={nav}
         pathname={pathname}
-        accountLabel={m['account.menu.account']()}
+        accountLabel={m['account.shell.information']()}
         title={title}
         tabs={tabs}
-        creditsLabel={m['settings.nav.credits']()}
+        creditsLabel={m['account.shell.balance']()}
         creditUnit={m['account.shell.credit_unit']()}
         getCredits={m['account.shell.get_credits']()}
-        recent={m['account.shell.recent']()}
+        groupLabels={{
+          create: m['account.shell.group_create'](),
+          account: m['account.shell.group_account'](),
+          more: m['account.shell.group_more'](),
+        }}
         history={{
           href: '/settings/history',
           label: m['account.shell.history'](),
@@ -174,6 +231,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
         }}
         toggle={m['account.shell.toggle']()}
         searchLabel={m['account.shell.search']()}
+        notifications={<NotificationBell />}
         account={
           <AccountUserMenu
             name={name}
@@ -186,6 +244,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
         onUpgrade={() => setUpgradeOpen(true)}
         onSearch={() => router.push('/settings/history')}
         rewardLabel={m['account.reward.title']()}
+        showRewards={showRewards}
         onReward={() => setRewardOpen(true)}
       >
         {children}

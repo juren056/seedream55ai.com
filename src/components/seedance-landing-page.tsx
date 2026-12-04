@@ -8,12 +8,13 @@ import {
   Sparkles,
   WandSparkles,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { Link } from '@/core/i18n/navigation';
 import { getSeedance25GenerationCost } from '@/config/media-tools';
 import { consumeStagedVideoPrompt } from '@/lib/prompt-navigation';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { SiteSelect } from '@/components/site-select';
 import {
   VideoGeneratorWorkspace,
@@ -260,20 +261,10 @@ export function SeedanceLandingPage({
         <div className="bg-primary/8 absolute top-8 left-1/2 -z-10 h-80 w-80 -translate-x-1/2 rounded-full blur-3xl sm:h-[32rem] sm:w-[32rem]" />
 
         <div className="relative mx-auto max-w-6xl">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-muted-foreground mb-9 flex flex-wrap items-center gap-2 text-xs"
-          >
-            <Link href="/" className="hover:text-foreground">
-              {copy.breadcrumbHome}
-            </Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-foreground">
-              {copy.breadcrumbTools}
-            </Link>
-            <span>/</span>
-            <span className="text-foreground">{copy.title}</span>
-          </nav>
+          <PageBreadcrumbs
+            current={copy.title}
+            parents={[{ href: '/tools', label: copy.breadcrumbTools }]}
+          />
 
           <div className="mx-auto mb-10 max-w-4xl text-center sm:mb-14">
             <span className="border-border bg-background/80 mx-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium shadow-sm backdrop-blur">

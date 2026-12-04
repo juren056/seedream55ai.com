@@ -4,6 +4,7 @@ import { tDynamic } from '@/core/i18n/lookups/prompt_library';
 import { PROMPT_LIBRARY_MANIFEST } from '@/config/prompt-library-manifest';
 import { apiGet } from '@/lib/api-client';
 import type { PromptCatalog } from '@/lib/prompt-library';
+import { PromptDiscoveryGuide } from '@/blocks/prompt-discovery-guide';
 import { BananaPromptLibrary } from '@/components/banana-prompt-library';
 
 import '@/styles/banana-assets.css';
@@ -82,15 +83,19 @@ export function AccountPromptLibrary({
     retry: 1,
   });
   return (
-    <BananaPromptLibrary
-      copy={Object.fromEntries(
-        keys.map((key) => [key, tDynamic(`prompt_library.${key}`)])
-      )}
-      catalog={query.data}
-      loading={query.isFetching}
-      error={query.isError}
-      retry={() => query.refetch()}
-      publicView={publicView}
-    />
+    <>
+      {publicView && <PromptDiscoveryGuide />}
+      <BananaPromptLibrary
+        copy={Object.fromEntries(
+          keys.map((key) => [key, tDynamic(`prompt_library.${key}`)])
+        )}
+        catalog={query.data}
+        loading={query.isFetching}
+        error={query.isError}
+        retry={() => query.refetch()}
+        publicView={publicView}
+      />
+      {publicView && <PromptDiscoveryGuide after />}
+    </>
   );
 }

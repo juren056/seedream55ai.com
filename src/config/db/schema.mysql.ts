@@ -767,3 +767,111 @@ export const referral = table(
 
 export type ReferralCode = typeof referralCode.$inferSelect;
 export type Referral = typeof referral.$inferSelect;
+
+// Private, immutable administrator notices; receipt states are independent.
+export const userNotification = table(
+  'user_notification',
+  {
+    id: varchar191('id').primaryKey(),
+    recipientId: varchar191('recipient_id')
+      .notNull()
+      .references(() => user.id),
+    senderId: varchar191('sender_id')
+      .notNull()
+      .references(() => user.id),
+    title: varchar('title', { length: 200 }).notNull(),
+    body: longtext('body').notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    readAt: timestamp('read_at'),
+    acknowledgedAt: timestamp('acknowledged_at'),
+    appealTicketId: varchar191('appeal_ticket_id').references(() => ticket.id),
+  },
+  (t) => [
+    index('idx_notification_recipient_created').on(t.recipientId, t.createdAt),
+    index('idx_notification_recipient_read').on(t.recipientId, t.readAt),
+  ]
+);
+export type UserNotification = typeof userNotification.$inferSelect;
+
+// Immutable acquisition snapshot captured only when an account is created.
+export const userAcquisition = table(
+  'user_acquisition',
+  {
+    userId: varchar191('user_id')
+      .primaryKey()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    visitorId: varchar191('visitor_id').notNull().unique(),
+    firstTouch: longtext('first_touch').notNull(),
+    lastTouch: longtext('last_touch').notNull(),
+    signupPath: varchar('signup_path', { length: 160 }).notNull(),
+    signupMethod: varchar('signup_method', { length: 40 }).notNull(),
+    status: varchar('status', { length: 30 }).notNull(),
+    source: varchar('source', { length: 100 }).notNull(),
+    channel: varchar('channel', { length: 30 }).notNull(),
+    campaign: varchar('campaign', { length: 80 }).notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index('idx_acquisition_source').on(t.source),
+    index('idx_acquisition_channel').on(t.channel),
+    index('idx_acquisition_campaign').on(t.campaign),
+  ]
+);
+export type UserAcquisition = typeof userAcquisition.$inferSelect;
+
+// Persisted denial of promotional credit eligibility after an India IP observation.
+export const creditGeoBlock = table('credit_geo_block', {
+  userId: varchar191('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  observedAt: timestamp('observed_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Immutable network snapshot captured only at account creation; admin-only data.
+export const userRegistrationLocation = table('user_registration_location', {
+  userId: varchar191('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  ipAddress: varchar('ip_address', { length: 45 }),
+  countryCode: varchar('country_code', { length: 2 }),
+  recordedAt: timestamp('recorded_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Append-only first-party conversion events; no prompts, tokens or payment payloads.
+export const conversionEvent = table(
+  'conversion_event',
+  {
+    id: varchar191('id').primaryKey(),
+    userId: varchar191('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    kind: varchar191('kind').notNull(),
+    reference: varchar191('reference').notNull().default(''),
+    detail: text('detail').notNull().default('{}'),
+    occurredAt: timestamp('occurred_at').notNull(),
+    recordedAt: timestamp('recorded_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index('idx_conversion_user_time').on(t.userId, t.occurredAt),
+    index('idx_conversion_kind_time').on(t.kind, t.occurredAt),
+  ]
+);
+
+// One lifetime free artwork export per account. Paid exports never consume this slot.
+export const userDownloadUsage = table('user_download_usage', {
+  userId: varchar191('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  usedAt: timestamp('used_at').notNull(),
+});
+export type UserDownloadUsage = typeof userDownloadUsage.$inferSelect;

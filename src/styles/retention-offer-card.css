@@ -1,0 +1,436 @@
+.retention-offer-card {
+  --offer-accent: #ffbd59;
+  --offer-ink: #fff5e5;
+  --offer-muted: #dcc8a8;
+  --offer-ground: #211a12;
+  --offer-ticket: #34291b;
+  --offer-divider: #796344;
+  position: relative;
+  width: 100%;
+  padding: 44px 44px 20px;
+  border-radius: 16px;
+  background: var(--offer-ground);
+  color: var(--offer-ink);
+  text-align: center;
+}
+.retention-offer-card::selection {
+  background: var(--offer-accent);
+  color: #241500;
+}
+.retention-offer-card__heading {
+  max-width: 26rem;
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+.retention-offer-card h2 {
+  margin: 0;
+  font: 650 clamp(24px, 3vw, 30px)/1.25 var(--font-body, system-ui);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.retention-offer-card__description {
+  margin: 14px 0 0;
+  color: var(--offer-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.retention-offer-card__ticket {
+  margin-top: 26px;
+}
+.retention-offer-card__discount {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.retention-offer-card__discount strong {
+  color: var(--offer-accent);
+  font-size: clamp(64px, 12vw, 104px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.retention-offer-card__discount span {
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--offer-ink);
+}
+.retention-offer-card__ticket > p {
+  max-width: 38ch;
+  margin: 14px auto 0;
+  color: var(--offer-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.retention-offer-card__deadline {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-block: 26px 22px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--offer-ticket);
+  color: var(--offer-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: start;
+}
+.retention-offer-card__deadline strong {
+  color: var(--offer-ink);
+  font-size: 30px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.retention-offer-card button {
+  min-height: 44px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.retention-offer-card__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 12px;
+  color: var(--offer-muted);
+}
+.retention-offer-card .retention-offer-card__primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--offer-accent);
+  color: #241500;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  transition: background-color 150ms;
+}
+.retention-offer-card__primary > svg {
+  flex: none;
+}
+.retention-offer-card__primary:hover {
+  background: #ffd28a;
+}
+.retention-offer-card__primary:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.retention-offer-card__dismiss {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--offer-muted);
+  font-size: 14px;
+}
+.retention-offer-card__dismiss:hover,
+.retention-offer-card__close:hover {
+  color: var(--offer-ink);
+  background: var(--offer-ticket);
+}
+.retention-offer-card button:focus-visible {
+  outline: 2px solid var(--offer-ink);
+  outline-offset: 3px;
+}
+:root:not(.dark) .retention-offer-card {
+  --offer-ink: #2b1b0f;
+  --offer-muted: #6b4d29;
+  --offer-ground: #fff8eb;
+  --offer-ticket: #f3e6cd;
+  --offer-divider: #916d35;
+}
+:root:not(.dark) .retention-offer-card__discount strong {
+  color: #865000;
+}
+@media (max-width: 479px) {
+  .retention-offer-card {
+    padding: 54px 20px 14px;
+  }
+  .retention-offer-card__heading {
+    padding: 0;
+  }
+  .retention-offer-card h2 {
+    font-size: 24px;
+  }
+  .retention-offer-card__ticket {
+    margin-top: 22px;
+  }
+  .retention-offer-card__discount strong {
+    font-size: 72px;
+  }
+  .retention-offer-card__deadline {
+    gap: 6px;
+    padding: 14px 12px;
+    margin-block: 22px 18px;
+    font-size: 13px;
+  }
+  .retention-offer-card__deadline strong {
+    font-size: 24px;
+  }
+  .retention-offer-card .retention-offer-card__primary {
+    padding: 14px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retention-offer-card .retention-offer-card__primary {
+    transition: none;
+  }
+}
+.retention-offer-applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-block: 20px;
+  border-radius: 12px;
+  background: #302719;
+  color: #fff4df;
+}
+.retention-offer-applied > svg {
+  color: #ffc35b;
+  flex: none;
+}
+.retention-offer-applied > div {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.retention-offer-applied p,
+.retention-offer-applied summary {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.retention-offer-applied details {
+  margin-top: 6px;
+}
+.retention-offer-applied summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.retention-offer-applied > span {
+  display: grid;
+  font-size: 12px;
+}
+.retention-offer-applied [role='timer'] {
+  color: #ffc35b;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+/* Owner-selected B gallery. Presentation only; offer lifecycle stays in PricingRetention. */
+.retention-offer-card--gallery {
+  --offer-accent: #bba4ff;
+  --offer-ink: #fcfaff;
+  --offer-muted: #c0b9d3;
+  --offer-ground: #181624;
+  --offer-ticket: #302a40;
+  --offer-divider: #3c3551;
+  display: grid;
+  grid-template-columns: 41% minmax(0, 59%);
+  padding: 0;
+  text-align: start;
+  overflow: hidden;
+  color-scheme: dark;
+}
+:root:not(.dark) .retention-offer-card--gallery {
+  --offer-ink: #fcfaff;
+  --offer-muted: #c0b9d3;
+  --offer-ground: #181624;
+  --offer-ticket: #302a40;
+  --offer-divider: #3c3551;
+}
+.retention-offer-card__art {
+  position: relative;
+  min-height: 522px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.retention-offer-card__art > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.retention-offer-card__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #15102a00 42%, #111023ef);
+}
+.retention-offer-card__art > p {
+  position: absolute;
+  bottom: 28px;
+  inset-inline: 24px;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.retention-offer-card--gallery .retention-offer-card__content {
+  min-width: 0;
+  padding: 34px 32px 20px;
+}
+.retention-offer-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-end: 28px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.retention-offer-card__brand img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.retention-offer-card--gallery .retention-offer-card__heading {
+  max-width: none;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.retention-offer-card--gallery h2 {
+  font-size: 27px;
+  line-height: 1.35;
+}
+.retention-offer-card--gallery .retention-offer-card__ticket {
+  margin-top: 22px;
+}
+.retention-offer-card--gallery .retention-offer-card__discount {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.retention-offer-card--gallery .retention-offer-card__discount strong {
+  font-size: clamp(64px, 7vw, 92px);
+  color: var(--offer-accent);
+  white-space: nowrap;
+}
+.retention-offer-card--gallery .retention-offer-card__discount span {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--offer-muted);
+}
+.retention-offer-card--gallery .retention-offer-card__ticket > p {
+  max-width: none;
+  margin: 16px 0 0;
+  font-size: 14px;
+  text-wrap: initial;
+}
+.retention-offer-card--gallery .retention-offer-card__deadline {
+  margin-block: 19px 0;
+  padding: 17px 0;
+  border-top: 1px solid var(--offer-divider);
+  border-radius: 0;
+  background: transparent;
+  gap: 8px;
+}
+.retention-offer-card--gallery .retention-offer-card__deadline strong {
+  font-size: 25px;
+}
+.retention-offer-card--gallery .retention-offer-card__primary {
+  min-height: 54px;
+  padding: 13px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+  background: #7452d9;
+  color: white;
+}
+.retention-offer-card--gallery
+  .retention-offer-card__primary:not(:disabled):hover {
+  background: #8260e7;
+}
+.retention-offer-card--gallery .retention-offer-card__close {
+  z-index: 2;
+}
+.retention-offer-card--gallery .retention-offer-card__dismiss {
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .retention-offer-card--gallery {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .retention-offer-card--gallery .retention-offer-card__art {
+    min-height: 160px;
+    height: 160px;
+  }
+  .retention-offer-card__art > img {
+    object-position: 50% 40%;
+  }
+  .retention-offer-card__art > p {
+    font-size: 18px;
+    bottom: 17px;
+    max-width: 16em;
+  }
+  .retention-offer-card--gallery .retention-offer-card__content {
+    padding: 22px 24px 12px;
+  }
+  .retention-offer-card__brand {
+    display: none;
+  }
+  .retention-offer-card--gallery .retention-offer-card__heading {
+    margin-top: 0;
+  }
+  .retention-offer-card--gallery h2 {
+    font-size: 24px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__ticket {
+    margin-top: 19px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__discount strong {
+    font-size: 72px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__ticket > p {
+    font-size: 16px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__deadline {
+    margin-top: 13px;
+    padding: 15px 0;
+  }
+  .retention-offer-card--gallery .retention-offer-card__close {
+    background: #12101cb3;
+    color: white;
+  }
+}
+@media (max-width: 359px) {
+  .retention-offer-card--gallery .retention-offer-card__content {
+    padding-inline: 18px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__discount {
+    gap: 12px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__discount strong {
+    font-size: 60px;
+  }
+  .retention-offer-card--gallery .retention-offer-card__deadline strong {
+    font-size: 21px;
+  }
+}
+:root:not(.dark)
+  .retention-offer-card--gallery
+  .retention-offer-card__discount
+  strong {
+  color: var(--offer-accent);
+}

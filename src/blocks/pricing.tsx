@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Boxes,
   CalendarDays,
@@ -11,18 +11,35 @@ import {
   LockKeyhole,
   Mail,
   Sparkles,
+  TicketPercent,
   WandSparkles,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
-import { pricingCatalog } from '@/config/pricing';
+import {
+  getAdditionalMembershipProducts,
+  pricingCatalog,
+} from '@/config/pricing';
 import { productCredits, welcomeReward } from '@/config/product-facts';
 import { trackFunnelEvent } from '@/lib/analytics-events';
+import {
+  RETENTION_KEYS,
+  RETENTION_SELECTION_CHANGED,
+} from '@/lib/checkout-retention';
+import { SIGNUP_REQUEST_EVENT } from '@/lib/nov10-ui';
+import { toast } from '@/lib/toast';
+import { offerClock } from '@/lib/welcome-offer';
 import { m } from '@/paraglide/messages.js';
+import { getLocale, localizeHref } from '@/paraglide/runtime.js';
+import { useBlackFridayPresentation } from '@/hooks/use-black-friday-presentation';
 import { useMembershipOffer } from '@/hooks/use-membership-offer';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { PricingRetention } from '@/blocks/pricing-retention';
+import { MembershipDeadline } from '@/components/membership-deadline';
+
+import '@/styles/black-friday.css';
+
 import {
   PricingTable,
   type PricingGroup,
@@ -44,16 +61,79 @@ export function Pricing({
   const { data: session } = useSession();
   const publicConfig = usePublicConfig();
   const membershipOffer = useMembershipOffer();
+  const blackFriday = useBlackFridayPresentation();
   // Prerender has no account config. A warm HTTP cache can resolve the query
   // before hydration reaches this block; reveal runtime-only rewards after mount.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const reward = mounted ? welcomeReward(publicConfig.data) : null;
   const [returningPlanId, setReturningPlanId] = useState<string | undefined>();
+  const pricingRoot = useRef<HTMLDivElement>(null);
+  const exposedFamilies = useRef(new Set<string>());
+  const location = compact ? 'homepage' : 'pricing';
 
   useEffect(() => {
     if (!compact) trackFunnelEvent('pricing_view');
   }, [compact]);
+
+  useEffect(() => {
+    const root = pricingRoot.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return;
+    const timers = new Map<Element, ReturnType<typeof setTimeout>>();
+    const clearTimers = () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.5) {
+            clearTimeout(timers.get(entry.target));
+            timers.delete(entry.target);
+            continue;
+          }
+          const family = (entry.target as HTMLElement).dataset.pricingFamily;
+          if (!family || exposedFamilies.current.has(family)) continue;
+          if (timers.has(entry.target)) continue;
+          timers.set(
+            entry.target,
+            setTimeout(() => {
+              timers.delete(entry.target);
+              if (
+                !entry.target.isConnected ||
+                document.hidden ||
+                exposedFamilies.current.has(family)
+              )
+                return;
+              exposedFamilies.current.add(family);
+              trackFunnelEvent('pricing_exposed', {
+                location,
+                product_family: family,
+                locale: getLocale(),
+              });
+              observer.unobserve(entry.target);
+            }, 500)
+          );
+        }
+      },
+      { threshold: 0.5 }
+    );
+    const observeCards = () => {
+      clearTimers();
+      observer.disconnect();
+      root
+        .querySelectorAll('[data-pricing-family]')
+        .forEach((card) => observer.observe(card));
+    };
+    const changes = new MutationObserver(observeCards);
+    changes.observe(root, { childList: true, subtree: true });
+    observeCards();
+    return () => {
+      changes.disconnect();
+      clearTimers();
+      observer.disconnect();
+    };
+  }, [location]);
 
   useEffect(() => {
     if (!session?.user) return;
@@ -136,7 +216,7 @@ export function Pricing({
           price: '$7.99',
           originalPrice: '$12',
           promotionLabel: m['landing.pricing.limited_offer'](),
-          interval: 'mo',
+          interval: m['pricing.unit.month'](),
           billingNote: m['landing.pricing.auto_renew_note'](),
           features: starterFeatures,
           productId: 'starter_monthly',
@@ -153,7 +233,7 @@ export function Pricing({
           price: '$18.99',
           originalPrice: '$29',
           promotionLabel: m['landing.pricing.limited_offer'](),
-          interval: 'mo',
+          interval: m['pricing.unit.month'](),
           billingNote: m['landing.pricing.auto_renew_note'](),
           featured: true,
           badge: m['landing.pricing.popular'](),
@@ -172,7 +252,7 @@ export function Pricing({
           price: '$44.99',
           originalPrice: '$69',
           promotionLabel: m['landing.pricing.limited_offer'](),
-          interval: 'mo',
+          interval: m['pricing.unit.month'](),
           billingNote: m['landing.pricing.auto_renew_note'](),
           badge: m['landing.pricing.best_value'](),
           features: proFeatures,
@@ -316,7 +396,7 @@ export function Pricing({
         name: m['landing.pricing.starter'](),
         description: m['landing.pricing.starter_desc'](),
         price: '$91.70',
-        interval: 'yr',
+        interval: m['pricing.unit.year'](),
         billingNote: m['pricing.annual.note']({ credits: 400 }),
         features: starterFeatures,
         productId: 'starter_yearly_v2',
@@ -331,7 +411,7 @@ export function Pricing({
         name: m['landing.pricing.creator'](),
         description: m['landing.pricing.creator_desc'](),
         price: '$203.90',
-        interval: 'yr',
+        interval: m['pricing.unit.year'](),
         billingNote: m['pricing.annual.note']({ credits: 1100 }),
         features: creatorFeatures,
         featured: true,
@@ -348,7 +428,7 @@ export function Pricing({
         name: m['landing.pricing.pro'](),
         description: m['landing.pricing.pro_desc'](),
         price: '$458.90',
-        interval: 'yr',
+        interval: m['pricing.unit.year'](),
         billingNote: m['pricing.annual.note']({ credits: 2800 }),
         features: proFeatures,
         productId: 'pro_yearly_v2',
@@ -365,53 +445,100 @@ export function Pricing({
     fullGroups.find((group) => group.key === 'credit-packs'),
     ...fullGroups.filter((group) => group.key !== 'credit-packs'),
   ].filter((group): group is PricingGroup => Boolean(group));
-  const honestGroups: PricingGroup[] = prioritizedGroups.map((group) => ({
-    ...group,
-    plans: group.plans.map((plan) => {
-      const regular = pricingCatalog[plan.productId ?? ''];
-      const current = membershipOffer.products?.find(
-        (product) => product.productId === plan.productId
-      );
-      const discounted =
-        current?.offer &&
-        current.offer.state !== 'expired' &&
-        current.priceInCents < (current.listPriceInCents ?? 0);
-      const original = `$${((regular?.priceInCents ?? plan.priceInCents ?? 0) / 100).toFixed(2)}`;
-      const amount =
-        current?.priceInCents ??
+  function formatPlan(groupKey: string, plan: PricingPlan): PricingPlan {
+    const regular = pricingCatalog[plan.productId ?? ''];
+    const current = membershipOffer.products?.find(
+      (product) => product.productId === plan.productId
+    );
+    const discounted =
+      (current?.retentionOffer ||
+        (current?.offer && current.offer.state !== 'expired')) &&
+      current.priceInCents < (current.listPriceInCents ?? 0);
+    const currency =
+      current?.currency ?? regular?.currency ?? plan.currency ?? 'usd';
+    const original = new Intl.NumberFormat(getLocale(), {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'code',
+    }).format(
+      (current?.listPriceInCents ??
         regular?.priceInCents ??
         plan.priceInCents ??
-        0;
-      return {
-        ...plan,
-        price: `$${(amount / 100).toFixed(2)}`,
-        priceInCents: amount,
-        credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
-        originalPrice: discounted ? original : undefined,
-        promotionLabel: discounted ? m['offer.badge']() : undefined,
-        billingCompact: discounted,
-        billingNote: discounted
-          ? current.recurring
-            ? current.billingInterval === 'year'
-              ? m['offer.renewal_year_short']({ price: original })
-              : m['offer.renewal_month_short']({ price: original })
-            : m['offer.prepaid_short']()
-          : plan.billingNote,
-        // Account credits stay unchanged; model costs are quoted by the server.
-        features: [
-          {
-            icon: Sparkles,
-            label: `${productCredits(plan.productId ?? '', plan.credits ?? 0).toLocaleString()} ${m['growth.rewards.credit_unit']()}`,
-          },
-          { icon: Images, label: m['landing.pricing.selected_quote']() },
-          ...plan.features.filter(
-            (feature) =>
-              typeof feature === 'string' ||
-              (feature.icon !== Images && feature.icon !== Sparkles)
-          ),
-        ],
-      };
-    }),
+        0) / 100
+    );
+    const amount =
+      current?.priceInCents ?? regular?.priceInCents ?? plan.priceInCents ?? 0;
+    const monthly =
+      groupKey === 'yearly' && plan.productId
+        ? pricingCatalog[plan.productId.replace('_yearly_v2', '_monthly')]
+        : undefined;
+    return {
+      ...plan,
+      price: new Intl.NumberFormat(getLocale(), {
+        style: 'currency',
+        currency,
+      }).format(amount / 100),
+      currency,
+      priceInCents: amount,
+      listPriceInCents:
+        current?.listPriceInCents ?? regular?.priceInCents ?? plan.priceInCents,
+      credits: productCredits(plan.productId ?? '', plan.credits ?? 0),
+      originalPrice: discounted ? original : undefined,
+      promotionLabel: discounted
+        ? current?.retentionOffer
+          ? m['retention.offer.badge']()
+          : blackFriday
+            ? m['black_friday.badge']()
+            : m['offer.badge']()
+        : undefined,
+      annualMonthlyTotalInCents:
+        monthly &&
+        regular?.currency === monthly.currency &&
+        regular.creditSchedule?.monthlyCredits === monthly.credits
+          ? monthly.priceInCents * 12
+          : undefined,
+      billingCompact: discounted,
+      billingNote: discounted
+        ? current.recurring
+          ? current.billingInterval === 'year'
+            ? m['offer.renewal_year_short']({ price: original })
+            : m['offer.renewal_month_short']({ price: original })
+          : m['offer.prepaid_short']()
+        : plan.billingNote,
+      // Account credits stay unchanged; model costs are quoted by the server.
+      features: [
+        {
+          icon: Sparkles,
+          label: `${productCredits(plan.productId ?? '', plan.credits ?? 0).toLocaleString(getLocale())} ${m['growth.rewards.credit_unit']()}`,
+        },
+        { icon: Images, label: m['landing.pricing.selected_quote']() },
+        ...plan.features.filter(
+          (feature) =>
+            typeof feature === 'string' ||
+            (feature.icon !== Images && feature.icon !== Sparkles)
+        ),
+      ],
+    };
+  }
+  const honestGroups: PricingGroup[] = prioritizedGroups.map((group) => ({
+    ...group,
+    plans: group.plans.map((plan) => ({
+      ...formatPlan(group.key, plan),
+      alternatives: getAdditionalMembershipProducts(plan.productId ?? '')?.map(
+        (product) =>
+          formatPlan(group.key, {
+            ...plan,
+            id: product.productId.replaceAll('_', '-'),
+            productId: product.productId,
+            productName: product.productName,
+            priceInCents: product.priceInCents,
+            credits: product.credits,
+            billingNote: product.creditSchedule
+              ? m['pricing.annual.note']({ credits: product.credits })
+              : plan.billingNote,
+          })
+      ),
+    })),
   }));
   const groups: PricingGroup[] = compact
     ? honestGroups.filter((group) =>
@@ -419,28 +546,67 @@ export function Pricing({
       )
     : honestGroups;
 
+  useEffect(() => {
+    if (compact) return;
+    const restoreSelection = () => {
+      try {
+        const productId = sessionStorage.getItem(
+          RETENTION_KEYS.selectedProduct
+        );
+        if (!productId) return;
+        const plan = groups
+          .flatMap((group) =>
+            group.plans.flatMap((item) => [item, ...(item.alternatives ?? [])])
+          )
+          .find((item) => item.productId === productId);
+        if (!plan) return;
+        sessionStorage.removeItem(RETENTION_KEYS.selectedProduct);
+        setReturningPlanId(plan.id);
+        pricingRoot.current?.scrollIntoView({ block: 'start' });
+      } catch {
+        /* Optional selection restoration never blocks pricing or checkout. */
+      }
+    };
+    restoreSelection();
+    window.addEventListener(RETENTION_SELECTION_CHANGED, restoreSelection);
+    return () =>
+      window.removeEventListener(RETENTION_SELECTION_CHANGED, restoreSelection);
+  }, [groups, compact]);
+
   function handleCheckout(plan: PricingPlan) {
     if (!plan.productId) return;
     trackFunnelEvent(
       plan.productId.startsWith('credits_')
         ? 'credit_pack_clicked'
         : 'subscription_clicked',
-      { product: plan.productId }
+      { product: plan.productId, product_id: plan.productId, location }
     );
     const returnPath =
       new URLSearchParams(window.location.search).get('redirect') ||
       '/settings/billing';
-    router.push(
+    const destination =
       '/checkout?product=' +
-        encodeURIComponent(plan.productId) +
-        '&redirect=' +
-        encodeURIComponent(returnPath)
-    );
+      encodeURIComponent(plan.productId) +
+      '&redirect=' +
+      encodeURIComponent(returnPath);
+    if (
+      !session?.user &&
+      plan.productId.startsWith('credits_') &&
+      !window.dispatchEvent(
+        new CustomEvent(SIGNUP_REQUEST_EVENT, {
+          cancelable: true,
+          detail: { callback: localizeHref(destination) },
+        })
+      )
+    )
+      return;
+    router.push(destination);
   }
 
   return (
     <section
       id="pricing"
+      data-black-friday={blackFriday || undefined}
       className="border-border relative isolate overflow-hidden border-t px-3 py-6 sm:px-4 sm:py-32"
     >
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -465,12 +631,122 @@ export function Pricing({
             </p>
           </div>
         )}
-        <PricingTable
-          groups={groups}
-          onCheckout={handleCheckout}
-          selectedPlanId={returningPlanId}
-          showAllGroups={compact}
-        />
+        {blackFriday && membershipOffer.offer?.state === 'preview' && (
+          <aside
+            className="black-friday-preview"
+            aria-label={m['black_friday.title']()}
+          >
+            <div>
+              <span className="black-friday-kicker">
+                {m['black_friday.label']()}
+              </span>
+              <h3>{m['black_friday.title']()}</h3>
+              <p>{m['offer.preview']()}</p>
+              <small>{m['offer.scope']()}</small>
+            </div>
+            <Link
+              href="/sign-in?callbackUrl=%2Fpricing"
+              className="black-friday-cta"
+            >
+              {m['offer.start']()}
+            </Link>
+          </aside>
+        )}
+        {membershipOffer.signedIn &&
+          membershipOffer.offer?.state === 'active' && (
+            <MembershipDeadline
+              seasonal={blackFriday}
+              remainingMs={membershipOffer.offer.remainingMs}
+              percentOff={membershipOffer.offer.percentOff}
+              copy={{
+                title: blackFriday
+                  ? m['black_friday.title']()
+                  : m['offer.deadline_title'](),
+                description: m['offer.deadline_description'](),
+                remaining: m['offer.deadline_remaining'](),
+                units: [
+                  m['offer.hours'](),
+                  m['offer.minutes'](),
+                  m['offer.seconds'](),
+                ],
+                discount: m['offer.deadline_discount'](),
+                conditions: m['offer.deadline_conditions'](),
+                accessible: m['offer.card_active']({
+                  time: offerClock(membershipOffer.offer.remainingMs),
+                }),
+              }}
+            />
+          )}
+        {!compact &&
+          membershipOffer.retention &&
+          membershipOffer.retention.remainingMs > 0 && (
+            <aside
+              className="retention-offer-applied"
+              aria-label={m['retention.offer.applied']()}
+            >
+              <TicketPercent size={24} aria-hidden="true" />
+              <div>
+                <strong>{m['retention.offer.applied']()}</strong>
+                <p>{m['retention.offer.scope']()}</p>
+                <details>
+                  <summary>{m['offer.rules']()}</summary>
+                  <p>{m['retention.offer.terms']()}</p>
+                </details>
+              </div>
+              <span>
+                {m['retention.offer.remaining']()}
+                <strong role="timer" aria-live="off">
+                  {offerClock(membershipOffer.retention.remainingMs)}
+                </strong>
+              </span>
+            </aside>
+          )}
+        <div ref={pricingRoot}>
+          {!compact && (
+            <PricingRetention
+              onApplyOffer={() => {
+                pricingRoot.current?.scrollIntoView({
+                  behavior: matchMedia('(prefers-reduced-motion: reduce)')
+                    .matches
+                    ? 'instant'
+                    : 'smooth',
+                  block: 'start',
+                });
+              }}
+            />
+          )}
+          <PricingTable
+            enhancedLayout
+            groups={groups.map((group) => ({
+              ...group,
+              tabTitle:
+                group.key === 'credit-packs'
+                  ? m['pricing.tabs.credits']()
+                  : group.key === 'monthly'
+                    ? m['pricing.tabs.monthly']()
+                    : group.key === 'yearly'
+                      ? m['pricing.tabs.yearly']()
+                      : undefined,
+              tabCaption:
+                group.key === 'credit-packs'
+                  ? m['pricing.tabs.once']()
+                  : ['monthly', 'yearly'].includes(group.key)
+                    ? m['pricing.tabs.renew']()
+                    : undefined,
+              description:
+                group.key === 'credit-packs'
+                  ? m['pricing.method.credits']()
+                  : group.key === 'monthly'
+                    ? m['pricing.method.monthly']()
+                    : group.key === 'yearly'
+                      ? m['pricing.method.yearly']()
+                      : undefined,
+            }))}
+            onCheckout={handleCheckout}
+            selectedPlanId={returningPlanId}
+            showAllGroups={false}
+          />
+        </div>
         {membershipOffer.offer && (
           <details className="membership-offer-note">
             <summary>{m['offer.rules']()}</summary>

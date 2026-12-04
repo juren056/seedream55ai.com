@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './banana-replica.css';
 @import './banana-generator.css';
+@import './home-workflows.css';
 @import './banana-chrome.css';
 @import './banana-features.css';
 @import './banana-home-content.css';
@@ -13,6 +14,8 @@
 @import './typography.css';
 @import './seedream-theme.css';
 @import './seedream-hero.css';
+@import './creation-system.css';
+@import './account-status.css';
 
 @custom-variant dark (&:is(.dark *));
 

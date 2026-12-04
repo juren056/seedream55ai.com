@@ -25,7 +25,7 @@ async function GET({ request }: { request: Request }) {
     const auth = getAuth();
     const session = await auth.api.getSession({ headers: request.headers });
     if (!session?.user) return respErr('Unauthorized');
-    if (!(await hasPermission(session.user.id, "admin.ai-tasks.read"))) {
+    if (!(await hasPermission(session.user.id, 'admin.ai-tasks.read'))) {
       return respErr('Forbidden');
     }
 
@@ -55,7 +55,9 @@ async function GET({ request }: { request: Request }) {
       from: parseDate(searchParams.get('from')),
       to: parseDate(searchParams.get('to'), true),
     });
-    return respData(data);
+    return respData(data, {
+      headers: { 'Cache-Control': 'private, no-store' },
+    });
   } catch {
     return respErr('Could not load generations');
   }

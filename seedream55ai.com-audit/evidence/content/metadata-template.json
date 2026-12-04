@@ -1,0 +1,378 @@
+{
+  "pages": [
+    {
+      "url": "https://seedream55ai.com/",
+      "title": "Seedream 5.5 AI Image Generator & Editor",
+      "description": "Explore Seedream 5.5 creative workflows: photo-to-3D characters, fashion portraits, sketch-to-room concepts, pet art, comics and campaign visuals.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/zh",
+      "title": "Seedream 5.5 AI \u56fe\u7247\u751f\u6210\u4e0e\u7f16\u8f91\u5de5\u5177",
+      "description": "\u63a2\u7d22 Seedream 5.5 \u521b\u4f5c\u5de5\u4f5c\u6d41\uff1a\u7167\u7247\u8f6c 3D \u4eba\u7269\u3001\u65f6\u5c1a\u5199\u771f\u3001\u8349\u56fe\u8f6c\u7a7a\u95f4\u3001\u5ba0\u7269\u89d2\u8272\u3001\u6f2b\u753b\u4e0e\u8425\u9500\u89c6\u89c9\u3002",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/ja",
+      "title": "Seedream 5.5 AI\u753b\u50cf\u751f\u6210\u30fb\u7de8\u96c6",
+      "description": "Seedream 5.5\u3067\u5199\u771f\u30923D\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u306b\u3001\u30b9\u30b1\u30c3\u30c1\u3092\u90e8\u5c4b\u306e\u5b8c\u6210\u30a4\u30e1\u30fc\u30b8\u306b\u3002\u30d5\u30a1\u30c3\u30b7\u30e7\u30f3\u3001\u30da\u30c3\u30c8\u3001\u30b3\u30df\u30c3\u30af\u3001\u5e83\u544a\u306e\u5236\u4f5c\u3092\u8a66\u305b\u307e\u3059\u3002",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-release",
+      "title": "Seedream 5.5 Released (Nov 9, 2026): What's New & How to Use It",
+      "description": "ByteDance Seed introduced Seedream 5.5 on November 9, 2026. The release focuses on repeated edits, native RGBA output and clearer text and materials. Use the examples below to plan a brief and try the available workflow in the Seedream55ai workspace.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-pro",
+      "title": "Seedream 5.5 Pro: Release Updates and Confirmed Details",
+      "description": "In its November 9 release, ByteDance Seed said a Pro version would follow. That announcement gave no Pro release date or pricing.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/examples",
+      "title": "Seedream 5.5 Examples: Creative Recipes and Prompts",
+      "description": "Explore creative examples for products, edits, transparent assets, posters and portraits. Load a recipe and adapt it to your own brief.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-price-per-image",
+      "title": "Seedream 5.5 Price Per Image: Credits and Pack Estimates",
+      "description": "A standard image uses 12 credits and a standard edit with one reference uses 14. The final quote depends on image size, references and output count.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-product-photo",
+      "title": "Seedream 5.5 Product Photo Generator: Realistic Shots, Clean Labels",
+      "description": "Use a sharp product reference with the full silhouette and the readable face of the package. Start with one controlled studio frame before asking for a lifestyle setting.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-transparent-png",
+      "title": "Seedream 5.5 Transparent PNG Generator: Check and Export Alpha",
+      "description": "Start with one clearly separated subject, such as a product cutout, sticker or wordmark. Decide where you will place it before choosing the crop and size.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/transparent-sticker-generator",
+      "title": "AI Transparent Sticker Generator with Seedream 5.5",
+      "description": "Define one recognizable character before building a set. Keep its silhouette, face, outfit and palette consistent across the poses.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/transparent-logo-generator",
+      "title": "Transparent Logo Generator: Seedream 5.5 Lettering & Marks",
+      "description": "Start with an original wordmark or symbol. Use the fewest elements you need and put the exact spelling in quotes.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-poster-generator",
+      "title": "Seedream 5.5 Poster Generator: Sharp Headlines & Small Text",
+      "description": "Separate the headline, subtitle, date and footer in the brief. Give each a priority and a fixed location so they remain distinct.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-multi-turn-editing",
+      "title": "Seedream 5.5 Multi-Turn Editing: Refine One Image Across Rounds",
+      "description": "Start from a result or a reference you can reuse. Give the first revision a single goal, such as changing the optical glass color or softening the shadows.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-portrait-editor",
+      "title": "Seedream 5.5 Portrait Editor: Natural Skin, Same Face",
+      "description": "Upload a photo you have permission to edit. A clear adult portrait with an unobstructed face gives you a better reference for pose and identity.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/ai-ecommerce-main-image",
+      "title": "AI Ecommerce Main Image Generator (Seedream 5.5): Marketplace-Ready",
+      "description": "Start with a product reference and a square brief. Keep the complete item inside the frame, with room around the silhouette.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/transparent-assets",
+      "title": "Transparent background prompts | Seedream 5.5",
+      "description": "Start with one clearly separated subject, such as a product cutout, sticker or wordmark. Decide where you will place it before choosing the crop and size.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/multi-round-editing",
+      "title": "Change and Keep editing prompts | Seedream 5.5",
+      "description": "Start from a result or a reference you can reuse. Give the first revision a single goal, such as changing the optical glass color or softening the shadows.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/small-text",
+      "title": "Posters and small text prompts | Seedream 5.5",
+      "description": "Separate the headline, subtitle, date and footer in the brief. Give each a priority and a fixed location so they remain distinct.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-nano-banana-2-1",
+      "title": "Seedream 5.5 vs Nano Banana 2.1: Workflows, Settings and How to Compare",
+      "description": "Compare Seedream 5.5 and Nano Banana 2.1 by inputs, output formats and the kind of review each project needs.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-gpt-image-2-5",
+      "title": "Seedream 5.5 vs GPT Image 2.5: Workflows, Settings and How to Compare",
+      "description": "Compare Seedream 5.5 and GPT Image 2.5 by inputs, output formats and the kind of review each project needs.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-seedream-5-0-pro",
+      "title": "Seedream 5.5 vs Seedream 5.0 Pro: Workflows, Settings and How to Compare",
+      "description": "Compare Seedream 5.5 and Seedream 5.0 Pro by inputs, output formats and the kind of review each project needs.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-midjourney",
+      "title": "Seedream 5.5 vs Midjourney: Workflows, Settings and How to Compare",
+      "description": "Compare Seedream 5.5 and Midjourney by inputs, output formats and the kind of review each project needs.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/pricing",
+      "title": "Seedream 5.5 Pricing: Credits, Plans & API Costs",
+      "description": "Understand website credits, subscription plans and direct API costs for Seedream 5.5 workflows. Check model-specific quotes before buying or generating.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts",
+      "title": "Seedream 5.5 Prompts: Products, Posters & Reference Edits",
+      "description": "Adapt original Seedream 5.5 prompts for product photos, readable posters, reference edits and scientific schematics. Copy a brief and review it step by step.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/poster",
+      "title": "Seedream Poster Prompts: Events, Menus & Ad Examples",
+      "description": "Copy Seedream poster prompts for event flyers, caf\u00e9 menus, book covers and product ads. Review exact wording, aspect ratios and labeled editing examples.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/product",
+      "title": "Seedream Product Photography Prompts: Light & Materials",
+      "description": "Plan Seedream product photography with six briefs for jewelry, glass, shoes, packaging and studio scenes. Compare reference edits with new product concepts.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/typography",
+      "title": "Seedream Typography Prompts: Hierarchy & Text Checks",
+      "description": "Use Seedream typography prompts for headline changes, bilingual layouts, packaging and display lettering. Copy briefs and check every word before publishing.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/infographic",
+      "title": "Seedream Infographic Prompts: Processes & Teaching Cards",
+      "description": "Build Seedream infographic prompts from supplied facts: six process, classroom and comparison briefs with exact labels, copyable prompts and accuracy checks.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/ecommerce",
+      "title": "Seedream Ecommerce Prompts: Listings, Details & Ads",
+      "description": "Copy six Seedream ecommerce briefs for product listings, detail crops, seasonal ads and packaging localization. Preserve your SKU and verify every claim.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/ui",
+      "title": "AI Image ui Prompts and Examples",
+      "description": "ui prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/illustration",
+      "title": "AI Image illustration Prompts and Examples",
+      "description": "illustration prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/photography",
+      "title": "AI Image photography Prompts and Examples",
+      "description": "photography prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/chinese",
+      "title": "Seedream Chinese Text Prompts: Posters & Layouts",
+      "description": "Write Seedream prompts for Chinese headlines, labels and bilingual posters. Specify exact copy, layout and margins, then proofread every output.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/tools",
+      "title": "AI Image and Video Tools | AI Image",
+      "description": "Explore ten focused AI image, video and editing tools in one clear creative workspace.",
+      "templated": false,
+      "severity": "low",
+      "cta_phrase": null,
+      "flags": ["brand-suffix-in-description"],
+      "signals": [
+        {
+          "id": "brand_suffix_in_description",
+          "severity": "low",
+          "message": "The title's brand suffix 'AI Image' was concatenated into the meta description body. That is a generation artefact rather than a written sentence, and it spends SERP characters on your own name.",
+          "recommendation": "Remove 'AI Image' from the description body; the title already carries it."
+        }
+      ]
+    },
+    {
+      "url": "https://seedream55ai.com/models",
+      "title": "AI Image Models for Generation & Editing | Seedream 5.5",
+      "description": "Compare image generation and editing models, then open a dedicated generator with accurate inputs, limits, and credit pricing.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "https://seedream55ai.com/gpt-image-2-5-flare",
+      "title": "GPT Image 2.5 Flare Image Generator & Editor | Seedream 5.5",
+      "description": "Generate or edit detailed campaign images with rich prompt control. Use the dedicated GPT Image 2.5 Flare workflow with accurate inputs, reference limits, and server-verified credit pricing.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    }
+  ],
+  "pages_checked": 36,
+  "templated_count": 0,
+  "templated_ratio": 0.0,
+  "shared_cta_phrases": {},
+  "site_flags": [],
+  "site_risk": "low",
+  "method": "heuristic"
+}

@@ -14,12 +14,14 @@ import {
   checkEligibility,
   claimImpression,
   dismissFeedback,
+  isFirstSuccessfulImage,
+  reviewFeedback,
   submitFeedback,
 } from '../src/modules/generation-feedback/service';
 
 const runId = `feedback-test-${Date.now()}`;
 const userIds = [1, 2, 3].map((number) => `${runId}-user-${number}`);
-const taskIds = [1, 2, 3].map((number) => `${runId}-task-${number}`);
+const taskIds = [1, 2, 3, 4, 5, 6].map((number) => `${runId}-task-${number}`);
 
 async function cleanup() {
   const database = db();
@@ -30,15 +32,15 @@ async function cleanup() {
   const ticketIds = feedbackRows
     .map((row: { ticketId: string | null }) => row.ticketId)
     .filter((id: string | null): id is string => Boolean(id));
+  await database
+    .delete(generationFeedback)
+    .where(inArray(generationFeedback.userId, userIds));
   if (ticketIds.length) {
     await database
       .delete(ticketMessage)
       .where(inArray(ticketMessage.ticketId, ticketIds));
     await database.delete(ticket).where(inArray(ticket.id, ticketIds));
   }
-  await database
-    .delete(generationFeedback)
-    .where(inArray(generationFeedback.userId, userIds));
   await database
     .delete(credit)
     .where(like(credit.transactionNo, `feedback:first-generation:${runId}%`));
@@ -112,6 +114,43 @@ async function main() {
     },
   ]);
 
+  await database.insert(aiTask).values(
+    [
+      {
+        id: taskIds[3],
+        status: 'success',
+        mediaType: 'image',
+        updatedAt: new Date(now.getTime() + 1000),
+      },
+      {
+        id: taskIds[4],
+        status: 'failed',
+        mediaType: 'image',
+        updatedAt: new Date(now.getTime() - 1000),
+      },
+      {
+        id: taskIds[5],
+        status: 'success',
+        mediaType: 'video',
+        updatedAt: new Date(now.getTime() - 1000),
+      },
+    ].map((task) => ({
+      ...task,
+      userId: userIds[0],
+      provider: 'test',
+      model: 'test/model',
+      prompt: 'fixture',
+      taskResult: JSON.stringify({ images: [{ imageUrl: '/test.png' }] }),
+      createdAt: now,
+    }))
+  );
+  assert.equal(await isFirstSuccessfulImage(userIds[0], taskIds[0]), true);
+  assert.equal(await isFirstSuccessfulImage(userIds[0], taskIds[3]), false);
+  assert.equal(await isFirstSuccessfulImage(userIds[0], taskIds[4]), false);
+  assert.equal(await isFirstSuccessfulImage(userIds[0], taskIds[5]), false);
+  assert.equal(await isFirstSuccessfulImage(userIds[1], taskIds[0]), false);
+  assert.equal(await isFirstSuccessfulImage(userIds[1], taskIds[1]), true);
+
   const eligibility = await checkEligibility({
     userId: userIds[0],
     taskId: taskIds[0],
@@ -154,7 +193,8 @@ async function main() {
     taskId: taskIds[0],
     usageScene: 'product_photo',
     feedbackOption: 'great',
-    customText: 'Useful result',
+    customText:
+      'The product background is clean and the brand text remains readable.',
     rewardValidDays: 30,
   });
   assert.equal(submitted.rewardCredits, 10);
@@ -167,7 +207,13 @@ async function main() {
     feedbackOption: 'great',
     rewardValidDays: 30,
   });
-  assert.equal(idempotentSubmit.alreadyRewarded, true);
+  assert.equal(idempotentSubmit.alreadyRewarded, false);
+  await reviewFeedback({
+    ticketId: submitted.ticketId!,
+    actorId: userIds[0],
+    action: 'approve',
+    text: 'Verified specific useful feedback against the task',
+  });
 
   const [rewardCount] = await database
     .select({ value: count() })

@@ -2,6 +2,8 @@ import handler from '@tanstack/react-start/server-entry';
 import * as Sentry from '@sentry/tanstackstart-react';
 
 import { unpublishedLocaleTarget } from './config/locale/publication';
+import { observeCreditCountry, withCreditCountry } from './core/credit-geo';
+import { withRegistrationLocation } from './core/registration-location';
 import { isRetiredPublicPath } from './lib/public-brand';
 import { paraglideMiddleware } from './paraglide/server.js';
 
@@ -130,7 +132,33 @@ const serverEntry = {
         })
       );
     }
-    return markBuild(await paraglideMiddleware(req, () => handler.fetch(req)));
+    // Cloudflare overwrites this header at the edge; never trust it on non-Worker hosts.
+    const country = (globalThis as any).__CF_ENV__?.DB
+      ? (req as Request & { cf?: { country?: string } }).cf?.country ||
+        req.headers.get('cf-ipcountry') ||
+        ''
+      : '';
+    const registrationIp = (globalThis as any).__CF_ENV__?.DB
+      ? req.headers.get('cf-connecting-ipv6') ||
+        req.headers.get('cf-connecting-ip')
+      : null;
+    return withRegistrationLocation(country, registrationIp, () =>
+      withCreditCountry(country, async () => {
+        if (
+          country === 'IN' &&
+          /^\/(?:zh\/|ja\/|es\/)?api(?:\/|$)/.test(url.pathname)
+        ) {
+          const { getAuth } = await import('./core/auth');
+          const session = await getAuth().api.getSession({
+            headers: req.headers,
+          });
+          if (session?.user) await observeCreditCountry(session.user.id);
+        }
+        return markBuild(
+          await paraglideMiddleware(req, () => handler.fetch(req))
+        );
+      })
+    );
   },
 };
 

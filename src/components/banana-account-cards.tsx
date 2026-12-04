@@ -1,15 +1,10 @@
 import type { ReactNode } from 'react';
+import type { AccountCreditBalance } from '@/types/banana-account';
 import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 
-export type AccountCreditBalance = {
-  balance: number;
-  subscriptionCredits: number;
-  purchasedCredits: number;
-  promotionalCredits: number;
-  nextExpiresAt?: string | null;
-};
+export type { AccountCreditBalance } from '@/types/banana-account';
 
 export function AccountCard({
   children,
@@ -142,6 +137,7 @@ export function AccountActivityRow({
   title,
   date,
   change,
+  changeUnit,
   balance,
   balanceLabel,
 }: {
@@ -149,6 +145,7 @@ export function AccountActivityRow({
   title: string;
   date: string;
   change: number;
+  changeUnit?: string;
   balance?: number | null;
   balanceLabel?: string;
 }) {
@@ -164,6 +161,7 @@ export function AccountActivityRow({
       >
         {change > 0 ? '+' : ''}
         {change.toLocaleString()}
+        {changeUnit && ` ${changeUnit}`}
       </strong>
       {balanceLabel && (
         <span className="banana-account-activity-balance">

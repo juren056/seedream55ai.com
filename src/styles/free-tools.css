@@ -1,0 +1,43 @@
+.ft-checker {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--muted-foreground) 10%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--muted-foreground) 10%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 75%,
+      color-mix(in oklab, var(--muted-foreground) 10%, transparent) 75%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 75%,
+      color-mix(in oklab, var(--muted-foreground) 10%, transparent) 75%
+    );
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+.ft-workspace input:focus-visible,
+.ft-workspace select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.ft-workspace progress {
+  accent-color: var(--primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-tile * {
+    transition: none !important;
+  }
+}

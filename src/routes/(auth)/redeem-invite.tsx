@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { signOut, useSession } from '@/core/auth/client';
 import { useRouter } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import { localizeNotice } from '@/lib/localized-notice';
 import { m } from '@/paraglide/messages.js';
 import { localizeHref } from '@/paraglide/runtime.js';
 import { Button } from '@/components/ui/button';
@@ -118,7 +119,7 @@ function RedeemInvitePage() {
               <FieldGroup>
                 {error && (
                   <div className="bg-destructive/10 text-destructive rounded-lg p-3 text-sm">
-                    {error}
+                    {localizeNotice(error, undefined, 'error')}
                   </div>
                 )}
                 <p className="text-muted-foreground text-sm">

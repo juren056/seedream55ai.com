@@ -1,12 +1,12 @@
 import { envConfigs } from '@/config';
 import { brandAssetUrl } from '@/config/brand';
 import japanesePaths from '@/config/locale/japanese-indexable-paths.json';
+import spanishPaths from '@/config/locale/spanish-indexable-paths.json';
 import { isSearchExcludedPath } from '@/config/search-indexing';
 import { locales, localizeUrl } from '@/paraglide/runtime.js';
 
-export const DEFAULT_SOCIAL_IMAGE = brandAssetUrl(
-  '/brand/seedream55-social.png'
-);
+export const DEFAULT_SOCIAL_IMAGE =
+  '/brand/seedream55-social.png?v=midnight-cloud-20261126';
 
 export function organizationSchema() {
   return {
@@ -31,6 +31,7 @@ export const INDEXABLE_LOCALES = [
   'en',
   'zh',
   'ja',
+  'es',
 ] as const satisfies readonly (typeof locales)[number][];
 
 /** Only advertise Japanese translations whose visible content is ready. */
@@ -40,7 +41,9 @@ export function publishedIndexableLocales(
 ): readonly string[] {
   const normalized = path.replace(/\/$/, '') || '/';
   return requested.filter(
-    (locale) => locale !== 'ja' || japanesePaths.includes(normalized)
+    (locale) =>
+      (locale !== 'ja' || japanesePaths.includes(normalized)) &&
+      (locale !== 'es' || spanishPaths.includes(normalized))
   );
 }
 
@@ -195,27 +198,6 @@ export function seoHead(params: {
               ...(dateModified ? { dateModified } : {}),
               publisher: organizationSchema(),
             },
-            ...(path === '/'
-              ? []
-              : [
-                  {
-                    '@type': 'BreadcrumbList',
-                    itemListElement: [
-                      {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: HOME_LABELS[locale] ?? HOME_LABELS.en,
-                        item: canonicalUrl.replace(path, '/'),
-                      },
-                      {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: title,
-                        item: canonicalUrl,
-                      },
-                    ],
-                  },
-                ]),
             ...(faqItems.length
               ? [
                   {
@@ -243,8 +225,16 @@ export function seoHead(params: {
         hreflang: seoLanguageTag(loc),
         href: urlFor(loc),
       })),
-      ...(!excluded
-        ? [{ rel: 'alternate', hreflang: 'x-default', href: urlFor('en') }]
+      ...(!excluded && indexableLocales.length
+        ? [
+            {
+              rel: 'alternate',
+              hreflang: 'x-default',
+              href: urlFor(
+                indexableLocales.includes('en') ? 'en' : indexableLocales[0]
+              ),
+            },
+          ]
         : []),
       ...(!excluded && markdownPath
         ? [

@@ -9,7 +9,6 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { tDynamic } from '@/core/i18n/lookups/studio_desk';
@@ -19,6 +18,7 @@ import { PUBLIC_TOOL_PAGES } from '@/config/public-creative';
 import type { StudioProjectState } from '@/modules/creative-projects/service';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { appendAsset, createEmptyStudioState } from '@/lib/creative-canvas';
+import { seedreamWorkflowsV2Enabled } from '@/lib/seedream-workflow-flags';
 import {
   readDeskMetadata,
   safeStudioSource,
@@ -26,9 +26,12 @@ import {
   type StudioDeskMetadata,
   type StudioToolDraft,
 } from '@/lib/studio-desk';
+import { toast } from '@/lib/toast';
+import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { CreativeToolTile } from '@/components/creative-visuals';
 import { DedicatedToolWorkspace } from '@/components/dedicated-tool-workspace';
+import { ReferenceSetEditor } from '@/components/reference-set-editor';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -95,9 +98,12 @@ export function StudioDesk() {
   const { data: session } = useSession();
   const client = useQueryClient();
   const locale = getLocale();
-  const copy = Object.fromEntries(
-    COPY_KEYS.map((key) => [key, tDynamic(`studio_desk.${key}`)])
-  );
+  const copy: Record<string, string> = {
+    ...Object.fromEntries(
+      COPY_KEYS.map((key) => [key, tDynamic(`studio_desk.${key}`)])
+    ),
+    exampleApplied: m['creation.example_ready'](),
+  };
   const [toolId, setToolId] = useState<CreativeToolId>('T01');
   const [project, setProject] = useState<DeskState>(createEmptyStudioState);
   const [drafts, setDrafts] = useState<StudioDeskMetadata['drafts']>({});
@@ -116,6 +122,9 @@ export function StudioDesk() {
   const source = project.assets.find(
     (asset) => asset.id === project.selectedAssetId
   )?.url;
+  const referenceSet = project.referenceSets?.find(
+    (set) => set.id === project.activeReferenceSetId && set.items.length
+  );
   const storageKey = session?.user
     ? `studio-desk:v2:${session.user.id}`
     : undefined;
@@ -477,6 +486,16 @@ export function StudioDesk() {
           key={`${toolId}-${epoch}`}
           toolId={toolId}
           studio={{
+            references: referenceSet
+              ? {
+                  set: referenceSet,
+                  urls: referenceSet.items.map(
+                    (item) =>
+                      project.assets.find((asset) => asset.id === item.assetId)
+                        ?.url || ''
+                  ),
+                }
+              : undefined,
             copy: toolCopy,
             initialDraft: drafts[toolId],
             sourceUrl: safeStudioSource(source),
@@ -550,6 +569,33 @@ export function StudioDesk() {
               {!project.assets.length && <p>{copy.noAssets}</p>}
             </div>
             <Link href="/settings/assets">{copy.assets}</Link>
+            {seedreamWorkflowsV2Enabled && (
+              <ReferenceSetEditor
+                assets={project.assets}
+                sets={project.referenceSets || []}
+                activeId={project.activeReferenceSetId}
+                disabled={busy}
+                onChange={(referenceSets, activeReferenceSetId) => {
+                  setProject((current) => ({
+                    ...current,
+                    referenceSets,
+                    activeReferenceSetId,
+                  }));
+                  setDirty(true);
+                }}
+                copy={{
+                  title: m['workflow.references.title'](),
+                  name: m['workflow.references.name'](),
+                  create: m['workflow.references.create'](),
+                  add: m['workflow.references.add'](),
+                  remove: m['workflow.references.remove'](),
+                  up: m['workflow.references.up'](),
+                  down: m['workflow.references.down'](),
+                  notice: m['workflow.references.notice'](),
+                  none: m['workflow.references.none'](),
+                }}
+              />
+            )}
           </aside>
         )}
       </div>

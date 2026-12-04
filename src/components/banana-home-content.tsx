@@ -19,6 +19,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 import { Link } from '@/core/i18n/navigation';
 import {
@@ -26,6 +27,7 @@ import {
   type BananaGeneratorSelection,
 } from '@/lib/banana-generator-navigation';
 import { homepagePhotoSrcSet } from '@/lib/evidence-preview';
+import { focusHomepagePrompt, promptIsBusy } from '@/lib/nov10-ui';
 import { ModelBrandTile } from '@/components/creative-visuals';
 
 export type BananaCard = { title: string; body: string };
@@ -78,6 +80,45 @@ export function BananaHero({
   intro: string;
   start: string;
 }) {
+  const cta = useRef<HTMLAnchorElement>(null);
+  const [sticky, setSticky] = useState(false);
+  useEffect(() => {
+    const heroCta = cta.current;
+    if (!heroCta || !('IntersectionObserver' in window)) return;
+    const stops = [
+      ...document.querySelectorAll(
+        '#tool-generator, .banana-pricing, .banana-footer, [data-nov-closing], .banana-app a[href="#tool-generator"]'
+      ),
+    ];
+    let blocked = false;
+    let pastHero = false;
+    const update = () => setSticky(pastHero && !blocked && !promptIsBusy());
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === heroCta)
+          pastHero =
+            !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+        else if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      blocked = visible.size > 0;
+      update();
+    });
+    observer.observe(heroCta);
+    stops
+      .filter((element) => element !== heroCta)
+      .forEach((element) => observer.observe(element));
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', update);
+    window.visualViewport?.addEventListener('resize', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', update);
+      window.visualViewport?.removeEventListener('resize', update);
+    };
+  }, []);
   return (
     <section className="banana-hero">
       <a className="banana-hero-badge" href="#tool-generator">
@@ -87,9 +128,31 @@ export function BananaHero({
         <span>{name}</span> {heading}
       </h1>
       <p>{intro}</p>
-      <a href="#tool-generator" className="banana-button">
+      <a
+        ref={cta}
+        href="#tool-generator"
+        className="banana-button"
+        onClick={focusHomepagePrompt}
+      >
         {start}
       </a>
+      {sticky &&
+        createPortal(
+          <div className="nov-sticky-create">
+            <a
+              className="banana-button"
+              href="#tool-generator"
+              onClick={focusHomepagePrompt}
+            >
+              <span className="nov-sticky-create-icon" aria-hidden="true">
+                <Sparkles size={19} />
+              </span>
+              <span className="nov-sticky-create-label">{start}</span>
+              <ArrowRight size={19} aria-hidden="true" />
+            </a>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
@@ -530,7 +593,11 @@ export function BananaFaq({
   faqs,
 }: {
   title: string;
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{
+    question: string;
+    answer: string;
+    links?: Array<{ href: string; label: string }>;
+  }>;
 }) {
   return (
     <section id="faq" className="banana-section">
@@ -540,8 +607,12 @@ export function BananaFaq({
           <h2 className="banana-section-heading mt-3">{title}</h2>
         </div>
         <div>
-          {faqs.map((faq) => (
-            <details key={faq.question} className="banana-faq-item group">
+          {faqs.map((faq, index) => (
+            <details
+              key={faq.question}
+              open={index === 0 ? true : undefined}
+              className="banana-faq-item group"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-medium md:text-lg">
                 <span>{faq.question}</span>
                 <Plus
@@ -551,6 +622,19 @@ export function BananaFaq({
               </summary>
               <p className="text-muted-foreground pb-5 text-sm leading-7">
                 {faq.answer}
+                {faq.links?.length ? (
+                  <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                    {faq.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </span>
+                ) : null}
               </p>
             </details>
           ))}
@@ -574,7 +658,10 @@ export function BananaClosing({
   links: Array<{ href: string; label: string }>;
 }) {
   return (
-    <section className="banana-acid banana-section text-center">
+    <section
+      className="banana-acid banana-section text-center"
+      data-nov-closing
+    >
       <div className="banana-container flex flex-col items-center">
         <span className="text-sm font-medium">{eyebrow}</span>
         <h2 className="banana-section-heading mt-4 max-w-3xl">{title}</h2>

@@ -3,6 +3,7 @@ import type { CheckoutProduct } from '@/types/checkout';
 import { ArrowLeft, Loader2, LockKeyhole, ShieldCheck } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { localizeNotice } from '@/lib/localized-notice';
 
 type Props = {
   brand: string;
@@ -23,6 +24,7 @@ type Props = {
   onFallback: () => void;
   onRetry: () => void;
   backHref?: string;
+  onBack?: () => void;
 };
 export function BananaCheckout({
   brand,
@@ -42,11 +44,13 @@ export function BananaCheckout({
   onFallback,
   onRetry,
   backHref = '/pricing',
+  onBack,
 }: Props) {
   const money = product
     ? new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: product.currency,
+        currencyDisplay: 'code',
       }).format(product.priceInCents / 100)
     : '—';
   const billing = product?.recurring
@@ -57,11 +61,13 @@ export function BananaCheckout({
       ? copy.prepaid
       : copy.once;
   const hasDiscount =
-    !!product?.offer && product.priceInCents < (product.listPriceInCents ?? 0);
+    !!(product?.offer || product?.retentionOffer) &&
+    product.priceInCents < (product.listPriceInCents ?? 0);
   const listMoney = product?.listPriceInCents
     ? new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: product.currency,
+        currencyDisplay: 'code',
       }).format(product.listPriceInCents / 100)
     : '';
   const validity = product?.creditSchedule
@@ -119,7 +125,7 @@ export function BananaCheckout({
         </div>
       </aside>
       <section className="checkout-payment">
-        <Link href={backHref} className="checkout-back">
+        <Link href={backHref} className="checkout-back" onClick={onBack}>
           <ArrowLeft size={16} />
           {copy.back}
         </Link>
@@ -148,12 +154,20 @@ export function BananaCheckout({
               </details>
             </div>
           )}
+          {product && (
+            <p>
+              {copy.delivery}{' '}
+              <Link href="/settings/credits" className="underline">
+                {copy.creditHistory}
+              </Link>
+            </p>
+          )}
           <div
             className={`checkout-form${paymentForm ? 'checkout-form-embedded' : ''}`}
           >
             {error && (
               <div className="checkout-error" role="alert">
-                <p>{error}</p>
+                <p>{localizeNotice(error, undefined, 'error')}</p>
                 <div className="checkout-error-actions">
                   {fallbackAvailable ? (
                     <button
@@ -211,9 +225,11 @@ export function BananaCheckout({
               {copy.secure}
             </p>
           </div>
-          <nav className="checkout-legal">
+          <nav className="checkout-legal flex-wrap">
             <Link href="/terms-of-service">{copy.terms}</Link>
             <Link href="/refund-policy">{copy.refund}</Link>
+            <Link href="/privacy-policy">{copy.privacy}</Link>
+            <Link href="/contact">{copy.contact}</Link>
           </nav>
         </div>
       </section>

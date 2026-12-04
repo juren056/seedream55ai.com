@@ -1,0 +1,65 @@
+{
+  "url": "https://seedream55ai.com/product.md",
+  "status_code": 200,
+  "content": "# Seedream 5.5 product facts\n\nLast reviewed: 2026-10-27.\n\n## Availability\n\nThe Seedream 5.5 workspac",
+  "raw_content": "# Seedream 5.5 product facts\n\nLast reviewed: 2026-10-27.\n\n## Availability\n\nThe Seedream 5.5 workspac",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:13:59 GMT",
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "HIT",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Link": "<https://seedream55ai.com/>; rel=\"canonical\", <https://seedream55ai.com/llms.txt>; rel=\"describedby\"",
+    "x-content-type-options": "nosniff",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\", cfEdge;dur=7,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1fPcou1OffMKwmdcYL0fYNDSu9R9Yo74hfL8C7s8uBz6NIPrKtZc1%2FXtYt4AGa7vIgJTdQdBUkHTxPPzU9SRzCPqYCPI68i%2FJHBJd5%2BzYrXmeMGqiMIq9H9xUPaZh6JgG4a0\"}]}",
+    "ETag": "W/\"8298249bffb44b15652efbc910847ffc\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bec0bdbb976c-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 414,
+  "response_time_ms": 414,
+  "fetch_duration_ms": 439,
+  "content_bytes": 2940,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": 100,
+    "fields": {
+      "content": {
+        "original_chars": 2940,
+        "returned_chars": 100,
+        "truncated": true
+      },
+      "raw_content": {
+        "original_chars": 2940,
+        "returned_chars": 100,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

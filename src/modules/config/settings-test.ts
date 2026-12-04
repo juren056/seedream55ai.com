@@ -8,7 +8,9 @@
  * import it without pulling provider SDKs.
  */
 
+import { checkApineedConnection } from '@/core/ai/apineed-connection';
 import { FalProvider } from '@/core/ai/fal';
+import { KieImageProvider } from '@/core/ai/kie-image';
 import { ReplicateProvider } from '@/core/ai/replicate';
 import { moderateWithSeeAPI } from '@/core/ai/seeapi-moderation';
 import { AIMediaType } from '@/core/ai/types';
@@ -18,6 +20,7 @@ import {
   CreemProvider,
   PayPalProvider,
   StripeProvider,
+  WaffoProvider,
   WechatPayProvider,
 } from '@/core/payment';
 import { PaymentType, type PaymentOrder } from '@/core/payment/types';
@@ -28,6 +31,7 @@ import {
   seeapiModerationConfig,
   validateImageModerationSettings,
 } from '@/lib/image-moderation-config';
+import { readWaffoConfig } from '@/lib/waffo-config';
 
 import type { TestResult } from './settings-test-specs';
 
@@ -78,6 +82,28 @@ export async function runTest(
         return await testResend(inputs, configs);
       case 'stripe':
         return await testStripe(inputs, configs);
+      case 'waffo': {
+        const waffo = readWaffoConfig(configs);
+        if (!waffo)
+          return {
+            success: false,
+            message:
+              'Check the Waffo merchant ID, store ID and PEM private key.',
+          };
+        try {
+          await new WaffoProvider(waffo).checkConnection();
+          return {
+            success: true,
+            message: 'Waffo store connection verified (read-only).',
+          };
+        } catch {
+          return {
+            success: false,
+            message:
+              'Waffo store connection failed. Check the private key and store access.',
+          };
+        }
+      }
       case 'creem':
         return await testCreem(inputs, configs);
       case 'paypal':
@@ -94,6 +120,30 @@ export async function runTest(
         return await testAnthropic(inputs, configs);
       case 'replicate':
         return await testReplicate(inputs, configs);
+      case 'apineed': {
+        const missing = need(configs, ['apineed_api_key']);
+        if (missing) return { success: false, message: missing };
+        const result = await checkApineedConnection(configs.apineed_api_key);
+        return {
+          success: true,
+          message:
+            'APINeed credentials verified using the read-only model catalog. No generation submitted; model switching is not enabled.',
+          details: { models: String(result.modelCount) },
+        };
+      }
+      case 'kie': {
+        const missing = need(configs, ['kie_api_key']);
+        if (missing) return { success: false, message: missing };
+        const credits = await new KieImageProvider({
+          apiKey: configs.kie_api_key,
+        }).balance();
+        return {
+          success: true,
+          message:
+            'Kie API connected. Read-only balance check; no generation submitted.',
+          details: { credits: String(credits) },
+        };
+      }
       case 'fal':
         return await testFal(inputs, configs);
       default:
@@ -183,6 +233,9 @@ async function testStripe(
     ).href;
     const requiredGroups = [
       ['checkout.session.completed'],
+      ['checkout.session.expired'],
+      ['payment_intent.payment_failed'],
+      ['payment_intent.canceled'],
       ['invoice.payment_succeeded', 'invoice.paid', 'invoice_payment.paid'],
       ['invoice.payment_failed'],
       ['customer.subscription.updated'],
@@ -191,6 +244,12 @@ async function testStripe(
       ['charge.dispute.created'],
       ['charge.dispute.closed'],
     ];
+    if (configs.stripe_managed_payments_tax_code?.trim()) {
+      requiredGroups.push(
+        ['checkout.session.async_payment_succeeded'],
+        ['checkout.session.async_payment_failed']
+      );
+    }
     const live = /^(sk|rk)_live_/.test(key);
     const endpoints = (hooks.data || []) as Array<{
       url: string;
@@ -258,6 +317,7 @@ async function testStripe(
   const provider = new StripeProvider({
     secretKey: key,
     publishableKey: configs.stripe_publishable_key || '',
+    managedPaymentsTaxCode: configs.stripe_managed_payments_tax_code,
     signingSecret:
       configs.stripe_signing_secret ||
       configs.stripe_webhook_secret ||

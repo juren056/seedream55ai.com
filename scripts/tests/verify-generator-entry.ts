@@ -31,9 +31,9 @@ const selected = resolveGeneratorEntry(
   'nano-banana-2.1'
 );
 assert(selected.draft?.prompt.includes('春山新茶'));
-assert.equal(selected.draft?.model, 'seedream-5-pro');
-assert.equal(selected.draft?.aspectRatio, 'portrait_4_3');
-assert.equal(selected.draft?.resolution, undefined);
+assert.equal(selected.draft?.model, 'seedream-5.5');
+assert.equal(selected.draft?.aspectRatio, '3:4');
+assert.equal(selected.draft?.resolution, '2K'); // Preserve the recipe's explicit size tier.
 assert.equal(selected.draft?.outputCount, 1);
 assert.deepEqual(selected.draft?.imageUrls, []);
 const continued = resolveGeneratorEntry(
@@ -75,7 +75,7 @@ const handoff = resolveGeneratorEntry(
   true
 );
 assert.equal(handoff.draft?.imageUrls[0], 'https://example.invalid/new.png');
-assert.equal(handoff.draft?.resolution, undefined);
+assert.equal(handoff.draft?.resolution, '2K');
 const fresh = resolveGeneratorEntry(
   new URLSearchParams(),
   null,

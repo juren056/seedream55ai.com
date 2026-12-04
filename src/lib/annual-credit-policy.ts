@@ -1,12 +1,11 @@
-export const ANNUAL_MONTHLY_PRODUCTS = [
-  'starter_yearly_v2',
-  'creator_yearly_v2',
-  'pro_yearly_v2',
-] as const;
+import { getPricingProduct, pricingCatalog } from '@/config/pricing';
+
+export const ANNUAL_MONTHLY_PRODUCTS = Object.values(pricingCatalog)
+  .filter((product) => product.creditSchedule)
+  .map((product) => product.productId);
+
 export function isMonthlyTrancheAnnual(productId?: string | null) {
-  return ANNUAL_MONTHLY_PRODUCTS.includes(
-    productId as (typeof ANNUAL_MONTHLY_PRODUCTS)[number]
-  );
+  return Boolean(productId && getPricingProduct(productId)?.creditSchedule);
 }
 /** Anchor every anniversary to the original day/time, clamping month ends. */
 export function annualAnniversary(start: Date, months: number) {

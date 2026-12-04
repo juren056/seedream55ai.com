@@ -835,3 +835,111 @@ export const referral = table(
 
 export type ReferralCode = typeof referralCode.$inferSelect;
 export type Referral = typeof referral.$inferSelect;
+
+// Private, immutable administrator notices; receipt states are independent.
+export const userNotification = table(
+  'user_notification',
+  {
+    id: text('id').primaryKey(),
+    recipientId: text('recipient_id')
+      .notNull()
+      .references(() => user.id),
+    senderId: text('sender_id')
+      .notNull()
+      .references(() => user.id),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    readAt: timestamp('read_at'),
+    acknowledgedAt: timestamp('acknowledged_at'),
+    appealTicketId: text('appeal_ticket_id').references(() => ticket.id),
+  },
+  (t) => [
+    index('idx_notification_recipient_created').on(t.recipientId, t.createdAt),
+    index('idx_notification_recipient_read').on(t.recipientId, t.readAt),
+  ]
+);
+export type UserNotification = typeof userNotification.$inferSelect;
+
+// Immutable acquisition snapshot captured only when an account is created.
+export const userAcquisition = table(
+  'user_acquisition',
+  {
+    userId: text('user_id')
+      .primaryKey()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    visitorId: text('visitor_id').notNull().unique(),
+    firstTouch: text('first_touch').notNull(),
+    lastTouch: text('last_touch').notNull(),
+    signupPath: text('signup_path').notNull(),
+    signupMethod: text('signup_method').notNull(),
+    status: text('status').notNull(),
+    source: text('source').notNull(),
+    channel: text('channel').notNull(),
+    campaign: text('campaign').notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index('idx_acquisition_source').on(t.source),
+    index('idx_acquisition_channel').on(t.channel),
+    index('idx_acquisition_campaign').on(t.campaign),
+  ]
+);
+export type UserAcquisition = typeof userAcquisition.$inferSelect;
+
+// Persisted denial of promotional credit eligibility after an India IP observation.
+export const creditGeoBlock = table('credit_geo_block', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  observedAt: timestamp('observed_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Immutable network snapshot captured only at account creation; admin-only data.
+export const userRegistrationLocation = table('user_registration_location', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  ipAddress: text('ip_address'),
+  countryCode: text('country_code'),
+  recordedAt: timestamp('recorded_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Append-only first-party conversion events; no prompts, tokens or payment payloads.
+export const conversionEvent = table(
+  'conversion_event',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    reference: text('reference').notNull().default(''),
+    detail: text('detail').notNull().default('{}'),
+    occurredAt: timestamp('occurred_at').notNull(),
+    recordedAt: timestamp('recorded_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index('idx_conversion_user_time').on(t.userId, t.occurredAt),
+    index('idx_conversion_kind_time').on(t.kind, t.occurredAt),
+  ]
+);
+
+// One lifetime free artwork export per account. Paid exports never consume this slot.
+export const userDownloadUsage = table('user_download_usage', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  usedAt: timestamp('used_at').notNull(),
+});
+export type UserDownloadUsage = typeof userDownloadUsage.$inferSelect;

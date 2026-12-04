@@ -99,7 +99,14 @@ export interface PaymentOrder {
   /** Stripe's on-site form; hosted checkout remains the default for other callers. */
   checkoutUi?: 'hosted' | 'embedded';
   /** Server-authorized first-cycle offer; never read from the request body. */
-  welcomeOffer?: { couponId: string; amountOff: number; expiresAt: number };
+  welcomeOffer?: {
+    couponId: string;
+    amountOff: number;
+    expiresAt: number;
+    name?: string;
+  };
+  /** Fixed-price, card-only Checkout with a persisted, retryable reservation. */
+  fixedCheckout?: { idempotencyKey: string; expiresAt: number };
   customFields?: PaymentCustomField[]; // optional for custom fields
 }
 
@@ -211,6 +218,7 @@ export interface PaymentSession {
 export enum PaymentEventType {
   UNKNOWN = 'unknown',
   CHECKOUT_SUCCESS = 'checkout.success', // checkout success
+  CHECKOUT_FAILED = 'checkout.failed',
   PAYMENT_SUCCESS = 'payment.success', // payment success
   PAYMENT_FAILED = 'payment.failed', // payment failed
   PAYMENT_REFUNDED = 'payment.refunded', // payment refunded
@@ -299,7 +307,9 @@ export interface PaymentProvider {
   // stop a subscription that is scheduled to cancel at period end
   resumeSubscription?({
     subscriptionId,
+    customerId,
   }: {
     subscriptionId: string;
+    customerId?: string;
   }): Promise<PaymentSession>;
 }

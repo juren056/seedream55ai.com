@@ -1,5 +1,6 @@
 import type { AnyFieldApi } from '@tanstack/react-form';
 
+import { localizeNotice } from '@/lib/localized-notice';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
@@ -53,7 +54,11 @@ export function TextField({
         disabled={disabled}
         aria-invalid={error ? true : undefined}
       />
-      {error && <p className="text-destructive text-sm">{error}</p>}
+      {error && (
+        <p className="text-destructive text-sm">
+          {localizeNotice(error, undefined, 'error')}
+        </p>
+      )}
     </Field>
   );
 }

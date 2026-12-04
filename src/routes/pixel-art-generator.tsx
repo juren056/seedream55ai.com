@@ -5,6 +5,7 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { PixelArtGridExample } from '@/blocks/search-workflow-examples';
 import { KeywordGeneratorPage } from '@/components/keyword-generator-page';
 
 export const Route = createFileRoute('/pixel-art-generator')({
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/pixel-art-generator')({
           image: '/imgs/keyword/pixel-art-example.webp',
           imageWidth: 1024,
           imageHeight: 608,
-          indexableLocales: ['en', 'zh'],
+          dateModified: loaderData.locale === 'zh' ? '2026-11-26' : undefined,
           extraSchemas: [
             {
               '@type': 'WebApplication',
@@ -40,6 +41,7 @@ export const Route = createFileRoute('/pixel-art-generator')({
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <Header />
       <KeywordGeneratorPage kind="pixel" />
+      <PixelArtGridExample />
       <Footer />
     </div>
   ),

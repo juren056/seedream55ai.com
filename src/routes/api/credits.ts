@@ -1,7 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
-import { getBalanceBreakdown, getHistory } from '@/modules/credits/service';
+import {
+  getBalanceBreakdown,
+  getHistory,
+  getSeedreamPackImages,
+} from '@/modules/credits/service';
 import { respData, respErr } from '@/lib/resp';
 
 async function GET({ request }: { request: Request }) {
@@ -15,10 +19,13 @@ async function GET({ request }: { request: Request }) {
 
     // Balance settlement can create explicit expiration entries. Read history
     // afterwards so the response is internally consistent.
-    const breakdown = await getBalanceBreakdown(session.user.id);
+    const [breakdown, seedreamPackImages] = await Promise.all([
+      getBalanceBreakdown(session.user.id),
+      getSeedreamPackImages(session.user.id),
+    ]);
     const history = await getHistory(session.user.id);
 
-    return respData({ ...breakdown, history });
+    return respData({ ...breakdown, seedreamPackImages, history });
   } catch (error: any) {
     return respErr(error.message || 'Failed to get credits');
   }

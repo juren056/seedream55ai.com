@@ -1,5 +1,16 @@
 # ShipAny Next — Agent Instructions
 
+## Owner-approved popup and retention boundary (2026-11-21)
+
+Do not change popup or retention mechanisms without an explicit owner request.
+This includes automatic triggers, timing, frequency caps, eligibility, suppression,
+rewards, offers and removing their mounts. UI/UX or SEO improvement requests alone
+do not authorize such changes. Preserve current behavior while improving visuals.
+The owner explicitly requested restoration of the homepage CreationNudge with its
+existing 5-second delay, 3-hour browser cooldown, once-per-mount limit and all
+existing interaction/draft/mobile/visibility/dialog/session guards. Preserve the
+other approved UI refinements. See docs/homepage-popup-restoration-20261121.md.
+
 This is a **headless SaaS engine** — pre-wired business logic (payments, credits, subscriptions, auth, RBAC) with minimal UI. Users build their product pages on top of it.
 
 ## Tech Stack
@@ -574,3 +585,7 @@ new scenarios, unobstructed artwork and source-only edit references. Do not brin
 back `CapabilitySketch`, recycle earlier homepage/account pictures into these
 cards, or auto-submit a paid request when an example is selected. Preserve all
 other homepage sections and repaired business functions.
+
+## Owner-approved registration rewards (2026-11-21)
+
+Only registrations created under the current v2 registration hook receive 100 credits immediately; the same account receives an additional 50 after verified Google sign-in or same-email Google linking. Each grant has its own unique ledger transaction. The owner's 2026-11-22 revision restores India/current-country and historical regional exclusions for both rewards; do not restore the previous worldwide exemption. Preserve already-issued balances, paid entitlements and refunds. Legacy accounts are not enrolled or backfilled on login/verification. Both grants retain 30-day validity. Other popup/retention triggers and reward rules remain unchanged. See docs/signup-reward-v2.md and docs/account-status-notice-20261122.md.

@@ -3,16 +3,23 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/core/db';
 import { envConfigs } from '@/config';
 import { config } from '@/config/db/schema';
+import {
+  imageProviderSetting,
+  KIE_ROUTABLE_MODELS,
+  validateImageProviderSettings,
+} from '@/config/image-provider-routing';
 import { decryptSecret, encryptSecret, isEncryptedSecret } from '@/lib/crypto';
 import { validateImageModerationSettings } from '@/lib/image-moderation-config';
 import {
   PAYMENT_NOTIFICATION_SETTINGS,
   validatePaymentNotificationSettings,
 } from '@/lib/payment-notification-config';
+import { promotionalBudgetLimits } from '@/lib/promotional-budget';
 import {
   isPublishableConfigValue,
   validatePublicConfigValues,
 } from '@/lib/public-config-values';
+import { registrationRewards } from '@/lib/registration-rewards';
 
 import { getSettings } from './settings';
 
@@ -81,6 +88,7 @@ export async function getAllConfigs(fresh = false): Promise<ConfigMap> {
  * etc.
  */
 const PROTECTED_CONFIG_KEYS: ReadonlySet<string> = new Set([
+  'google_verification_reward_credits',
   'auth_secret',
   'database_url',
   'database_auth_token',
@@ -134,6 +142,36 @@ export function isMaskedConfigValue(value: string): boolean {
  * encrypted at rest — see SECRET_SETTING_NAMES / SECRET_KEY_PATTERN.
  */
 export async function saveConfigs(configs: ConfigMap) {
+  validateImageProviderSettings(configs);
+  if (
+    Object.keys(configs).some(
+      (key) =>
+        key.startsWith('image_provider_') ||
+        key === 'kie_api_key' ||
+        key === 'fal_api_key'
+    )
+  ) {
+    const merged = {
+      ...(await getAllConfigs(true)),
+      ...Object.fromEntries(
+        Object.entries(configs).filter(
+          ([, value]) => !isMaskedConfigValue(value)
+        )
+      ),
+    };
+    if (
+      KIE_ROUTABLE_MODELS.some(
+        ({ id }) => merged[imageProviderSetting(id)] === 'kie'
+      ) &&
+      (!merged.kie_api_key?.trim() || !merged.fal_api_key?.trim())
+    )
+      throw new Error(
+        'Keep both Kie and Fal API keys configured: unsupported Kie parameters continue through Fal.'
+      );
+  }
+
+  registrationRewards(configs);
+  promotionalBudgetLimits(configs);
   validateImageModerationSettings(configs);
   validatePublicConfigValues(configs);
   const noticeSettings = Object.fromEntries(
@@ -159,7 +197,9 @@ export async function saveConfigs(configs: ConfigMap) {
     Object.entries(configs)
       .filter(
         ([name, value]) =>
-          !PROTECTED_CONFIG_KEYS.has(name) && !isMaskedConfigValue(value)
+          !name.startsWith('initial_credits_') &&
+          !PROTECTED_CONFIG_KEYS.has(name) &&
+          !isMaskedConfigValue(value)
       )
       .map(
         async ([name, value]): Promise<[string, string]> =>
@@ -210,7 +250,8 @@ export async function getAdminConfigs(): Promise<ConfigMap> {
   const configs = await getAllConfigs();
   const result: ConfigMap = {};
   for (const [name, value] of Object.entries(configs)) {
-    if (PROTECTED_CONFIG_KEYS.has(name)) continue;
+    if (PROTECTED_CONFIG_KEYS.has(name) || name.startsWith('initial_credits_'))
+      continue;
     result[name] =
       isSecretConfigKey(name) && value ? maskConfigValue(value) : value;
   }
@@ -228,6 +269,11 @@ const CUSTOM_KEY_PATTERN = /^[A-Za-z0-9_.:-]+$/;
  */
 function reservedConfigKeys(): Set<string> {
   return new Set<string>([
+    'system_notifications_enabled_at',
+    'initial_credits_enabled',
+    'initial_credits_amount',
+    'initial_credits_valid_days',
+    'initial_credits_description',
     ...getSettings().map((s) => s.name),
     ...Object.keys(envConfigs),
     ...PROTECTED_CONFIG_KEYS,

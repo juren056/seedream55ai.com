@@ -3,6 +3,7 @@ import {
   getCreativeUnitCredits,
 } from '@/config/creative-studio';
 import { pricingCatalog } from '@/config/pricing';
+import { registrationRewards } from '@/lib/registration-rewards';
 
 export const PRIMARY_IMAGE_MODEL = CREATIVE_MODELS.find(
   (model) => model.id === 'seedream-5.5'
@@ -40,14 +41,10 @@ export function productCredits(productId: string, fallback: number) {
 
 export function welcomeReward(configs?: Record<string, string>) {
   if (configs?.initial_credits_enabled !== 'true') return null;
-  const amount = Number(configs.initial_credits_amount);
-  const days = Number(configs.initial_credits_valid_days ?? '0');
-  if (
-    !Number.isSafeInteger(amount) ||
-    amount <= 0 ||
-    !Number.isSafeInteger(days) ||
-    days < 0
-  )
-    return null;
-  return { amount, days };
+  const policy = registrationRewards(configs);
+  return {
+    amount: policy.signupCredits,
+    googleAmount: policy.googleCredits,
+    days: policy.validDays,
+  };
 }

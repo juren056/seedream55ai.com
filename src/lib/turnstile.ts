@@ -1,6 +1,7 @@
 type TurnstileVerification = {
   success?: boolean;
   action?: string;
+  hostname?: string;
 };
 
 export async function verifyTurnstileToken(params: {
@@ -8,8 +9,9 @@ export async function verifyTurnstileToken(params: {
   secretKey: string;
   remoteIp?: string;
   expectedAction?: string;
+  expectedHostname?: string;
 }) {
-  if (!params.token.trim()) return false;
+  if (!params.token.trim() || params.token.length > 2048) return false;
 
   const body = new URLSearchParams({
     secret: params.secretKey,
@@ -30,7 +32,10 @@ export async function verifyTurnstileToken(params: {
     if (!response.ok) return false;
     const result = (await response.json()) as TurnstileVerification;
     if (!result.success) return false;
-    return !params.expectedAction || result.action === params.expectedAction;
+    return (
+      (!params.expectedAction || result.action === params.expectedAction) &&
+      (!params.expectedHostname || result.hostname === params.expectedHostname)
+    );
   } catch {
     // Cost-bearing anonymous generation fails closed if verification is down.
     // Signed-in generation remains available through the credit path.

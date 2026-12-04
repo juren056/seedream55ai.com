@@ -6,12 +6,14 @@ import {
 } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { MessageSquare } from 'lucide-react';
-import { toast } from 'sonner';
 
+import { useSession } from '@/core/auth/client';
 import { tDynamic } from '@/core/i18n/lookups/admin-tickets';
 import { apiGet, apiPatch, apiPost, type PageResult } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
+import { FeedbackRewardReview } from '@/blocks/feedback-reward-review';
 import { DataTable, type Column } from '@/components/data-table';
 import {
   ImageUploader,
@@ -101,7 +103,18 @@ const STATUS_BADGE: Record<TicketStatus, 'default' | 'secondary' | 'outline'> =
   };
 
 function AdminTicketsPage() {
+  const { data: session } = useSession();
   const queryClient = useQueryClient();
+  const ticketId = Route.useSearch().ticketId;
+  const linkedTicket = useQuery({
+    queryKey: ['admin-linked-ticket', session?.user.id, ticketId],
+    queryFn: () =>
+      apiGet<{ ticket: TicketRow; messages: TicketMessageRow[] }>(
+        `/api/admin/tickets/${encodeURIComponent(ticketId!)}`
+      ),
+    enabled: !!ticketId && !!session?.user,
+    refetchOnWindowFocus: false,
+  });
   const [page, setPage] = useState(1);
   const [tab, setTab] = useState<Tab>('all');
   const [category, setCategory] = useState<TicketCategory>('all');
@@ -112,6 +125,16 @@ function AdminTicketsPage() {
   const [activeTicket, setActiveTicket] = useState<TicketRow | null>(null);
   const [messages, setMessages] = useState<TicketMessageRow[]>([]);
   const [reply, setReply] = useState('');
+  useEffect(() => {
+    if (linkedTicket.data) {
+      setActiveTicket(linkedTicket.data.ticket);
+      setMessages(linkedTicket.data.messages);
+    }
+  }, [linkedTicket.data]);
+  useEffect(() => {
+    if (linkedTicket.isError) toast.error(m['notifications.error']());
+  }, [linkedTicket.isError]);
+
   const [replyAttachments, setReplyAttachments] = useState<string[]>([]);
   const [replyUploading, setReplyUploading] = useState(false);
   const [replyUploaderKey, setReplyUploaderKey] = useState(0);
@@ -375,6 +398,14 @@ function AdminTicketsPage() {
             <FeedbackMetadata metadata={activeTicket.metadata} />
           ) : null}
 
+          {activeTicket && (
+            <FeedbackRewardReview
+              key={activeTicket.id}
+              ticketId={activeTicket.id}
+              admin
+            />
+          )}
+
           <div className="max-h-[50vh] space-y-3 overflow-y-auto py-2">
             {messages.map((msg) => (
               <div
@@ -501,5 +532,11 @@ function FeedbackMetadata({ metadata }: { metadata: string }) {
 }
 
 export const Route = createFileRoute('/admin/tickets')({
+  validateSearch: (search: Record<string, unknown>) => ({
+    ticketId:
+      typeof search.ticketId === 'string' && search.ticketId.length <= 191
+        ? search.ticketId
+        : undefined,
+  }),
   component: AdminTicketsPage,
 });

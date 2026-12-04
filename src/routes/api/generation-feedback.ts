@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { freeCreditsBlocked } from '@/core/credit-geo';
 import { getAllConfigs } from '@/modules/config/service';
 import {
   checkEligibility,
@@ -8,6 +9,7 @@ import {
   dismissFeedback,
   FEEDBACK_OPTIONS,
   FEEDBACK_SCENES,
+  isFirstSuccessfulImage,
   submitFeedback,
   type FeedbackOption,
   type FeedbackScene,
@@ -80,15 +82,28 @@ async function GET({ request }: { request: Request }) {
   try {
     const state = await context(request);
     const taskId = new URL(request.url).searchParams.get('taskId') || '';
-    if (!taskId) return respErr('Task ID is required');
-    const result = await checkEligibility({
-      userId: state.session.user.id,
-      taskId,
-      enabled: state.enabled,
-      launchAt: state.launchAt,
-    });
+    if (!taskId || taskId.length > 191) return respErr('Invalid task ID');
+    if (await freeCreditsBlocked(state.session.user.id)) {
+      return respData({
+        eligible: false,
+        firstSuccessfulImage: await isFirstSuccessfulImage(
+          state.session.user.id,
+          taskId
+        ),
+      });
+    }
+    const [result, firstSuccessfulImage] = await Promise.all([
+      checkEligibility({
+        userId: state.session.user.id,
+        taskId,
+        enabled: state.enabled,
+        launchAt: state.launchAt,
+      }),
+      isFirstSuccessfulImage(state.session.user.id, taskId),
+    ]);
     return respData({
       ...result,
+      firstSuccessfulImage,
       rewardCredits: state.rewardCredits,
       delayMs: state.delayMs,
     });
@@ -100,6 +115,8 @@ async function GET({ request }: { request: Request }) {
 async function POST({ request }: { request: Request }) {
   try {
     const state = await context(request);
+    if (await freeCreditsBlocked(state.session.user.id))
+      return respErr('This feature is unavailable.', { status: 403 });
     const contentLength = Number(request.headers.get('content-length') || '0');
     if (contentLength > 16_384) return respErr('Feedback request is too large');
     const body = await request.json().catch(() => ({}));

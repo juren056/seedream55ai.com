@@ -1,0 +1,65 @@
+{
+  "url": "https://seedream55ai.com/index.md",
+  "status_code": 200,
+  "content": "# Seedream 5.5\n\n> Independent Seedream 5.5 image workspace for creative briefs, reference editing an",
+  "raw_content": "# Seedream 5.5\n\n> Independent Seedream 5.5 image workspace for creative briefs, reference editing an",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:13:59 GMT",
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "HIT",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Link": "<https://seedream55ai.com/>; rel=\"canonical\", <https://seedream55ai.com/llms.txt>; rel=\"describedby\"",
+    "x-content-type-options": "nosniff",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\", cfEdge;dur=13,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ZtyAi3rI9j5YVJRtF%2B%2ByjjbqUxNo2VXkVwXZNuw12d0W%2FHe%2FaVrK2Vd5MZgGz%2BJnPzKy0vNHIct2s2UnbZoJpQ%2F1Kx754JpmQGOnbUJWEA8s7hj93hvfLt6HHZ00K3tKMPby\"}]}",
+    "ETag": "W/\"29f1ed132eaacff4f436ba3b74370894\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bec0bb985737-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 415,
+  "response_time_ms": 415,
+  "fetch_duration_ms": 440,
+  "content_bytes": 1715,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": 100,
+    "fields": {
+      "content": {
+        "original_chars": 1715,
+        "returned_chars": 100,
+        "truncated": true
+      },
+      "raw_content": {
+        "original_chars": 1715,
+        "returned_chars": 100,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

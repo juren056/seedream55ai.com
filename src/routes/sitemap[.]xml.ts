@@ -9,7 +9,9 @@ import {
   PUBLIC_TOOL_PAGES,
 } from '@/config/public-creative';
 import { isSearchExcludedPath } from '@/config/search-indexing';
+import { launchRoutes, seedreamReleaseDate } from '@/config/seedream-launch';
 import { sitemapLastModified } from '@/config/sitemap-updates';
+import { FREE_TOOL_IDS } from '@/lib/free-image-tools';
 import {
   INDEXABLE_LOCALES,
   publishedIndexableLocales,
@@ -30,6 +32,34 @@ const STATIC_PATHS: Array<
     | 'indexableLocales'
   >
 > = [
+  ...['free-tools', ...FREE_TOOL_IDS].map((id) => ({
+    path: `/${id}`,
+    lastModified: '2026-12-03',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    indexableLocales: INDEXABLE_LOCALES,
+  })),
+  {
+    path: '/christmas-ai-prompts',
+    lastModified: '2026-12-03',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    indexableLocales: ['en'],
+  },
+  {
+    path: '/ai-christmas-photo-generator',
+    lastModified: '2026-12-03',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    indexableLocales: ['en'],
+  },
+  ...launchRoutes.map(({ path, locales: indexableLocales }) => ({
+    path,
+    indexableLocales,
+    lastModified: seedreamReleaseDate,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  })),
   {
     path: '',
     lastModified: '2026-10-10',
@@ -63,7 +93,7 @@ const STATIC_PATHS: Array<
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.75,
-    indexableLocales: category === 'chinese' ? ['en', 'zh'] : ['en'],
+    indexableLocales: INDEXABLE_LOCALES,
   })),
   {
     path: '/tools',
@@ -76,7 +106,6 @@ const STATIC_PATHS: Array<
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.9,
-    indexableLocales: ['en'],
   },
   // The homepage already has its own bilingual entry. A model using `/` must
   // not create a second English root or override its Chinese alternate.
@@ -88,14 +117,14 @@ const STATIC_PATHS: Array<
         : (model.dateModified ?? SITE_LAST_UPDATED),
     changeFrequency: 'weekly',
     priority: 0.9,
-    indexableLocales: model.id === 'nano-banana-pro' ? ['en', 'zh'] : ['en'],
+    indexableLocales: model.availability ? ['en'] : INDEXABLE_LOCALES,
   })),
   ...Object.values(GPT_IMAGE_OPPORTUNITIES).map((page) => ({
     path: page.path,
     lastModified: '2026-09-29',
     changeFrequency: 'weekly',
     priority: 0.9,
-    indexableLocales: ['en'],
+    indexableLocales: INDEXABLE_LOCALES,
   })),
   ...PUBLIC_TOOL_PAGES.filter(
     (tool) => tool.path !== '/image-background-remover'
@@ -104,21 +133,19 @@ const STATIC_PATHS: Array<
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.85,
-    indexableLocales: ['en'],
+    indexableLocales: INDEXABLE_LOCALES,
   })),
   {
     path: '/shirt-mockup-generator',
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.85,
-    indexableLocales: ['en', 'zh'],
   },
   {
     path: '/pixel-art-generator',
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.85,
-    indexableLocales: ['en', 'zh'],
   },
   {
     path: '/ai-poster-generator',
@@ -167,7 +194,6 @@ const STATIC_PATHS: Array<
     lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'daily',
     priority: 0.9,
-    indexableLocales: ['en', 'zh'],
   },
   {
     path: '/image-background-remover',
@@ -203,7 +229,7 @@ const STATIC_PATHS: Array<
     lastModified: '2026-10-13',
     changeFrequency: 'monthly',
     priority: 0.7,
-    indexableLocales: ['en', 'zh', 'ja'],
+    indexableLocales: INDEXABLE_LOCALES,
   },
 ];
 
@@ -231,6 +257,7 @@ function escapeXml(value: string): string {
 }
 
 function entryXml(e: Entry, locale: string): string {
+  const lastModified = sitemapLastModified(e.path, e.lastModified, locale);
   const indexableLocales = publishedIndexableLocales(
     e.path,
     e.indexableLocales ?? INDEXABLE_LOCALES
@@ -256,7 +283,7 @@ function entryXml(e: Entry, locale: string): string {
     alternates,
     xDefault,
     ...images,
-    e.lastModified ? `    <lastmod>${e.lastModified}</lastmod>` : null,
+    lastModified ? `    <lastmod>${escapeXml(lastModified)}</lastmod>` : null,
     `    <changefreq>${e.changeFrequency}</changefreq>`,
     `    <priority>${e.priority}</priority>`,
     '  </url>',

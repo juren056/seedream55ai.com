@@ -1,8 +1,16 @@
-import { and, count, desc, eq, gte, isNull, lt, ne } from 'drizzle-orm';
+import { and, count, desc, eq, gte, isNull, lt, ne, sql } from 'drizzle-orm';
 
-import { FalProvider } from '@/core/ai/fal';
+import {
+  FalProvider,
+  formatFalErrorDetail,
+  formatFalFailure,
+} from '@/core/ai/fal';
+import { freeImageSchedule } from '@/core/ai/free-image-schedule';
 import { GeminiProvider } from '@/core/ai/gemini';
 import { moderateConfiguredImages } from '@/core/ai/image-moderation';
+import { localImageQueueStatus } from '@/core/ai/image-queue-status';
+import { KieImageProvider } from '@/core/ai/kie-image';
+import { selectedImageProvider } from '@/core/ai/kie-image-routing';
 import {
   inspectProviderSafetyPayload,
   moderateWithOpenAIRetry,
@@ -18,6 +26,11 @@ import {
 } from '@/core/ai/types';
 import { db } from '@/core/db';
 import { R2Provider } from '@/core/storage';
+import {
+  creativeAssetId,
+  persistCreativeAsset,
+  signCreativeAssetUrl,
+} from '@/core/storage/creative-assets';
 import {
   CREATIVE_MODELS,
   findCreativeModel,
@@ -66,11 +79,10 @@ import {
   updateTask,
 } from '@/modules/ai-tasks/service';
 import { getAllConfigs, type ConfigMap } from '@/modules/config/service';
-import { getBalance } from '@/modules/credits/service';
+import { getBalance, getSeedreamPackImages } from '@/modules/credits/service';
 import {
   assertUserSafetyAllowed,
   automatedSafetyReviewStatus,
-  classifyPromptLocally,
   moderateAndEnforce,
   providerSafetyMetadata,
   recalculateUserSafety,
@@ -83,28 +95,58 @@ import {
 } from '@/modules/images/pricing';
 import { buildCreativeImageOptions } from '@/lib/creative-image-options';
 import {
+  generationFailureCategory,
   getPublicGenerationError,
   isSameGenerationAttempt,
 } from '@/lib/generation-errors';
 import { imageModerationConfig as moderationConfig } from '@/lib/image-moderation-config';
+import { providerImageQueue } from '@/lib/image-queue';
 import { publicImageTaskSettings } from '@/lib/image-task-settings';
+import { LAYERIZE_PRICING_VERSION } from '@/lib/layerize-pricing';
 import {
   MATCHA_COLORIZATION_STRENGTH,
   shouldRunMatchaColorization,
 } from '@/lib/matcha-filter';
+import { readPngResponse, verifyPngAlpha } from '@/lib/png-alpha-verification';
+import {
+  seedreamPackSpendableBalance,
+  supportsSeedreamImagePack,
+} from '@/lib/seedream-image-pack';
+import {
+  seedreamLayerizeSubmissionEnabled,
+  seedreamWorkflowsV2Enabled,
+} from '@/lib/seedream-workflow-flags';
 
+import { fetchImageForDownload } from './download';
 import { buildFalWebhookUrl } from './fal-webhook';
 
 type ImageTaskRow = typeof aiTask.$inferSelect;
 type ModerationPayload = Pick<AITaskResult, 'taskInfo' | 'taskResult'>;
+function privateWorkflowProvider(
+  provider: AIProvider,
+  taskId: string,
+  model: string
+) {
+  return seedreamWorkflowsV2Enabled &&
+    taskId.startsWith('intent_') &&
+    model.startsWith('bytedance/seedream/v5.5/') &&
+    provider instanceof FalProvider
+    ? new FalProvider({ ...provider.configs, customStorage: false })
+    : seedreamWorkflowsV2Enabled &&
+        taskId.startsWith('intent_') &&
+        model.startsWith('bytedance/seedream/v5.5/') &&
+        provider instanceof KieImageProvider
+      ? new KieImageProvider({ ...provider.configs, customStorage: false })
+      : provider;
+}
 
-function allowedSafetyMetadata(decision: SafetyDecision) {
+function allowedSafetyMetadata(decision?: SafetyDecision) {
   return {
     safetyStatus: 'allowed',
-    safetyCategory: decision.category,
-    safetySeverity: decision.severity,
-    safetySource: decision.source,
-    safetyConfidence: decision.confidence,
+    safetyCategory: decision?.category ?? '',
+    safetySeverity: decision?.severity ?? 'none',
+    safetySource: decision?.source ?? 'none',
+    safetyConfidence: decision?.confidence ?? 0,
     safetyReviewStatus: 'not_required',
     safetyAction: 'allowed',
   };
@@ -217,12 +259,146 @@ async function completeTaskAfterOutputSafety(params: {
     }
     return false;
   }
+  let alphaVerification:
+    | Array<Awaited<ReturnType<typeof verifyPngAlpha>>>
+    | undefined;
+  if (seedreamWorkflowsV2Enabled && params.taskId.startsWith('intent_')) {
+    const task = await findTask(params.taskId);
+    const options = JSON.parse(task?.options || '{}');
+    if (
+      task?.model.startsWith('bytedance/seedream/v5.5/') &&
+      options.background === 'transparent'
+    ) {
+      alphaVerification = [];
+      for (const imageUrl of outputImageUrls(params.result)) {
+        // Network/storage failures propagate for reconciliation. A decoded,
+        // opaque result is a confirmed non-deliverable transparency task.
+        const bytes = await readPngResponse(
+          await fetchImageForDownload(imageUrl)
+        );
+        let checked: Awaited<ReturnType<typeof verifyPngAlpha>>;
+        try {
+          checked = await verifyPngAlpha(bytes);
+        } catch {
+          await updateTask({
+            taskId: params.taskId,
+            status: AITaskStatus.FAILED,
+            taskResult: {
+              errorCode: 'OUTPUT_INVALID',
+              errorMessage:
+                'The transparent PNG could not be validated. Credits were restored.',
+            },
+          });
+          return false;
+        }
+        if (!checked.verified) {
+          await updateTask({
+            taskId: params.taskId,
+            status: AITaskStatus.FAILED,
+            taskResult: {
+              errorCode: 'OUTPUT_INVALID',
+              errorMessage:
+                'The output has no transparent pixels. Credits were restored.',
+              alphaVerification: checked,
+            },
+          });
+          return false;
+        }
+        alphaVerification.push(checked);
+      }
+      if (!alphaVerification.length)
+        throw new Error('Transparent output missing; reconciliation required');
+    }
+  }
+  let persistedInfo = params.result.taskInfo;
+  if (seedreamWorkflowsV2Enabled && params.taskId.startsWith('intent_')) {
+    const task = await findTask(params.taskId);
+    if (task?.model.startsWith('bytedance/seedream/v5.5/')) {
+      try {
+        const originals = params.result.taskInfo?.images || [];
+        const expected = JSON.parse(task.options || '{}');
+        const outputLimit = task.model.endsWith('/layerize')
+          ? Math.min(Number(expected.max_images) || 6, 15)
+          : Math.min(Number(expected.num_images) || 1, 4);
+        if (!originals.length || originals.length > outputLimit)
+          throw new Error('OUTPUT_INVALID: unexpected output count');
+        const stored: Array<Awaited<ReturnType<typeof persistCreativeAsset>>> =
+          [];
+        for (const [index, image] of originals.entries()) {
+          if (!image.imageUrl) throw new Error('Output URL missing');
+          const source = image.imageUrl;
+          stored.push(
+            await persistCreativeAsset({
+              userId: task.userId,
+              taskId: task.id,
+              index,
+              model: task.model,
+              load: async () =>
+                readPngResponse(await fetchImageForDownload(source)),
+            })
+          );
+        }
+        persistedInfo = {
+          ...params.result.taskInfo,
+          images: originals.map((image, index) => ({
+            ...image,
+            id: stored[index].id,
+            imageUrl: stored[index].url,
+          })),
+          layers: params.result.taskInfo?.layers?.map((layer, index) => ({
+            ...layer,
+            image: {
+              ...layer.image,
+              url: stored[index].url,
+              width: stored[index].width,
+              height: stored[index].height,
+            },
+          })),
+        };
+      } catch (error) {
+        if (
+          error instanceof Error &&
+          error.message.startsWith('OUTPUT_INVALID')
+        ) {
+          await updateTask({
+            taskId: task.id,
+            status: AITaskStatus.FAILED,
+            taskResult: {
+              errorCode: 'OUTPUT_INVALID',
+              errorMessage:
+                'The generated file could not be validated. Credits were restored.',
+            },
+          });
+          return false;
+        }
+        await db()
+          .update(aiTask)
+          .set({
+            taskResult: JSON.stringify({
+              ...params.result.taskInfo,
+              reconciliationRequired: true,
+              errorCategory: 'storage_failed',
+            }),
+            status: AITaskStatus.PROCESSING,
+          })
+          .where(
+            and(
+              eq(aiTask.id, task.id),
+              ne(aiTask.status, AITaskStatus.SUCCESS),
+              ne(aiTask.status, AITaskStatus.FAILED)
+            )
+          );
+        throw new Error('STORAGE_FAILED: output persistence requires retry');
+      }
+    }
+  }
   await updateTask({
     taskId: params.taskId,
     status: AITaskStatus.SUCCESS,
     taskResult: {
       ...(params.result.taskResult ?? {}),
-      ...(params.result.taskInfo ?? {}),
+      ...(persistedInfo ?? {}),
+      ...(alphaVerification ? { alphaVerification } : {}),
       ...(decision?.category === 'moderation_unavailable'
         ? {
             moderationReviewStatus: 'unavailable',
@@ -357,14 +533,43 @@ function resolveProvider(configs: ConfigMap, providerName: string): AIProvider {
         return { url: result.url };
       }
     : undefined;
-  if (providerName === 'fal' && configs.fal_api_key) {
-    return new FalProvider({
-      apiKey: configs.fal_api_key,
+  if (
+    (providerName === 'fal' && configs.fal_api_key) ||
+    (providerName === 'kie' && configs.kie_api_key)
+  ) {
+    const Provider = providerName === 'kie' ? KieImageProvider : FalProvider;
+    return new Provider({
+      apiKey:
+        providerName === 'kie' ? configs.kie_api_key : configs.fal_api_key,
       customStorage: Boolean(storage),
       saveFiles: storage
         ? async (files) => {
             const saved = await Promise.all(
               files.map(async (file) => {
+                if (providerName === 'kie') {
+                  const response = await fetchImageForDownload(file.url);
+                  const bytes = new Uint8Array(await response.arrayBuffer());
+                  const png =
+                    bytes[0] === 137 &&
+                    bytes[1] === 80 &&
+                    bytes[2] === 78 &&
+                    bytes[3] === 71;
+                  const jpeg =
+                    bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+                  if (!png && !jpeg)
+                    throw new Error('Unsupported Kie image bytes');
+                  const result = await storage.uploadFile({
+                    body: bytes,
+                    key: file.key.replace(
+                      /\.(png|jpe?g)$/i,
+                      png ? '.png' : '.jpg'
+                    ),
+                    contentType: png ? 'image/png' : 'image/jpeg',
+                  });
+                  if (!result.success || !result.url)
+                    throw new Error('Failed to persist Kie image');
+                  return { ...file, url: result.url };
+                }
                 const result = await storage.downloadAndUpload({
                   url: file.url,
                   key: file.key,
@@ -455,8 +660,6 @@ export async function prepareAnonymousImage(params: {
   options?: Record<string, unknown>;
 }) {
   const validated = validateAnonymousImageInput(params);
-  const safety = classifyPromptLocally(validated.prompt);
-  if (!safety.allowed) throw new Error(safety.publicMessage);
   const configs = await getAllConfigs();
   const moderation = moderationConfig(configs);
   if (moderation.apiKey) {
@@ -560,8 +763,6 @@ export async function claimAnonymousImage(params: {
 }) {
   await assertUserSafetyAllowed(params.userId);
   const prompt = params.prompt.trim().slice(0, IMAGE_MAX_PROMPT_LENGTH);
-  const safety = classifyPromptLocally(prompt);
-  if (!safety.allowed) throw new Error(safety.publicMessage);
   const [existing] = await db()
     .select({ id: aiTask.id })
     .from(aiTask)
@@ -589,7 +790,7 @@ export async function claimAnonymousImage(params: {
     prompt,
     costCredits: 0,
     options: { source: 'anonymous_trial' },
-    safety: allowedSafetyMetadata(safety),
+    safety: allowedSafetyMetadata(),
   });
   await db()
     .update(aiTask)
@@ -605,7 +806,22 @@ export async function claimAnonymousImage(params: {
 
 function parseTaskResult(task: ImageTaskRow) {
   let images: Array<{ imageUrl?: string }> = [];
+  let layers: unknown;
+  let batchSettlement:
+    | {
+        requested: number;
+        delivered: number;
+        refundedCredits: number;
+        refundedImages?: number;
+      }
+    | undefined;
   let errorMessage = '';
+  let errorCategory: ReturnType<typeof generationFailureCategory> | undefined =
+    task.status === AITaskStatus.FAILED
+      ? task.safetyStatus === 'blocked' || task.safetyStatus === 'quarantined'
+        ? 'safety_block'
+        : 'unknown'
+      : undefined;
   let providerStatus = '';
   let queuePosition: number | undefined;
   let inferenceTime: number | undefined;
@@ -625,6 +841,19 @@ function parseTaskResult(task: ImageTaskRow) {
     try {
       const parsed = JSON.parse(task.taskResult as string);
       images = parsed?.images ?? [];
+      if (parsed?.batchSettlement) batchSettlement = parsed.batchSettlement;
+      if (
+        task.status === 'success' &&
+        task.model === 'bytedance/seedream/v5.5/layerize' &&
+        Array.isArray(parsed?.layers)
+      )
+        layers = parsed.layers;
+      if (errorCategory === 'unknown') {
+        errorCategory = generationFailureCategory(
+          parsed?.errorMessage ?? '',
+          parsed?.errorCode ?? ''
+        );
+      }
       errorMessage = getPublicGenerationError(parsed?.errorMessage ?? '');
       providerStatus = parsed?.status ?? '';
       queuePosition =
@@ -653,10 +882,18 @@ function parseTaskResult(task: ImageTaskRow) {
     status: task.status,
     costCredits: task.costCredits,
     createdAt: task.createdAt,
-    images,
+    images:
+      task.id.startsWith('intent_') && task.status !== 'success' ? [] : images,
+    ...(layers ? { layers } : {}),
+    ...(batchSettlement ? { batchSettlement } : {}),
     errorMessage,
+    errorCategory,
     providerStatus,
     queuePosition,
+    queue:
+      task.status === AITaskStatus.PENDING
+        ? providerImageQueue(providerStatus, queuePosition)
+        : undefined,
     inferenceTime,
     seed,
     options,
@@ -728,11 +965,19 @@ export async function getOwnedImageDownload(
   userId: string,
   imageIndex = 0
 ) {
+  return getImageDownload(taskId, imageIndex, userId);
+}
+
+export async function getImageDownload(
+  taskId: string,
+  imageIndex = 0,
+  userId?: string
+) {
   if (!Number.isSafeInteger(imageIndex) || imageIndex < 0) return null;
   const task = await findTask(taskId);
   if (
     !task ||
-    task.userId !== userId ||
+    (userId !== undefined && task.userId !== userId) ||
     task.mediaType !== AIMediaType.IMAGE ||
     task.status !== AITaskStatus.SUCCESS ||
     task.deletedAt
@@ -745,7 +990,6 @@ export async function getOwnedImageDownload(
 
   return {
     imageUrl,
-    prompt: task.prompt,
     model: task.model,
   };
 }
@@ -811,7 +1055,7 @@ export async function generateImage(params: {
       : undefined;
 
   try {
-    const result = await provider.generate({
+    const submission: Parameters<AIProvider['generate']>[0] = {
       params: {
         mediaType: AIMediaType.IMAGE,
         model: resolvedModel,
@@ -819,7 +1063,14 @@ export async function generateImage(params: {
         options: sanitizedOptions,
         callbackUrl,
       },
-    });
+    };
+    if (await deferImageSubmission(task, submission.params))
+      return {
+        id: task.id,
+        status: AITaskStatus.PENDING,
+        costCredits: task.costCredits,
+      };
+    const result = await provider.generate(submission);
 
     await db()
       .update(aiTask)
@@ -902,14 +1153,21 @@ export async function generateImageEdit(params: {
   });
 
   try {
-    const result = await provider.generate({
+    const submission: Parameters<AIProvider['generate']>[0] = {
       params: {
         mediaType: AIMediaType.IMAGE,
         model: editModel,
         prompt,
         options,
       },
-    });
+    };
+    if (await deferImageSubmission(task, submission.params))
+      return {
+        id: task.id,
+        status: AITaskStatus.PENDING,
+        costCredits: task.costCredits,
+      };
+    const result = await provider.generate(submission);
     await db()
       .update(aiTask)
       .set({
@@ -941,29 +1199,67 @@ export async function generateImageEdit(params: {
  * and never substitutes another model. New models are guarded by admin flags
  * until their paid acceptance run is explicitly approved. */
 export async function runCreativeImage(params: {
+  maxImages?: unknown;
+  recognizeText?: unknown;
+  intent?: { taskId: string; requestHash: string };
+  editBranchId?: string;
   userId: string;
   model: string;
   operation: string;
   prompt?: string;
   imageUrls?: string[];
-  size?: string;
+  size?: unknown;
   quality?: string;
   resolution?: unknown;
   outputFormat?: string;
   outputCount?: unknown;
   maskUrl?: string;
   conversationParts?: Array<Record<string, unknown>>;
+  editParentId?: string;
   confirmedCredits?: unknown;
   pricingVersion?: unknown;
 }) {
+  if (params.intent) {
+    const existing = await findTask(params.intent.taskId);
+    if (existing) {
+      const options = JSON.parse(existing.options || '{}');
+      if (
+        existing.userId !== params.userId ||
+        options.requestHash !== params.intent.requestHash
+      )
+        throw new Error('Intent already used for another request');
+      return {
+        id: existing.id,
+        status: existing.status,
+        costCredits: existing.costCredits,
+      };
+    }
+  }
+  if (
+    params.operation === 'layerize' &&
+    (params.maskUrl ||
+      params.conversationParts ||
+      params.editParentId ||
+      params.editBranchId)
+  )
+    throw new Error('Unsupported layer separation parameters');
   requireProductionCreativeModel(params.model);
   const { request, version, inputMegapixels } =
     await priceCreativeRequest(params);
-  assertConfirmedQuote(
-    params.confirmedCredits,
-    params.pricingVersion,
-    request.credits
-  );
+  if (params.operation === 'layerize') {
+    if (!seedreamLayerizeSubmissionEnabled || !params.intent)
+      throw new Error('AI layer separation is not yet available');
+    if (
+      params.confirmedCredits !== request.credits ||
+      params.pricingVersion !== LAYERIZE_PRICING_VERSION
+    )
+      throw new Error('Review the current layer separation quote');
+  } else
+    assertConfirmedQuote(
+      params.confirmedCredits,
+      params.pricingVersion,
+      request.credits
+    );
   await assertPaidGenerationAllowed(params.userId);
   const configs = await getAllConfigs();
   if (!isCreativeModelLive(configs, request.model.id)) {
@@ -971,8 +1267,17 @@ export async function runCreativeImage(params: {
       `${request.model.label} is awaiting paid acceptance and production enablement`
     );
   }
-  const provider = resolveProvider(configs, request.model.provider);
-  const options = buildCreativeImageOptions(request);
+  const options: Record<string, unknown> =
+    params.operation === 'layerize'
+      ? {
+          image_url: request.imageUrls[0],
+          image_size: request.size,
+          max_images: params.maxImages,
+          enable_text_recognition: params.recognizeText,
+          output_format: 'png',
+          enable_safety_checker: true,
+        }
+      : buildCreativeImageOptions(request);
   if (params.conversationParts && request.model.provider === 'gemini') {
     options.conversation_parts = params.conversationParts;
   }
@@ -1003,14 +1308,97 @@ export async function runCreativeImage(params: {
       request.prompt = annotatedPrompt;
     }
   }
+  const provider = privateWorkflowProvider(
+    resolveProvider(
+      configs,
+      selectedImageProvider(configs, request.model.provider, {
+        mediaType: AIMediaType.IMAGE,
+        model: request.providerModel,
+        prompt: request.prompt,
+        options,
+      })
+    ),
+    params.intent?.taskId || '',
+    request.providerModel
+  );
+  let editChain:
+    | {
+        edit_parent: string;
+        edit_root: string;
+        edit_round: number;
+        edit_branch: string;
+      }
+    | undefined;
+  if (params.editParentId) {
+    if (
+      params.editBranchId &&
+      !/^[a-zA-Z0-9_-]{1,100}$/.test(params.editBranchId)
+    )
+      throw new Error('Invalid branch identifier');
+    if (request.operation !== 'edit' || params.editParentId.length > 128) {
+      throw new Error('Invalid edit history reference');
+    }
+    const parent = await findTask(params.editParentId);
+    if (
+      !parent ||
+      parent.userId !== params.userId ||
+      parent.status !== 'success'
+    ) {
+      throw new Error('Edit history reference unavailable');
+    }
+    const recorded = parseTaskResult(parent);
+    if (
+      !recorded.images.some(
+        (image) => image.imageUrl && request.imageUrls[0] === image.imageUrl
+      )
+    ) {
+      throw new Error('Choose an output from the selected edit round');
+    }
+    editChain = {
+      edit_parent: parent.id,
+      edit_branch:
+        params.editBranchId ||
+        (typeof recorded.options.edit_branch === 'string'
+          ? recorded.options.edit_branch
+          : parent.id),
+      edit_root:
+        typeof recorded.options.edit_root === 'string'
+          ? recorded.options.edit_root
+          : parent.id,
+      edit_round:
+        typeof recorded.options.edit_round === 'number'
+          ? recorded.options.edit_round + 1
+          : 1,
+    };
+  }
   const taskOptions = {
     ...options,
+    ...editChain,
+    ...(request.model.id === 'seedream-5.5' && params.operation !== 'layerize'
+      ? { aspect_ratio: request.size, resolution: request.resolution }
+      : {}),
+    ...(params.intent ? { requestHash: params.intent.requestHash } : {}),
     studioModelId: request.model.id,
     operation: request.operation,
     pricingVersion: version,
     quotedCredits: request.credits,
     inputMegapixels,
   };
+  if (request.imageUrls.some((url) => Boolean(creativeAssetId(url)))) {
+    const resolveReference = async (url: string) => {
+      const id = creativeAssetId(url);
+      return id ? signCreativeAssetUrl(id, params.userId) : url;
+    };
+    request.imageUrls = await Promise.all(
+      request.imageUrls.map(resolveReference)
+    );
+    if (Array.isArray(options.image_urls))
+      options.image_urls = await Promise.all(
+        options.image_urls.map((url: string) => resolveReference(url))
+      );
+    if (typeof options.image_url === 'string')
+      options.image_url = await resolveReference(options.image_url);
+  }
   const safety = await moderateAndEnforce({
     userId: params.userId,
     prompt: request.prompt,
@@ -1026,6 +1414,7 @@ export async function runCreativeImage(params: {
     options: taskOptions,
   });
   const task = await createTask({
+    id: params.intent?.taskId,
     userId: params.userId,
     mediaType: AIMediaType.IMAGE,
     provider: provider.name,
@@ -1034,9 +1423,25 @@ export async function runCreativeImage(params: {
     costCredits: request.credits,
     options: taskOptions,
     safety: allowedSafetyMetadata(safety),
+  }).catch(async (error) => {
+    // Another request may win the primary-key insertion after our initial read.
+    // Only the winner submits to fal; the loser reports that same stored task.
+    if (params.intent) {
+      const existing = await findTask(params.intent.taskId);
+      if (
+        existing?.userId === params.userId &&
+        JSON.parse(existing.options || '{}').requestHash ===
+          params.intent.requestHash
+      ) {
+        return { ...existing, replay: true };
+      }
+    }
+    throw error;
   });
+  if (task.replay)
+    return { id: task.id, status: task.status, costCredits: task.costCredits };
   try {
-    const result = await provider.generate({
+    const submission: Parameters<AIProvider['generate']>[0] = {
       params: {
         mediaType: AIMediaType.IMAGE,
         model: request.providerModel,
@@ -1047,7 +1452,14 @@ export async function runCreativeImage(params: {
             ? buildFalWebhookUrl(configs.app_url, task.id)
             : undefined,
       },
-    });
+    };
+    if (await deferImageSubmission(task, submission.params))
+      return {
+        id: task.id,
+        status: AITaskStatus.PENDING,
+        costCredits: task.costCredits,
+      };
+    const result = await provider.generate(submission);
     if (result.taskStatus === ProviderTaskStatus.SUCCESS) {
       const allowed = await completeTaskAfterOutputSafety({
         taskId: task.id,
@@ -1067,7 +1479,14 @@ export async function runCreativeImage(params: {
         status: AITaskStatus.PROCESSING,
         taskResult: JSON.stringify(result.taskResult ?? {}),
       })
-      .where(eq(aiTask.id, task.id));
+      .where(
+        and(
+          eq(aiTask.id, task.id),
+          ne(aiTask.status, AITaskStatus.SUCCESS),
+          ne(aiTask.status, AITaskStatus.FAILED),
+          ne(aiTask.status, AITaskStatus.CANCELED)
+        )
+      );
     return {
       id: task.id,
       status: AITaskStatus.PROCESSING,
@@ -1076,12 +1495,45 @@ export async function runCreativeImage(params: {
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Creative image request failed';
+    if (
+      params.intent &&
+      /STORAGE_FAILED|timed? ?out|timeout|fetch failed|network|abort|no request_id|\b50[234]\b/i.test(
+        message
+      )
+    ) {
+      // A submission can have reached fal even when its response was lost.
+      // Keep the existing debit and task identity until webhook/operator reconciliation.
+      await db()
+        .update(aiTask)
+        .set({
+          status: AITaskStatus.PROCESSING,
+          taskResult: JSON.stringify({
+            reconciliationRequired: true,
+            errorCategory: 'submission_unknown',
+          }),
+        })
+        .where(
+          and(
+            eq(aiTask.id, task.id),
+            ne(aiTask.status, AITaskStatus.SUCCESS),
+            ne(aiTask.status, AITaskStatus.FAILED),
+            ne(aiTask.status, AITaskStatus.CANCELED)
+          )
+        );
+      return {
+        id: task.id,
+        status: AITaskStatus.PROCESSING,
+        costCredits: request.credits,
+      };
+    }
     await updateTask({
       taskId: task.id,
       status: AITaskStatus.FAILED,
       taskResult: { errorMessage: message },
       safety: providerSafetyMetadata(message) ?? undefined,
     });
+    if (params.operation === 'layerize')
+      return { id: task.id, status: AITaskStatus.FAILED, costCredits: 0 };
     throw new Error(getPublicGenerationError(message));
   }
 }
@@ -1096,7 +1548,7 @@ export async function preflightCreativeImage(params: {
   operation: string;
   prompt?: string;
   imageUrls?: string[];
-  size?: string;
+  size?: unknown;
   quality?: string;
   resolution?: unknown;
   outputFormat?: string;
@@ -1112,10 +1564,21 @@ export async function preflightCreativeImage(params: {
       `${request.model.label} is awaiting paid acceptance and production enablement`
     );
   }
-  resolveProvider(configs, request.model.provider);
   const options = buildCreativeImageOptions(request);
+  resolveProvider(
+    configs,
+    selectedImageProvider(configs, request.model.provider, {
+      mediaType: AIMediaType.IMAGE,
+      model: request.providerModel,
+      prompt: request.prompt,
+      options,
+    })
+  );
   const taskOptions = {
     ...options,
+    ...(request.model.id === 'seedream-5.5'
+      ? { aspect_ratio: request.size, resolution: request.resolution }
+      : {}),
     studioModelId: request.model.id,
     operation: request.operation,
     pricingVersion: version,
@@ -1136,10 +1599,26 @@ export async function preflightCreativeImage(params: {
     prompt: request.prompt,
     options: taskOptions,
   });
-  const balance = await getBalance(params.userId);
+  const packEligible = supportsSeedreamImagePack(
+    request.model.id,
+    request.operation,
+    request.size,
+    request.imageUrls.length,
+    request.resolution
+  );
+  const [generalBalance, seedreamPackImages] = await Promise.all([
+    getBalance(params.userId),
+    packEligible ? getSeedreamPackImages(params.userId) : 0,
+  ]);
+  const balance = seedreamPackSpendableBalance(
+    generalBalance,
+    seedreamPackImages,
+    request.credits
+  );
   return {
     credits: request.credits,
     balance,
+    generalBalance,
     shortfall: Math.max(0, request.credits - balance),
     canGenerate: balance >= request.credits,
     model: request.model.id,
@@ -1234,7 +1713,7 @@ export async function runCreativeUtility(params: {
     safety: allowedSafetyMetadata(safety),
   });
   try {
-    const result = await provider.generate({
+    const submission: Parameters<AIProvider['generate']>[0] = {
       params: {
         mediaType: AIMediaType.IMAGE,
         model: definition.model,
@@ -1242,7 +1721,14 @@ export async function runCreativeUtility(params: {
         options,
         callbackUrl: buildFalWebhookUrl(configs.app_url, task.id),
       },
-    });
+    };
+    if (await deferImageSubmission(task, submission.params))
+      return {
+        id: task.id,
+        status: AITaskStatus.PENDING,
+        costCredits: task.costCredits,
+      };
+    const result = await provider.generate(submission);
     await db()
       .update(aiTask)
       .set({
@@ -1542,7 +2028,11 @@ export async function refreshMediaToolTask(taskId: string, userId: string) {
     return parseMediaToolTask((await findTask(taskId)) ?? task);
   }
 
-  const provider = resolveProvider(configs, task.provider);
+  const provider = privateWorkflowProvider(
+    resolveProvider(configs, task.provider),
+    task.id,
+    task.model
+  );
   if (!provider.query)
     throw new Error('Provider does not support task polling');
 
@@ -1618,7 +2108,9 @@ export async function refreshMediaToolTask(taskId: string, userId: string) {
             '[images] matcha colorization pass failed to start; using neutralized result',
             {
               taskId: task.id,
-              message: error instanceof Error ? error.message : String(error),
+              errorCategory: generationFailureCategory(
+                error instanceof Error ? error.message : String(error)
+              ),
             }
           );
           await completeTaskAfterOutputSafety({
@@ -1697,6 +2189,124 @@ export async function refreshMediaToolTask(taskId: string, userId: string) {
   return parseMediaToolTask((await findTask(taskId))!);
 }
 
+async function deferImageSubmission(
+  task: any,
+  params: import('@/core/ai/types').AIGenerateParams
+) {
+  const readyAt = JSON.parse(task.options || '{}')._freeQueueReadyAt;
+  if (typeof readyAt !== 'number' || readyAt <= Date.now()) return false;
+  await db()
+    .update(aiTask)
+    .set({
+      status: AITaskStatus.PENDING,
+      taskResult: JSON.stringify({
+        status: 'IN_QUEUE',
+        _localQueue: { readyAt, params },
+      }),
+    })
+    .where(eq(aiTask.id, task.id));
+  return true;
+}
+
+async function dispatchQueuedImage(task: any) {
+  const queue = JSON.parse(task.taskResult || '{}')._localQueue;
+  if (!queue || task.status !== AITaskStatus.PENDING) return task;
+  const rights = await freeImageSchedule(task.userId);
+  if (queue.readyAt > Date.now() && rights.restricted) return task;
+  const [lease] = await db()
+    .update(aiTask)
+    .set({ status: AITaskStatus.PROCESSING, updatedAt: new Date() })
+    .where(
+      and(
+        eq(aiTask.id, task.id),
+        eq(aiTask.status, AITaskStatus.PENDING),
+        isNull(aiTask.taskId),
+        isNull(aiTask.deletedAt)
+      )
+    )
+    .returning({ id: aiTask.id });
+  if (!lease) return (await findTask(task.id))!;
+  try {
+    await assertPaidGenerationAllowed(task.userId);
+    const configs = await getAllConfigs();
+    const provider = privateWorkflowProvider(
+      resolveProvider(configs, task.provider),
+      task.id,
+      task.model
+    );
+    const result = await provider.generate({ params: queue.params });
+    if (result.taskStatus === ProviderTaskStatus.SUCCESS) {
+      await completeTaskAfterOutputSafety({ taskId: task.id, configs, result });
+    } else {
+      await db()
+        .update(aiTask)
+        .set({
+          taskId: result.taskId,
+          status: AITaskStatus.PROCESSING,
+          taskResult: JSON.stringify(result.taskResult ?? {}),
+        })
+        .where(
+          and(
+            eq(aiTask.id, task.id),
+            ne(aiTask.status, AITaskStatus.SUCCESS),
+            ne(aiTask.status, AITaskStatus.FAILED),
+            ne(aiTask.status, AITaskStatus.CANCELED)
+          )
+        );
+    }
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Image generation failed';
+    // Never resubmit an ambiguous provider request; preserve reconciliation via webhook.
+    if (
+      /timeout|timed out|fetch failed|network|abort|no request_id|\b50[234]\b/i.test(
+        message
+      )
+    ) {
+      await db()
+        .update(aiTask)
+        .set({
+          taskResult: JSON.stringify({ status: 'SUBMISSION_UNCONFIRMED' }),
+        })
+        .where(
+          and(
+            eq(aiTask.id, task.id),
+            eq(aiTask.status, AITaskStatus.PROCESSING),
+            isNull(aiTask.taskId)
+          )
+        );
+    } else
+      await updateTask({
+        taskId: task.id,
+        status: AITaskStatus.FAILED,
+        taskResult: { errorMessage: message },
+        safety: providerSafetyMetadata(message) ?? undefined,
+      });
+  }
+  return (await findTask(task.id))!;
+}
+
+export async function dispatchDueImages() {
+  const tasks = await db()
+    .select()
+    .from(aiTask)
+    .where(
+      and(
+        eq(aiTask.mediaType, AIMediaType.IMAGE),
+        eq(aiTask.status, AITaskStatus.PENDING),
+        isNull(aiTask.taskId),
+        isNull(aiTask.deletedAt),
+        sql`json_extract(CASE WHEN json_valid(${aiTask.taskResult}) THEN ${aiTask.taskResult} ELSE '{}' END,'$._localQueue.readyAt') IS NOT NULL`
+      )
+    )
+    .orderBy(aiTask.createdAt)
+    .limit(20);
+  await Promise.allSettled(
+    tasks.map((task: typeof aiTask.$inferSelect) => dispatchQueuedImage(task))
+  );
+  return { visited: tasks.length };
+}
+
 export async function refreshImageTask(taskId: string, userId: string) {
   const task = await findTask(taskId);
   if (!task || task.userId !== userId || task.mediaType !== AIMediaType.IMAGE) {
@@ -1712,7 +2322,11 @@ export async function refreshImageTask(taskId: string, userId: string) {
   }
 
   if (!task.taskId) {
-    return parseTaskResult(task);
+    const current = await dispatchQueuedImage(task);
+    return {
+      ...parseTaskResult(current),
+      queue: await localImageQueueStatus(current),
+    };
   }
 
   // Multiple browser queries (active result + gallery recovery) can ask for
@@ -1740,7 +2354,11 @@ export async function refreshImageTask(taskId: string, userId: string) {
   }
 
   const configs = await getAllConfigs();
-  const provider = resolveProvider(configs, task.provider);
+  const provider = privateWorkflowProvider(
+    resolveProvider(configs, task.provider),
+    task.id,
+    task.model
+  );
 
   if (!provider.query) {
     throw new Error('Provider does not support task polling');
@@ -1771,6 +2389,34 @@ export async function refreshImageTask(taskId: string, userId: string) {
       /Fal (?:status|result) request failed \((?:400|401|403|404|422)\)/.test(
         message
       );
+    if (task.id.startsWith('intent_')) {
+      // A failed status GET is not evidence that inference failed. Preserve
+      // the provider request so the next poll/webhook can reconcile it.
+      let previous: Record<string, unknown> = {};
+      try {
+        previous = JSON.parse(task.taskResult || '{}');
+      } catch {
+        /* legacy payload */
+      }
+      await db()
+        .update(aiTask)
+        .set({
+          taskResult: JSON.stringify({
+            ...previous,
+            reconciliationRequired: true,
+            errorCategory: 'status_unknown',
+          }),
+        })
+        .where(
+          and(
+            eq(aiTask.id, task.id),
+            ne(aiTask.status, AITaskStatus.SUCCESS),
+            ne(aiTask.status, AITaskStatus.FAILED),
+            ne(aiTask.status, AITaskStatus.CANCELED)
+          )
+        );
+      return parseTaskResult((await findTask(taskId))!);
+    }
 
     // Do not leave an unrecoverable or abandoned provider task spinning
     // forever. Temporary network/5xx failures remain retryable for eight
@@ -1782,7 +2428,7 @@ export async function refreshImageTask(taskId: string, userId: string) {
         providerTaskId: task.taskId,
         provider: task.provider,
         model: task.model,
-        message,
+        errorCategory: generationFailureCategory(message),
       });
       await updateTask({
         taskId: task.id,
@@ -1799,7 +2445,7 @@ export async function refreshImageTask(taskId: string, userId: string) {
       providerTaskId: task.taskId,
       provider: task.provider,
       model: task.model,
-      message,
+      errorCategory: generationFailureCategory(message),
     });
     return parseTaskResult(task);
   }
@@ -1817,9 +2463,11 @@ export async function refreshImageTask(taskId: string, userId: string) {
       providerTaskId: task.taskId,
       provider: task.provider,
       model: task.model,
-      status: result.taskInfo?.status || result.taskStatus,
-      errorCode: result.taskInfo?.errorCode || '',
-      message: providerError,
+      status: result.taskStatus,
+      errorCategory: generationFailureCategory(
+        providerError,
+        result.taskInfo?.errorCode
+      ),
     });
     await updateTask({
       taskId: task.id,
@@ -1896,19 +2544,52 @@ export async function completeImageTaskFromFalWebhook(params: {
   }
 
   if (params.status !== 'OK') {
-    const message =
-      typeof params.error === 'string'
-        ? params.error
-        : (params.error as any)?.message || 'Fal image generation failed';
+    let failure = {
+      errorMessage: formatFalFailure({
+        payload: params.payload,
+        fallback:
+          typeof params.error === 'string'
+            ? params.error
+            : formatFalFailure({
+                payload: params.error,
+                fallback: 'Fal image generation failed',
+              }),
+        requestId: params.providerTaskId,
+      }),
+      errorCode: '',
+    };
+    try {
+      const provider = resolveProvider(await getAllConfigs(), 'fal');
+      if (
+        provider instanceof FalProvider &&
+        !formatFalErrorDetail(params.payload)
+      ) {
+        const details = await provider.readFailureDetails(
+          params.providerTaskId,
+          task.model,
+          typeof task.taskResult === 'string'
+            ? JSON.parse(task.taskResult || '{}')
+            : task.taskResult
+        );
+        if (details) failure = details;
+      }
+    } catch {
+      // Keep the callback error and settle the task even if detail lookup fails.
+    }
+    const message = failure.errorMessage;
     await updateTask({
       taskId: task.id,
       status: AITaskStatus.FAILED,
-      taskResult: { status: 'ERROR', errorMessage: message },
+      taskResult: { status: 'ERROR', ...failure },
       safety: providerSafetyMetadata(message) ?? undefined,
     });
   } else {
     const configs = await getAllConfigs();
-    const provider = resolveProvider(configs, 'fal');
+    const provider = privateWorkflowProvider(
+      resolveProvider(configs, 'fal'),
+      task.id,
+      task.model
+    );
     if (!(provider instanceof FalProvider)) {
       throw new Error('Fal provider is unavailable');
     }

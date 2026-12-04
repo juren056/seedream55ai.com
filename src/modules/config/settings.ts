@@ -1,3 +1,7 @@
+import {
+  imageProviderSetting,
+  KIE_ROUTABLE_MODELS,
+} from '@/config/image-provider-routing';
 /**
  * Settings definitions — tabs, groups, and fields.
  *
@@ -7,6 +11,7 @@
 
 import { PAYMENT_NOTIFICATION_SETTINGS } from '@/lib/payment-notification-config';
 import { DEFAULT_PAYMENT_NOTIFICATION_TEMPLATE } from '@/lib/payment-notification-template';
+import { WAFFO_MERCHANT_ID, WAFFO_STORE_ID } from '@/lib/waffo-config';
 
 export interface Setting {
   name: string;
@@ -118,6 +123,7 @@ export function getSettingGroups(): SettingGroup[] {
       description: 'Creem payment gateway',
       tab: 'payment',
     },
+    { name: 'waffo', title: 'Waffo Pancake', tab: 'payment' },
     {
       name: 'paypal',
       title: 'PayPal',
@@ -166,6 +172,8 @@ export function getSettingGroups(): SettingGroup[] {
     },
 
     // AI
+    { name: 'kie', title: 'Kie', tab: 'ai' },
+    { name: 'apineed', title: 'APINeed', tab: 'ai' },
     {
       name: 'openai',
       title: 'OpenAI',
@@ -229,7 +237,7 @@ export function getSettingGroups(): SettingGroup[] {
       name: 'generation_feedback',
       title: 'Generation Feedback',
       description:
-        'First successful generation survey and automatic credit reward',
+        'First successful generation survey and manually approved credit reward',
       tab: 'customer_service',
     },
   ];
@@ -311,33 +319,36 @@ export function getSettings(): Setting[] {
 
     // ─── General / Credits ───────────────────────────────────────────
     {
-      name: 'initial_credits_enabled',
-      title: 'Grant credits on signup',
-      type: 'switch',
-      group: 'credit',
-      tab: 'general',
-    },
-    {
-      name: 'initial_credits_amount',
-      title: 'Credits amount',
+      name: 'promotional_daily_task_limit',
+      title: 'Daily free generation task limit',
       type: 'number',
-      placeholder: '100',
+      defaultValue: '-1',
+      tip: '-1 means unlimited; 0 disables this allowance. UTC daily limit across the site; paid-credit generation is excluded.',
       group: 'credit',
       tab: 'general',
     },
     {
-      name: 'initial_credits_valid_days',
-      title: 'Valid days',
+      name: 'promotional_daily_credit_limit',
+      title: 'Daily free generation credit budget',
       type: 'number',
-      placeholder: '365',
+      defaultValue: '1000',
+      tip: '-1 means unlimited; 0 disables this allowance. Counts submitted task quotes, including failed tasks. Does not change user refunds or registration rewards.',
       group: 'credit',
       tab: 'general',
     },
     {
-      name: 'initial_credits_description',
-      title: 'Description',
-      type: 'text',
-      placeholder: 'Welcome bonus',
+      name: 'registration_reward_credits',
+      title: 'Registration reward credits per user',
+      type: 'number',
+      defaultValue: '100',
+      group: 'credit',
+      tab: 'general',
+    },
+    {
+      name: 'registration_reward_valid_days',
+      title: 'Registration reward validity in days',
+      type: 'number',
+      defaultValue: '30',
       group: 'credit',
       tab: 'general',
     },
@@ -362,11 +373,11 @@ export function getSettings(): Setting[] {
     },
     {
       name: 'email_verification_enabled',
-      title: 'Require email verification on sign up',
+      title: 'Send email verification codes for trial eligibility',
       type: 'switch',
       group: 'email_auth',
       tab: 'auth',
-      defaultValue: 'false',
+      defaultValue: 'true',
     },
     {
       name: 'invite_code_required',
@@ -543,6 +554,67 @@ export function getSettings(): Setting[] {
       type: 'password',
       placeholder: 'whsec_xxx',
       group: 'stripe',
+      tab: 'payment',
+    },
+    {
+      name: 'stripe_managed_payments_tax_code',
+      title: 'Managed Payments Tax Code',
+      type: 'text',
+      placeholder: 'txcd_…',
+      group: 'stripe',
+      tab: 'payment',
+    },
+
+    // Waffo is an additional hosted method. Do not replace the Stripe default.
+    {
+      name: 'waffo_enabled',
+      title: 'Enable Waffo checkout',
+      type: 'switch',
+      group: 'waffo',
+      tab: 'payment',
+    },
+    {
+      name: 'waffo_merchant_id',
+      title: 'Merchant ID',
+      type: 'text',
+      defaultValue: WAFFO_MERCHANT_ID,
+      group: 'waffo',
+      tab: 'payment',
+    },
+    {
+      name: 'waffo_store_id',
+      title: 'Store ID',
+      type: 'text',
+      defaultValue: WAFFO_STORE_ID,
+      group: 'waffo',
+      tab: 'payment',
+    },
+    {
+      name: 'waffo_environment',
+      title: 'Environment',
+      type: 'select',
+      defaultValue: 'prod',
+      options: [
+        { label: 'Production', value: 'prod' },
+        { label: 'Test', value: 'test' },
+      ],
+      group: 'waffo',
+      tab: 'payment',
+    },
+    {
+      name: 'waffo_private_key',
+      title: 'RSA private key (PEM)',
+      type: 'password',
+      placeholder: 'PEM with escaped \\n line breaks',
+      group: 'waffo',
+      tab: 'payment',
+    },
+    {
+      name: 'waffo_product_ids_mapping',
+      title: 'Product mapping (JSON)',
+      type: 'textarea',
+      placeholder: '{"credits_boost":"PROD_..."}',
+      group: 'waffo',
       tab: 'payment',
     },
 
@@ -989,6 +1061,34 @@ export function getSettings(): Setting[] {
       tab: 'ai',
     },
 
+    {
+      name: 'apineed_api_key',
+      title: 'APINeed API Key',
+      type: 'password',
+      group: 'apineed',
+      tab: 'ai',
+    },
+    {
+      name: 'kie_api_key',
+      title: 'Kie API Key',
+      type: 'password',
+      group: 'kie',
+      tab: 'ai',
+    },
+    ...KIE_ROUTABLE_MODELS.map(
+      ({ id, label }): Setting => ({
+        name: imageProviderSetting(id),
+        title: label,
+        type: 'select',
+        group: 'kie',
+        tab: 'ai',
+        defaultValue: 'fal',
+        options: [
+          { label: 'Fal', value: 'fal' },
+          { label: 'Kie', value: 'kie' },
+        ],
+      })
+    ),
     // ─── AI / Fal ────────────────────────────────────────────────────
     {
       name: 'fal_api_key',
@@ -1109,7 +1209,7 @@ export function getSettings(): Setting[] {
       title: 'Reward credits',
       type: 'number',
       defaultValue: '10',
-      tip: 'Granted atomically after valid feedback is submitted.',
+      tip: 'Granted once after an administrator approves useful feedback.',
       group: 'generation_feedback',
       tab: 'customer_service',
     },

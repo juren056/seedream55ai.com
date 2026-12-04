@@ -1,0 +1,166 @@
+/* Seasonal campaign skin. Eligibility, prices and countdowns remain account-scoped. */
+.nov-promo-slot .membership-offer-banner[data-black-friday] {
+  background: #11100d;
+  border-bottom: 1px solid #8b753c;
+  color: #fff4d2;
+}
+.nov-promo-slot .membership-offer-banner[data-black-friday]::before {
+  display: none;
+}
+.nov-promo-slot [data-black-friday] .campaign-membership strong,
+.nov-promo-slot [data-black-friday] .campaign-clock,
+.nov-promo-slot [data-black-friday] .membership-offer-close {
+  color: #fff4d2;
+}
+.nov-promo-slot [data-black-friday] .campaign-membership strong svg {
+  color: #f7cf68;
+}
+.nov-promo-slot [data-black-friday] .campaign-action {
+  background: #f7cf68;
+  color: #19160d;
+}
+.nov-promo-slot [data-black-friday] .campaign-controls button span {
+  background: #f7cf68;
+}
+.nov-promo-slot [data-black-friday] .campaign-membership:focus-visible {
+  outline-color: #f7cf68;
+}
+.black-friday-preview,
+.membership-deadline[data-black-friday] {
+  --deal-ink: #fff4d2;
+  color: #fff4d2;
+  background: #14130f;
+  border: 1px solid #8b753c;
+  box-shadow: none;
+}
+.black-friday-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  border-radius: 16px;
+}
+.black-friday-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #f7cf68;
+  font-size: 12px;
+  font-weight: 700;
+}
+.black-friday-preview h3 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.black-friday-preview p {
+  margin: 10px 0 8px;
+  color: #e8dfc8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.black-friday-preview small,
+.membership-deadline[data-black-friday] .membership-deadline__message small {
+  display: block;
+  max-width: 64ch;
+  color: #cfc5aa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.black-friday-cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #f7cf68;
+  color: #19160d;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.black-friday-cta:hover {
+  background: #ffde8a;
+}
+.black-friday-cta:focus-visible {
+  outline: 2px solid #fff4d2;
+  outline-offset: 4px;
+}
+.membership-deadline[data-black-friday]::before {
+  display: none;
+}
+.membership-deadline[data-black-friday] .membership-deadline__offer {
+  border-color: #8b753c;
+}
+.membership-deadline[data-black-friday] .membership-deadline__seal {
+  color: #f7cf68;
+  background: #302a19;
+  transform: none;
+}
+.membership-deadline[data-black-friday]
+  .membership-deadline__discount
+  > strong {
+  color: #f7cf68;
+}
+.membership-deadline[data-black-friday] .membership-deadline__clock {
+  border-color: #8b753c;
+}
+.membership-deadline[data-black-friday] .membership-deadline__digits strong {
+  color: #fff4d2;
+  background: #242116;
+  border: 1px solid #695b37;
+  box-shadow: none;
+}
+#pricing[data-black-friday] .membership-discount-badge {
+  color: #19160d;
+  background: #f7cf68;
+  border: 1px solid #dfb64d;
+}
+@media (max-width: 640px) {
+  .black-friday-preview {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px;
+    gap: 20px;
+  }
+  .nov-promo-slot [data-black-friday] .campaign-membership strong {
+    font-size: 11px;
+  }
+  .nov-promo-slot [data-black-friday] .campaign-membership strong svg {
+    display: none;
+  }
+  .nov-promo-slot [data-black-friday] .campaign-action > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 520px) {
+  .membership-deadline[data-black-friday] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .membership-deadline[data-black-friday] .membership-deadline__offer {
+    padding: 0;
+    border: 0;
+  }
+  .membership-deadline[data-black-friday] .membership-deadline__discount {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .membership-deadline[data-black-friday]
+    .membership-deadline__discount
+    > span {
+    text-align: left;
+  }
+  .membership-deadline[data-black-friday] .membership-deadline__message h3 svg {
+    display: none;
+  }
+}

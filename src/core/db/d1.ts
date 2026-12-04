@@ -8,6 +8,14 @@ type D1Database = {
   dump(): Promise<ArrayBuffer>;
 };
 
+export function configuredD1Binding(): D1Database | undefined {
+  const runtime = globalThis as typeof globalThis & {
+    __CF_ENV__?: { DB?: D1Database };
+    __env__?: { DB?: D1Database };
+  };
+  return (runtime.__CF_ENV__ ?? runtime.__env__)?.DB;
+}
+
 // D1 singleton instance
 let d1DbInstance: ReturnType<typeof drizzle> | null = null;
 
@@ -19,9 +27,7 @@ let d1DbInstance: ReturnType<typeof drizzle> | null = null;
  * cloudflare presets also expose it as `globalThis.__env__` — check both.
  */
 function getD1Binding(): D1Database {
-  const g = globalThis as any;
-  const env = g.__CF_ENV__ ?? g.__env__;
-  const binding = env?.DB;
+  const binding = configuredD1Binding();
   if (!binding) {
     throw new Error(
       'D1 binding "DB" not found. DATABASE_PROVIDER=d1 only works on Cloudflare Workers ' +

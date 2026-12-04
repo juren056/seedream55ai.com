@@ -1,6 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
-import { seoHead } from '@/lib/seo';
+import { contentLocale } from '@/config/locale/content';
+import { promptCategoryName } from '@/config/prompt-category-localization';
+import { localizedCollection } from '@/config/prompt-collection-localization';
+import { INDEXABLE_LOCALES, seoHead } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
@@ -27,19 +30,32 @@ export const Route = createFileRoute('/prompts/$category')({
       locale: loaderData?.locale ?? 'en',
       path: `/prompts/${loaderData?.category}`,
       title: hasPromptCollection(loaderData?.category)
-        ? collections[loaderData.category].title
+        ? localizedCollection(
+            loaderData.category,
+            contentLocale(loaderData.locale)
+          ).title
         : loaderData?.category === 'chinese'
           ? m['prompts.chinese.title']({}, { locale: loaderData.locale })
           : m['prompts.category_meta_title'](
-              { category: loaderData?.category ?? '' },
+              {
+                category: promptCategoryName(
+                  loaderData?.category ?? '',
+                  contentLocale(loaderData?.locale ?? 'en')
+                ),
+              },
               { locale: loaderData?.locale ?? 'en' }
             ),
       description: hasPromptCollection(loaderData?.category)
-        ? collections[loaderData.category].description
+        ? localizedCollection(
+            loaderData.category,
+            contentLocale(loaderData.locale)
+          ).description
         : loaderData?.category === 'chinese'
           ? m['prompts.chinese.description']({}, { locale: loaderData.locale })
-          : (loaderData?.category ?? 'AI image') +
-            ' prompt examples with copy-ready instructions, reference images, and practical generation workflows.',
+          : m['prompts.description'](
+              {},
+              { locale: loaderData?.locale ?? 'en' }
+            ),
       ...(loaderData?.category === 'chinese'
         ? {
             image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
@@ -48,12 +64,13 @@ export const Route = createFileRoute('/prompts/$category')({
           }
         : {}),
       dateModified: hasPromptCollection(loaderData?.category)
-        ? '2026-10-31'
+        ? loaderData.category === 'product'
+          ? '2026-11-09'
+          : '2026-10-31'
         : loaderData?.category === 'chinese'
-          ? '2026-10-26'
+          ? '2026-11-09'
           : '2026-09-20',
-      indexableLocales:
-        loaderData?.category === 'chinese' ? ['en', 'zh'] : ['en'],
+      indexableLocales: INDEXABLE_LOCALES,
     }),
   component: PromptCategoryPage,
 });

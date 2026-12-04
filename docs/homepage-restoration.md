@@ -1,3 +1,14 @@
+## Owner-requested conservative SEO and analytics work (2026-12-03)
+
+The owner asks to execute the linked audit while preserving core SEO and homepage
+composition. The only protected source change is the generator's terminal-event
+telemetry: canceled tasks are no longer recorded as failures and repeated browser
+observations are deduplicated. Its JSX, controls, text, default model, task execution,
+credits and popup rules are unchanged. The exact diff was reviewed against the
+pre-task source snapshot in `.artifacts/seo-plan-20261202/source-before` before
+refreshing this single source hash. Built homepage and existing metadata checks
+still gate release. See `docs/seo-20261203-prompt-research.md`.
+
 ## Owner-approved SEO content work (2026-10-31)
 
 Execute the supplied SEO task list, with the owner's later explicit instruction to leave current model names, state explanations and mappings unchanged. Preserve homepage composition, protected copy, imagery, icons, tariffs, auth and payment behavior. Scope is five existing English prompt collections, supporting workflow links/content, responsive article images and privacy-safe funnel coverage. Refresh only generator telemetry, supporting NanoSite composition and figurine-article source hashes after scoped review; no native-model identity relabel, new status/comparison URL, migration or credential change. Validation and limitations are in `docs/seo-2026-10-31/`.
@@ -288,3 +299,15 @@ SEO metadata, indexable URLs, substantive copy, internal links, imagery, pricing
 credits and model routing. The first release changes event measurement and shared
 auth completion only; no visible homepage layout or copy changes. Refresh only
 the hashes of reviewed affected sources after browser and SEO comparison.
+
+## Owner-authorized current-state release — 2026-11-18
+
+Owner explicitly requested publishing the current preview, confirmed verification complete, and requested opening implemented functionality. Preserve the currently reviewed homepage; four official workflow previews replace the prior four original preview slots, while all eleven remaining permanent scene slots remain protected. Updated baseline verifies the four exact official MP4 paths and the remaining scene counts instead of requiring the removed previews. Seven source hashes reflect the already implemented/tested changes documented in docs/seedream55-v2 and docs/homepage-workflows.md; no tariff or migration is part of release. V2 feature flag is enabled as requested; Layerize submission remains hard-disabled because its paid submission/settlement path is unfinished. No paid API test is authorized. This approval permits release of current state, not a claim of genuine provider evidence.
+
+## Owner-requested Layerize implementation (2026-11-19)
+
+The owner requested completing AI automatic layer separation and publishing only after verification. Add a distinct Layerize operation to the existing signed-quote/task/private-asset pipeline and existing tool pages. Homepage composition, copy, images, normal generation tariffs and checkout remain unchanged. The three protected execution-file hashes were refreshed for this explicit operation extension, not to replace the homepage design. New layer submission has its own default-off release switch until final acceptance; no production migration, paid call or release occurred during implementation. Detailed scoped evidence: docs/seedream55-v2/13_layerize_implementation.md.
+
+## Owner-requested ordinary reference uploads (2026-11-19)
+
+Remove the privateUpload prop from the homepage generator and other reference uploaders. Existing ordinary uploads and random media links are reused. Owner-checked temporary detector access supports historical drafts; existing private objects are not made public. Generator hash updated only for this explicit behavior change. Homepage visual layout, model pricing and content remain unchanged. See docs/reference-upload-removal.md.

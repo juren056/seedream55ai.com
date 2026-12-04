@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import {
   BeforeAfterReveal,
   MatchaFilterWorkspace,
@@ -52,20 +53,10 @@ export function RemoveMatchaFilterPage({
       <section className="relative px-4 pt-8 pb-16 sm:pb-24">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(circle_at_12%_18%,rgba(205,232,128,.42),transparent_32%),radial-gradient(circle_at_88%_8%,rgba(132,177,110,.22),transparent_30%)]" />
         <div className="relative mx-auto max-w-6xl">
-          <nav
-            className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/" className="hover:text-foreground">
-              {copy.breadcrumbHome}
-            </Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-foreground">
-              {copy.breadcrumbTools}
-            </Link>
-            <span>/</span>
-            <span className="text-foreground">{copy.title}</span>
-          </nav>
+          <PageBreadcrumbs
+            current={copy.title}
+            parents={[{ href: '/tools', label: copy.breadcrumbTools }]}
+          />
 
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[.86fr_1.14fr]">
             <div>

@@ -1,0 +1,15 @@
+# Notification deletion — 2026-11-24
+
+Owner approved single deletion with Undo, selection management and clear-read confirmation, preserving business state and administrator records.
+
+Added recipient-scoped `notification_hidden` overlay. Original notifications, receipts and administrator history remain intact. Lists, totals, unread counts, previews and recipient detail access exclude hidden notices. Selected deletion caps input at 100 IDs; read cleanup covers all pages/categories up to operation time. Ownership is enforced in SELECT; arbitrary foreign IDs are ignored. Manual/system writes are atomic (D1 batch / local transaction). Undo removes only the current user's markers for that operation UUID, preserving read/acknowledgement state.
+
+Center UI: hover/focus ellipsis on desktop, always visible on mobile; same action in detail. Manage shows selection checkboxes, select-current-page, selected count and confirm. Clear-read previews total across all categories; confirmation states scope. Ten-second undo toast; caches synchronized; out-of-range pagination corrected. No delete-all shortcut or preview clutter. No popup/retention, financial, account restriction or appeal changes.
+
+Production migration pending owner review: `drizzle/notification-hidden/0000_notification_hidden.sql` only adds the overlay table/index. Do not deploy source until migration approved/applied. Evidence `.artifacts/notification-delete-20261124/`.
+
+Owner follow-up requested clearer spacing. Center now owns its row styles independently of retired Google-reminder CSS: separate bordered cards, desktop 14px gaps/18px padding, mobile 12px gaps/14px vertical padding; title/summary/time left-aligned with 8px internal spacing. Preserve checkboxes, icon column and more-action touch targets.
+
+Validation: final production build and homepage baseline passed; TypeScript passed. Isolated D1 fixture applied the proposed migration locally. Actual API/browser tests passed mixed manual/system deletion, unread count updates, hidden detail denial, idempotency, batch-scoped undo, preserved acknowledgement, cross-account isolation, desktop single/delete/undo and bulk cancellation/confirmation, clear-read preserving unread, mobile empty state/undo and zero-read confirmation. Auth and origin guards passed. Desktop 14px/mobile 12px gaps and flex row computed styles checked; final screenshots reviewed. Security scan zero high findings, two pre-existing large image warnings. Final release prepared in `.artifacts/notification-delete-20261124/release-final.json`; production migration/deployment not executed pending owner review.
+
+Owner approved publication in the following turn (2026-11-24). Applied reviewed `0000_notification_hidden.sql` to production Seedream D1; read-only sqlite_master check confirmed table and index. Deployed final reviewed release to seedream55ai.com, Worker `5c30fae1-2bbe-4060-aec1-1f2f5b1a68f2`. Live homepage and Chinese notification-center requests returned HTTP 200. No actual customer notifications deleted in production testing.

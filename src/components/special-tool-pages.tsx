@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import {
   BackgroundRemoverWorkspace,
   BeforeAfterReveal,
@@ -61,20 +62,10 @@ function Breadcrumbs({
   >;
 }) {
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs"
-    >
-      <Link href="/" className="hover:text-foreground">
-        {copy.breadcrumbHome}
-      </Link>
-      <span>/</span>
-      <Link href="/tools" className="hover:text-foreground">
-        {copy.breadcrumbTools}
-      </Link>
-      <span>/</span>
-      <span className="text-foreground">{copy.title}</span>
-    </nav>
+    <PageBreadcrumbs
+      current={copy.title}
+      parents={[{ href: '/tools', label: copy.breadcrumbTools }]}
+    />
   );
 }
 

@@ -1,9 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { getRegistrationRewards } from '@/core/auth/registration-rewards';
+import { configuredD1Binding } from '@/core/db/d1';
+import { getPricingProduct, isRetiredPricingProduct } from '@/config/pricing';
 import { filterPublicConfigs, getAllConfigs } from '@/modules/config/service';
+import { applySiteAuthPolicy } from '@/lib/auth-policy';
+import { isProduction } from '@/lib/env';
 import { isStripeCheckoutReady } from '@/lib/payment-readiness';
 import { ANONYMOUS_IMAGE_GENERATION_ENABLED } from '@/lib/product-policy';
+import { publicRegistrationRewards } from '@/lib/registration-rewards';
 import { respData } from '@/lib/resp';
+import { isSeedreamImagePackEnabled } from '@/lib/seedream-image-pack';
+import { readWaffoConfig } from '@/lib/waffo-config';
 
 const publicCache = {
   headers: {
@@ -64,6 +72,29 @@ async function GET({ request }: { request: Request }) {
   const configs = await getAllConfigs();
   const result = filterPublicConfigs(configs, publicKeys);
   result.stripe_ready = isStripeCheckoutReady(configs) ? 'true' : 'false';
+  result.seedream_image_pack_available =
+    configuredD1Binding() &&
+    isSeedreamImagePackEnabled(configs) &&
+    result.stripe_ready === 'true'
+      ? 'true'
+      : 'false';
+  const waffo = readWaffoConfig(configs);
+  if (
+    configs.waffo_enabled === 'true' &&
+    waffo &&
+    (!isProduction || waffo.environment === 'prod')
+  ) {
+    result.waffo_checkout_products = Object.keys(waffo.products)
+      .filter((sku) => {
+        const product = getPricingProduct(sku);
+        return (
+          product &&
+          !isRetiredPricingProduct(sku) &&
+          product.membership?.renewalMode !== 'prepaid'
+        );
+      })
+      .join(',');
+  }
   const emailConfigured = isEmailSendingConfigured(configs);
   result.password_reset_enabled =
     configs.email_auth_enabled !== 'false' && emailConfigured
@@ -76,7 +107,8 @@ async function GET({ request }: { request: Request }) {
       ? 'true'
       : 'false';
   result.email_verification_enabled =
-    configs.email_verification_enabled === 'true' && emailConfigured
+    applySiteAuthPolicy(configs).email_verification_enabled === 'true' &&
+    emailConfigured
       ? 'true'
       : 'false';
   result.turnstile_enabled =
@@ -108,9 +140,10 @@ async function GET({ request }: { request: Request }) {
       ? 'true'
       : 'false';
   result.github_auth_enabled = 'false';
-  result.email_otp_sign_in_enabled = 'false';
-  result.email_verification_enabled = 'false';
-  result.password_reset_enabled = 'false';
+  Object.assign(
+    result,
+    publicRegistrationRewards(await getRegistrationRewards())
+  );
   return respData(result, publicCache);
 }
 

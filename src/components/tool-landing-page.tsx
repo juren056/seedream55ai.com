@@ -1,3 +1,7 @@
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
+
+import '@/styles/sitewide-vitality.css';
+
 import {
   ArrowRight,
   CheckCircle2,
@@ -100,33 +104,23 @@ export function ToolLandingPage({
   ctaSecondary,
 }: ToolLandingPageProps) {
   return (
-    <main className="flex-1">
-      <section className="border-border overflow-hidden border-b px-4 py-14 sm:py-20">
+    <main className="tool-landing flex-1">
+      <section className="tool-landing-hero border-border overflow-hidden border-b px-4 py-8 sm:py-10">
         <div className="mx-auto max-w-6xl">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs"
-          >
-            <Link href="/" className="hover:text-foreground">
-              {breadcrumbHome}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/tools" className="hover:text-foreground">
-              {breadcrumbTools}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-foreground">{eyebrow}</span>
-          </nav>
+          <PageBreadcrumbs
+            current={eyebrow}
+            parents={[{ href: '/tools', label: breadcrumbTools }]}
+          />
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_.9fr]">
             <div>
               <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
                 {eyebrow}
               </p>
-              <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.03] tracking-tight text-balance sm:text-6xl">
+              <h1 className="mt-4 max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[42px]">
                 {title}
               </h1>
-              <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
+              <p className="text-muted-foreground mt-4 max-w-2xl text-base leading-7">
                 {description}
               </p>
               <div className="border-border bg-muted/35 mt-7 flex max-w-2xl items-start gap-3 rounded-2xl border p-4">

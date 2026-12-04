@@ -16,7 +16,8 @@
   "vars": {
     "DATABASE_PROVIDER": "d1",
     "VITE_APP_URL": "https://seedream55ai.com",
-    "VITE_APP_NAME": "Seedream 5.5"
+    "VITE_APP_NAME": "Seedream 5.5",
+    "VITE_SEEDREAM55_WORKFLOWS_V2_ENABLED": "true"
   },
   "r2_buckets": [
     {
@@ -33,6 +34,6 @@
     }
   ],
   "triggers": {
-    "crons": ["17 * * * *"]
+    "crons": ["17 * * * *", "* * * * *"]
   }
 }

@@ -5,6 +5,7 @@ import {
   archiveProject,
   getProject,
 } from '@/modules/creative-projects/service';
+import { assertSameOriginWrite } from '@/lib/request-origin';
 import { respData, respErr } from '@/lib/resp';
 
 async function GET({
@@ -29,6 +30,7 @@ async function DELETE({
   params: { id: string };
 }) {
   try {
+    assertSameOriginWrite(request);
     const user = (await getAuth().api.getSession({ headers: request.headers }))
       ?.user;
     if (!user) return respErr('Unauthorized');

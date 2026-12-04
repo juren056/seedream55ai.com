@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { envConfigs } from '@/config';
 import { priceCreativeRequest } from '@/modules/images/pricing';
 import { enforceMinIntervalRateLimit } from '@/lib/rate-limit';
 import { respData, respErr } from '@/lib/resp';
+import { issueGenerationQuote } from '@/lib/signed-generation-quote';
 
 async function POST({ request }: { request: Request }) {
   const limited = await enforceMinIntervalRateLimit(request, {
@@ -22,6 +24,9 @@ async function POST({ request }: { request: Request }) {
       version,
       inputMegapixels,
     } = await priceCreativeRequest({
+      userId: session.user.id,
+      maxImages: body.maxImages,
+      recognizeText: body.recognizeText,
       model: typeof body.model === 'string' ? body.model : '',
       operation: typeof body.operation === 'string' ? body.operation : '',
       prompt: typeof body.prompt === 'string' ? body.prompt : '',
@@ -34,6 +39,18 @@ async function POST({ request }: { request: Request }) {
       outputCount: body.outputCount,
     });
     return respData({
+      ...(typeof body.clientIntentId === 'string'
+        ? {
+            quoteToken: await issueGenerationQuote({
+              userId: session.user.id,
+              intent: body.clientIntentId,
+              input: body,
+              credits: quote.credits,
+              version,
+              secret: envConfigs.auth_secret,
+            }),
+          }
+        : {}),
       credits: quote.credits,
       version,
       model: quote.model.label,

@@ -6,6 +6,8 @@ import { getLocale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { getSpecialToolFaqs } from '@/blocks/public-faq-copy';
+import { BackgroundCutoutExample } from '@/blocks/search-workflow-examples';
+import { LaunchToolLink } from '@/blocks/seedream-launch';
 import { BackgroundRemoverToolPage } from '@/blocks/special-tool-pages';
 
 const path = '/image-background-remover';
@@ -33,7 +35,7 @@ export const Route = createFileRoute('/image-background-remover')({
           imageWidth: 1254,
           imageHeight: 1254,
           datePublished: '2026-07-24',
-          dateModified: '2026-07-24',
+          dateModified: '2026-11-15',
           extraSchemas: [
             {
               '@type': 'WebApplication',
@@ -55,6 +57,8 @@ export const Route = createFileRoute('/image-background-remover')({
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <Header />
       <BackgroundRemoverToolPage />
+      <BackgroundCutoutExample />
+      <LaunchToolLink recipe="alpha" />
       <Footer />
     </div>
   ),

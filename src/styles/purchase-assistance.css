@@ -1,0 +1,326 @@
+.purchase-assistance {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  margin: 0 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  text-align: start;
+  min-width: 0;
+}
+.purchase-assistance-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--background));
+  color: var(--primary);
+}
+.purchase-assistance-content {
+  flex: 1;
+  min-width: 0;
+  padding-inline-end: 20px;
+}
+.purchase-assistance h2 {
+  margin: 0 0 8px;
+  font: 600 18px/1.4 var(--font-body, system-ui);
+  letter-spacing: -0.02em;
+}
+.purchase-assistance p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.purchase-assistance-detail {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.purchase-assistance-detail strong {
+  font-weight: 650;
+}
+.purchase-assistance-detail small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.purchase-assistance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.purchase-assistance-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+.purchase-assistance-actions .purchase-assistance-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.purchase-assistance-actions button:hover {
+  filter: brightness(0.95);
+}
+.purchase-assistance-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.purchase-assistance-close {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.purchase-assistance-close:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.purchase-assistance button:focus-visible,
+.purchase-assistance a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.purchase-assistance-help {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.purchase-assistance-help a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.purchase-assistance--floating {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 20px;
+  z-index: 45;
+  width: min(430px, calc(100vw - 32px));
+  margin: 0;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.2);
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  animation: purchase-assistance-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes purchase-assistance-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 767px) {
+  .purchase-assistance {
+    gap: 10px;
+    padding: 18px 14px;
+  }
+  .purchase-assistance-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .purchase-assistance h2 {
+    font-size: 16px;
+  }
+  .purchase-assistance--floating {
+    inset-inline: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 55dvh;
+  }
+  .purchase-assistance-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .purchase-assistance-content {
+    padding-inline-end: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .purchase-assistance--floating {
+    animation: none;
+  }
+}
+
+/* A bounded recovery panel: its own width decides when actions sit beside the summary. */
+.purchase-assistance[data-purchase-assistance='recovery'] {
+  container: purchase-recovery / inline-size;
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 24px;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-icon {
+  position: absolute;
+  inset-inline-start: 24px;
+  top: 24px;
+  width: 36px;
+  height: 36px;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 0;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-content
+  > h2 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 48px 40px;
+  margin: 0;
+  font: 650 20px/1.4 var(--font-body, system-ui);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-content
+  > p {
+  grid-column: 1 / -1;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-detail {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-detail
+  strong {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-detail
+  small {
+  font-size: 13px;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-actions {
+  display: contents;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-primary {
+  grid-column: 1 / -1;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-actions
+  > button:not(.purchase-assistance-primary) {
+  grid-column: 1;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-help {
+  grid-column: 2;
+  justify-content: flex-end;
+  margin: 0;
+  min-width: 0;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-help
+  > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.purchase-assistance[data-purchase-assistance='recovery']
+  .purchase-assistance-close {
+  inset-inline-end: 8px;
+  top: 8px;
+}
+@container purchase-recovery (min-width: 580px) {
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-content {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: 24px;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-detail {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: center;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-primary {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-actions
+    > button:not(.purchase-assistance-primary) {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-actions:has(> .purchase-assistance-primary)
+    > button:not(.purchase-assistance-primary) {
+    grid-row: 4;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-help {
+    grid-column: 1;
+    grid-row: 4;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  .purchase-assistance[data-purchase-assistance='recovery'] {
+    padding: 18px;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-icon {
+    inset-inline-start: 18px;
+    top: 18px;
+    width: 32px;
+    height: 32px;
+  }
+  .purchase-assistance[data-purchase-assistance='recovery']
+    .purchase-assistance-content
+    > h2 {
+    min-height: 32px;
+    padding-inline-start: 44px;
+    font-size: 18px;
+  }
+}

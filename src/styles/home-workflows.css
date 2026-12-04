@@ -1,0 +1,112 @@
+.home-workflow-case {
+  min-width: 0;
+}
+.home-workflow-case .banana-generator__example {
+  width: 100%;
+}
+.banana-generator .home-workflow-case .banana-generator__example img {
+  object-fit: contain;
+}
+.home-workflow-case > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-underline-offset: 4px;
+}
+.home-workflow-case > a:hover {
+  color: var(--primary);
+}
+.home-workflow-case :is(button, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.home-workflow-case button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.home-reference-roles {
+  display: grid;
+  gap: 8px;
+}
+.home-reference-roles label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.home-reference-roles select {
+  min-height: 40px;
+  max-width: 65%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 6px;
+}
+@media (max-width: 767px) {
+  .home-workflow-showcase[data-expanded='false'] {
+    display: none;
+  }
+  .banana-generator__preview:has(
+    .home-workflow-showcase[data-expanded='false']
+  ) {
+    display: none;
+  }
+  .banana-app .banana-generator__example-grid.home-workflow-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-workflow-case > a {
+    min-height: 44px;
+  }
+  .banana-app .home-workflow-case .banana-generator__example > span {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+.home-workflow-case video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #101b29;
+}
+.home-workflow-case[data-playing='true'] .banana-generator__example {
+  outline: 1px solid var(--primary);
+  outline-offset: 2px;
+}
+.home-workflow-playback {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.home-workflow-playback button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.home-workflow-playback :is(a, button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.home-workflow-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.home-workflow-source span {
+  color: var(--muted-foreground);
+}

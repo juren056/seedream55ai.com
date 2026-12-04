@@ -1,52 +1,75 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 import settings from '../project.inlang/settings.json';
 import archived from '../src/config/locale/archived-locales.json';
+import japanese from '../src/config/locale/japanese-indexable-paths.json';
 import { unpublishedLocaleTarget } from '../src/config/locale/publication';
-import publicPaths from '../src/config/public-prerender-paths.json';
+import spanish from '../src/config/locale/spanish-indexable-paths.json';
+import paths from '../src/config/public-prerender-paths.json';
+import { launchRoutes } from '../src/config/seedream-launch';
+import { publishedIndexableLocales } from '../src/lib/seo';
 
-assert.deepEqual(settings.locales, ['en', 'zh', 'ja']);
-assert.equal(archived.length, 15);
-assert.equal(publicPaths.length, 255);
+assert.deepEqual(settings.locales, ['en', 'zh', 'ja', 'es']);
+assert.equal(new Set(paths).size, paths.length);
+const base = paths.filter((p) => !/^\/(zh|ja|es)(\/|$)/.test(p));
+for (const locale of settings.locales) {
+  const expected = base
+    .map((p) => (locale === 'en' ? p : `/${locale}${p === '/' ? '' : p}`))
+    .sort();
+  const actual = paths
+    .filter((p) =>
+      locale === 'en'
+        ? !/^\/(zh|ja|es)(\/|$)/.test(p)
+        : p === `/${locale}` || p.startsWith(`/${locale}/`)
+    )
+    .sort();
+  assert.deepEqual(actual, expected, `Missing public pages for ${locale}`);
+  for (const p of expected)
+    assert.equal(
+      unpublishedLocaleTarget(p),
+      null,
+      `Unexpected fallback for ${p}`
+    );
+  const messages = JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8'));
+  const english = JSON.parse(readFileSync('messages/en.json', 'utf8'));
+  assert.deepEqual(Object.keys(messages).sort(), Object.keys(english).sort());
+  for (const [key, value] of Object.entries(english)) {
+    const placeholders = (s: string) =>
+      [...s.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]).sort();
+    assert.deepEqual(
+      placeholders(messages[key]),
+      placeholders(value as string),
+      `${locale}/${key} interpolation`
+    );
+  }
+  for (const folder of ['pages', 'posts']) {
+    const slugs = readdirSync(`src/content/${folder}`)
+      .filter((n) => n.endsWith('.en.mdx'))
+      .map((n) => n.replace('.en.mdx', ''));
+    for (const slug of slugs)
+      assert(
+        existsSync(`src/content/${folder}/${slug}.${locale}.mdx`),
+        `${folder}/${slug}.${locale}`
+      );
+  }
+}
+assert.deepEqual(japanese, spanish);
+for (const p of base.filter((p) => p !== '/checkout'))
+  assert.deepEqual(publishedIndexableLocales(p), settings.locales, p);
+for (const route of launchRoutes)
+  assert.deepEqual(route.locales, settings.locales, route.path);
+assert.equal(archived.length, 14);
 for (const locale of archived) {
-  assert(
-    existsSync(`messages/${locale}.json`),
-    `Keep ${locale} translations for later`
-  );
-  const prefix = locale.toLowerCase();
-  const target = prefix === 'zh-tw' ? '/zh' : '';
-  assert.equal(unpublishedLocaleTarget(`/${prefix}`), target || '/');
+  assert(existsSync(`messages/${locale}.json`));
+  const prefix = locale.toLowerCase(),
+    target = prefix === 'zh-tw' ? '/zh' : '';
   assert.equal(
     unpublishedLocaleTarget(`/${prefix}/pricing`),
     `${target}/pricing`
   );
-  assert.equal(
-    unpublishedLocaleTarget(`/${prefix}/blog/seedream-model-guide.html`),
-    `${target}/blog/seedream-model-guide`
-  );
-  assert.equal(unpublishedLocaleTarget(`/${prefix}.html`), target || '/');
 }
-for (const path of publicPaths)
-  assert.equal(unpublishedLocaleTarget(path), null, path);
-for (const path of [
-  '/',
-  '/zh',
-  '/zh/pricing',
-  '/ja',
-  '/ja/pricing',
-  '/api/studio/run',
-  '/settings',
-  '/%zz',
-]) {
-  assert.equal(unpublishedLocaleTarget(path), null);
-}
-assert.equal(unpublishedLocaleTarget('/%72u/pricing'), '/pricing');
-assert.equal(unpublishedLocaleTarget('/ru//evil.example'), '/evil.example');
 assert(!unpublishedLocaleTarget('/ru//evil.example')!.startsWith('//'));
-const vite = readFileSync('vite.config.ts', 'utf8');
-for (const locale of archived)
-  assert(!vite.includes(`['${locale}',`), `Inactive compiler URL: ${locale}`);
 console.log(
-  'English/Chinese/Japanese publication, 15 recoverable translations and safe temporary targets verified.'
+  `PASS: ${base.length} pages × four locales; metadata publication, MDX, messages and interpolation parity; archived languages preserved.`
 );

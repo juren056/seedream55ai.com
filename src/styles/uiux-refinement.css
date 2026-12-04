@@ -1,0 +1,906 @@
+/* Approved audit iteration: one primary task, quiet surfaces, direct controls.
+   Scope is the public homepage; account, admin and checkout keep their styling. */
+html .banana-app {
+  --ux-control-radius: 8px;
+  --ux-card-radius: 12px;
+  --ux-panel-radius: 16px;
+}
+html .banana-app > .banana-ambient > .banana-wash {
+  opacity: 0.22;
+}
+html .banana-app > .banana-ambient > .banana-wash > span {
+  animation: none;
+}
+html .banana-app .banana-hero {
+  padding-block: 24px;
+}
+html .banana-app .banana-hero p {
+  margin-block: 14px 20px;
+  line-height: 1.6;
+}
+html .banana-app .banana-hero > a.banana-button,
+html .banana-app .banana-generator__submit {
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  box-shadow: none;
+  border-radius: var(--ux-control-radius);
+}
+html .banana-app .banana-hero > a.banana-button {
+  margin-top: 0;
+}
+html .banana-app .banana-generator__starter-disclosure > summary {
+  min-height: 44px;
+  padding-block: 11px;
+  font-size: 13px;
+  color: var(--generator-muted);
+  cursor: pointer;
+}
+html .banana-app .banana-generator__starter-disclosure[open] > summary {
+  margin-bottom: 8px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(.banana-generator__option-hint, .text-xs) {
+  font-size: 13px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__choice-field
+  [role='radio'] {
+  padding: 6px 4px;
+  gap: 4px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__ratio-grid
+  [role='radio'] {
+  flex-direction: row;
+}
+html .banana-app .banana-generator--focused .banana-generator__ratio-drawing {
+  height: 18px;
+}
+html .banana-app .banana-generator--focused .banana-generator__more-ratios {
+  min-height: 44px;
+  font-size: 13px;
+  margin-top: 2px;
+}
+html .banana-app .banana-generator--focused .banana-generator__tabs {
+  background: var(--generator-bg);
+  border-color: var(--generator-border);
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: var(--ux-card-radius);
+}
+html .banana-app .banana-generator--focused .banana-generator__tabs button {
+  color: var(--generator-muted);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__tabs
+  button[aria-selected='true'] {
+  background: var(--generator-field);
+  color: var(--generator-text);
+  box-shadow: inset 0 -2px var(--generator-yellow);
+}
+html .banana-app .banana-generator--focused .banana-generator__panel {
+  align-items: start;
+  gap: 20px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+html .banana-app .banana-generator--focused .banana-generator__form,
+html .banana-app .banana-generator--focused .banana-generator__preview {
+  border: 1px solid var(--generator-border);
+  border-radius: var(--ux-panel-radius);
+  background: var(--generator-bg);
+  padding: 20px;
+  min-height: 0;
+  min-width: 0;
+  align-self: start;
+}
+html .banana-app .banana-generator--focused .banana-generator__form {
+  gap: 14px;
+}
+html .banana-app .banana-generator--focused .banana-generator__field textarea {
+  height: 144px;
+  min-height: 120px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  border-radius: var(--ux-control-radius);
+}
+html .banana-app .banana-generator--focused .banana-generator__model {
+  min-height: 48px;
+  height: auto;
+  padding: 8px 10px;
+  border-radius: var(--ux-control-radius);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__model-copy
+  small {
+  font-size: 13px;
+}
+html .banana-app .banana-generator--focused .banana-generator__starters {
+  gap: 8px;
+}
+html .banana-app .banana-generator--focused .banana-generator__starters button {
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__settings--choices {
+  gap: 12px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__settings--choices
+  > .space-y-1 {
+  padding-bottom: 10px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__choice-field
+  [role='radio'] {
+  min-height: 44px;
+  border-radius: var(--ux-control-radius);
+}
+html .banana-app .banana-generator--focused .banana-generator__output-card {
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+html .banana-app .banana-generator--focused .banana-generator__outputs button {
+  min-height: 44px;
+  border-radius: var(--ux-control-radius);
+}
+html .banana-app .banana-generator__decision {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--generator-border);
+  padding-top: 14px;
+}
+html .banana-app .banana-generator__decision .banana-generator__quote {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+html .banana-app .banana-generator__decision .banana-generator__quote dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+html .banana-app .banana-generator__decision .banana-generator__submit {
+  min-height: 48px;
+  font-size: 16px;
+}
+html .banana-app .banana-generator__support,
+html
+  .banana-app
+  .banana-generator--focused
+  :is(
+    .banana-generator__status,
+    .banana-generator__extras,
+    .banana-generator__character-count,
+    .banana-generator__example-note,
+    .home-workflow-case > a,
+    .banana-generator__state
+  ) {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--generator-muted);
+}
+html .banana-app .banana-generator--focused .banana-generator__studio {
+  border: 0;
+  background: transparent;
+}
+html .banana-app .banana-generator--focused .banana-generator__studio a {
+  padding: 4px 0;
+  min-height: 44px;
+  color: var(--generator-muted);
+  font-size: 13px;
+}
+html .banana-app .banana-generator--focused .banana-generator__preview-heading {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__showcase-intro
+  > p {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+html .banana-app .banana-generator--focused .banana-generator__example-grid {
+  gap: 16px;
+}
+html .banana-app .banana-generator--focused .banana-generator__example {
+  border-radius: var(--ux-card-radius);
+  box-shadow: none;
+}
+html .banana-app .banana-generator--focused .banana-generator__example > span {
+  padding: 10px;
+  min-height: 44px;
+}
+html .banana-app .banana-section :is(p, li) {
+  line-height: 1.65;
+}
+html .banana-app .banana-section .banana-button:not(.banana-button-primary) {
+  box-shadow: none;
+}
+html .banana-app .nov-promo-slot .membership-offer-banner {
+  --seedream-panel: inherit;
+  --seedream-text: inherit;
+  --seedream-muted: inherit;
+  --seedream-action: inherit;
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  border-bottom: 1px solid var(--seedream-line);
+}
+html .banana-app .nov-promo-slot .membership-offer-banner::before {
+  display: none;
+}
+html .banana-app .banana-intro {
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  border-block: 1px solid var(--seedream-line);
+}
+html .banana-app .banana-intro li {
+  border-color: var(--seedream-line);
+  font-size: 13px;
+}
+html .banana-app .banana-intro .banana-button {
+  background: transparent;
+  color: var(--seedream-text);
+  border: 1px solid var(--seedream-line);
+}
+/* Inactive billing panels retain their HTML and never override hidden. */
+[data-billing-group][hidden] {
+  display: none !important;
+}
+html
+  .banana-app
+  :is(
+    .official-editing footer,
+    .official-editing__eyebrow,
+    .homepage-showcase__body > span:last-child
+  ) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+html .banana-app .banana-pricing .membership-plan-heading > span {
+  background: var(--seedream-inset);
+  color: var(--seedream-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+html .banana-app .banana-pricing .pricing-original-number {
+  color: var(--seedream-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+html .banana-app .banana-pricing .pricing-renewal-number {
+  color: var(--seedream-text);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+}
+html .banana-app .banana-pricing :is(.text-xs, .membership-offer-note) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+html .banana-app .banana-pricing .nov-price-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 540px);
+  position: static;
+  border-radius: var(--ux-card-radius);
+}
+html .banana-app .banana-generator__support .creator-reward-estimate {
+  margin-top: 0;
+  color: var(--generator-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+@media (min-width: 1024px) {
+  html .banana-app .banana-generator--focused .banana-generator__panel {
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  html .banana-app .banana-hero {
+    padding-block: 18px;
+  }
+  html .banana-app .banana-hero-badge {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  html .banana-app .banana-hero h1 {
+    font-size: 30px;
+    line-height: 1.17;
+  }
+  html .banana-app .banana-hero p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-block: 12px 16px;
+  }
+  html .banana-app .banana-hero > a.banana-button {
+    min-height: 44px;
+    margin-top: 0;
+  }
+  html .banana-app .banana-generator--focused .banana-generator__form,
+  html .banana-app .banana-generator--focused .banana-generator__preview {
+    padding: 16px;
+  }
+  html
+    .banana-app
+    .banana-generator--focused
+    .banana-generator__starters
+    button {
+    min-height: 44px;
+  }
+  html .banana-app .banana-generator--focused .banana-generator__example-jump {
+    min-height: 44px;
+    border-color: var(--generator-border);
+    background: transparent;
+    color: var(--generator-text);
+  }
+  html .banana-app .banana-generator--focused :is(input, textarea, select) {
+    scroll-margin-block: 100px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .banana-app .banana-wash,
+  html .banana-app .banana-wash::before,
+  html .banana-app .banana-wash::after {
+    animation: none;
+  }
+}
+
+/* Complete the approved long-page pass: readable neutral sections, secondary
+   actions, consistent heading levels and usable touch/keyboard targets. */
+html:root .banana-app .banana-acid.banana-section {
+  --foreground: var(--seedream-text);
+  --muted-foreground: var(--seedream-muted);
+  --border: var(--seedream-line);
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+}
+html:root .banana-app .banana-acid.banana-section :is(h2, li) {
+  color: var(--seedream-text);
+}
+html:root .banana-app .banana-acid.banana-section p {
+  color: var(--seedream-muted);
+}
+html
+  .banana-app
+  :is(.banana-section, .official-editing, .homepage-showcase)
+  h2 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+html .banana-app :is(.banana-feature-row, .banana-capability-card) h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+html .banana-app .banana-section .banana-button,
+html .banana-app .banana-model-table .banana-model-pick {
+  min-height: 44px;
+  border-radius: var(--ux-control-radius);
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+html .banana-app .banana-model-table .banana-model-pick {
+  background: transparent;
+  color: var(--seedream-text);
+  border: 1px solid var(--seedream-line);
+}
+html .banana-app .banana-model-table .banana-model-pick:hover {
+  background: var(--seedream-inset);
+  border-color: var(--seedream-action);
+}
+html .banana-app .banana-acid.banana-section .banana-button-ink {
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+}
+html .banana-app .banana-intro.banana-section .banana-button-ink {
+  background: transparent;
+  color: var(--seedream-text);
+  border: 1px solid var(--seedream-line);
+}
+html
+  .banana-app
+  :is(
+    .official-editing footer a,
+    .home-workflow-case > a,
+    .banana-footer-column a,
+    .banana-footer-agent-actions a
+  ) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+html .banana-app .banana-footer-languages button {
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--seedream-muted);
+  background: transparent;
+}
+html .banana-app .banana-footer-languages button[aria-current='page'] {
+  color: var(--seedream-text);
+  background: var(--seedream-inset);
+  box-shadow: inset 0 0 0 1px var(--seedream-line);
+}
+html .banana-app .banana-header .creator-rewards-trigger {
+  min-width: 44px;
+  min-height: 44px;
+}
+html
+  .banana-app
+  :is(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 3px;
+}
+html
+  .banana-app
+  .banana-card-reveal[data-revealed='true']
+  :is(.banana-step-card, .banana-model-table-wrap, .banana-comparison-link) {
+  animation: none;
+}
+html .banana-app :is(.banana-step-card, .banana-capability-card):hover {
+  transform: none;
+}
+html
+  .banana-app
+  .banana-section
+  :is(
+    .banana-step-card,
+    .banana-capability-card,
+    .banana-comparison-link,
+    .banana-usecase-card
+  ),
+html .banana-app .official-editing__media {
+  border-radius: var(--ux-panel-radius);
+}
+/* The footer is intentionally dark in both themes. Keep its local contrast
+   tokens dark as well, rather than inheriting the light page's muted ink. */
+html .banana-app .banana-footer {
+  --seedream-text: #f3f7fc;
+  --seedream-muted: #a9b9cc;
+  --seedream-inset: #162235;
+  --seedream-line: #26364a;
+  --seedream-action: #67e8f9;
+}
+
+/* Billing choices must remain fully readable; existing mobile nowrap rules
+   cannot distinguish credit packs from renewing plans in three columns. */
+html .banana-app .banana-pricing .nov-price-tabs button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: 8px;
+  min-height: 48px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+html .banana-app .banana-header-brand,
+html .banana-app [data-seedream-editorial] > p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+html .banana-app .banana-footer-languages button span {
+  color: inherit;
+}
+html .banana-app [data-seedream-editorial] h2 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.2;
+}
+@media (max-width: 767px) {
+  html
+    .banana-app
+    :is(
+      .banana-section,
+      .official-editing,
+      .homepage-showcase,
+      [data-seedream-editorial]
+    )
+    h2 {
+    font-size: 26px;
+  }
+}
+
+/* Keep artwork readable when it is beside the selected carousel card. The
+   existing movement and hover enlargement remain; dimming text does not. */
+html .banana-app .homepage-showcase .homepage-showcase__card {
+  opacity: 1;
+  filter: none;
+}
+html .banana-app .homepage-showcase .homepage-showcase__open {
+  box-shadow: none;
+  background: var(--seedream-panel);
+}
+html .banana-app .homepage-showcase .homepage-showcase__focus {
+  box-shadow: none;
+  background: transparent;
+  border-color: var(--seedream-line);
+}
+html .banana-app .homepage-showcase .homepage-showcase__body > span:last-child {
+  color: var(--seedream-muted);
+  font-size: 13px;
+}
+html .banana-app .banana-generator__preview-heading > h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+html .banana-app .banana-section .banana-button {
+  background: transparent;
+  color: var(--seedream-text);
+  border: 1px solid var(--seedream-line);
+}
+html .banana-app .banana-section .banana-button:hover {
+  border-color: var(--seedream-action);
+}
+/* This existing mobile shortcut is portalled outside .banana-app. */
+body:has(.banana-app) .nov-sticky-create > a.banana-button {
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  box-shadow: none;
+  border-radius: 8px;
+}
+html .banana-app .banana-generator--focused .banana-generator__showcase h3 {
+  font-size: clamp(23px, 2vw, 28px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(.banana-generator__processing, .banana-generator__failed)
+  h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+/* Completion of the approved artwork-first refinement; section order is unchanged. */
+@media (min-width: 768px) {
+  html .banana-app .banana-hero {
+    padding-block: 18px;
+  }
+  html .banana-app .banana-hero h1 {
+    font-size: clamp(32px, 3.3vw, 48px);
+  }
+  html .banana-app .banana-hero p {
+    font-size: 17px;
+    margin-block: 10px 16px;
+  }
+}
+html .banana-app .banana-generator--focused .banana-generator__preview {
+  padding: 8px 0 0;
+  border: 0;
+  background: transparent;
+}
+html .banana-app .banana-generator__preview-heading {
+  gap: 12px;
+}
+html .banana-app .banana-generator__preview-heading > h2 {
+  font-size: 14px;
+}
+html
+  .banana-app
+  .banana-generator__showcase-intro
+  > .banana-generator__eyebrow {
+  display: none;
+}
+html .banana-app .banana-generator--focused .banana-generator__showcase h3 {
+  font-size: 22px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__showcase-intro
+  > p {
+  margin: 6px 0 14px;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+html .banana-app .banana-generator--focused .banana-generator__example {
+  border: 0;
+  background: transparent;
+}
+html .banana-app .banana-generator--focused .banana-generator__example > span {
+  padding-inline: 0;
+}
+
+/* Scoped creation CTA and billing choice hierarchy; no retention UI changes. */
+html
+  .banana-app
+  .banana-section:is(.banana-intro, .banana-steps-section)
+  .banana-button {
+  background: var(--seedream-action);
+  color: var(--seedream-on-action);
+  border: 1px solid var(--seedream-action);
+  font-weight: 650;
+  min-height: 48px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+html
+  .banana-app
+  .banana-section:is(.banana-intro, .banana-steps-section)
+  .banana-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 88%,
+    var(--seedream-text)
+  );
+  border-color: var(--seedream-action);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--seedream-action) 14%, transparent);
+}
+html .banana-app .banana-section .banana-case-card .banana-button {
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 12%,
+    var(--seedream-panel)
+  );
+  color: var(--seedream-action);
+  border: 1px solid
+    color-mix(in srgb, var(--seedream-action) 55%, var(--seedream-line));
+  font-weight: 600;
+  min-height: 48px;
+  gap: 12px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+html .banana-app .banana-section .banana-case-card .banana-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 20%,
+    var(--seedream-panel)
+  );
+  color: color-mix(in srgb, var(--seedream-action) 80%, var(--seedream-text));
+  border-color: var(--seedream-action);
+}
+html :is(.banana-app .banana-pricing, .nano-site) .nov-price-tabs {
+  gap: 6px;
+  padding: 5px;
+  border-color: color-mix(
+    in srgb,
+    var(--seedream-action) 28%,
+    var(--seedream-line)
+  );
+  background: var(--seedream-inset);
+}
+html :is(.banana-app .banana-pricing, .nano-site) .nov-price-tabs button {
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--seedream-muted);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+html
+  :is(.banana-app .banana-pricing, .nano-site)
+  .nov-price-tabs
+  button[aria-pressed='true'] {
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 15%,
+    var(--seedream-inset)
+  );
+  color: var(--seedream-text);
+  border-color: color-mix(
+    in srgb,
+    var(--seedream-action) 28%,
+    var(--seedream-line)
+  );
+  font-weight: 650;
+  box-shadow: none;
+}
+/* Owner-selected A: quiet segmented navigation, with the purchase CTA dominant. */
+html :is(.banana-app .banana-pricing, .nano-site) .pricing-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 640px);
+  border: 1px solid var(--seedream-line);
+  border-radius: 14px;
+  overflow: visible;
+}
+html :is(.banana-app .banana-pricing, .nano-site) .pricing-method-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 64px;
+  padding: 8px 5px;
+  white-space: normal;
+  overflow-wrap: normal;
+  box-shadow: none;
+}
+.pricing-method-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.pricing-method-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--seedream-muted);
+}
+.pricing-method-check {
+  display: none;
+  flex-shrink: 0;
+  color: var(--seedream-action);
+}
+[aria-pressed='true'] .pricing-method-check {
+  display: block;
+}
+html
+  :is(.banana-app .banana-pricing, .nano-site)
+  .pricing-method-tabs[data-group-count='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  html
+    :is(.banana-app .banana-pricing, .nano-site)
+    .pricing-method-tabs[data-group-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100%, 800px);
+  }
+}
+@media (max-width: 420px) {
+  .pricing-method-title {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .pricing-method-caption {
+    font-size: 12px;
+  }
+}
+html
+  .banana-app
+  .banana-pricing
+  .nov-price-tabs
+  button[aria-pressed='false']:hover {
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 10%,
+    var(--seedream-inset)
+  );
+  color: color-mix(in srgb, var(--seedream-action) 80%, var(--seedream-text));
+  border-color: color-mix(
+    in srgb,
+    var(--seedream-action) 40%,
+    var(--seedream-line)
+  );
+}
+html
+  .banana-app
+  :is(.banana-intro, .banana-steps-section, .banana-case-card)
+  .banana-button:focus-visible,
+html
+  :is(.banana-app .banana-pricing, .nano-site)
+  .nov-price-tabs
+  button:focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html
+    .banana-app
+    :is(.banana-intro, .banana-steps-section, .banana-case-card)
+    .banana-button,
+  html :is(.banana-app .banana-pricing, .nano-site) .nov-price-tabs button {
+    transition: none;
+  }
+}
+
+/* Mobile creation shortcut: a single floating action with a generous hit area. */
+@media (max-width: 767px) {
+  body:has(.banana-app) .nov-sticky-create {
+    inset-inline: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: 360px;
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow:
+      0 8px 28px #0003,
+      0 2px 6px #0002;
+  }
+  body:has(.banana-app) .nov-sticky-create > a.banana-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin: 0;
+    padding: 8px 20px 8px 10px;
+    border: 1px solid
+      color-mix(in srgb, var(--seedream-on-action) 12%, transparent);
+    border-radius: 999px;
+    background: var(--seedream-action);
+    color: var(--seedream-on-action);
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition:
+      transform 150ms ease,
+      filter 150ms ease;
+  }
+  .nov-sticky-create-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--seedream-on-action) 10%, transparent);
+  }
+  .nov-sticky-create-label {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .nov-sticky-create > a > svg {
+    flex-shrink: 0;
+  }
+  body:has(.banana-app) .nov-sticky-create > a.banana-button:focus-visible {
+    outline: 3px solid var(--seedream-text);
+    outline-offset: 4px;
+  }
+  body:has(.banana-app) .nov-sticky-create > a.banana-button:active {
+    transform: scale(0.98);
+    filter: brightness(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.banana-app) .nov-sticky-create > a.banana-button {
+    transition: none;
+  }
+  body:has(.banana-app) .nov-sticky-create > a.banana-button:active {
+    transform: none;
+  }
+}

@@ -30,7 +30,7 @@ export function safeInternalAuthDestination(value?: string): string | null {
 
   // Localized and unlocalized auth routes are both rejected to prevent loops.
   if (
-    /^\/(?:(?:zh|ja)\/)?(?:sign-in|sign-up|verify-email)(?:\/|\?|#|$)/.test(
+    /^\/(?:(?:zh|ja|es)\/)?(?:sign-in|sign-up|verify-email)(?:\/|\?|#|$)/.test(
       value
     )
   ) {

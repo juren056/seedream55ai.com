@@ -73,6 +73,8 @@ export function StudioToolStage({
               <button
                 type="button"
                 key={item.id}
+                disabled={isWorking}
+                aria-pressed={draft.prompt === item.prompt}
                 onClick={() => onPrompt(item.prompt)}
               >
                 <img
@@ -356,7 +358,11 @@ export function StudioToolStage({
                   </a>
                   <figcaption>
                     <span>{output.name}</span>
-                    <a href={output.url} download={output.name}>
+                    <a
+                      href={output.url}
+                      download={output.name}
+                      data-artwork-download
+                    >
                       <Download size={16} />
                       {copy.download}
                     </a>

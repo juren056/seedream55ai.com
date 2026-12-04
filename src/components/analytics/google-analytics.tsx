@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 import { useLocation } from '@tanstack/react-router';
 
+import { ignoreAuthenticationReferrer } from '@/lib/analytics-observation';
 import { classifyAnalyticsTraffic } from '@/lib/analytics-traffic';
 import {
   initializeGoogleAnalytics,
   type AnalyticsWindow,
 } from '@/lib/google-analytics';
+
+import { PurchaseObserver } from './purchase-observer';
 
 // Public config arrives after hydration: React-inserted inline scripts are
 // inert. Initialize in an effect before loading Google's asynchronous script.
@@ -30,7 +33,8 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
       !initializeGoogleAnalytics(
         window as AnalyticsWindow,
         measurementId,
-        traffic
+        traffic,
+        ignoreAuthenticationReferrer(document.referrer)
       )
     )
       return;
@@ -41,5 +45,7 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId.trim())}`;
     document.head.appendChild(script);
   }, [measurementId, pathname]);
-  return null;
+  return (
+    <PurchaseObserver enabled={/^G-[A-Z0-9]+$/.test(measurementId.trim())} />
+  );
 }

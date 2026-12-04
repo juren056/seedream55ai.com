@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTheme } from 'next-themes';
-import { toast } from 'sonner';
 
 import { signOut, useSession } from '@/core/auth/client';
 import { localeNames } from '@/config/locale';
@@ -9,6 +8,7 @@ import { pricingCatalog } from '@/config/pricing';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { beginSignOut, cancelSignOut } from '@/lib/auth-transition';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
 import {
   getLocale,
@@ -16,8 +16,12 @@ import {
   localizeHref,
   setLocale,
 } from '@/paraglide/runtime.js';
+import { useAccountStatusEntry } from '@/hooks/use-account-status-entry';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import { useUserPermissions } from '@/hooks/use-user-permissions';
+import { NotificationBell } from '@/blocks/notification-bell';
+import { ReferencePrice } from '@/blocks/price-reference';
 import {
   BananaAccountMenu,
   type AccountMenuCopy,
@@ -52,10 +56,12 @@ export function AccountUpgrade({
           m['landing.pricing.creator'](),
           m['landing.pricing.pro'](),
         ][index],
-        price: new Intl.NumberFormat(getLocale(), {
-          style: 'currency',
-          currency: plan.currency,
-        }).format(plan.priceInCents / 100),
+        price: (
+          <ReferencePrice
+            cents={plan.priceInCents}
+            period={m['pricing.unit.month']()}
+          />
+        ),
         credits: plan.credits,
         featured: index === 1,
       };
@@ -63,6 +69,7 @@ export function AccountUpgrade({
   );
   return (
     <BananaUpgrade
+      priceIncludesPeriod
       open={open}
       onOpenChange={onOpenChange}
       title={m['account.upgrade.title']({ name })}
@@ -110,10 +117,11 @@ export function AccountDailyReward({
 }) {
   const queryClient = useQueryClient();
   const { data: session } = useSession();
+  const showRewards = useRewardVisibility();
   const reward = useQuery({
     queryKey: ['daily-check-in', session?.user?.id],
     queryFn: () => apiGet<DailyRewardState>('/api/check-in'),
-    enabled: open && !!session?.user,
+    enabled: showRewards && open && !!session?.user,
   });
   const claim = useMutation({
     mutationFn: () => {
@@ -129,6 +137,7 @@ export function AccountDailyReward({
     },
     onError: (error: Error) => toast.error(error.message),
   });
+  if (!showRewards) return null;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="banana-account banana-reward-dialog daily-reward-dialog">
@@ -191,6 +200,32 @@ export function AccountUserMenu({
   sidebar?: boolean;
 }) {
   const { data: session } = useSession();
+  const entry = useAccountStatusEntry();
+  const restricted = entry.restriction;
+  const total = restricted?.until
+    ? Math.ceil((Date.parse(restricted.until) - entry.now) / 60000)
+    : null;
+  const days = Math.floor((total || 0) / 1440),
+    hours = Math.floor(((total || 0) % 1440) / 60),
+    minutes = (total || 0) % 60;
+  const restriction = restricted
+    ? {
+        label:
+          total === null
+            ? restricted.status === 'banned'
+              ? m['account_status.entry_banned']()
+              : m['account_status.entry_restricted']()
+            : total <= 0
+              ? m['account_status.entry_verify']()
+              : days
+                ? m['account_status.entry_duration_days']({ days, hours })
+                : hours
+                  ? m['account_status.entry_duration_hours']({ hours, minutes })
+                  : m['account_status.entry_duration_minutes']({ minutes }),
+        description: `${m['account_status.title']()} · ${restricted.scope === 'account' ? m['account_status.account_impact']() : m['account_status.generation_impact']()}`,
+      }
+    : undefined;
+  const showRewards = useRewardVisibility();
   const permissions = useUserPermissions(!!session?.user);
   const credits = useQuery({
     queryKey: ['user-credits', session?.user?.id, 'balance'],
@@ -211,17 +246,19 @@ export function AccountUserMenu({
   const [rewardOpen, setRewardOpen] = useState(false);
   const copy: AccountMenuCopy = {
     account: m['account.menu.account'](),
+    status: m['account_status.title'](),
     credits: m['settings.credits.title'](),
     upgrade: m['account.menu.upgrade'](),
     billing: m['account.menu.billing'](),
     assets: m['account.shell.assets'](),
     referral: m['account.menu.referral'](),
-    profile: m['settings.nav.profile'](),
+    profile: m['account.shell.information'](),
     theme: m['account.menu.theme'](),
     dark: m['account.menu.dark'](),
     light: m['account.menu.light'](),
     language: m['account.menu.language'](),
     help: m['account.menu.help'](),
+    home: m['common.pages.back_to_home'](),
     logout: m['common.sign.sign_out_title'](),
     admin: m['common.systems.admin'](),
     checkIn: m['account.reward.title'](),
@@ -238,16 +275,30 @@ export function AccountUserMenu({
   }
   return (
     <>
+      {!sidebar && <NotificationBell />}
       <BananaAccountMenu
+        statusHref={entry.statusHref}
+        restriction={restriction}
         name={name}
         email={email}
         image={image}
         sidebar={sidebar}
         balance={credits.data?.balance ?? null}
         plan={
-          subscription.data?.planName ||
-          subscription.data?.productName ||
-          m['settings.overview.plan_free']()
+          subscription.isError
+            ? '—'
+            : subscription.isPending
+              ? '…'
+              : subscription.data?.planName ||
+                subscription.data?.productName ||
+                m['settings.overview.plan_free']()
+        }
+        planTone={
+          subscription.isError || subscription.isPending
+            ? 'unknown'
+            : subscription.data
+              ? 'subscription'
+              : 'free'
         }
         copy={copy}
         isAdmin={permissions.data?.isAdmin === true}
@@ -262,6 +313,7 @@ export function AccountUserMenu({
         }
         onLanguageChange={(code) => setLocale(code as typeof locale)}
         onUpgrade={() => setUpgradeOpen(true)}
+        showRewards={showRewards}
         onCheckIn={() => setRewardOpen(true)}
         onSignOut={handleSignOut}
       />

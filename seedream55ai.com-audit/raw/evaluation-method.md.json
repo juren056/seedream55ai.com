@@ -1,0 +1,65 @@
+{
+  "url": "https://seedream55ai.com/evaluation-method.md",
+  "status_code": 200,
+  "content": "# Evaluation method\n\n> A repeatable method for comparing image models without turning a small sample",
+  "raw_content": "# Evaluation method\n\n> A repeatable method for comparing image models without turning a small sample",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:14:00 GMT",
+    "Content-Type": "text/markdown; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "MISS",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Link": "<https://seedream55ai.com/evaluation-method>; rel=\"canonical\", <https://seedream55ai.com/llms.txt>; rel=\"describedby\"",
+    "x-content-type-options": "nosniff",
+    "Server-Timing": "cfCacheStatus;desc=\"MISS\", cfEdge;dur=295,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=uHts12iSgdaDKbrJKBuDXvYQsogneZoqfwpYZZOk7BN3e4ds1R9UrmJXbco1Y1l3CFHVUtwpcl74R%2Fky3%2Fdble9A3Wg0oFjqYAaEOuYwcgdlDgYiVB%2BFY%2FRHyddY69vNlayj\"}]}",
+    "ETag": "W/\"889e3221261f79e32d6eeed144a3b2b1\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bec0bb3ed4b3-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 700,
+  "response_time_ms": 701,
+  "fetch_duration_ms": 726,
+  "content_bytes": 1204,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": 100,
+    "fields": {
+      "content": {
+        "original_chars": 1204,
+        "returned_chars": 100,
+        "truncated": true
+      },
+      "raw_content": {
+        "original_chars": 1204,
+        "returned_chars": 100,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

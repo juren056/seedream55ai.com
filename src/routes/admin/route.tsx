@@ -8,6 +8,7 @@ import {
   Images,
   LayoutDashboard,
   LifeBuoy,
+  Mail,
   Settings,
   Shield,
 } from 'lucide-react';
@@ -81,6 +82,18 @@ function AdminLayout() {
   const newUserCount = isUsersPage ? 0 : (newUsersQuery.data?.total ?? 0);
   const group = m['common.systems.admin']();
   const navItems = [
+    {
+      href: '/admin/support-emails',
+      label: m['support_email.title'](),
+      icon: Mail,
+      group,
+    },
+    {
+      href: '/admin/conversion',
+      label: m['conversion.title'](),
+      icon: LayoutDashboard,
+      group,
+    },
     {
       href: '/admin',
       label: m['admin.nav.overview'](),

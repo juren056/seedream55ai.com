@@ -3,7 +3,7 @@ export const meta = {
   description:
     '制作の目的、参考画像、対応サイズ、必要クレジットからモデルを選ぶ方法。公式の機能情報と当サイトの利用状況を分けて確認します。',
   created_at: '2026-10-25',
-  updated_at: '2026-10-30',
+  updated_at: '2026-11-13',
   image: '/images/seedream55/scenes/feature-sketch-interior.webp',
 };
 
@@ -13,6 +13,21 @@ export const meta = {
 
 ## バージョンと利用状況を区別する
 
+Seedream 5.5のワークスペースでは、テキストからの画像生成と参考画像の編集ができます。ログインしてモデルを選び、指示と必要な参考画像を追加し、見積もりを確認してから送信してください。
+
+## 提供経路ごとの公開情報
+
+公開資料の確認日は2026年11月13日です。
+
+| 提供経路          | 公開資料で確認できること                                               |
+| ----------------- | ---------------------------------------------------------------------- |
+| Dreamina          | Seedream 5.5の製品ページがあり、利用可否はアカウントで確認できます。   |
+| BytePlus ModelArk | 確認した画像API資料ではネイティブの5.5モデルIDを確認できませんでした。 |
+| fal               | Seedream 5.5のテキスト画像生成・参考画像編集APIを公開しています。      |
+| 第三者API         | WaveSpeedAIが5.5 APIを掲載しています。提供元による公開情報です。       |
+
+[Dreamina](https://dreamina.capcut.com/seedream/seedream-5-5) · [BytePlus ModelArk](https://docs.byteplus.com/en/docs/modelark/image-generation-api) · [fal](https://fal.ai/models/bytedance/seedream/v5.5/text-to-image) · [WaveSpeedAI](https://wavespeed.ai/models/bytedance/seedream-v5.5)
+
 公式に説明されたモデルの能力、提供元のAPI仕様、当サイトで実際に利用できる設定は同じ意味ではありません。新しい番号だけから、未確認の機能や別のエンドポイントへの対応を推測しないでください。生成の記録では実際のモデルと設定を確認できます。
 
 ## 同じ制作指示で比較する
@@ -21,7 +36,7 @@ export const meta = {
 
 ## 文字認識と文字編集は別の機能
 
-OCRで文字を読み取ること、画像内の文言を描き直すこと、編集可能な文字レイヤーを得ることは別です。対応フォントの説明だけで、元の書体を完全復元できる、PSDを取得できるといった機能を推測しないでください。正確な書体や細かな注記は編集可能な文字で仕上げます。
+Seedream 5.5 のワークスペースでは画像生成と参考画像の編集が利用できます。OCR は文字を読み取り、画像編集は画像の中の文字を描き直します。レイヤー分解では別々の画像が出力される場合があります。[BytePlus の画像 API 資料](https://docs.byteplus.com/en/docs/modelark/image-generation-api)にはモデルごとの対応が記載されています。元のフォントの特定、編集可能な文字、PSD が必要な場合は、使うツールの出力形式を確認してください。正確な文言は編集可能なテキストで仕上げます。
 
 ## 料金と結果を確認する
 

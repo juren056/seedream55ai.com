@@ -7,7 +7,6 @@ import {
   Sparkles,
   Upload,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { tDynamic } from '@/core/i18n/lookups/keyword-tools-generator';
@@ -21,6 +20,8 @@ import {
   quantizePixels,
   type ShirtColor,
 } from '@/lib/keyword-image-tools';
+import { toast } from '@/lib/toast';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import { SiteSelect } from '@/components/site-select';
 import { Button } from '@/components/ui/button';
@@ -66,7 +67,10 @@ function saveDataUrl(url: string, filename: string) {
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = filename;
+  anchor.setAttribute('data-artwork-download', '');
+  document.body.append(anchor);
   anchor.click();
+  anchor.remove();
 }
 
 function UploadField(props: {
@@ -302,7 +306,7 @@ function PixelWorkspace() {
           }
           if (status.status === 'success') {
             const blob = await apiGetBlob(
-              `/api/images/${encodeURIComponent(taskId)}/download`
+              `/api/images/${encodeURIComponent(taskId)}/preview`
             );
             resultUrl = URL.createObjectURL(blob);
             break;
@@ -624,16 +628,14 @@ export function KeywordGeneratorPage({ kind }: { kind: KeywordGeneratorKind }) {
   const t = (key: string) => tDynamic(`keyword.${kind}.${key}`);
   return (
     <main className="min-w-0 flex-1 overflow-x-clip">
-      <section className="border-border bg-primary/5 border-b px-4 py-10 sm:py-16">
+      <section className="creation-tool-hero border-border bg-primary/5 border-b px-4 py-10 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <nav
-            className="text-muted-foreground text-sm"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/">{tDynamic('keyword.common.home')}</Link> /{' '}
-            <Link href="/tools">{tDynamic('keyword.common.tools')}</Link> /{' '}
-            <span className="text-foreground">{t('title')}</span>
-          </nav>
+          <PageBreadcrumbs
+            current={t('title')}
+            parents={[
+              { href: '/tools', label: tDynamic('keyword.common.tools') },
+            ]}
+          />
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_.82fr]">
             <div className="max-w-3xl">
               <p className="text-primary text-xs font-semibold tracking-[.18em] uppercase">

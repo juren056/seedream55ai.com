@@ -1,0 +1,143 @@
+.reference-price {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+  min-width: 0;
+}
+.reference-price:not(.reference-price-inline) {
+  width: 100%;
+}
+.reference-price-main {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.banana-upgrade-price strong .reference-price,
+.banana-upgrade-price strong .reference-price-main,
+.seedream-pack-price strong .reference-price,
+.seedream-pack-price strong .reference-price-main {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.seedream-price-amount {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+.seedream-price-line {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.seedream-price-line > .seedream-price-amount,
+.seedream-price-line > .reference-price-value {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.seedream-price-line > .reference-price-value {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.seedream-price-line > .seedream-price-period {
+  flex: none;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.banana-upgrade-price:has(.reference-price),
+.banana-upgrade-price:has(.reference-price) strong,
+.seedream-pack-price:has(.reference-price) > strong {
+  min-width: 0;
+  max-width: 100%;
+}
+.banana-upgrade-price:has(.reference-price) strong {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .banana-upgrade-card-inner:has(.reference-price) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .banana-upgrade-price:has(.reference-price) {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin: 8px 0 0;
+    min-width: 0;
+  }
+  .banana-upgrade-price:has(.reference-price) strong {
+    max-width: 100%;
+  }
+}
+.reference-price small {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-family: var(--font-sans);
+}
+.reference-price-inline {
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.seedream-pack-dialog .seedream-pack-price:has(.reference-price) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.seedream-pack-dialog .seedream-pack-price:has(.reference-price) > strong {
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+.seedream-pack-dialog .seedream-pack-price .reference-price-main {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  line-height: 1.2;
+}
+.reference-currency-note {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0;
+  max-width: 100%;
+}
+.reference-currency-note label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.reference-currency-note select {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 40px;
+  max-width: 100%;
+}
+.reference-currency-note select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.reference-currency-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

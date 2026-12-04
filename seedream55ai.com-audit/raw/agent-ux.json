@@ -1,0 +1,27 @@
+{
+  "url": "https://seedream55ai.com/",
+  "status_code": 200,
+  "render_error": null,
+  "html_findings": {
+    "real_buttons": 87,
+    "real_anchors": 95,
+    "div_onclick_widgets": 0,
+    "semantic_landmarks": 63,
+    "inputs_without_aria": 8,
+    "inputs_without_label": 0
+  },
+  "a11y_findings": {
+    "tree_present": true,
+    "total_nodes": 2638,
+    "interactive_nodes": 204,
+    "role_button": 102,
+    "role_link": 87,
+    "role_generic": 148,
+    "unnamed_interactive": 0
+  },
+  "score": 100,
+  "score_status": "complete",
+  "partial": false,
+  "partial_reasons": [],
+  "issues": []
+}

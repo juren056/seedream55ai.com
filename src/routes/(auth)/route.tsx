@@ -7,5 +7,9 @@ export const Route = createFileRoute('/(auth)')({
       { name: 'googlebot', content: 'noindex, follow' },
     ],
   }),
-  component: Outlet,
+  component: AuthLayout,
 });
+
+function AuthLayout() {
+  return <Outlet />;
+}

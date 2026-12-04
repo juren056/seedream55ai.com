@@ -21,12 +21,17 @@ import {
   ShieldAlert,
   Video,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { Link } from '@/core/i18n/navigation';
 import { apiGet, apiPatch } from '@/lib/api-client';
+import { contentPolicyLabel } from '@/lib/content-policy-presentation';
+import { countryLabel } from '@/lib/country-label';
+import { localizedStatus, localizeNotice } from '@/lib/localized-notice';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
+import { CountryLocation } from '@/components/country-location';
 import { SiteSelect } from '@/components/site-select';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -53,6 +58,7 @@ type Generation = {
   providerTaskId: string | null;
   userId: string;
   userName: string | null;
+  registrationCountry: string | null;
   userEmail: string;
   mediaType: string;
   provider: string;
@@ -92,6 +98,30 @@ type GenerationResponse = {
     failed: number;
     credits: number;
     blocked: number;
+    failureTrend: Record<string, Partial<Record<string, number>>>;
+    technicalFailures: number;
+    technicalFailureAlert: boolean;
+    cohort?: Array<{
+      method: string;
+      registered: number;
+      verified: number;
+      rewarded: number;
+      generated: number;
+      paid: number;
+    }>;
+    budget?: {
+      tasks: number;
+      credits: number;
+      taskLimit: number;
+      creditLimit: number;
+    };
+    rewards?: {
+      signupGrants: number;
+      signupCredits: number;
+      googleGrants: number;
+      googleCredits: number;
+      totalCredits: number;
+    };
   };
 };
 
@@ -146,7 +176,7 @@ function Preview({
       ) : (
         <ImageIcon className="size-10" />
       )}
-      <span className="text-xs">{item.status}</span>
+      <span className="text-xs">{localizedStatus(item.status)}</span>
     </div>
   );
 }
@@ -257,7 +287,10 @@ function GenerationDetail({ item }: { item: Generation }) {
         </div>
         <Detail label={m['admin.generations.model']()} value={item.model} />
         <Detail label={m['admin.payments.provider']()} value={item.provider} />
-        <Detail label={m['admin.payments.status']()} value={item.status} />
+        <Detail
+          label={m['admin.payments.status']()}
+          value={localizedStatus(item.status)}
+        />
         <Detail
           label={m['admin.generations.credits']()}
           value={String(item.costCredits)}
@@ -296,13 +329,17 @@ function GenerationDetail({ item }: { item: Generation }) {
                 item.safetyStatus === 'blocked' ? 'destructive' : 'secondary'
               }
             >
-              {item.safetyStatus}
+              {localizedStatus(item.safetyStatus)}
             </Badge>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Detail
               label={m['admin.generations.safety_category']()}
-              value={item.safetyCategory || '—'}
+              value={contentPolicyLabel(
+                item.safetyCategory,
+                item.safetySource,
+                item.errorMessage
+              )}
             />
             <Detail
               label={m['admin.generations.safety_severity']()}
@@ -426,7 +463,28 @@ function GenerationUserLink({ item }: { item: Generation }) {
       href={`/admin/users?userId=${encodeURIComponent(item.userId)}`}
       className="text-primary block truncate rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      {item.userEmail}
+      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="truncate">{item.userName || item.userEmail}</span>
+        <span
+          data-registration-country
+          className="bg-muted text-muted-foreground shrink-0 rounded px-1.5 py-0.5 text-[11px]"
+          title={m['admin.users.registration_country']()}
+        >
+          <CountryLocation
+            code={item.registrationCountry}
+            label={countryLabel(
+              item.registrationCountry,
+              getLocale(),
+              m['admin.users.location_unknown']()
+            )}
+          />
+        </span>
+      </span>
+      {item.userName && (
+        <span className="text-muted-foreground block truncate text-xs">
+          {item.userEmail}
+        </span>
+      )}
     </Link>
   );
 }
@@ -570,6 +628,135 @@ function GenerationsPage() {
         ))}
       </div>
 
+      {query.data?.summary.rewards && (
+        <Card>
+          <CardContent className="space-y-2 p-4">
+            <h2 className="font-semibold">
+              {m['admin.generations.reward_summary']()}
+            </h2>
+            <p className="text-sm">
+              {m['admin.generations.signup_rewards'](
+                query.data.summary.rewards
+              )}
+            </p>
+            <p className="text-sm">
+              {m['admin.generations.google_rewards'](
+                query.data.summary.rewards
+              )}
+            </p>
+            <p className="text-sm">
+              {m['admin.generations.reward_total'](query.data.summary.rewards)}
+            </p>
+            {query.data.summary.budget && (
+              <p className="text-muted-foreground text-sm">
+                {m['admin.generations.budget_usage']({
+                  tasks: query.data.summary.budget.tasks,
+                  credits: query.data.summary.budget.credits,
+                  taskLimit:
+                    query.data.summary.budget.taskLimit >= 0
+                      ? String(query.data.summary.budget.taskLimit)
+                      : m['admin.generations.unlimited'](),
+                  creditLimit:
+                    query.data.summary.budget.creditLimit >= 0
+                      ? String(query.data.summary.budget.creditLimit)
+                      : m['admin.generations.unlimited'](),
+                })}
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      )}
+      {!!query.data?.summary.cohort?.length && (
+        <Card>
+          <CardContent className="space-y-3 p-4">
+            <h2 className="font-semibold">
+              {m['admin.generations.signup_cohort']()}
+            </h2>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>
+                    {m['admin.generations.cohort_method']()}
+                  </TableHead>
+                  <TableHead>
+                    {m['admin.generations.cohort_registered']()}
+                  </TableHead>
+                  <TableHead>
+                    {m['admin.generations.cohort_verified']()}
+                  </TableHead>
+                  <TableHead>
+                    {m['admin.generations.cohort_rewarded']()}
+                  </TableHead>
+                  <TableHead>
+                    {m['admin.generations.cohort_generated']()}
+                  </TableHead>
+                  <TableHead>{m['admin.generations.cohort_paid']()}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {query.data.summary.cohort.map((row) => (
+                  <TableRow key={row.method}>
+                    <TableCell>
+                      {row.method === 'google'
+                        ? 'Google'
+                        : row.method === 'email'
+                          ? m['admin.generations.cohort_email']()
+                          : m['admin.generations.cohort_other']()}
+                    </TableCell>
+                    <TableCell>{row.registered}</TableCell>
+                    <TableCell>{row.verified}</TableCell>
+                    <TableCell>{row.rewarded}</TableCell>
+                    <TableCell>{row.generated}</TableCell>
+                    <TableCell>{row.paid}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+      {query.data?.summary.failureTrend && (
+        <Card>
+          <CardContent className="space-y-3 p-4">
+            <h2 className="font-semibold">
+              {m['admin.generations.failure_trend']()}
+            </h2>
+            {query.data.summary.technicalFailureAlert && (
+              <p role="alert" className="text-destructive text-sm">
+                {m['admin.generations.technical_alert']({
+                  count: query.data.summary.technicalFailures,
+                })}
+              </p>
+            )}
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{m['admin.generations.failure_date']()}</TableHead>
+                  <TableHead>
+                    {m['admin.generations.failure_counts']()}
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {Object.entries(query.data.summary.failureTrend).map(
+                  ([date, categories]) => (
+                    <TableRow key={date}>
+                      <TableCell className="tabular-nums">{date}</TableCell>
+                      <TableCell className="whitespace-normal">
+                        {Object.entries(categories)
+                          .sort(([a], [b]) => a.localeCompare(b))
+                          .map(([category, count]) => `${category} · ${count}`)
+                          .join(' / ') || '0'}
+                      </TableCell>
+                    </TableRow>
+                  )
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
       <Card>
         <CardContent className="space-y-4 p-4">
           <div className="flex flex-wrap gap-2">
@@ -588,11 +775,13 @@ function GenerationsPage() {
               label={m['admin.payments.status']()}
             >
               <option value="">{m['admin.generations.all_statuses']()}</option>
-              <option value="pending">Pending</option>
-              <option value="processing">Processing</option>
-              <option value="success">Success</option>
-              <option value="failed">Failed</option>
-              <option value="canceled">Canceled</option>
+              <option value="pending">{localizedStatus('pending')}</option>
+              <option value="processing">
+                {localizedStatus('processing')}
+              </option>
+              <option value="success">{localizedStatus('success')}</option>
+              <option value="failed">{localizedStatus('failed')}</option>
+              <option value="canceled">{localizedStatus('canceled')}</option>
             </FilterSelect>
             <FilterSelect
               value={safetyStatus}
@@ -602,9 +791,9 @@ function GenerationsPage() {
               <option value="">
                 {m['admin.generations.all_safety_statuses']()}
               </option>
-              <option value="blocked">Blocked</option>
-              <option value="allowed">Allowed</option>
-              <option value="unchecked">Unchecked</option>
+              <option value="blocked">{localizedStatus('blocked')}</option>
+              <option value="allowed">{localizedStatus('allowed')}</option>
+              <option value="unchecked">{localizedStatus('unchecked')}</option>
             </FilterSelect>
             <FilterSelect
               value={model}
@@ -677,7 +866,7 @@ function GenerationsPage() {
       {query.isError ? (
         <Card>
           <CardContent className="text-destructive p-8 text-center">
-            {query.error.message}
+            {localizeNotice(query.error.message, undefined, 'error')}
           </CardContent>
         </Card>
       ) : items.length === 0 && !query.isFetching ? (
@@ -704,7 +893,7 @@ function GenerationsPage() {
               <div className="space-y-3 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant={statusVariant(item.status)}>
-                    {item.status}
+                    {localizedStatus(item.status)}
                   </Badge>
                   {item.safetyStatus === 'blocked' ? (
                     <Badge variant="destructive">
@@ -779,7 +968,7 @@ function GenerationsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant={statusVariant(item.status)}>
-                        {item.status}
+                        {localizedStatus(item.status)}
                       </Badge>
                     </TableCell>
                     <TableCell>{item.costCredits}</TableCell>
@@ -837,7 +1026,17 @@ function GenerationsPage() {
               <SheetHeader className="border-b px-4 py-4 sm:px-6">
                 <SheetTitle>{m['admin.generations.details']()}</SheetTitle>
                 <SheetDescription>
-                  {selected.userEmail} · {formatDate(selected.createdAt)}
+                  {selected.userEmail} ·{' '}
+                  {m['admin.users.registration_country']()}:{' '}
+                  <CountryLocation
+                    code={selected.registrationCountry}
+                    label={countryLabel(
+                      selected.registrationCountry,
+                      getLocale(),
+                      m['admin.users.location_unknown']()
+                    )}
+                  />{' '}
+                  · {formatDate(selected.createdAt)}
                 </SheetDescription>
               </SheetHeader>
               <GenerationDetail item={selected} />

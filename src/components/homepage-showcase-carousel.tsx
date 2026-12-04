@@ -55,11 +55,20 @@ export function HomepageShowcaseCarousel({
   const measuredEdges = useRef(new Set<-1 | 1>());
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
+  const [viewportFocused, setViewportFocused] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [selected, setSelected] = useState<HomepageShowcaseItem | null>(null);
   const [brokenIds, setBrokenIds] = useState<Set<string>>(() => new Set());
+  const [loadedIds, setLoadedIds] = useState<Set<string>>(() => new Set());
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+  useEffect(() => {
+    if (!inView || loadTimedOut) return;
+    const timer = window.setTimeout(() => setLoadTimedOut(true), 2500);
+    return () => window.clearTimeout(timer);
+  }, [inView, loadTimedOut]);
+  const markLoaded = (id: string) =>
+    setLoadedIds((old) => (old.has(id) ? old : new Set(old).add(id)));
 
   useEffect(() => {
     const element = sectionRef.current;
@@ -73,15 +82,10 @@ export function HomepageShowcaseCarousel({
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(media.matches);
     const visibility = () => setPageVisible(!document.hidden);
-    update();
     visibility();
-    media.addEventListener('change', update);
     document.addEventListener('visibilitychange', visibility);
     return () => {
-      media.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', visibility);
     };
   }, []);
@@ -107,11 +111,19 @@ export function HomepageShowcaseCarousel({
   const carousel = useEdgeCarousel({
     itemCount: items.length,
     enabled: inView && pageVisible,
-    paused: manualPaused || selected !== null,
+    paused:
+      manualPaused ||
+      viewportFocused ||
+      selected !== null ||
+      (!loadTimedOut &&
+        (items.length < 3 ||
+          !items.slice(0, 3).every((item) => loadedIds.has(item.id)))),
     hovered: hoveredKey !== null,
-    reducedMotion,
+    // Owner requests continuous motion for this showcase, independent of OS preference.
+    reducedMotion: false,
     normalHoldMs: HOLD_MS,
     normalMoveMs: MOVE_MS,
+    continuousIndex: true,
   });
   const {
     activeIndex,
@@ -126,6 +138,9 @@ export function HomepageShowcaseCarousel({
     ? wrapShowcaseIndex(activeIndex, items.length)
     : 0;
   const activeItem = items[safeIndex];
+  const focusItem = items.length
+    ? items[wrapShowcaseIndex(safeIndex + moveDirection, items.length)]
+    : undefined;
 
   useEffect(() => {
     if (edgeDirection === 0 || measuredEdges.current.has(edgeDirection)) return;
@@ -163,9 +178,12 @@ export function HomepageShowcaseCarousel({
     });
   }
 
+  // One DOM node per image: positional keys remounted every visible card at
+  // the end of each move, restarting its image fade and producing a flash.
+  const windowSize = Math.min(WINDOW_RADIUS * 2 + 1, items.length);
   const slots = Array.from(
-    { length: WINDOW_RADIUS * 2 + 1 },
-    (_, index) => index - WINDOW_RADIUS
+    { length: windowSize },
+    (_, index) => index - Math.floor(windowSize / 2)
   );
 
   return (
@@ -186,20 +204,24 @@ export function HomepageShowcaseCarousel({
       </header>
 
       <div
-        className={[
-          'homepage-showcase__viewport',
-          reducedMotion ? 'is-reduced' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className="homepage-showcase__viewport"
         style={
           {
             '--showcase-motion-ms': `${motionDuration}ms`,
+            '--showcase-focus-ratio':
+              focusItem && focusItem.width > 0
+                ? focusItem.height / focusItem.width
+                : 4 / 3,
           } as CSSProperties
         }
         tabIndex={0}
         role="region"
         aria-label={copy.title}
+        onFocusCapture={() => setViewportFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setViewportFocused(false);
+        }}
         onPointerMove={carousel.onPointerMove}
         onPointerLeave={() => {
           setHoveredKey(null);
@@ -209,17 +231,40 @@ export function HomepageShowcaseCarousel({
         onPointerUp={carousel.onPointerUp}
         onPointerCancel={carousel.onPointerCancel}
         onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
+            // Keep focus on the stable region while the current card moves.
+            event.currentTarget.focus({ preventScroll: true });
             move(event.key === 'ArrowLeft' ? -1 : 1);
-          } else if (event.key === ' ') {
+          } else if (
+            event.key === ' ' &&
+            event.target === event.currentTarget
+          ) {
             event.preventDefault();
+            // An explicit keyboard playback command overrides focus pausing.
+            setViewportFocused(false);
             setManualPaused((paused) => !paused);
           }
         }}
       >
         <div className="homepage-showcase__focus" aria-hidden="true" />
+        {!items.length && !loadTimedOut && (
+          <div className="nov-showcase-skeleton" aria-hidden="true">
+            {[-1, 0, 1].map((slot) => (
+              <div
+                key={slot}
+                className="homepage-showcase__card"
+                style={
+                  {
+                    '--showcase-x': `calc(${slot * 100}% + ${slot * 16}px)`,
+                  } as CSSProperties
+                }
+              >
+                <div className="nov-image-skeleton" />
+              </div>
+            ))}
+          </div>
+        )}
         <div
           className={[
             'homepage-showcase__edge homepage-showcase__edge--left',
@@ -249,7 +294,7 @@ export function HomepageShowcaseCarousel({
             slots.map((slot) => {
               const item =
                 items[wrapShowcaseIndex(safeIndex + slot, items.length)];
-              const cardKey = `${item.id}:${slot}`;
+              const cardKey = `${item.id}:${Math.floor((activeIndex + slot) / items.length)}`;
               const becomesCenter =
                 moveDirection === 0 ? slot === 0 : slot === moveDirection;
               const spotlight =
@@ -268,6 +313,8 @@ export function HomepageShowcaseCarousel({
                   style={
                     {
                       '--showcase-x': `calc(${(slot - moveDirection) * 100}% + ${(slot - moveDirection) * 16}px)`,
+                      '--showcase-image-ratio':
+                        item.width > 0 ? item.height / item.width : 4 / 3,
                     } as CSSProperties
                   }
                   onPointerEnter={() => setHoveredKey(cardKey)}
@@ -280,10 +327,14 @@ export function HomepageShowcaseCarousel({
                   <button
                     type="button"
                     className="homepage-showcase__open"
+                    tabIndex={slot === 0 ? 0 : -1}
                     onClick={() => openItem(item)}
                     aria-label={`${copy.details}: ${neutralPromptCopy(item.title)}`}
                   >
-                    <span className="homepage-showcase__image">
+                    <span
+                      className="homepage-showcase__image nov-image-skeleton"
+                      data-ready={loadedIds.has(item.id) || undefined}
+                    >
                       <img
                         src={item.image}
                         alt=""
@@ -291,6 +342,11 @@ export function HomepageShowcaseCarousel({
                         height={item.height}
                         loading={Math.abs(slot) <= 2 ? 'eager' : 'lazy'}
                         decoding="async"
+                        onLoad={() => markLoaded(item.id)}
+                        ref={(element) => {
+                          if (element?.complete && element.naturalWidth)
+                            markLoaded(item.id);
+                        }}
                         onError={() =>
                           setBrokenIds((current) => {
                             const next = new Set(current);

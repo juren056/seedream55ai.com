@@ -1,0 +1,50 @@
+.payment-trust {
+  max-width: 680px;
+  margin: 24px auto 0;
+  padding: 24px 16px 8px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.payment-trust-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.payment-trust-heading svg {
+  color: var(--primary);
+}
+.payment-trust-provider {
+  font-weight: 700;
+  color: var(--foreground);
+}
+.payment-trust-marks {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px 4px;
+  max-width: 388px;
+  margin: 16px auto 12px;
+}
+.payment-trust-marks img {
+  display: block;
+  grid-column: span 2;
+  width: 100%;
+  max-width: 58px;
+  height: 36px;
+  object-fit: contain;
+}
+.payment-trust-marks img:nth-child(13) {
+  grid-column: 2 / span 2;
+}
+@media (max-width: 480px) {
+  .payment-trust {
+    margin-top: 16px;
+    padding-inline: 8px;
+  }
+}

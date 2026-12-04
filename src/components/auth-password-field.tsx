@@ -2,6 +2,7 @@ import { useState, type ComponentProps } from 'react';
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { Eye, EyeOff } from 'lucide-react';
 
+import { localizeNotice } from '@/lib/localized-notice';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
@@ -71,7 +72,7 @@ export function AuthPasswordField({
           className="text-destructive text-sm"
           role="alert"
         >
-          {error}
+          {localizeNotice(error, undefined, 'error')}
         </p>
       )}
     </Field>

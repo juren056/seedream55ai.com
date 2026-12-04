@@ -8,7 +8,6 @@ import {
   PenLine,
   Sparkles,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import {
@@ -36,6 +35,7 @@ import {
 } from '@/lib/homepage-showcase';
 import { promptHandoff, type PromptCatalog } from '@/lib/prompt-library';
 import { neutralPromptCopy } from '@/lib/public-brand';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
 import { useEdgeCarousel } from '@/hooks/use-edge-carousel';
 import { usePublicConfig } from '@/hooks/use-public-config';

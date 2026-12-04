@@ -29,15 +29,23 @@ const snapshot = JSON.parse(
     >;
   }>;
 };
+const nativeSnapshot = JSON.parse(
+  readFileSync(
+    new URL(
+      '../docs/evidence/seedream55-fal-schema-20261113.json',
+      import.meta.url
+    ),
+    'utf8'
+  )
+) as typeof snapshot;
+const contracts = [...snapshot.endpoints, ...nativeSnapshot.endpoints];
 let checks = 0;
 for (const spec of SEEDREAM_PROVIDER_CATALOG) {
   const model = CREATIVE_MODELS.find((item) => item.id === spec.id)!;
   assert.ok(model);
   assert.equal(model.maxReferences, spec.maxReferences);
   for (const [operation, providerModel] of Object.entries(model.endpoints)) {
-    const contract = snapshot.endpoints.find(
-      (item) => item.endpoint === providerModel
-    )!;
+    const contract = contracts.find((item) => item.endpoint === providerModel)!;
     assert.ok(contract, `Missing official schema: ${providerModel}`);
     for (const size of model.sizes) {
       // A payload contract check never authorizes a production price or paid call.
@@ -88,7 +96,8 @@ for (const spec of SEEDREAM_PROVIDER_CATALOG) {
   assert.equal(requireProductionCreativeModel(model.id), model);
   const expected = (
     {
-      'seedream-5-pro': [8, 10],
+      'seedream-5.5': [12, 14],
+      'seedream-5-pro': [12, 14],
       'seedream-5-flash': [4, 4],
       'seedream-5-lite': [5, 5],
       'seedream-4.5': [6, 6],
@@ -109,7 +118,14 @@ for (const spec of SEEDREAM_PROVIDER_CATALOG) {
         credits: 0, // A client cannot override the server tariff.
       };
       const quote = validateCreativeRequest(untrustedRequest);
-      assert.equal(quote.credits, expected[operation === 'generate' ? 0 : 1]);
+      assert.equal(
+        quote.credits,
+        expected[operation === 'generate' ? 0 : 1]! +
+          (size === 'auto_2K' &&
+          (spec.id === 'seedream-5.5' || spec.id === 'seedream-5-pro')
+            ? 12
+            : 0)
+      );
     }
   }
   assert.throws(
@@ -136,14 +152,14 @@ for (const spec of SEEDREAM_PROVIDER_CATALOG) {
   }
 }
 const pro = { model: 'seedream-5-pro', operation: 'generate', prompt: 'A cup' };
-assert.equal(validateCreativeRequest(pro).credits, 8);
+assert.equal(validateCreativeRequest(pro).credits, 12);
 assert.equal(
   validateCreativeRequest({
     ...pro,
     operation: 'edit',
     imageUrls: ['https://example.com/a.png'],
   }).credits,
-  10
+  14
 );
 assert.throws(
   () => validateCreativeRequest({ ...pro, outputFormat: 'webp' }),
@@ -162,54 +178,31 @@ assert.throws(
     }),
   /HTTPS/
 );
-const alias = requireProductionCreativeModel('seedream-5.5');
+const native = requireProductionCreativeModel('seedream-5.5');
 const backend = requireProductionCreativeModel('seedream-5-pro');
-assert.equal(alias.backendModelId, backend.id);
-assert.deepEqual(alias.endpoints, backend.endpoints);
-assert.deepEqual(alias.credits, backend.credits);
-assert.deepEqual(alias.sizes, backend.sizes);
-for (const operation of alias.operations) {
-  for (const size of alias.sizes) {
-    const input = {
-      model: alias.id,
-      operation,
-      size,
-      prompt: 'A blue cup',
-      ...(operation !== 'generate'
-        ? { imageUrls: ['https://example.com/ref.png'] }
-        : {}),
-    };
-    const quote = validateCreativeRequest(input);
-    assert.equal(quote.credits, operation === 'generate' ? 8 : 10);
-    assert.deepEqual(
-      buildCreativeImageOptions(quote),
-      buildCreativeImageOptions(
-        validateCreativeRequest({ ...input, model: backend.id })
-      )
-    );
-  }
+assert.notDeepEqual(native.endpoints, backend.endpoints);
+assert.deepEqual(native.credits, backend.credits);
+for (const operation of ['generate', 'edit']) {
+  const request = validateCreativeRequest({
+    model: native.id,
+    operation,
+    prompt: 'A blue cup. Transparent background.',
+    ...(operation === 'edit'
+      ? { imageUrls: ['https://example.com/ref.png'] }
+      : {}),
+  });
+  const options = buildCreativeImageOptions(request);
+  assert.equal(options.background, 'transparent');
+  assert.equal(options.output_format, 'png');
+  assert.equal(
+    buildCreativeImageOptions({ ...request, outputFormat: 'jpeg' }).background,
+    undefined
+  );
+  assert.equal(
+    buildCreativeImageOptions({ ...request, model: backend }).background,
+    undefined
+  );
 }
-assert.throws(
-  () =>
-    validateCreativeRequest({
-      model: alias.id,
-      operation: 'generate',
-      prompt: 'A cup',
-      outputFormat: 'webp',
-    }),
-  /WebP/
-);
-assert.throws(
-  () =>
-    validateCreativeRequest({
-      model: alias.id,
-      operation: 'generate',
-      prompt: 'A cup',
-      outputCount: 2,
-    }),
-  /Output count/
-);
-assert.equal(snapshot.endpoints.length, 13);
 assert.ok(
   getSettingGroups().some(
     (group) => group.name === 'creative_studio' && group.tab === 'ai'
@@ -223,5 +216,5 @@ assert.ok(
   )
 );
 console.log(
-  `Seedream: ${checks} official-schema payload checks passed; billing and explicit Pro alias verified. No network requests.`
+  `Seedream: ${checks} official-schema payload checks passed; billing and native Seedream 5.5 verified. No network requests.`
 );

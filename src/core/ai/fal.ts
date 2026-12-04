@@ -1,3 +1,10 @@
+import { sanitizeProviderError } from '@/lib/generation-errors';
+import {
+  seedream55LayerizeOutput,
+  validateSeedream55Input,
+  type Seedream55Layer,
+} from '@/lib/seedream55-contract';
+
 import {
   AIConfigs,
   AIFile,
@@ -14,7 +21,7 @@ import {
 
 const defaultUuid: UuidFunction = () => crypto.randomUUID();
 
-function formatFalErrorDetail(value: unknown, depth = 0): string {
+export function formatFalErrorDetail(value: unknown, depth = 0): string {
   if (depth > 5 || value === null || value === undefined) return '';
   if (typeof value === 'string') return value.trim();
   if (typeof value === 'number' || typeof value === 'boolean') {
@@ -87,7 +94,7 @@ function falFailureCategory(status: number | undefined, detail: string) {
   return 'Provider generation failed';
 }
 
-function formatFalFailure(params: {
+export function formatFalFailure(params: {
   status?: number;
   payload?: unknown;
   fallback?: string;
@@ -116,9 +123,8 @@ function formatFalFailure(params: {
   const metadata = [code, params.requestId ? `request ${params.requestId}` : '']
     .filter(Boolean)
     .join('; ');
-  return `${category}${metadata ? ` (${metadata})` : ''}${detail ? `: ${detail}` : ''}`.slice(
-    0,
-    2000
+  return sanitizeProviderError(
+    `${category}${metadata ? ` (${metadata})` : ''}${detail ? `: ${detail}` : ''}`
   );
 }
 
@@ -217,6 +223,40 @@ export class FalProvider implements AIProvider {
     this.configs = configs;
   }
 
+  async readFailureDetails(taskId: string, model: string, taskResult?: any) {
+    const url = this.resolveQueueUrl(
+      taskResult?.response_url,
+      `${this.baseUrl}/${model.split('/').slice(0, 2).join('/')}/requests/${encodeURIComponent(taskId)}`
+    );
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Authorization: `Key ${this.configs.apiKey}` },
+      signal: AbortSignal.timeout(8_000),
+      redirect: 'error',
+    });
+    const payload = await response.json();
+    // A temporary lookup failure must not replace the original generation error.
+    if (
+      response.status === 404 ||
+      response.status === 401 ||
+      response.status === 403 ||
+      response.status === 429 ||
+      response.status >= 500 ||
+      !formatFalErrorDetail(payload)
+    )
+      return null;
+    return {
+      errorMessage: formatFalFailure({
+        status: response.status,
+        payload,
+        requestId: taskId,
+        errorType: response.headers.get('x-fal-error-type'),
+      }),
+      errorCode:
+        response.headers.get('x-fal-error-type') || String(response.status),
+    };
+  }
+
   private getUuid(): string {
     return (this.configs.uuid || defaultUuid)();
   }
@@ -246,11 +286,14 @@ export class FalProvider implements AIProvider {
       throw new Error('model is required');
     }
 
-    if (!prompt) {
+    if (!prompt && model !== 'bytedance/seedream/v5.5/layerize') {
       throw new Error('prompt is required');
     }
 
-    const input = this.formatInput({ mediaType, model, prompt, options });
+    const input = validateSeedream55Input(
+      model,
+      this.formatInput({ mediaType, model, prompt, options })
+    );
 
     let apiUrl = `${this.baseUrl}/${model}`;
     const headers: Record<string, string> = {
@@ -402,7 +445,10 @@ export class FalProvider implements AIProvider {
 
     const data = await resultResp.json();
 
-    const { images, videos } = await this.normalizeOutput(data, mediaType);
+    const { images, videos, layers } = await this.normalizeOutput(
+      data,
+      mediaType
+    );
 
     return {
       taskId,
@@ -410,6 +456,7 @@ export class FalProvider implements AIProvider {
       taskInfo: {
         images,
         videos,
+        layers,
         status: statusData.status,
         errorCode: '',
         errorMessage: '',
@@ -430,11 +477,15 @@ export class FalProvider implements AIProvider {
     payload: any,
     mediaType: AIMediaType = AIMediaType.IMAGE
   ): Promise<Pick<AITaskResult, 'taskInfo' | 'taskResult'>> {
-    const { images, videos } = await this.normalizeOutput(payload, mediaType);
+    const { images, videos, layers } = await this.normalizeOutput(
+      payload,
+      mediaType
+    );
     return {
       taskInfo: {
         images,
         videos,
+        layers,
         status: 'COMPLETED',
         errorCode: '',
         errorMessage: '',
@@ -447,9 +498,16 @@ export class FalProvider implements AIProvider {
   private async normalizeOutput(
     data: any,
     mediaType?: AIMediaType
-  ): Promise<{ images?: AIImage[]; videos?: AIVideo[] }> {
+  ): Promise<{
+    images?: AIImage[];
+    videos?: AIVideo[];
+    layers?: Seedream55Layer[];
+  }> {
     let images: AIImage[] | undefined;
     let videos: AIVideo[] | undefined;
+    const layers = Array.isArray(data.layers)
+      ? seedream55LayerizeOutput.parse(data).layers
+      : undefined;
 
     if (mediaType === AIMediaType.VIDEO) {
       if (data.video?.url) {
@@ -497,6 +555,16 @@ export class FalProvider implements AIProvider {
 
         if (filesToSave.length > 0) {
           const uploadedFiles = await this.trySaveFiles(filesToSave);
+          if (
+            layers &&
+            (!uploadedFiles ||
+              uploadedFiles.length !== filesToSave.length ||
+              uploadedFiles.some((file) => !file.url))
+          ) {
+            throw new Error(
+              'Layer storage incomplete; retry persistence for this provider task'
+            );
+          }
           if (uploadedFiles) {
             uploadedFiles.forEach((file: AIFile) => {
               if (file && file.url && images && file.index !== undefined) {
@@ -540,7 +608,19 @@ export class FalProvider implements AIProvider {
       }
     }
 
-    return { images, videos };
+    // The provider payload stays intact in taskResult; the editable view uses
+    // the same persisted URLs as its gallery, retaining all OCR/style fields.
+    return {
+      images,
+      videos,
+      layers: layers?.map((layer, index) => ({
+        ...layer,
+        image: {
+          ...layer.image,
+          url: images?.[index]?.imageUrl || layer.image.url,
+        },
+      })),
+    };
   }
 
   private mapStatus(status: string): AITaskStatus {

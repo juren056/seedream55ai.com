@@ -25,7 +25,6 @@ export const Route = createFileRoute('/shirt-mockup-generator')({
           image: '/imgs/keyword/shirt-mockup-example.webp',
           imageWidth: 900,
           imageHeight: 900,
-          indexableLocales: ['en', 'zh'],
           extraSchemas: [
             {
               '@type': 'WebApplication',

@@ -1,5 +1,10 @@
 import { Link } from '@/core/i18n/navigation';
+import { contentLocale } from '@/config/locale/content';
+import { promptCategoryName } from '@/config/prompt-category-localization';
+import { localizedCollection } from '@/config/prompt-collection-localization';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import {
   hasPromptCollection,
   PromptCollection,
@@ -13,29 +18,55 @@ import {
 } from '@/content/studio-prompts';
 
 export function PromptDirectory({ category }: { category?: PromptCategory }) {
+  const title = hasPromptCollection(category)
+    ? localizedCollection(category, contentLocale(getLocale())).title
+    : category === 'chinese'
+      ? m['prompts.chinese.title']()
+      : category
+        ? m['prompts.category_title']({
+            category: promptCategoryName(category, contentLocale(getLocale())),
+          })
+        : m['prompts.title']();
   return (
     <main className="min-w-0 overflow-x-hidden px-4 py-12 sm:py-20">
       <div className="mx-auto w-full max-w-7xl min-w-0">
+        <PageBreadcrumbs current={title} className="mb-5" />
         <div className="max-w-3xl">
           <p className="text-primary text-xs font-semibold tracking-[.18em] uppercase">
             {m['prompts.eyebrow']()}
           </p>
           <h1 className="mt-4 font-serif text-4xl tracking-tight sm:text-6xl">
             {hasPromptCollection(category)
-              ? collections[category].title
+              ? localizedCollection(category, contentLocale(getLocale())).title
               : category === 'chinese'
                 ? m['prompts.chinese.title']()
                 : category
-                  ? m['prompts.category_title']({ category })
+                  ? m['prompts.category_title']({
+                      category: promptCategoryName(
+                        category,
+                        contentLocale(getLocale())
+                      ),
+                    })
                   : m['prompts.title']()}
           </h1>
           <p className="text-muted-foreground mt-5 max-w-2xl leading-7">
             {hasPromptCollection(category)
-              ? collections[category].intro
+              ? localizedCollection(category, contentLocale(getLocale())).intro
               : category === 'chinese'
                 ? m['prompts.chinese.intro']()
                 : m['prompts.description']()}
           </p>
+          {!category && getLocale() === 'en' && (
+            <p className="mt-5 text-sm">
+              <Link
+                href="/ai-christmas-photo-generator"
+                className="text-primary underline underline-offset-4"
+              >
+                Christmas portraits, pets and cards: explore 12 editable prompts
+                →
+              </Link>
+            </p>
+          )}
           {!category ? (
             <nav
               className="mt-7 flex flex-wrap gap-2"
@@ -47,10 +78,7 @@ export function PromptDirectory({ category }: { category?: PromptCategory }) {
                   href={'/prompts/' + item}
                   className="border-border bg-card hover:border-primary/40 hover:text-primary rounded-full border px-4 py-2 text-sm font-medium transition"
                 >
-                  {item
-                    .split('-')
-                    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-                    .join(' ')}
+                  {promptCategoryName(item, contentLocale(getLocale()))}
                 </Link>
               ))}
             </nav>

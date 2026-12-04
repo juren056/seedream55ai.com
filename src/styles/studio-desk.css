@@ -210,14 +210,14 @@
 }
 .studio-start-title {
   max-width: 480px;
-  margin: 40px auto 34px;
-  text-align: center;
+  margin: 20px 0 24px;
+  text-align: left;
 }
 .studio-start-title > svg {
-  width: 36px;
-  height: 36px;
+  width: 24px;
+  height: 24px;
   color: var(--muted-foreground);
-  margin: 0 auto 14px;
+  margin: 0 0 10px;
 }
 .studio-start-title h2,
 .studio-artboard-empty h2,
@@ -1015,5 +1015,44 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-desk * {
     transition: none !important;
+  }
+}
+
+/* Task labels stay once per pane; the selected tool already names the workspace. */
+.studio-desk .studio-controls-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.studio-desk .studio-start-title {
+  margin: 12px 0 20px;
+  max-width: 65ch;
+}
+.studio-desk .studio-start-title > svg {
+  display: none;
+}
+.studio-desk .studio-inspiration strong {
+  font-size: 14px;
+}
+.studio-desk .studio-inspiration button > span {
+  font-size: 13px;
+}
+.studio-desk .studio-inspiration button[aria-pressed='true'] {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.studio-desk .studio-inspiration img {
+  object-fit: contain;
+  background: var(--muted);
+}
+@media (min-width: 981px) {
+  .studio-desk .studio-layout-generate {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .studio-desk .studio-tool-controls {
+    gap: 16px;
+  }
+  .studio-desk .studio-inspiration img {
+    aspect-ratio: 3/4;
   }
 }

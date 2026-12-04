@@ -61,6 +61,11 @@ let rateLimitNext = 0;
 globalThis.fetch = async (_input, init) => {
   assert(init?.body instanceof FormData);
   assert.equal(
+    init.body.has('private_workflow'),
+    false,
+    'Ordinary reference uploads must not request login-protected storage'
+  );
+  assert.equal(
     new Headers(init.headers).get('content-type'),
     null,
     'Browser must set multipart boundary'

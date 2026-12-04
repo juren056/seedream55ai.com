@@ -33,10 +33,9 @@ const nano = CREATIVE_MODELS.find((model) => model.id === 'nano-banana-2.1')!;
 assert.deepEqual(nano.resolutionCredits, { '1K': 12, '2K': 18, '4K': 32 });
 const target = CREATIVE_MODELS.find((model) => model.id === 'seedream-5.5')!;
 assert.equal(target.productionEnabled, true);
-assert.equal(target.backendModelId, 'seedream-5-pro');
 assert.equal(
   target.endpoints.generate,
-  'bytedance/seedream/v5/pro/text-to-image'
+  'bytedance/seedream/v5.5/text-to-image'
 );
 assert.equal(getCreativeUnitCredits(target, 'generate'), 12);
 assert.equal(getCreativeUnitCredits(target, 'edit'), 14);

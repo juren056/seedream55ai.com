@@ -1,5 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 
+import { normalizeEditorialDate } from '@/lib/localized-format';
+
 import {
   getLocalPosts,
   loadLocalPost,
@@ -82,9 +84,9 @@ export const getBlogPostFn = createServerFn()
       title: meta.title,
       description: meta.description,
       image: meta.image,
-      createdAt: new Date(meta.created_at).toISOString(),
+      createdAt: normalizeEditorialDate(meta.created_at),
       updatedAt: meta.updated_at
-        ? new Date(meta.updated_at).toISOString()
+        ? normalizeEditorialDate(meta.updated_at)
         : undefined,
       authorName: meta.author_name,
       authorImage: meta.author_image,

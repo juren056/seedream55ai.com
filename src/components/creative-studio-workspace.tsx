@@ -18,7 +18,6 @@ import {
   Share2,
   Undo2,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { tDynamic } from '@/core/i18n/lookups/account_assets';
@@ -39,6 +38,7 @@ import {
   sanitizeSvgMarkup,
   STUDIO_TEMPLATES,
 } from '@/lib/creative-canvas';
+import { toast } from '@/lib/toast';
 import { CreativeToolTile } from '@/components/creative-visuals';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import {

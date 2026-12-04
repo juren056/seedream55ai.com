@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { prepareBananaGenerator } from '@/lib/banana-generator-navigation';
 
@@ -45,7 +46,7 @@ export function BananaSceneWorkbench({
   const scene = scenes[selected];
   const Icon = icons[selected];
   const selection = {
-    model: 'seedream-5-pro',
+    model: TARGET_IMAGE_MODEL_ID,
     mode: scene.mode,
     prompt: scene.prompt,
     aspectRatio: scene.ratio,
@@ -82,7 +83,7 @@ export function BananaSceneWorkbench({
         {account ? (
           <Link
             className="banana-button"
-            href={`/settings/generate?scene=${scene.id}&model=seedream-5-pro&mode=${scene.mode}&ratio=${scene.ratio}&prompt=${encodeURIComponent(scene.prompt)}`}
+            href={`/settings/generate?scene=${scene.id}&model=${selection.model}&mode=${scene.mode}&ratio=${scene.ratio}&prompt=${encodeURIComponent(scene.prompt)}`}
           >
             {start}
             <ArrowRight size={17} />

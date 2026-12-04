@@ -4,6 +4,7 @@ import { annualCronSignature } from '../../src/lib/annual-cron-auth';
 
 export default definePlugin((app) => {
   app.hooks.hook('cloudflare:scheduled', async (event) => {
+    if (event.controller.cron !== '17 * * * *') return;
     const env = event.env as Record<string, unknown>;
     if (typeof env.AUTH_SECRET !== 'string' || !env.AUTH_SECRET)
       throw new Error('Annual credit scheduler is missing authentication');

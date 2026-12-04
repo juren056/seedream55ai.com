@@ -4,6 +4,7 @@ import {
 } from '@/config/creative-studio';
 import { pricingCatalog } from '@/config/pricing';
 import { m } from '@/paraglide/messages.js';
+import { CurrencyNotice, ReferencePrice } from '@/blocks/price-reference';
 
 export function ModelPricing() {
   const pack = pricingCatalog.credits_boost;
@@ -80,6 +81,8 @@ export function ModelPricing() {
           ),
         })}
       </p>
+      <ReferencePrice cents={pack.priceInCents} compact />
+      <CurrencyNotice />
     </section>
   );
 }

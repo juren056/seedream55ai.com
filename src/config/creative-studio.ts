@@ -7,9 +7,15 @@ import {
   SEEDREAM_PROVIDER_CATALOG,
   seedreamProviderSpec,
 } from './seedream-provider-catalog';
+import {
+  normalizeSeedream55Size,
+  SEEDREAM55_RATIOS,
+  SEEDREAM55_RESOLUTIONS,
+} from './seedream55-size';
 
 export type CreativeProvider = 'fal' | 'openai' | 'gemini';
 export type CreativeOperation =
+  | 'layerize'
   | 'generate'
   | 'edit'
   | 'remove-background'
@@ -58,7 +64,6 @@ export type CreativeModelDefinition = {
   id: CreativeModelId;
   label: string;
   provider: CreativeProvider;
-  backendModelId?: CreativeModelId;
   credential: 'fal_api_key' | 'openai_api_key' | 'gemini_api_key';
   endpoints: Partial<Record<'generate' | 'edit', string>>;
   operations: readonly CreativeOperation[];
@@ -122,8 +127,16 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     acceptanceId: 'M11',
     id: 'seedream-5.5',
     label: 'Seedream 5.5',
-    // Owner-authorized site alias; the real provider model remains 5.0 Pro.
-    backendModelId: 'seedream-5-pro',
+    endpoints: {
+      generate: 'bytedance/seedream/v5.5/text-to-image',
+      edit: 'bytedance/seedream/v5.5/edit',
+    },
+    sizes: [
+      ...SEEDREAM55_RATIOS,
+      ...seedreamProviderSpec('seedream-5.5')!.sizes,
+    ],
+    resolutions: SEEDREAM55_RESOLUTIONS,
+    resolutionCredits: { '1K': 12, '1.5K': 12, '2K': 24 },
   },
   {
     acceptanceId: 'M10',
@@ -405,7 +418,7 @@ export const CREATIVE_MODELS: readonly CreativeModelDefinition[] = [
     commercialUse: 'pending',
   },
   ...SEEDREAM_PROVIDER_CATALOG.filter(
-    (model) => model.id !== 'seedream-5-pro'
+    (model) => model.id !== 'seedream-5-pro' && model.id !== 'seedream-5.5'
   ).map(
     (model): CreativeModelDefinition => ({
       acceptanceId: model.acceptanceId,
@@ -501,12 +514,15 @@ export function requireCreativeModel(id: string, operation: CreativeOperation) {
 }
 
 // These Fal Nano Banana schemas support num_images for generation and edits.
+// Seedream 5.5 text-to-image/edit schemas also accept num_images (1–6).
+// Site limit: four outputs. Verified 2026-11-21 against both Fal OpenAPI schemas.
 // https://fal.ai/models/google/nano-banana-2.1/api
 // https://fal.ai/models/fal-ai/nano-banana-2/api
 // https://fal.ai/models/fal-ai/nano-banana-pro/api
 // https://fal.ai/models/google/nano-banana-2-lite/api
 export function getCreativeOutputLimit(modelId: string): number {
   return [
+    'seedream-5.5',
     'nano-banana-2.1',
     'nano-banana-2',
     'nano-banana-pro',
@@ -523,7 +539,10 @@ export function getCreativeUnitCredits(
   parameters: CreativePricingParameters = {}
 ) {
   if (model.resolutions?.length) {
-    const selected = resolution ?? model.resolutions[0];
+    const selected =
+      model.id === 'seedream-5.5'
+        ? normalizeSeedream55Size(parameters.size, resolution).resolution
+        : (resolution ?? model.resolutions[0]);
     if (!model.resolutions.includes(selected))
       throw new Error(`Unsupported resolution for ${model.label}`);
     const base = model.resolutionCredits?.[selected];
@@ -557,6 +576,8 @@ export function validateCreativeRequest(input: {
   resolution?: unknown;
   outputFormat?: unknown;
   outputCount?: unknown;
+  maxImages?: unknown;
+  recognizeText?: unknown;
 }) {
   const operation = input.operation as CreativeOperation;
   const model = requireCreativeModel(input.model, operation);
@@ -615,7 +636,15 @@ export function validateCreativeRequest(input: {
     !['png', 'jpeg', 'webp'].includes(String(input.outputFormat))
   )
     throw new Error('Unsupported output format');
-  const size = typeof input.size === 'string' ? input.size : model.sizes[0];
+  const rawSize = typeof input.size === 'string' ? input.size : model.sizes[0];
+  const nativeSize =
+    model.id === 'seedream-5.5'
+      ? normalizeSeedream55Size(
+          rawSize,
+          typeof input.resolution === 'string' ? input.resolution : undefined
+        )
+      : undefined;
+  const size = nativeSize?.aspectRatio ?? rawSize;
   const quality =
     typeof input.quality === 'string' && input.quality
       ? input.quality
@@ -640,9 +669,11 @@ export function validateCreativeRequest(input: {
   }
   if (input.resolution !== undefined && typeof input.resolution !== 'string')
     throw new Error('Resolution must be a string');
-  const resolution = model.resolutions?.length
-    ? ((input.resolution as string | undefined) ?? model.resolutions[0])
-    : (input.resolution as string | undefined);
+  const resolution =
+    nativeSize?.resolution ??
+    (model.resolutions?.length
+      ? ((input.resolution as string | undefined) ?? model.resolutions[0])
+      : (input.resolution as string | undefined));
   const credits = getCreativeUnitCredits(model, operation, resolution, {
     size,
     quality,

@@ -11,6 +11,7 @@ import {
 } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { publishBusinessNotice } from '@/core/notifications/events';
 import {
   ticket,
   ticketMessage,
@@ -305,7 +306,7 @@ export async function addMessage(params: {
   content: string;
   attachments?: string[];
 }): Promise<TicketMessage> {
-  return db().transaction(async (tx: any) => {
+  const result = await db().transaction(async (tx: any) => {
     const now = new Date();
     const [row] = await tx
       .insert(ticketMessage)
@@ -330,6 +331,26 @@ export async function addMessage(params: {
 
     return row;
   });
+  if (params.role === 'admin') {
+    try {
+      const [parent] = await db()
+        .select({ userId: ticket.userId })
+        .from(ticket)
+        .where(eq(ticket.id, params.ticketId))
+        .limit(1);
+      if (parent)
+        await publishBusinessNotice({
+          userId: parent.userId,
+          type: 'ticket_reply',
+          sourceId: result.id,
+          occurredAt: result.createdAt,
+          payload: { reference: params.ticketId },
+        });
+    } catch {
+      console.warn('[notifications] reply delivery deferred');
+    }
+  }
+  return result;
 }
 
 /**

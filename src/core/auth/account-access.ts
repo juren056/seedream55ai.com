@@ -1,6 +1,7 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { observeAccountNotification } from '@/core/notifications/account-state';
 import { userAccountState } from '@/config/db/schema';
 
 export type AccountAccessStatus = 'active' | 'suspended' | 'banned';
@@ -28,6 +29,7 @@ export async function getAccountAccessState(
       suspendedUntil: userAccountState.suspendedUntil,
       reasonCode: userAccountState.reasonCode,
       reason: userAccountState.reason,
+      version: userAccountState.version,
     })
     .from(userAccountState)
     .where(eq(userAccountState.userId, userId))
@@ -40,7 +42,7 @@ export async function getAccountAccessState(
     state.suspendedUntil &&
     state.suspendedUntil.getTime() <= Date.now()
   ) {
-    await db()
+    const updated = await db()
       .update(userAccountState)
       .set({
         status: 'active',
@@ -49,7 +51,21 @@ export async function getAccountAccessState(
         reason: '',
         version: sql`${userAccountState.version} + 1`,
       })
-      .where(eq(userAccountState.userId, userId));
+      .where(
+        and(
+          eq(userAccountState.userId, userId),
+          eq(userAccountState.status, 'suspended'),
+          eq(userAccountState.version, state.version)
+        )
+      )
+      .returning({ userId: userAccountState.userId });
+    if (!updated.length) return getAccountAccessState(userId);
+    await observeAccountNotification(userId, {
+      scope: 'account',
+      status: 'active',
+      until: null,
+      reason: 'manual_review',
+    });
     return ACTIVE_STATE;
   }
 

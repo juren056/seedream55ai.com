@@ -5,6 +5,7 @@ import {
   useRouter as useTanStackRouter,
 } from '@tanstack/react-router';
 
+import { unpublishedLocaleTarget } from '@/config/locale/publication';
 import { getLocale } from '@/paraglide/runtime.js';
 
 // Locale-aware navigation. Locale prefixes are handled entirely by the
@@ -26,6 +27,18 @@ type LinkProps = Omit<ComponentProps<'a'>, 'href'> & {
 export function Link({ href, locale, prefetch, ...rest }: LinkProps) {
   if (/^(https?:|mailto:|tel:|#)/.test(href)) {
     return <a href={href} {...rest} />;
+  }
+  if (getLocale() === 'es' && href.startsWith('/')) {
+    const path = href.split(/[?#]/)[0];
+    const target = unpublishedLocaleTarget(`/es${path}`);
+    if (target)
+      return (
+        <a
+          href={`${target}${href.slice(path.length)}`}
+          hrefLang="en"
+          {...rest}
+        />
+      );
   }
   const Comp = RouterLink as any;
   return <Comp to={href} {...rest} />;

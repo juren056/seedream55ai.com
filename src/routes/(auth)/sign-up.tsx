@@ -16,6 +16,7 @@ import {
   toAbsoluteAuthCallbackURL,
   validateAuthSearch,
 } from '@/lib/auth-navigation';
+import { localizeNotice } from '@/lib/localized-notice';
 import { m } from '@/paraglide/messages.js';
 import { localizeHref } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
@@ -84,8 +85,7 @@ function SignUpPage() {
   const emailOtpEnabled = configs.email_otp_sign_in_enabled === 'true';
   const googleEnabled = configs.google_auth_enabled === 'true';
   const githubEnabled = configs.github_auth_enabled === 'true';
-  const emailVerificationEnabled =
-    configs.email_verification_enabled === 'true';
+  const emailVerificationEnabled = true;
   const inviteCodeRequired = configs.invite_code_required === 'true';
   const turnstileEnabled = configs.turnstile_enabled === 'true';
   const turnstileSiteKey = configs.turnstile_site_key || '';
@@ -281,7 +281,7 @@ function SignUpPage() {
                   role="alert"
                   className="bg-destructive/10 text-destructive rounded-lg p-3 text-sm"
                 >
-                  {error}
+                  {localizeNotice(error, undefined, 'error')}
                 </div>
               )}
 
@@ -328,30 +328,7 @@ function SignUpPage() {
                 </FieldSeparator>
               )}
 
-              {emailOtpEnabled && (
-                <Field>
-                  <Link
-                    href={`/sign-in${switchQuery}`}
-                    onClick={() => {
-                      trackFunnelEvent('email_signup_clicked', {
-                        source: 'signup_page',
-                      });
-                      window.sessionStorage.setItem(
-                        'image-studio:signup-pending',
-                        '1'
-                      );
-                    }}
-                    className="auth-email-link"
-                  >
-                    {m['common.sign.continue_with_email']()}
-                  </Link>
-                  <FieldDescription className="text-center">
-                    {m['common.sign.email_code_tip']()}
-                  </FieldDescription>
-                </Field>
-              )}
-
-              {emailEnabled && !emailOtpEnabled && (
+              {emailEnabled && (
                 <>
                   <form.Field name="name">
                     {(field) => (
@@ -423,11 +400,14 @@ function SignUpPage() {
                           {isSubmitting ? (
                             <Loader2 className="size-4 animate-spin" />
                           ) : (
-                            m['common.sign.sign_up_title']()
+                            m['common.sign.signup_send_code']()
                           )}
                         </Button>
                       )}
                     </form.Subscribe>
+                    <FieldDescription className="text-center">
+                      {m['common.sign.signup_verify_help']()}
+                    </FieldDescription>
                     <FieldDescription className="text-center">
                       {m['common.sign.already_have_account']()}{' '}
                       <Link

@@ -9,6 +9,7 @@
   overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
   gap: 0;
   padding: 0;
   border-radius: 16px;
@@ -16,8 +17,20 @@
   color: var(--card-foreground);
   border: 1px solid var(--border);
 }
+.creator-rewards-dialog > [data-slot='dialog-close'] {
+  position: sticky;
+  top: 8px;
+  right: auto;
+  z-index: 1;
+  grid-area: 1 / 1 / -1 / -1;
+  align-self: start;
+  justify-self: end;
+  margin: 8px 8px 0 0;
+  background: var(--card);
+}
 .creator-rewards-visual {
   position: relative;
+  grid-area: 1 / 1;
   min-height: 520px;
   background: var(--muted);
   overflow: hidden;
@@ -53,6 +66,7 @@
   border-color: var(--primary);
 }
 .creator-rewards-body {
+  grid-area: 1 / 2;
   padding: 44px 32px 24px;
 }
 .creator-rewards-emblem {
@@ -168,6 +182,7 @@ body:has([role='dialog']:not([data-closed])) #credential_picker_container {
     width: calc(100vw - 24px);
     max-height: calc(100dvh - 24px);
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
   }
   .creator-rewards-visual {
     min-height: 200px;
@@ -176,6 +191,7 @@ body:has([role='dialog']:not([data-closed])) #credential_picker_container {
     object-position: center;
   }
   .creator-rewards-body {
+    grid-area: 2 / 1;
     padding: 24px 22px;
   }
   .creator-rewards-emblem {

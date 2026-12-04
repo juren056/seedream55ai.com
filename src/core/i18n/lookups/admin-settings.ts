@@ -3,6 +3,7 @@ import { createMessageLookup } from '@/core/i18n/dynamic';
 import { m } from '@/paraglide/messages.js';
 
 export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
+  'admin.settings.apineed.help': m['admin.settings.apineed.help'],
   'admin.settings.custom.add': m['admin.settings.custom.add'],
   'admin.settings.custom.description': m['admin.settings.custom.description'],
   'admin.settings.custom.empty': m['admin.settings.custom.empty'],
@@ -29,6 +30,8 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.anthropic_api_key'],
   'admin.settings.fields.anthropic_base_url':
     m['admin.settings.fields.anthropic_base_url'],
+  'admin.settings.fields.apineed_api_key':
+    m['admin.settings.fields.apineed_api_key'],
   'admin.settings.fields.app_description':
     m['admin.settings.fields.app_description'],
   'admin.settings.fields.app_name': m['admin.settings.fields.app_name'],
@@ -94,20 +97,31 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.google_client_secret'],
   'admin.settings.fields.google_one_tap_enabled':
     m['admin.settings.fields.google_one_tap_enabled'],
-  'admin.settings.fields.initial_credits_amount':
-    m['admin.settings.fields.initial_credits_amount'],
-  'admin.settings.fields.initial_credits_description':
-    m['admin.settings.fields.initial_credits_description'],
-  'admin.settings.fields.initial_credits_enabled':
-    m['admin.settings.fields.initial_credits_enabled'],
-  'admin.settings.fields.initial_credits_valid_days':
-    m['admin.settings.fields.initial_credits_valid_days'],
+  'admin.settings.fields.google_verification_reward_credits':
+    m['admin.settings.fields.google_verification_reward_credits'],
+  'admin.settings.fields.image_provider_nano_banana_2':
+    m['admin.settings.fields.image_provider_nano_banana_2'],
+  'admin.settings.fields.image_provider_nano_banana_2_1':
+    m['admin.settings.fields.image_provider_nano_banana_2_1'],
+  'admin.settings.fields.image_provider_nano_banana_pro':
+    m['admin.settings.fields.image_provider_nano_banana_pro'],
+  'admin.settings.fields.image_provider_seedream_3':
+    m['admin.settings.fields.image_provider_seedream_3'],
+  'admin.settings.fields.image_provider_seedream_4':
+    m['admin.settings.fields.image_provider_seedream_4'],
+  'admin.settings.fields.image_provider_seedream_5_5':
+    m['admin.settings.fields.image_provider_seedream_5_5'],
+  'admin.settings.fields.image_provider_seedream_5_flash':
+    m['admin.settings.fields.image_provider_seedream_5_flash'],
+  'admin.settings.fields.image_provider_seedream_5_pro':
+    m['admin.settings.fields.image_provider_seedream_5_pro'],
   'admin.settings.fields.initial_role_enabled':
     m['admin.settings.fields.initial_role_enabled'],
   'admin.settings.fields.initial_role_name':
     m['admin.settings.fields.initial_role_name'],
   'admin.settings.fields.invite_code_required':
     m['admin.settings.fields.invite_code_required'],
+  'admin.settings.fields.kie_api_key': m['admin.settings.fields.kie_api_key'],
   'admin.settings.fields.openai_api_key':
     m['admin.settings.fields.openai_api_key'],
   'admin.settings.fields.openai_base_url':
@@ -136,6 +150,10 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.plausible_domain'],
   'admin.settings.fields.plausible_src':
     m['admin.settings.fields.plausible_src'],
+  'admin.settings.fields.promotional_daily_credit_limit':
+    m['admin.settings.fields.promotional_daily_credit_limit'],
+  'admin.settings.fields.promotional_daily_task_limit':
+    m['admin.settings.fields.promotional_daily_task_limit'],
   'admin.settings.fields.r2_access_key':
     m['admin.settings.fields.r2_access_key'],
   'admin.settings.fields.r2_bucket_name':
@@ -146,6 +164,10 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.r2_secret_key'],
   'admin.settings.fields.r2_upload_path':
     m['admin.settings.fields.r2_upload_path'],
+  'admin.settings.fields.registration_reward_credits':
+    m['admin.settings.fields.registration_reward_credits'],
+  'admin.settings.fields.registration_reward_valid_days':
+    m['admin.settings.fields.registration_reward_valid_days'],
   'admin.settings.fields.replicate_api_token':
     m['admin.settings.fields.replicate_api_token'],
   'admin.settings.fields.resend_api_key':
@@ -162,6 +184,8 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.select_payment_enabled'],
   'admin.settings.fields.stripe_enabled':
     m['admin.settings.fields.stripe_enabled'],
+  'admin.settings.fields.stripe_managed_payments_tax_code':
+    m['admin.settings.fields.stripe_managed_payments_tax_code'],
   'admin.settings.fields.stripe_publishable_key':
     m['admin.settings.fields.stripe_publishable_key'],
   'admin.settings.fields.stripe_secret_key':
@@ -173,6 +197,18 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.fields.tawk_property_id'],
   'admin.settings.fields.tawk_widget_id':
     m['admin.settings.fields.tawk_widget_id'],
+  'admin.settings.fields.waffo_enabled':
+    m['admin.settings.fields.waffo_enabled'],
+  'admin.settings.fields.waffo_environment':
+    m['admin.settings.fields.waffo_environment'],
+  'admin.settings.fields.waffo_merchant_id':
+    m['admin.settings.fields.waffo_merchant_id'],
+  'admin.settings.fields.waffo_private_key':
+    m['admin.settings.fields.waffo_private_key'],
+  'admin.settings.fields.waffo_product_ids_mapping':
+    m['admin.settings.fields.waffo_product_ids_mapping'],
+  'admin.settings.fields.waffo_store_id':
+    m['admin.settings.fields.waffo_store_id'],
   'admin.settings.fields.wechat_api_v3_key':
     m['admin.settings.fields.wechat_api_v3_key'],
   'admin.settings.fields.wechat_app_id':
@@ -196,6 +232,8 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.groups.anthropic.description'],
   'admin.settings.groups.anthropic.title':
     m['admin.settings.groups.anthropic.title'],
+  'admin.settings.groups.apineed.title':
+    m['admin.settings.groups.apineed.title'],
   'admin.settings.groups.appinfo.description':
     m['admin.settings.groups.appinfo.description'],
   'admin.settings.groups.appinfo.title':
@@ -244,6 +282,7 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.groups.google_auth.description'],
   'admin.settings.groups.google_auth.title':
     m['admin.settings.groups.google_auth.title'],
+  'admin.settings.groups.kie.title': m['admin.settings.groups.kie.title'],
   'admin.settings.groups.openai.description':
     m['admin.settings.groups.openai.description'],
   'admin.settings.groups.openai.title': m['admin.settings.groups.openai.title'],
@@ -279,9 +318,11 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
     m['admin.settings.groups.user_role.description'],
   'admin.settings.groups.user_role.title':
     m['admin.settings.groups.user_role.title'],
+  'admin.settings.groups.waffo.title': m['admin.settings.groups.waffo.title'],
   'admin.settings.groups.wechat.description':
     m['admin.settings.groups.wechat.description'],
   'admin.settings.groups.wechat.title': m['admin.settings.groups.wechat.title'],
+  'admin.settings.kie.help': m['admin.settings.kie.help'],
   'admin.settings.payment_notice.help': m['admin.settings.payment_notice.help'],
   'admin.settings.payment_notice.preview':
     m['admin.settings.payment_notice.preview'],
@@ -324,5 +365,9 @@ export const { messages, tDynamic, hasDynamicMessage } = createMessageLookup({
   'admin.settings.test.run': m['admin.settings.test.run'],
   'admin.settings.test.running': m['admin.settings.test.running'],
   'admin.settings.test.title': m['admin.settings.test.title'],
+  'admin.settings.tips.promotional_daily_credit_limit':
+    m['admin.settings.tips.promotional_daily_credit_limit'],
+  'admin.settings.tips.promotional_daily_task_limit':
+    m['admin.settings.tips.promotional_daily_task_limit'],
   'admin.settings.title': m['admin.settings.title'],
 });

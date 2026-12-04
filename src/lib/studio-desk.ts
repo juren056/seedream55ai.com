@@ -4,6 +4,7 @@ import type { CreativeToolId } from '@/config/creative-tools';
 
 /** Serializable tool controls only. Files, signed-in identity and secrets stay out. */
 export type StudioToolDraft = {
+  productKit?: import('@/lib/image-kit').ImageKit;
   prompt?: string;
   modelId?: string;
   color?: string;
@@ -55,6 +56,10 @@ export type StudioToolDraft = {
 };
 export type StudioDeskCopy = Record<string, string>;
 export type StudioDeskContext = {
+  references?: {
+    set: import('@/lib/reference-sets').ReferenceSet;
+    urls: string[];
+  };
   copy: StudioDeskCopy;
   initialDraft?: StudioToolDraft;
   sourceUrl?: string;
@@ -148,6 +153,32 @@ export function readDeskMetadata(
         secondary: short,
       }),
       selectedOutputs: z.array(short).max(20),
+      productKit: z.object({
+        signature: z.string().max(20000),
+        jobs: z
+          .array(
+            z.object({
+              scene: short,
+              intent: short,
+              taskId: short.optional(),
+              url: z
+                .string()
+                .refine((value) => Boolean(safeStudioSource(value)))
+                .optional(),
+              status: z.enum([
+                'ready',
+                'processing',
+                'success',
+                'reconciling',
+                'failed',
+              ]),
+              credits: z.number().int().nonnegative(),
+              version: short,
+            })
+          )
+          .min(1)
+          .max(4),
+      }),
       steps: z.array(short).max(20),
       template: short,
       industry: short,

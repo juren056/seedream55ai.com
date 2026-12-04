@@ -40,8 +40,13 @@ if (process.argv.includes('--built')) {
   }
   if (baseline.originalExamples) {
     assert(html.includes('banana-generator__example-grid'), 'Built generator lost the approved original example layout');
-    assert(html.includes(baseline.copy.en['banana.example_label']), 'Built generator lost the example disclosure');
-    assert(html.includes(`?v=${baseline.originalExamples.revision}`), 'Built homepage uses an older image revision');
+    if (baseline.officialWorkflowPreviews) {
+      assert(html.includes('home-workflow-cases'), 'Official four-case preview missing');
+      for (const media of baseline.officialWorkflowPreviews.media) assert(html.includes(media), `Official preview missing: ${media}`);
+    } else {
+      assert(html.includes(baseline.copy.en['banana.example_label']), 'Built generator lost the example disclosure');
+      assert(html.includes(`?v=${baseline.originalExamples.revision}`), 'Built homepage uses an older image revision');
+    }
   }
   if (baseline.generatorOptions && !baseline.seedreamBrandRefresh?.apiPending) {
     assert(html.includes('banana-generator__ratio-grid'), 'Built generator lost the inline ratio controls');
@@ -57,8 +62,9 @@ if (process.argv.includes('--built')) {
   }
   if (baseline.homepageScenarios) {
     const slots = [...html.matchAll(/data-scenario-id="([^"]+)"/g)].map(match => match[1]);
-    assert.equal(slots.length, 15, 'The homepage must have fifteen permanent scene slots');
-    assert.equal(new Set(slots).size, 15, 'A scene is repeated across permanent homepage slots');
+    const expectedSlots = Object.values(baseline.homepageScenarios.groups).reduce((sum, count) => sum + count, 0);
+    assert.equal(slots.length, expectedSlots, 'The homepage must retain its approved scene slots');
+    assert.equal(new Set(slots).size, expectedSlots, 'A scene is repeated across permanent homepage slots');
     for (const id of photographNames) assert(slots.includes(id), `Scene slot missing: ${id}`);
     for (const [group, count] of Object.entries(baseline.homepageScenarios.groups)) {
       assert.equal(slots.filter(id => id.startsWith(group + '-')).length, count, `Wrong ${group} slot count`);

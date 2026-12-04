@@ -106,12 +106,12 @@ async function main() {
           idToken: await token('old@example.test'),
         })
       ).status,
-      401
+      200
     );
     assert.equal(
       database.account.length,
-      1,
-      'Verified but unbound users also need explicit linking'
+      2,
+      'Verified same-email users are linked automatically'
     );
 
     const fresh = await request('/one-tap/callback', {

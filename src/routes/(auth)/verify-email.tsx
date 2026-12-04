@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { authClient } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { safeInternalAuthDestination } from '@/lib/auth-navigation';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
+import { localizeHref } from '@/paraglide/runtime.js';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -74,7 +75,7 @@ function VerifyEmailPage() {
         return;
       }
       toast.success(m['common.sign.verify_email_success']());
-      router.replace(signInPath);
+      window.location.assign(localizeHref(callbackUrl));
     } catch (error: any) {
       toast.error(
         error?.message || m['common.sign.verify_email_code_invalid']()

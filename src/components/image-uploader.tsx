@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImageIcon, RefreshCw, Upload, X } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { uploadImageFile } from '@/lib/image-upload-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
+import { m } from '@/paraglide/messages.js';
 import { Button } from '@/components/ui/button';
 
 export { uploadImageFile } from '@/lib/image-upload-client';
@@ -20,6 +21,7 @@ export interface ImageUploaderValue {
 }
 
 interface ImageUploaderProps {
+  privateUpload?: boolean;
   allowMultiple?: boolean;
   maxImages?: number;
   maxSizeMB?: number;
@@ -46,16 +48,16 @@ export interface ImageUploaderCopy {
   maxSize: (sizeMB: number) => string;
 }
 
-const defaultCopy: ImageUploaderCopy = {
-  previewAlt: 'Preview',
-  replaceImage: 'Replace image',
-  uploading: 'Uploading...',
-  failed: 'Failed',
-  retry: 'Retry upload',
-  removeImage: 'Remove image',
-  upload: 'Upload',
-  maxSize: (sizeMB) => `Max ${sizeMB}MB`,
-};
+const defaultCopy = (): ImageUploaderCopy => ({
+  previewAlt: m['notice_ui.preview'](),
+  replaceImage: m['notice_ui.replace'](),
+  uploading: m['notice_ui.uploading'](),
+  failed: m['notice_ui.failed'](),
+  retry: m['notice_ui.retry'](),
+  removeImage: m['notice_ui.remove'](),
+  upload: m['notice_ui.upload'](),
+  maxSize: (size) => m['notice_ui.max_size']({ size }),
+});
 
 interface UploadItem extends ImageUploaderValue {
   file?: File;
@@ -72,6 +74,7 @@ const formatBytes = (bytes?: number) => {
 };
 
 export function ImageUploader({
+  privateUpload = false,
   allowMultiple = false,
   maxImages = 1,
   maxSizeMB = 10,
@@ -86,7 +89,7 @@ export function ImageUploader({
   uploadMode = 'server',
   reorderable = false,
 }: ImageUploaderProps) {
-  const copy = { ...defaultCopy, ...copyOverrides };
+  const copy = { ...defaultCopy(), ...copyOverrides };
   const inputRef = useRef<HTMLInputElement | null>(null);
   const initialFilesApplied = useRef<File[] | undefined>(undefined);
   const isInitializedRef = useRef(false);
@@ -207,7 +210,7 @@ export function ImageUploader({
         return;
       }
 
-      uploadImageFile(file)
+      uploadImageFile(file, { privateWorkflow: privateUpload })
         .then((url) => {
           setItems((prev) =>
             prev.map((item) => {
@@ -337,7 +340,9 @@ export function ImageUploader({
     Promise.all(
       newItems.map(async (item) => {
         try {
-          const url = await uploadImageFile(item.file as File);
+          const url = await uploadImageFile(item.file as File, {
+            privateWorkflow: privateUpload,
+          });
           setItems((prev) =>
             prev.map((current) => {
               if (current.id !== item.id) return current;
@@ -488,6 +493,7 @@ export function ImageUploader({
           'ring-primary/70 ring-offset-background ring-2 ring-offset-2',
         className
       )}
+      aria-busy={items.some((item) => item.status === 'uploading')}
       tabIndex={0}
       onPaste={handlePaste}
       onDragEnter={handleDragEnter}
@@ -580,7 +586,10 @@ export function ImageUploader({
                 </div>
               )}
               {item.status === 'uploading' && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 text-xs font-medium text-white">
+                <div
+                  role="status"
+                  className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 text-xs font-medium text-white"
+                >
                   {copy.uploading}
                 </div>
               )}

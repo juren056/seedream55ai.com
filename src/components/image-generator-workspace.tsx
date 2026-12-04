@@ -24,7 +24,6 @@ import {
   WandSparkles,
   ZoomIn,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { signIn, useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
@@ -34,16 +33,21 @@ import {
   IMAGE_MAX_PROMPT_LENGTH,
   IMAGE_MODELS,
 } from '@/config/image-models';
-import { trackFunnelEvent } from '@/lib/analytics-events';
+import {
+  trackFunnelEvent,
+  trackGenerationOutcome,
+} from '@/lib/analytics-events';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { toAbsoluteAuthCallbackURL } from '@/lib/auth-navigation';
 import {
   APPLY_GENERATOR_PROMPT_EVENT,
   OPEN_GENERATOR_GUIDE_EVENT,
 } from '@/lib/homepage-events';
+import { toast } from '@/lib/toast';
 import { TOOL_CATALOG, type ToolKind } from '@/lib/tools';
 import { cn } from '@/lib/utils';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import { CreditContinuationPanel } from '@/components/credit-continuation-panel';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import { ModelPicker } from '@/components/model-picker';
@@ -230,6 +234,7 @@ export function ImageGeneratorWorkspace({
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const showRewards = useRewardVisibility();
   const { data: session } = useSession();
   const publicConfigQuery = usePublicConfig();
   const creativeModelsQuery = useQuery({
@@ -338,6 +343,7 @@ export function ImageGeneratorWorkspace({
     onError: (error: Error) => {
       trackFunnelEvent('generate_failed', {
         anonymous: !session?.user,
+        stage: 'submission',
       });
       if (!session?.user) trackFunnelEvent('anonymous_generate_failed');
       toast.error(error.message || copy.error);
@@ -478,6 +484,17 @@ export function ImageGeneratorWorkspace({
   useEffect(() => {
     const task = activeTaskQuery.data;
 
+    if (task && ['success', 'failed', 'canceled'].includes(task.status)) {
+      trackGenerationOutcome(
+        task.id,
+        task.status as 'success' | 'failed' | 'canceled',
+        {
+          anonymous: Boolean(anonymousTaskToken),
+          model,
+        }
+      );
+    }
+
     if (
       task?.status === 'success' &&
       task.id !== successNotifiedTaskIdRef.current
@@ -527,9 +544,6 @@ export function ImageGeneratorWorkspace({
         }
       }
       toast.success(copy.success, { duration: 1800 });
-      trackFunnelEvent('generate_success', {
-        anonymous: Boolean(anonymousTaskToken),
-      });
       if (anonymousTaskToken) {
         trackFunnelEvent('anonymous_generate_success');
       } else if (
@@ -1287,16 +1301,20 @@ export function ImageGeneratorWorkspace({
                     icon: 'credits',
                     primary: true,
                   },
-                  {
-                    href: '/#rewards',
-                    label: copy.creditsCheckIn,
-                    icon: 'checkin',
-                  },
-                  {
-                    href: '/settings/referrals',
-                    label: copy.creditsInvite,
-                    icon: 'invite',
-                  },
+                  ...(showRewards
+                    ? [
+                        {
+                          href: '/#rewards',
+                          label: copy.creditsCheckIn,
+                          icon: 'checkin' as const,
+                        },
+                        {
+                          href: '/settings/referrals',
+                          label: copy.creditsInvite,
+                          icon: 'invite' as const,
+                        },
+                      ]
+                    : []),
                   {
                     href: '/tools',
                     label: copy.creditsExplore,

@@ -1,4 +1,5 @@
 export type GenerationQuote = {
+  quoteToken?: string;
   credits: number;
   version: string;
   model: string;

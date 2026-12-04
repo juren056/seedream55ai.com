@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 
+import '@/styles/sitewide-vitality.css';
+
 import { Link } from '@/core/i18n/navigation';
-import { contentLocale as resolveContentLocale } from '@/config/locale/content';
+import { messageLocale as resolveContentLocale } from '@/config/locale/content';
 import {
   NANO_API_SAMPLE,
   NANO_PAGE_SOURCES,
@@ -10,6 +12,7 @@ import {
   type NanoPageId,
 } from '@/config/nano-site';
 import { sitemapLastModified } from '@/config/sitemap-updates';
+import { publicRecipeHref } from '@/lib/generator-entry';
 import { m } from '@/paraglide/messages.js';
 import { BananaHome } from '@/blocks/banana-home';
 import { AccountPromptLibrary } from '@/blocks/banana-prompt-library';
@@ -17,12 +20,18 @@ import { Footer } from '@/blocks/footer';
 import { FreeExperience } from '@/blocks/free-experience';
 import { Header } from '@/blocks/header';
 import { IdentityReview } from '@/blocks/identity-review';
+import { MiniPackPurchase } from '@/blocks/mini-pack-purchase';
 import { ModelPricing } from '@/blocks/model-pricing';
 import type { NanoSitePresentation } from '@/blocks/nano-site-content';
 import { Pricing } from '@/blocks/pricing';
+import { SeedreamCreditEstimate } from '@/blocks/seedream-credit-estimate';
+import { SeedreamPackEntry } from '@/blocks/seedream-image-pack';
+import { LaunchNotes, LaunchUseCaseLinks } from '@/blocks/seedream-launch';
 import { SeoEditorial } from '@/blocks/seo-editorial';
+import { SeoReadingLinks } from '@/blocks/seo-reading-links';
 import { BananaArticle } from '@/components/banana-article';
 import { BananaGenerator } from '@/components/banana-generator';
+import { PricingWelcome } from '@/components/pricing-welcome';
 
 export function NanoSitePage({
   id,
@@ -43,6 +52,12 @@ export function NanoSitePage({
     'pro',
     'logo',
   ].includes(id);
+  const recipeId =
+    id === 'blogProduct'
+      ? 'seo-product-preserve'
+      : id === 'blogText'
+        ? 'seo-poster-edit-bilingual'
+        : undefined;
   if (id === 'home')
     return <BananaHome page={page} copy={copy} recipes={recipes} />;
   return (
@@ -53,6 +68,7 @@ export function NanoSitePage({
       <Header />
       <BananaArticle
         page={page}
+        compact={id === 'prompts' || id === 'pricing'}
         editorial={<SeoEditorial id={id} />}
         copy={{
           ...copy,
@@ -61,11 +77,32 @@ export function NanoSitePage({
             { locale: contentLocale }
           ),
         }}
-        primaryHref={hasWorkbench ? '#generator' : '/#tool-generator'}
+        primaryHref={
+          recipeId
+            ? publicRecipeHref(recipeId)
+            : hasWorkbench
+              ? '#generator'
+              : '/#tool-generator'
+        }
         sources={NANO_PAGE_SOURCES[id] || NANO_SITE_SOURCES}
         related={related}
         sample={id === 'api' ? NANO_API_SAMPLE : undefined}
       >
+        {id === 'prompts' && <AccountPromptLibrary publicView />}
+        {['guide', 'prompts', 'api', 'blogText'].includes(id) && (
+          <LaunchNotes
+            topic={
+              id === 'api'
+                ? 'api'
+                : id === 'prompts'
+                  ? 'prompts'
+                  : id === 'blogText'
+                    ? 'text'
+                    : 'guide'
+            }
+          />
+        )}
+        {(id === 'guide' || id === 'prompts') && <LaunchUseCaseLinks />}
         {id === 'blogReferences' && <IdentityReview />}
         {id === 'editor' && (
           <p className="text-muted-foreground my-6 leading-7">
@@ -75,7 +112,7 @@ export function NanoSitePage({
             </Link>
           </p>
         )}
-        {id === 'prompts' && <AccountPromptLibrary publicView />}
+
         {id === 'free' && <FreeExperience />}
         {hasWorkbench && (
           <BananaGenerator
@@ -85,7 +122,6 @@ export function NanoSitePage({
                 ? recipes.filter((recipe) => recipe.id === id)
                 : recipes
             }
-            initialModel="seedream-5-pro"
             hideLegacyModels
             initialMode={id === 'editor' ? 'edit' : 'generate'}
             returnPath={page.path}
@@ -93,7 +129,13 @@ export function NanoSitePage({
         )}
         {id === 'pricing' && (
           <>
+            <PricingWelcome />
             <Pricing />
+            <div className="seedream-pack-pricing-entries">
+              <SeedreamPackEntry source="pricing" />
+              <MiniPackPurchase placement="pricing" />
+            </div>
+            <SeedreamCreditEstimate />
             <ModelPricing />
           </>
         )}
@@ -160,6 +202,9 @@ export function NanoSitePage({
               ))}
             </nav>
           </section>
+        )}
+        {['guide', 'blog', 'pricing'].includes(id) && (
+          <SeoReadingLinks budgetOnly={id === 'pricing'} />
         )}
         {children}
       </BananaArticle>

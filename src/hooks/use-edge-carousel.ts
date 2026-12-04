@@ -19,6 +19,7 @@ type EdgeCarouselOptions = {
   reducedMotion: boolean;
   normalHoldMs: number;
   normalMoveMs: number;
+  continuousIndex?: boolean;
 };
 
 const EDGE_THRESHOLD = 0.16;
@@ -41,6 +42,7 @@ export function useEdgeCarousel({
   reducedMotion,
   normalHoldMs,
   normalMoveMs,
+  continuousIndex = false,
 }: EdgeCarouselOptions) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [moveDirection, setMoveDirection] = useState<Direction>(0);
@@ -88,12 +90,14 @@ export function useEdgeCarousel({
     if (moveDirection === 0 || itemCount < 1) return;
     const timer = window.setTimeout(() => {
       setActiveIndex((index) =>
-        wrapShowcaseIndex(index + moveDirection, itemCount)
+        continuousIndex
+          ? index + moveDirection
+          : wrapShowcaseIndex(index + moveDirection, itemCount)
       );
       setMoveDirection(0);
     }, motionDuration);
     return () => window.clearTimeout(timer);
-  }, [itemCount, motionDuration, moveDirection]);
+  }, [itemCount, motionDuration, moveDirection, continuousIndex]);
 
   useEffect(() => {
     if (enabled && !paused && !reducedMotion) return;
@@ -106,13 +110,15 @@ export function useEdgeCarousel({
       if (moveDirection !== 0 || itemCount < 2) return;
       if (reducedMotion) {
         setActiveIndex((index) =>
-          wrapShowcaseIndex(index + direction, itemCount)
+          continuousIndex
+            ? index + direction
+            : wrapShowcaseIndex(index + direction, itemCount)
         );
         return;
       }
       setMoveDirection(direction);
     },
-    [itemCount, moveDirection, reducedMotion]
+    [itemCount, moveDirection, reducedMotion, continuousIndex]
   );
 
   const clearEdge = useCallback(() => {

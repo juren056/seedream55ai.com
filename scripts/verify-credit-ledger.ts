@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 
 import {
   calculateExpirationBalanceSnapshots,
@@ -6,7 +7,6 @@ import {
   CreditStatus,
   CreditTransactionType,
   grant,
-  revoke,
 } from '../src/modules/credits/service';
 
 type Grant = {
@@ -25,6 +25,8 @@ function createCreditTransaction(grants: Grant[]) {
         from() {
           return {
             where() {
+              // No country restriction for this isolated ledger fixture.
+              if (fields?.userId) return { limit: async () => [] };
               if (fields?.total) {
                 return Promise.resolve([
                   {
@@ -148,116 +150,13 @@ async function verifyGrantBalanceSnapshot() {
   assert.equal(fixture.inserted[0].balanceAfter, 36);
 }
 
-function createRevokeTransaction() {
-  const consumeRecord = {
-    id: 'consume-1',
-    userId: 'user-4',
-    userEmail: 'user@example.com',
-    transactionNo: 'consume-no-1',
-    transactionType: CreditTransactionType.CONSUME,
-    credits: -5,
-    status: CreditStatus.ACTIVE,
-    consumedDetail: JSON.stringify([
-      { creditId: 'source-1', creditsConsumed: 5 },
-    ]),
-  };
-  const source = {
-    id: 'source-1',
-    userId: 'user-4',
-    userEmail: 'user@example.com',
-    orderNo: '',
-    subscriptionNo: '',
-    transactionNo: 'source-no-1',
-    transactionScene: 'signup',
-    remainingCredits: 15,
-    expiresAt: null,
-  };
-  const inserted: Record<string, any>[] = [];
-  let selectedRecord = 0;
-
-  const tx = {
-    select(fields?: Record<string, unknown>) {
-      return {
-        from() {
-          return {
-            where() {
-              if (fields?.total) {
-                const restored = inserted.reduce(
-                  (total, item) =>
-                    item.transactionType === CreditTransactionType.GRANT
-                      ? total + Number(item.remainingCredits || 0)
-                      : total,
-                  0
-                );
-                return Promise.resolve([{ total: String(15 + restored) }]);
-              }
-
-              const query: any = {
-                limit() {
-                  return query;
-                },
-                for() {
-                  if (fields?.id) return Promise.resolve([{ id: 'user-4' }]);
-                  if (consumeRecord.status !== CreditStatus.ACTIVE) {
-                    return Promise.resolve([]);
-                  }
-                  selectedRecord += 1;
-                  if (selectedRecord === 1) {
-                    return Promise.resolve(
-                      consumeRecord.status === CreditStatus.ACTIVE
-                        ? [consumeRecord]
-                        : []
-                    );
-                  }
-                  return Promise.resolve([source]);
-                },
-              };
-              return query;
-            },
-          };
-        },
-      };
-    },
-    insert() {
-      return {
-        values(value: Record<string, any>) {
-          inserted.push(value);
-          return Promise.resolve();
-        },
-      };
-    },
-    update() {
-      return {
-        set(values: { status?: CreditStatus }) {
-          return {
-            where() {
-              if (values.status) consumeRecord.status = values.status;
-              return Promise.resolve();
-            },
-          };
-        },
-      };
-    },
-  };
-
-  return { tx, inserted, consumeRecord };
-}
-
 async function verifyFailedTaskRestoration() {
-  const fixture = createRevokeTransaction();
-  const result = await revoke('consume-1', fixture.tx);
-
-  assert.equal(result.restored, 5);
-  assert.equal(fixture.inserted.length, 1);
-  assert.equal(fixture.inserted[0].credits, 5);
-  assert.equal(fixture.inserted[0].remainingCredits, 5);
-  assert.equal(fixture.inserted[0].balanceBefore, 15);
-  assert.equal(fixture.inserted[0].balanceAfter, 20);
-  assert.equal(fixture.consumeRecord.status, CreditStatus.REVERSED);
-
-  const repeated = await revoke('consume-1', fixture.tx);
-  assert.equal(repeated.restored, 0);
-  assert.equal(fixture.inserted.length, 1);
+  // Exercise the real production D1 SQL and rollback behavior, rather than a query-order mock.
+  execFileSync(
+    process.execPath,
+    ['--import', 'tsx', 'scripts/tests/refund-unification.test.ts'],
+    { stdio: 'inherit' }
+  );
 }
 
 function verifyExpirationSnapshots() {

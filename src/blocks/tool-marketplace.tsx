@@ -1,5 +1,6 @@
 import { IMAGE_MAX_PROMPT_LENGTH } from '@/config/image-models';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import { getLocalizedTools } from '@/blocks/tool-catalog';
 import { ImageGeneratorWorkspace } from '@/components/image-generator-workspace';
 import { ToolMarketplaceShell } from '@/components/tool-marketplace-shell';
@@ -40,7 +41,7 @@ export function ToolMarketplace({ studio = false }: { studio?: boolean }) {
           statusDetail: m['landing.generator.status_detail'](),
           promptLabel: m['landing.generator.prompt_label'](),
           promptHint: m['landing.generator.prompt_hint']({
-            count: IMAGE_MAX_PROMPT_LENGTH.toLocaleString(),
+            count: IMAGE_MAX_PROMPT_LENGTH.toLocaleString(getLocale()),
           }),
           promptPlaceholder: m['landing.generator.prompt_placeholder'](),
           examplesLabel: m['landing.generator.examples_label'](),

@@ -32,7 +32,11 @@ export function AccountLoginMethods({
   const methods = useQuery({
     queryKey: ['account-login-methods', session?.user.id],
     enabled: !!session?.user,
-    queryFn: () => apiGet<{ providers: string[] }>('/api/user/login-methods'),
+    queryFn: () =>
+      apiGet<{
+        providers: string[];
+        welcomeReward?: { status: string; credits: number };
+      }>('/api/user/login-methods'),
     staleTime: 0,
   });
   const [pending, setPending] = useState(false);
@@ -142,6 +146,21 @@ export function AccountLoginMethods({
               </button>
             )
           )}
+        </div>
+      )}
+      {methods.data && config.data?.password_reset_enabled === 'true' && (
+        <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4">
+          <div>
+            <p className="font-medium">{m['common.sign.password_sign_in']()}</p>
+            <p className="text-muted-foreground text-sm">
+              {m['settings.profile.password_email_help']()}
+            </p>
+          </div>
+          <Link className="banana-account-primary" href="/forgot-password">
+            {methods.data.providers.includes('credential')
+              ? m['settings.profile.change_password']()
+              : m['settings.profile.set_password']()}
+          </Link>
         </div>
       )}
       {connectRequested && connected && (

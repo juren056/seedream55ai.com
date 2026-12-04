@@ -1,0 +1,38 @@
+# Seedream 5.5
+
+> Independent Seedream 5.5 workspace and prompt guidance. Check the live generator for current models, settings and credit quotes.
+
+## Essential documents
+
+- [Site overview](https://seedream55ai.com/index.md): identity, current default, capabilities and primary sources.
+- [Product facts](https://seedream55ai.com/product.md): live model, operations, reference limit and resolution credit quotes.
+- [Pricing](https://seedream55ai.com/pricing.md): subscriptions, prepaid memberships and one-time credit packs.
+- [FAQ](https://seedream55ai.com/faq.md): availability, credits, failures, evidence and commercial-use boundaries.
+- [Evaluation method](https://seedream55ai.com/evaluation-method.md): controlled comparison protocol and evidence limits.
+- [Prompt guidance](https://seedream55ai.com/prompts.md): reusable prompt structures and review checklist.
+
+## Human-facing pages
+
+- [Seedream 5.5 release notes](https://seedream55ai.com/blog/seedream-5-5-release): release details and practical workflows.
+- [Product photos](https://seedream55ai.com/seedream-5-5-product-photo): examples and a ready-to-load brief.
+- [Transparent PNGs](https://seedream55ai.com/seedream-5-5-transparent-png): examples and a ready-to-load brief.
+- [Transparent stickers](https://seedream55ai.com/transparent-sticker-generator): examples and a ready-to-load brief.
+- [Transparent logos](https://seedream55ai.com/transparent-logo-generator): examples and a ready-to-load brief.
+- [Posters with small text](https://seedream55ai.com/seedream-5-5-poster-generator): examples and a ready-to-load brief.
+- [Multi-turn editing](https://seedream55ai.com/seedream-5-5-multi-turn-editing): examples and a ready-to-load brief.
+- [Portrait editing](https://seedream55ai.com/seedream-5-5-portrait-editor): examples and a ready-to-load brief.
+- [Ecommerce main images](https://seedream55ai.com/ai-ecommerce-main-image): examples and a ready-to-load brief.
+- [Creative examples](https://seedream55ai.com/examples): browse images and their starting prompts.
+
+- [Homepage](https://seedream55ai.com/): live generator, original examples and model comparison.
+- [Pricing](https://seedream55ai.com/pricing): visible subscription, prepaid membership and credit-pack offers.
+- [Prompt library](https://seedream55ai.com/prompts): reusable product, poster, editing and scientific briefs.
+- [Evaluation method](https://seedream55ai.com/evaluation-method): reproducible comparison procedure and evidence limits.
+- [Seedream family guide](https://seedream55ai.com/blog/seedream-model-guide): task-based comparison without an unsupported overall winner.
+- [Beginner guide](https://seedream55ai.com/guide): prompt, reference, generation and review workflow.
+- [Terms](https://seedream55ai.com/terms-of-service): service and use terms.
+- [Privacy](https://seedream55ai.com/privacy-policy): data-handling information.
+
+## Optional
+
+- [Full consolidated reference](https://seedream55ai.com/llms-full.txt): the complete curated machine-readable set in one file.

@@ -12,7 +12,6 @@ import {
   Sparkles,
   Upload,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { useRouter } from '@/core/i18n/navigation';
@@ -32,6 +31,7 @@ import {
   estimateMatchaFilterStrength,
 } from '@/lib/matcha-filter';
 import { consumeStagedVideoPrompt } from '@/lib/prompt-navigation';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import {

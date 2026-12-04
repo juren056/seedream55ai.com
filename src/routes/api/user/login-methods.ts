@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { getAllConfigs } from '@/modules/config/service';
+import { welcomeRewardForGoogleLink } from '@/modules/credits/service';
+import { googleLinkReminderPending } from '@/lib/google-link-reminder';
 import { respData, respErr } from '@/lib/resp';
 
 async function GET({ request }: { request: Request }) {
@@ -12,9 +15,22 @@ async function GET({ request }: { request: Request }) {
       await auth.api.listUserAccounts({
         headers: request.headers,
       });
+    const providers = [
+      ...new Set(accounts.map((account) => account.providerId)),
+    ];
+    const configs = await getAllConfigs();
     return respData(
       {
-        providers: [...new Set(accounts.map((account) => account.providerId))],
+        providers,
+        welcomeReward: await welcomeRewardForGoogleLink(
+          session.user.id,
+          configs
+        ),
+        googleLinkPending: googleLinkReminderPending(
+          providers,
+
+          configs.google_auth_enabled === 'true'
+        ),
       },
       {
         headers: { 'Cache-Control': 'private, no-store' },

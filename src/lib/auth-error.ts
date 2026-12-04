@@ -37,6 +37,8 @@ export function formatAuthError(err: unknown, fallback: string): string {
     e.error?.statusText ||
     '';
   const normalized = `${code} ${message}`.toLowerCase();
+  if (code === 'ACCOUNT_RESTRICTED')
+    return m['account_status.current_blocked']();
 
   if (
     code === 'USER_ALREADY_EXISTS' ||

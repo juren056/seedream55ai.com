@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { WaffoWebhookVerificationError } from '@/core/payment/waffo';
 import { handleWebhook } from '@/modules/payment/service';
 import { respErr, respOk } from '@/lib/resp';
 
@@ -31,6 +32,18 @@ export const Route = createFileRoute('/api/payment/notify/$provider')({
 
           return respOk();
         } catch (error: any) {
+          if (provider === 'waffo') {
+            if (error instanceof WaffoWebhookVerificationError) {
+              return respErr('Invalid webhook signature or source', {
+                status: 401,
+              });
+            }
+            console.error(
+              'Waffo webhook failed:',
+              error instanceof Error ? error.name : 'unknown'
+            );
+            return respErr('Webhook handling failed', { status: 503 });
+          }
           console.error('webhook error:', error);
 
           if (provider === 'alipay') {

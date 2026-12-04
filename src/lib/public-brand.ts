@@ -20,6 +20,9 @@ export function isRetiredPublicPath(path: string): boolean {
       /^\/(?:zh-tw|zh|en|de|fr|es|it|pt|ru|ja|ko|ar|hi|id|tr|vi|th|nl|pl|hu)(?=\/|$)/,
       ''
     ) || '/';
+  // Owner-requested English model-status preview (2026-12-03). Keep all other
+  // retired Nano Banana URLs retired; this route itself remains noindex.
+  if (unlocalized === '/nano-banana-3') return false;
   return (
     retired.has(unlocalized) || /^\/nano-banana(?:[/-]|$)/.test(unlocalized)
   );

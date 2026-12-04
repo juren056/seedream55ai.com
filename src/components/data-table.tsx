@@ -36,6 +36,7 @@ interface DataTableProps<T> {
   search?: string;
   onSearchChange?: (search: string) => void;
   searchPlaceholder?: string;
+  searchClassName?: string;
   toolbar?: React.ReactNode;
   emptyText?: string;
   rowKey: (row: T) => string;
@@ -53,6 +54,7 @@ export function DataTable<T>({
   search,
   onSearchChange,
   searchPlaceholder,
+  searchClassName,
   toolbar,
   emptyText,
   rowKey,
@@ -110,7 +112,12 @@ export function DataTable<T>({
       {showHeader && (
         <div className="flex flex-wrap items-center gap-2">
           {onSearchChange && (
-            <div className="relative min-w-0 flex-1 sm:max-w-sm sm:flex-none">
+            <div
+              className={cn(
+                'relative min-w-0 flex-1 sm:max-w-sm sm:flex-none',
+                searchClassName
+              )}
+            >
               <Search className="text-muted-foreground absolute top-2.5 left-2.5 size-4" />
               <Input
                 value={search || ''}

@@ -1,4 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import { m } from '@/paraglide/messages.js';
 
 export function IdentityReview() {
@@ -40,7 +41,7 @@ export function IdentityReview() {
       </p>
       <Link
         href={
-          '/?mode=edit&model=seedream-5-pro&ratio=portrait_4_3&prompt=' +
+          `/?mode=edit&model=${TARGET_IMAGE_MODEL_ID}&ratio=portrait_4_3&prompt=` +
           encodeURIComponent(
             'Use the uploaded adult portrait as the only identity reference. Preserve face shape, eye spacing, hairline, glasses and visible accessories. Change only the setting to a daylight studio and the outfit to a plain teal jacket. Match the original pose and camera angle. No lettering, logos or extra people.'
           ) +

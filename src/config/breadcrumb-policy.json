@@ -1,0 +1,20 @@
+{
+  "hiddenExact": [
+    "/",
+    "/checkout",
+    "/sign-in",
+    "/sign-up",
+    "/forgot-password",
+    "/reset-password",
+    "/verify-email",
+    "/redeem-invite",
+    "/account-status",
+    "/pricing",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms-of-service",
+    "/refund-policy"
+  ],
+  "hiddenPrefixes": ["/admin", "/settings", "/studio/share"]
+}

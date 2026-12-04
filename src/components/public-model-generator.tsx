@@ -9,7 +9,6 @@ import {
   Sparkles,
   Upload,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
@@ -20,9 +19,18 @@ import {
   type CreativeModelId,
 } from '@/config/creative-studio';
 import { GPT_IMAGE_RELATED } from '@/config/gpt-image-opportunities';
+import { contentLocale } from '@/config/locale/content';
 import { findPublicModel, PUBLIC_MODEL_PAGES } from '@/config/public-creative';
+import {
+  modelWorkspaceCopy,
+  publicModelTranslation,
+} from '@/config/public-model-localization';
 import { apiGet, apiPost } from '@/lib/api-client';
+import { spanishPublicLabel } from '@/lib/spanish-public-label';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
+import { getLocale, localizeHref } from '@/paraglide/runtime.js';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import {
@@ -60,6 +68,8 @@ export function PublicModelGenerator({
   initialPrompt?: string;
 }) {
   const page = findPublicModel(modelId)!;
+  const locale = contentLocale(getLocale());
+  const copy = modelWorkspaceCopy[locale];
   const model = CREATIVE_MODELS.find((item) => item.id === modelId)!;
   const isPreview = page.availability === 'preview';
   const isUnavailable = !model.productionEnabled;
@@ -80,7 +90,11 @@ export function PublicModelGenerator({
 
   const availabilityQuery = useQuery({
     queryKey: ['creative-models'],
-    queryFn: () => apiGet<Availability[]>('/api/studio/models'),
+    queryFn: ({ signal }) =>
+      apiGet<Availability[]>('/api/studio/models', {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+      }),
+    retry: false,
     enabled: !isUnavailable,
   });
   const taskQuery = useQuery({
@@ -102,6 +116,9 @@ export function PublicModelGenerator({
   const availability = availabilityQuery.data?.find(
     (item) => item.id === modelId
   );
+  const modelReady =
+    !availabilityQuery.isError &&
+    Boolean(availability?.configured && availability.enabled);
   const cost = getCreativeUnitCredits(model, mode, undefined, {
     size,
     quality,
@@ -131,17 +148,18 @@ export function PublicModelGenerator({
 
   useEffect(() => {
     if (taskQuery.data?.status === 'failed') {
-      toast.error(taskQuery.data.errorMessage || 'The image task failed.');
+      toast.error(taskQuery.data.errorMessage || copy.failed);
     }
   }, [taskQuery.data?.errorMessage, taskQuery.data?.status]);
 
   function submit() {
+    if (!modelReady || isWorking) return;
     if (!session?.user) {
       window.sessionStorage.setItem(
         'image-studio:public-generator-draft',
         JSON.stringify({ modelId, mode, prompt, size })
       );
-      window.location.href = `/sign-up?callbackUrl=${encodeURIComponent(page.path)}`;
+      window.location.href = `${localizeHref('/sign-up')}?callbackUrl=${encodeURIComponent(localizeHref(page.path))}`;
       return;
     }
     if (!prompt.trim() || (mode === 'edit' && !readyUrls.length)) return;
@@ -155,21 +173,19 @@ export function PublicModelGenerator({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-muted-foreground text-xs font-semibold tracking-[.16em] uppercase">
-              Step 01
+              01
             </p>
-            <h2 className="mt-1 text-lg font-semibold">Configure the input</h2>
+            <h2 className="mt-1 text-lg font-semibold">{copy.input}</h2>
           </div>
           <span className="border-border bg-muted/45 rounded-full border px-3 py-1 text-xs font-medium">
-            {mode === 'generate' ? 'Text to image' : 'Reference edit'}
+            {mode === 'generate' ? copy.fromText : copy.fromImage}
           </span>
         </div>
         <div className="flex items-center gap-3">
           <ModelBrandTile modelId={modelId} />
           <div>
             <p className="text-sm font-semibold">{page.name}</p>
-            <p className="text-muted-foreground text-xs">
-              Official provider identity
-            </p>
+            <p className="text-muted-foreground text-xs">{copy.identity}</p>
           </div>
         </div>
         {isUnavailable ? (
@@ -199,7 +215,7 @@ export function PublicModelGenerator({
                 onClick={() => setMode(value)}
                 className={`min-h-11 rounded-lg text-sm font-semibold capitalize ${mode === value ? 'bg-background shadow-sm' : 'text-muted-foreground'}`}
               >
-                {value}
+                {value === 'generate' ? copy.generate : copy.edit}
               </button>
             ))}
           </div>
@@ -222,8 +238,8 @@ export function PublicModelGenerator({
               allowMultiple
               maxImages={model.maxReferences}
               maxSizeMB={10}
-              title={`Reference images (up to ${model.maxReferences})`}
-              emptyHint="Upload the image or references you want to change."
+              title={copy.references(model.maxReferences)}
+              emptyHint={copy.upload}
               uploadMode={isPreview ? 'local' : 'server'}
               reorderable={isPreview}
               onChange={setReferences}
@@ -236,9 +252,7 @@ export function PublicModelGenerator({
             htmlFor={`${modelId}-prompt`}
             className="text-sm font-semibold"
           >
-            {mode === 'generate'
-              ? 'Describe your image'
-              : 'Describe the change'}
+            {mode === 'generate' ? copy.describe : copy.change}
           </label>
           <Textarea
             id={`${modelId}-prompt`}
@@ -247,21 +261,19 @@ export function PublicModelGenerator({
             maxLength={model.maxPromptLength}
             rows={5}
             placeholder={
-              mode === 'generate'
-                ? 'A polished product campaign on warm stone, soft studio light...'
-                : 'Keep the subject and label unchanged. Replace the setting with...'
+              mode === 'generate' ? copy.generationExample : copy.editExample
             }
             className="mt-2 min-h-28 resize-y"
           />
           <p className="text-muted-foreground mt-1 text-right text-xs">
-            {prompt.length.toLocaleString()}/
-            {model.maxPromptLength.toLocaleString()}
+            {prompt.length.toLocaleString(locale)}/
+            {model.maxPromptLength.toLocaleString(locale)}
           </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm font-semibold">
-            Shape
+            {copy.shape}
             <SiteSelect
               value={size}
               onChange={(event) => setSize(event.target.value)}
@@ -276,7 +288,7 @@ export function PublicModelGenerator({
           </label>
           {model.qualities.length ? (
             <label className="text-sm font-semibold">
-              Quality
+              {copy.quality}
               <SiteSelect
                 value={quality}
                 onChange={(event) => setQuality(event.target.value)}
@@ -330,7 +342,7 @@ export function PublicModelGenerator({
             isWorking ||
             !prompt.trim() ||
             (mode === 'edit' && Boolean(session?.user) && !readyUrls.length) ||
-            availability?.enabled === false
+            !modelReady
           }
           className="min-h-12 w-full rounded-full"
         >
@@ -344,13 +356,31 @@ export function PublicModelGenerator({
               ? 'The hosted API is being connected'
               : 'Generation opens when the API is verified'
             : session?.user
-              ? `${mode === 'generate' ? 'Generate' : 'Edit'} · ${cost} credits`
-              : 'Sign in to continue'}
+              ? `${mode === 'generate' ? copy.generate : copy.edit} · ${copy.credits(cost)}`
+              : copy.signIn}
         </Button>
+        {!isUnavailable && !modelReady && (
+          <div role="status" className="text-muted-foreground text-sm">
+            {availabilityQuery.isPending
+              ? copy.checking
+              : availabilityQuery.isError
+                ? copy.checkError
+                : copy.unavailable}
+            {availabilityQuery.isError && (
+              <Button
+                type="button"
+                variant="link"
+                onClick={() => void availabilityQuery.refetch()}
+              >
+                {copy.retry}
+              </Button>
+            )}
+          </div>
+        )}
         <p className="text-muted-foreground text-xs leading-5">
           {isUnavailable
             ? `${page.name} cannot upload files, create tasks, or charge credits while its production switch is off.`
-            : `This page always submits to ${page.name}. It never substitutes another model. Availability and billing are verified by the server before a task starts.`}
+            : copy.provider(page.name)}
         </p>
       </div>
 
@@ -358,12 +388,12 @@ export function PublicModelGenerator({
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
             <p className="text-muted-foreground text-xs font-semibold tracking-[.16em] uppercase">
-              Step 02
+              02
             </p>
-            <h2 className="mt-1 text-lg font-semibold">Review the result</h2>
+            <h2 className="mt-1 text-lg font-semibold">{copy.result}</h2>
           </div>
           <span className="border-border bg-background rounded-full border px-3 py-1 text-xs font-medium">
-            {resultUrl ? 'Ready to download' : 'Preview'}
+            {resultUrl ? copy.ready : copy.preview}
           </span>
         </div>
         <div className="flex min-h-[calc(100%-4.5rem)] items-center justify-center">
@@ -379,7 +409,7 @@ export function PublicModelGenerator({
                 download
                 className="border-border bg-background inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold"
               >
-                <Download className="size-4" /> Download result
+                <Download className="size-4" /> {copy.download}
               </a>
             </div>
           ) : (
@@ -387,7 +417,7 @@ export function PublicModelGenerator({
               <p className="text-muted-foreground mb-3 text-center text-xs font-semibold tracking-[.16em] uppercase">
                 {isUnavailable
                   ? 'Workspace preview · not a model output'
-                  : 'Example · site-owned workflow illustration'}
+                  : copy.demo}
               </p>
               <img
                 src={page.image}
@@ -404,13 +434,12 @@ export function PublicModelGenerator({
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-muted-foreground text-sm leading-6">
-                    {page.useCase}. This illustration is not presented as a live
-                    output from this model.
+                    {copy.demoNote}
                   </p>
                   {example ? (
                     <>
                       <p className="mt-3 text-sm leading-6">
-                        <span className="font-semibold">Recipe:</span>{' '}
+                        <span className="font-semibold">{copy.recipe}</span>{' '}
                         {example.promptOrRecipe}
                       </p>
                       <p className="text-muted-foreground mt-1 text-xs">
@@ -423,7 +452,7 @@ export function PublicModelGenerator({
                         onClick={() => setPrompt(example.promptOrRecipe)}
                         className="text-primary mt-3 min-h-10 text-sm font-semibold"
                       >
-                        Use this example
+                        {copy.useExample}
                       </button>
                     </>
                   ) : null}
@@ -444,6 +473,8 @@ export function PublicModelGenerator({
 
 export function PublicModelPage({ modelId }: { modelId: CreativeModelId }) {
   const page = findPublicModel(modelId)!;
+  const locale = contentLocale(getLocale());
+  const translated = publicModelTranslation(page, locale);
   const model = CREATIVE_MODELS.find((item) => item.id === modelId)!;
   const isPreview = page.availability === 'preview';
   const isComingSoon = page.availability === 'coming-soon';
@@ -457,6 +488,96 @@ export function PublicModelPage({ modelId }: { modelId: CreativeModelId }) {
   const operationLabel = model.operations
     .map((operation) => operation.replaceAll('-', ' '))
     .join(' + ');
+  if (translated && locale !== 'en' && !isUnavailable) {
+    const zh = locale === 'zh';
+    const copy = modelWorkspaceCopy[locale];
+    return (
+      <main className="flex-1">
+        <GeneratorPageHero
+          breadcrumbs={[
+            {
+              href: '/',
+              label: zh ? '首页' : spanishPublicLabel('ホーム', getLocale()),
+            },
+            {
+              href: '/models',
+              label: zh
+                ? '图片模型'
+                : spanishPublicLabel('画像モデル', getLocale()),
+            },
+            { label: page.name },
+          ]}
+          eyebrow={
+            zh
+              ? '模型工作台'
+              : spanishPublicLabel('モデル専用の制作画面', getLocale())
+          }
+          title={translated.title}
+          description={translated.summary}
+          image={page.image}
+          imageAlt={copy.demo}
+          icon={<ModelBrandTile modelId={modelId} />}
+          primaryLabel={
+            zh
+              ? '打开生成器'
+              : spanishPublicLabel('ジェネレーターを開く', getLocale())
+          }
+          note={copy.provider(page.name)}
+          badges={[
+            ...(model.operations.includes('generate') ? [copy.fromText] : []),
+            ...(model.operations.includes('edit') ? [copy.fromImage] : []),
+            ...(model.maxReferences
+              ? [copy.references(model.maxReferences)]
+              : []),
+          ]}
+          exampleLabel={copy.demo}
+        />
+        <section
+          id="generator"
+          className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12"
+        >
+          <PublicModelGenerator modelId={modelId} />
+        </section>
+        <section className="mx-auto max-w-5xl space-y-4 px-4 pt-4 pb-12">
+          <h2 className="text-2xl font-semibold">
+            {zh
+              ? '提交前后怎么检查'
+              : spanishPublicLabel('実行前後の確認手順', getLocale())}
+          </h2>
+          <ol className="list-decimal space-y-3 pl-6">
+            {(zh
+              ? [
+                  '先选择生成或编辑，并确定最终使用场景需要的画幅。',
+                  '编辑时优先使用清晰原图。分别写出要改的部分和需要保留的细节。',
+                  '确认模型和积分后再提交。下载前按原尺寸检查文字、轮廓和与参考图的一致性。',
+                ]
+              : [
+                  spanishPublicLabel(
+                    '生成か編集を選び、用途に合う縦横比を決めます。',
+                    getLocale()
+                  ),
+                  spanishPublicLabel(
+                    '編集では鮮明な元画像を使い、変更する点と残す部分を分けて入力します。',
+                    getLocale()
+                  ),
+                  spanishPublicLabel(
+                    'モデル名とクレジットを確認して実行します。書き出す前に原寸で文字、輪郭、参照画像との違いを確認します。',
+                    getLocale()
+                  ),
+                ]
+            ).map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <Link href="/models" className="text-primary underline">
+            {zh
+              ? '查看其他图片模型'
+              : spanishPublicLabel('ほかの画像モデルを見る', getLocale())}
+          </Link>
+        </section>
+      </main>
+    );
+  }
   return (
     <main className="flex-1">
       <GeneratorPageHero
@@ -616,24 +737,50 @@ export function PublicModelPage({ modelId }: { modelId: CreativeModelId }) {
   );
 }
 
-export function ModelsDirectory() {
+export function ModelsDirectory({
+  copy = {
+    label: 'Image models',
+    title: 'Choose a model for the job',
+    intro:
+      'Each model has its own public generator, verified capabilities, input limits, and server-side billing. Your choice is never silently replaced.',
+    product: 'Product briefs',
+    poster: 'Poster briefs',
+    preview: 'API preview',
+    soon: 'Coming soon',
+    open: 'Try',
+    openPreview: 'Preview',
+    summaries: {} as Record<string, string>,
+  },
+}: {
+  copy?: {
+    label: string;
+    title: string;
+    intro: string;
+    product: string;
+    poster: string;
+    preview: string;
+    soon: string;
+    open: string;
+    openPreview: string;
+    summaries: Record<string, string>;
+  };
+}) {
   return (
     <main className="flex-1 px-4 py-12 sm:py-20">
       <div className="mx-auto max-w-7xl">
+        <PageBreadcrumbs current={copy.title} className="mb-5" />
         <p className="text-primary text-xs font-semibold tracking-[.18em] uppercase">
-          Image models
+          {copy.label}
         </p>
         <h1 className="mt-4 font-serif text-4xl tracking-tight sm:text-6xl">
-          Choose a model for the job
+          {copy.title}
         </h1>
         <p className="text-muted-foreground mt-5 max-w-3xl text-lg leading-8">
-          Each model has its own public generator, verified capabilities, input
-          limits, and server-side billing. Your choice is never silently
-          replaced.
+          {copy.intro}
         </p>
         <nav className="text-primary mt-6 flex flex-wrap gap-5 underline">
-          <Link href="/prompts/product">Product briefs</Link>
-          <Link href="/prompts/poster">Poster briefs</Link>
+          <Link href="/prompts/product">{copy.product}</Link>
+          <Link href="/prompts/poster">{copy.poster}</Link>
         </nav>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[...PUBLIC_MODEL_PAGES]
@@ -650,7 +797,9 @@ export function ModelsDirectory() {
                 <Link href={item.path} className="relative block">
                   <img
                     src={item.image}
-                    alt={`${item.useCase} illustration`}
+                    alt={
+                      copy.summaries[item.id] ?? `${item.useCase} illustration`
+                    }
                     width={640}
                     height={400}
                     className="aspect-[16/10] w-full object-cover"
@@ -658,8 +807,8 @@ export function ModelsDirectory() {
                   {item.availability ? (
                     <span className="absolute top-3 left-3 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-semibold text-amber-900">
                       {item.availability === 'preview'
-                        ? 'API preview'
-                        : 'Coming soon'}
+                        ? copy.preview
+                        : copy.soon}
                     </span>
                   ) : null}
                   <ModelBrandTile
@@ -670,15 +819,14 @@ export function ModelsDirectory() {
                 <div className="p-5">
                   <h2 className="text-lg font-semibold">{item.name}</h2>
                   <p className="text-muted-foreground mt-2 text-sm leading-6">
-                    {item.summary}
+                    {copy.summaries[item.id] ?? item.summary}
                   </p>
                   <Link
                     href={item.path}
                     className="text-primary mt-4 inline-flex min-h-10 items-center font-semibold"
                   >
-                    {item.availability
-                      ? `Preview ${item.name}`
-                      : `Try ${item.name}`}
+                    {item.availability ? copy.openPreview : copy.open}{' '}
+                    <span>{item.name}</span>
                   </Link>
                 </div>
               </article>

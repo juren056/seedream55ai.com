@@ -1,0 +1,156 @@
+.account-status-notice {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.account-status-notice:empty {
+  display: none;
+}
+.account-status-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid var(--seedream-line);
+  border-inline-start: 3px solid var(--seedream-action);
+  border-radius: 14px;
+  background: var(--seedream-panel);
+  color: var(--seedream-text);
+  padding: 18px;
+  margin-bottom: 14px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.account-status-card[data-tone='restricted'] {
+  border-inline-start-color: #ef8585;
+}
+.account-status-card[data-tone='warning'] {
+  border-inline-start-color: #d5a74e;
+}
+.account-status-card__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+}
+.account-status-card__body {
+  min-width: 0;
+  flex: 1;
+}
+.account-status-card h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.account-status-card p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.account-status-card dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: 12px;
+}
+.account-status-card dt {
+  font-size: 13px;
+  color: var(--seedream-muted);
+}
+.account-status-card dd {
+  font-weight: 600;
+  margin: 2px 0;
+}
+.account-status-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.account-status-card__actions :is(a, button),
+.account-status-page > button,
+.account-status-page > a,
+.account-status-page footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--seedream-line);
+  border-radius: 8px;
+  color: var(--seedream-action);
+  text-decoration: none;
+  font-weight: 600;
+}
+.account-status-card__actions :is(a, button):hover {
+  background: var(--seedream-inset);
+}
+.account-status-card__actions :is(a, button):focus-visible,
+.account-status-page :is(a, button):focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 3px;
+}
+.account-status-card button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.account-status-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.account-status-page h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 650;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.account-status-page header {
+  margin-bottom: 24px;
+}
+.account-status-page header p,
+.account-status-page footer p {
+  color: var(--seedream-muted);
+  line-height: 1.7;
+  margin: 8px 0;
+}
+.account-status-page footer {
+  padding-top: 12px;
+}
+.account-status-page footer a {
+  margin: 12px 10px 0 0;
+}
+.account-status-restored {
+  padding: 14px;
+  border: 1px solid var(--seedream-line);
+  border-radius: 10px;
+  color: var(--seedream-action);
+  margin-bottom: 16px;
+}
+.account-status-standalone {
+  max-width: 960px;
+  min-height: 100vh;
+  padding: 24px 12px;
+  margin: 0 auto;
+  color: var(--seedream-text);
+}
+@media (max-width: 480px) {
+  .account-status-card {
+    padding: 14px;
+    gap: 10px;
+  }
+  .account-status-card dl {
+    display: grid;
+    gap: 10px;
+  }
+  .account-status-card__actions {
+    gap: 6px;
+  }
+  .account-status-card__actions :is(a, button) {
+    padding-inline: 10px;
+  }
+  .account-status-page {
+    padding: 20px 4px;
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "poster": {
+    "zh": [
+      [
+        "促销文案编辑",
+        "用现有促销海报修改折扣与日期，要求保留其他内容。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "复杂文案编辑",
+        "仅改活动标题，观察装饰形状与小字日程是否保留。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "双语文案编辑",
+        "用获授权的中文海报准备英文版式，核对换行，不期待字宽相同。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "阅读顺序清晰的咖啡菜单",
+        "咖啡插图仅作构图参考；菜单提示词是新的变体。",
+        "检查五个品名及冷热分组；核实后的价格另行添加。"
+      ],
+      [
+        "小说发布海报",
+        "用书封层级设计海报，不虚构推荐或背书。",
+        "检查标题拼写、对比度与手机尺寸下的可读性。"
+      ],
+      [
+        "留出文案空间的运动鞋广告",
+        "以视觉为主，把准确广告文案留给设计编辑器。",
+        "检查鞋底几何与光线，确保商品轮廓清楚。"
+      ]
+    ],
+    "ja": [
+      [
+        "セール文言の編集",
+        "既存のセールポスターで割引と日付を変更し、ほかの部分の保持を指定します。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "複雑な文字の編集",
+        "イベントの見出しだけを変更し、装飾や小さな日程表記が残るか確認します。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "二言語の文字編集",
+        "許可のある中国語ポスターから英語版を準備します。文字幅の一致より改行を確認します。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "読み順の明確なカフェメニュー",
+        "コーヒーの絵は構図の参考です。このメニューの指示は新しいバリエーションです。",
+        "五つの品名とホット・アイスの分類を確認し、確認済みの価格を別途追加します。"
+      ],
+      [
+        "小説の発売ポスター",
+        "書籍の表紙の情報階層を使い、架空の推薦文を加えずに制作します。",
+        "題名、コントラスト、スマートフォンでの読みやすさを確認します。"
+      ],
+      [
+        "コピーの余白を持つ靴の広告",
+        "正確な広告文言はデザイン編集で追加し、先にビジュアルをつくります。",
+        "靴底の形状と、照明が商品の輪郭を隠していないかを確認します。"
+      ]
+    ],
+    "es": [
+      [
+        "Editar un texto de oferta",
+        "Modifica descuento y fecha de un cartel existente, solicitando conservar el resto.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Editar texto complejo",
+        "Cambia solo el titular de un evento y revisa si se conservan decoración y horarios pequeños.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Editar texto bilingüe",
+        "Prepara una versión inglesa de un cartel chino autorizado y revisa los saltos de línea; las letras no tendrán anchuras idénticas.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Menú de café con lectura clara",
+        "La ilustración de café es una referencia de composición; este encargo de menú es una variación nueva.",
+        "Comprueba los cinco nombres y la agrupación de caliente y frío. Añade aparte precios verificados."
+      ],
+      [
+        "Cartel de lanzamiento de novela",
+        "Usa la jerarquía de una cubierta sin inventar recomendaciones o respaldos.",
+        "Revisa ortografía del título, contraste y legibilidad en teléfono."
+      ],
+      [
+        "Campaña de zapatillas con espacio para texto",
+        "Una imagen publicitaria deja las palabras exactas para el editor de diseño.",
+        "Revisa la geometría de la suela y que la luz no oculte la silueta."
+      ]
+    ]
+  },
+  "product": {
+    "zh": [
+      [
+        "祖母绿与抛光金属",
+        "描述反射特征，而非笼统要求奢华。",
+        "检查镶爪、宝石数量、金属颜色与夸大的透明感。"
+      ],
+      [
+        "日光中的磨砂玻璃",
+        "漫射玻璃仍应有厚度与接地的底座。",
+        "检查瓶盖融化、底部悬空与多余标签。"
+      ],
+      [
+        "鞋材细节研究",
+        "检查材料时减少电影特效。",
+        "核对鞋带孔与缝线，编辑用于商品前应与真实款式比对。"
+      ],
+      [
+        "参考图更换商品场景",
+        "上传自己的商品图；编辑对照图是示意，不是实测编辑。",
+        "对照上传图检查轮廓、瓶盖尺寸和标签的每个字。"
+      ],
+      [
+        "包装文字编辑",
+        "实录仅替换虚构品牌名，可检查标签保留，不能证明商品一致性。",
+        "对照原图检查保留文案、换行、边缘与装饰。"
+      ],
+      [
+        "三种投放裁切",
+        "先生成一种画布，其他比例作为明确的独立任务。",
+        "先检查商品，再裁切；各版均应保留盖、底与标签。"
+      ]
+    ],
+    "ja": [
+      [
+        "エメラルドと磨いた金属",
+        "漠然とした高級感ではなく反射の特徴を指定します。",
+        "爪、石の数、金属色、過度な透明感を確認します。"
+      ],
+      [
+        "自然光のすりガラス",
+        "拡散するガラスにも厚みと接地した底が必要です。",
+        "溶けたキャップ、浮いた底、不要なラベルを確認します。"
+      ],
+      [
+        "靴の素材ディテール",
+        "素材を確認する目的では映画的な効果を減らします。",
+        "靴ひも穴と縫い目を数え、実際の商品形状と比較します。"
+      ],
+      [
+        "参照画像から商品背景を変更",
+        "自分の商品写真を使います。比較画像は説明用で、実測した編集ではありません。",
+        "輪郭、キャップ寸法、ラベルの文字を入力と比較します。"
+      ],
+      [
+        "パッケージの文字編集",
+        "架空ブランド名のみを置き換えた記録です。ラベルの保持を確認できても商品の同一性の証明ではありません。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。"
+      ],
+      [
+        "三つの用途別トリミング",
+        "一つの画面から始め、ほかの縦横比は別のタスクとして明示します。",
+        "切り抜く前に商品を確認し、各用途でキャップ、底、ラベルを残します。"
+      ]
+    ],
+    "es": [
+      [
+        "Esmeralda y metal pulido",
+        "Especifica reflejos concretos en lugar de pedir lujo de forma vaga.",
+        "Revisa engastes, número de piedras, color del metal y transparencia exagerada."
+      ],
+      [
+        "Vidrio esmerilado con luz natural",
+        "El vidrio difuso debe conservar grosor y una base apoyada.",
+        "Busca bordes fundidos, bases flotantes y etiquetas no solicitadas."
+      ],
+      [
+        "Estudio de detalles del calzado",
+        "Reduce los efectos cinematográficos cuando quieras examinar materiales.",
+        "Cuenta ojales y costuras; compara la geometría con el producto real antes de usar la edición."
+      ],
+      [
+        "Cambiar el entorno desde una referencia",
+        "Sube tu foto de producto. El díptico editorial ilustra el encargo; no es una edición medida.",
+        "Compara contorno, dimensiones del tapón y cada carácter de la etiqueta con el original."
+      ],
+      [
+        "Editar el texto del envase",
+        "La edición registrada sustituye solo una marca ficticia; permite revisar la etiqueta, pero no demuestra fidelidad del producto.",
+        "Compara palabras conservadas, saltos de línea, bordes y decoración con la entrada."
+      ],
+      [
+        "Tres recortes de destino",
+        "Genera primero un formato y prepara los otros como tareas independientes explícitas.",
+        "Revisa el producto antes de recortar; conserva tapón, base y etiqueta en cada destino."
+      ]
+    ]
+  },
+  "typography": {
+    "zh": [
+      [
+        "促销短文案",
+        "改短数字行与完整海报构图是不同任务；分别核对原有和替换后的价格日期。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "双语排版",
+        "翻译会改变字长与换行；实录示例要求新阅读顺序并保留杯子插图。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "包装品牌名",
+        "短品牌替换有助于检查字距、容量文字保留和边缘变形。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "复杂字形与装饰",
+        "文字与装饰重叠处可暴露标题外的意外修改。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "一个标题与一行说明",
+        "咖啡插图提供方向，下方提示词是新变体。",
+        "在100%尺寸逐字检查标点与撇号。"
+      ],
+      [
+        "图标与字标分开",
+        "栅格概念图是人工重建矢量的起点。",
+        "按favicon尺寸检查轮廓；AI概念不代表商标已获许可。"
+      ]
+    ],
+    "ja": [
+      [
+        "セールの短い文言",
+        "短い数字行の変更とポスター全体の構成は別の作業です。価格や日付を個別に確認します。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "二言語の組版",
+        "翻訳で文字数と改行が変わります。記録例はカップの絵を残し、読み順を調整しています。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "包装のブランド名",
+        "短い名称の変更から、字間、容量表記の保持、輪郭の変形を確認します。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "装飾と重なる文字",
+        "重なり部分で、見出し以外の意図しない変更を確認できます。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "見出しと補足の一行",
+        "コーヒーの絵は方向性の参考で、指示は新しいバリエーションです。",
+        "原寸で一文字ずつ読み、句読点やアポストロフィを確認します。"
+      ],
+      [
+        "図形と文字ロゴを分離",
+        "ラスターの構想図は、人がベクターを再構築する出発点です。",
+        "ファビコンのサイズで輪郭を確認します。AI案は商標の利用許可を意味しません。"
+      ]
+    ],
+    "es": [
+      [
+        "Texto breve de oferta",
+        "Cambiar una línea numérica es distinto de componer todo el cartel. Revisa precio y fecha originales y nuevos por separado.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Tipografía bilingüe",
+        "La traducción cambia longitud y saltos. El ejemplo registrado modifica la lectura conservando una taza ilustrada.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Marca en el envase",
+        "Una sustitución breve permite revisar espaciado, capacidad conservada y deformaciones del borde.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Texto y decoración complejos",
+        "Los solapamientos revelan cambios no pedidos fuera del titular.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Un titular y una línea secundaria",
+        "La ilustración de café aporta dirección artística; este prompt es una nueva variación.",
+        "Lee carácter por carácter al 100% y revisa signos y apóstrofos."
+      ],
+      [
+        "Símbolo y marca separados",
+        "El concepto rasterizado sirve de punto de partida para reconstruir vectores manualmente.",
+        "Revisa la silueta al tamaño de favicon. Un concepto de IA no acredita disponibilidad de marca."
+      ]
+    ]
+  },
+  "ecommerce": {
+    "zh": [
+      [
+        "纯色背景商品主图",
+        "商品上传图定义实际款式；示意瓶子不是真实商家商品。",
+        "另行核对平台主图规则，并将完整商品与原图比对。"
+      ],
+      [
+        "材料特写",
+        "只描述原图可见细节，模型不能验证隐藏结构。",
+        "拒绝虚构扣件、错误石数或误导性材质。"
+      ],
+      [
+        "无功效宣称的动态广告",
+        "可表达运动感，但不要声称实测商品功效。",
+        "添加已批准文案前，核对标记、鞋底纹路和颜色。"
+      ],
+      [
+        "包装文字修改",
+        "虚构标签替换仅演示小范围编辑，不应用于篡改安全或监管信息。",
+        "逐字对照保留文案、换行、边缘与装饰；任务成功不代表像素完全一致。"
+      ],
+      [
+        "同款商品的季节背景",
+        "装饰放在商品后方，不能暗示配方改变。",
+        "检查植物等是否挡住必要包装信息。"
+      ],
+      [
+        "为社交文案留白",
+        "生成前预留界面遮挡和文案空间。",
+        "预览投放裁切，确认原标签仍可读。"
+      ]
+    ],
+    "ja": [
+      [
+        "単色背景の商品画像",
+        "アップロードが実際の商品を定義します。説明用ボトルは実店舗の商品ではありません。",
+        "販売先の画像規則を別途確認し、商品全体を元画像と比較します。"
+      ],
+      [
+        "素材の接写",
+        "入力で見える部分を指定します。モデルは隠れた構造を検証できません。",
+        "架空の留め具、石の数の変更、誤解を招く素材表現を避けます。"
+      ],
+      [
+        "効能を主張しない動きの広告",
+        "動きを表現しても、測定した商品効果を主張しない構成にします。",
+        "承認済み文言を足す前に、ロゴ、靴底、色を比較します。"
+      ],
+      [
+        "包装文字の変更",
+        "架空のラベルを限定的に変更した記録です。安全情報や規制対象の情報を書き換える用途には使いません。",
+        "残す文字、改行、輪郭、装飾を入力と比較します。成功してもピクセル単位の一致は保証されません。"
+      ],
+      [
+        "同じ商品と季節の背景",
+        "季節の小物は商品の後ろに置き、処方が変わったように見せません。",
+        "葉などが必要な包装情報を隠していないか確認します。"
+      ],
+      [
+        "コピーの余白を持つSNS画像",
+        "生成前に画面UIとの重なりや文字の余白を計画します。",
+        "掲載先の切り抜きを確認し、元のラベルを読める状態にします。"
+      ]
+    ],
+    "es": [
+      [
+        "Ficha de producto con fondo liso",
+        "La foto subida define el producto; la botella ilustrativa no es una ficha real de un comerciante.",
+        "Consulta las reglas del mercado y compara el artículo completo con la referencia."
+      ],
+      [
+        "Detalle de materiales",
+        "Pide detalles ya visibles en la entrada; el modelo no verifica construcción oculta.",
+        "Rechaza cierres inventados, cantidades de piedras alteradas y materiales engañosos."
+      ],
+      [
+        "Campaña dinámica sin promesas de producto",
+        "Sugiere movimiento sin atribuir beneficios medidos al producto.",
+        "Compara marcas, dibujo de suela y color antes de añadir texto aprobado."
+      ],
+      [
+        "Cambiar texto del envase",
+        "Esta sustitución ficticia ilustra una edición limitada. No la uses para alterar información de seguridad o regulada.",
+        "Compara palabras conservadas, saltos, bordes y decoración. Una tarea terminada no demuestra igualdad píxel a píxel."
+      ],
+      [
+        "Fondo estacional, mismo producto",
+        "Coloca la decoración detrás del producto sin sugerir cambios de fórmula.",
+        "Comprueba que las hojas no tapen información obligatoria del envase."
+      ],
+      [
+        "Recorte social con espacio para texto",
+        "Planifica las superposiciones de interfaz y el espacio de texto antes de generar.",
+        "Previsualiza el recorte final y confirma que la etiqueta original siga siendo legible."
+      ]
+    ]
+  },
+  "infographic": {
+    "zh": [
+      [
+        "水循环教学图",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "检查箭头方向，并说明这是简化循环，不是完整气候模型。"
+      ],
+      [
+        "图片制作检查表",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "检查步骤顺序，收费提交前必须先确认积分。"
+      ],
+      [
+        "植物需求教学卡",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "请教师复核生物知识；这是需求清单，不是光合作用方程。"
+      ],
+      [
+        "海报校对流程",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "确认审核通过是最后一步，手机上所有标签均可读。"
+      ],
+      [
+        "双栏来源表",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "实测后再填事实观察；好看的表格不是基准测试。"
+      ],
+      [
+        "衣物护理信息",
+        "用代码绘制的原创输入示意图；提示词是拟议任务，不是实录结果。",
+        "温度和限制均以实际标签为准，未提供的数据留空。"
+      ]
+    ],
+    "ja": [
+      [
+        "水循環の教材図",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "矢印の向きを確認し、完全な気候モデルではない簡略図と説明します。"
+      ],
+      [
+        "画像制作のチェック表",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "手順の順番を確認し、有料実行の前にクレジットを承認します。"
+      ],
+      [
+        "植物の必要条件カード",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "教師が内容を確認します。必要条件の一覧で、光合成の式ではありません。"
+      ],
+      [
+        "ポスター校正の流れ",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "承認を最後の手順にし、電話のサイズでも各ラベルを読めるか確認します。"
+      ],
+      [
+        "二列の出典表",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "条件をそろえた実行後に観察結果を記入します。整った表だけではベンチマークになりません。"
+      ],
+      [
+        "衣類の手入れ情報",
+        "コードで描いた独自の入力図です。指示は生成案で、実行結果ではありません。",
+        "温度と制限は実際の表示に従い、提示されていない数値は空欄にします。"
+      ]
+    ],
+    "es": [
+      [
+        "Diagrama didáctico del ciclo del agua",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "Revisa las flechas y aclara que es un ciclo simplificado, no un modelo climático completo."
+      ],
+      [
+        "Lista de producción de imágenes",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "Comprueba el orden y aprueba los créditos antes de cualquier ejecución de pago."
+      ],
+      [
+        "Tarjeta de necesidades de las plantas",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "Revisa la biología con un docente. Es una lista de necesidades, no una ecuación de fotosíntesis."
+      ],
+      [
+        "Flujo de corrección de carteles",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "La aprobación debe ser el último paso y las etiquetas legibles en teléfono."
+      ],
+      [
+        "Tabla de fuentes en dos columnas",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "Añade observaciones después de una ejecución controlada; una tabla atractiva no es un benchmark."
+      ],
+      [
+        "Información de cuidado de prendas",
+        "Diagrama editorial original dibujado con código. El prompt propone una generación; no registra un resultado.",
+        "Usa la etiqueta real para temperaturas y restricciones; deja vacíos los datos no proporcionados."
+      ]
+    ]
+  }
+}

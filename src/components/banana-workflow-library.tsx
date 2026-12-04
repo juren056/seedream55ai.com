@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Copy, Search, Sparkles, WandSparkles } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { Link, useRouter } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
+import { toast } from '@/lib/toast';
 import { SiteSelect } from '@/components/site-select';
 
 export type WorkflowRecipe = {
@@ -56,10 +57,9 @@ export function BananaWorkflowLibrary({
         'banana-account:handoff:v1',
         JSON.stringify({
           prompt: recipe.prompt,
-          model: 'seedream-5-pro',
+          model: TARGET_IMAGE_MODEL_ID,
           operation: recipe.operation,
           aspectRatio: '1:1',
-          resolution: '1K',
           outputCount: 1,
           imageUrls: [],
         })

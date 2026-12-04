@@ -1,0 +1,11 @@
+# Reviewed UI release — 2026-11-30
+
+Published to https://seedream55ai.com/ as Cloudflare Worker `seedream55ai-com` version `c043e84e-8b36-413c-b9a9-23a391d20c94`. Previous version: `b2381406-cae6-4eb3-b5db-710c72331abb`.
+
+Includes the approved generator queue presentation and aggregate progress/counts, local-wait acceleration purchase flow returning to the original task, combined generation purchase chooser, concise credit copy, image comparison interaction and the owner-selected B retention gallery with newly generated city concept artwork. The current generator canvas remains in place: no restoration of the old centered queue design was performed. No recovery-purchase card was restored. Retention triggers, eligibility, discount and deadline mechanisms are preserved.
+
+Release gates: full TypeScript check, `pnpm cf:build`, protected homepage source/copy/artwork and breadcrumb gates, 32 gallery locale/breakpoint/theme cases, 15 retention mechanism checks, 16 compiled four-language price-entry/Back-to-plans scenes and 8 compiled queue purchase/return cases pass. The public build contains 420 pages. Security checks report 0 HIGH; two historical oversized audit screenshots outside release assets remain unchanged. Both minute and hourly cron schedules are retained. No database migration or credential change.
+
+Deployment used `pnpm cf:deploy --prebuilt` with the verified generated release configuration. Live checks confirm 12 critical pages across all four locales have the exact release scripts and metadata. Sitemap, robots and the new artwork match build bytes. Live isolated browser smoke covers Chinese mobile and English desktop offer entry/checkout return (4 scenes) and queue purchase/return (2 cases). Account/payment/task APIs are mocked for browser QA; no actual order or generation was created. Public page-copy reads and production static resources are exercised live.
+
+Evidence, gate statuses, screenshots and full version metadata are in `.artifacts/release-20261130/`. Existing source test evidence for comparison, purchase, queue dispatch concurrency and rights restoration is retained in the feature-specific artifact folders and docs. A static-only test fixture initially omitted required API response shapes and blocked read-only page-copy functions; the fixture was corrected without changing product code.

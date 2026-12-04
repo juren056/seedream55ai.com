@@ -115,8 +115,14 @@ const policy = applySiteAuthPolicy({
   email_verification_enabled: 'true',
   github_auth_enabled: 'true',
 });
-assert.equal(policy.email_otp_sign_in_enabled, 'false');
-assert.equal(policy.email_verification_enabled, 'false');
+assert.equal(policy.email_otp_sign_in_enabled, 'true');
+assert.equal(applySiteAuthPolicy({}).email_otp_sign_in_enabled, 'true');
+assert.equal(
+  applySiteAuthPolicy({ email_otp_sign_in_enabled: 'false' })
+    .email_otp_sign_in_enabled,
+  'false'
+);
+assert.equal(policy.email_verification_enabled, 'true');
 assert.equal(policy.github_auth_enabled, 'false');
 assert.equal(policy.google_auth_enabled, 'true');
 assert.equal(policy.google_one_tap_enabled, 'true');
@@ -134,3 +140,12 @@ assert.equal(
 
 for (const path of ['/sign-in#tool', '/zh/sign-in#tool', '/ja/sign-in#tool'])
   assert.equal(safeInternalAuthDestination(path), null);
+
+assert.equal(safeInternalAuthDestination('/es/sign-in'), null);
+assert.equal(
+  toAbsoluteAuthCallbackURL(
+    '/es/seedream-5-5-multi-turn-editing#generator',
+    origin
+  ),
+  origin + '/es/seedream-5-5-multi-turn-editing#generator'
+);

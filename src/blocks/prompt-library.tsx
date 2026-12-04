@@ -10,13 +10,13 @@ import {
   WandSparkles,
   X,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { tDynamic } from '@/core/i18n/lookups/homepage_prompt_library';
 import { Link } from '@/core/i18n/navigation';
 import { trackFunnelEvent } from '@/lib/analytics-events';
 import { publicRecipeHref } from '@/lib/generator-entry';
 import { stageVideoPrompt } from '@/lib/prompt-navigation';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { HOMEPAGE_PROMPTS } from '@/content/homepage-prompts';
@@ -381,7 +381,10 @@ export function PromptLibrary({
                             ? `${m['prompts.eyebrow']()} · ${item.ratio}`
                             : m['prompts.video_models_hint']()}
                         </div>
-                        <p className="line-clamp-4 min-h-20 text-xs leading-5 text-slate-600 dark:text-white/52">
+                        <p
+                          lang="en"
+                          className="line-clamp-4 min-h-20 text-xs leading-5 text-slate-600 dark:text-white/52"
+                        >
                           {item.prompt}
                         </p>
                         <div className="mt-4 grid gap-2 sm:grid-cols-2">

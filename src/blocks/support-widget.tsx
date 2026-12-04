@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { LifeBuoy, X } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { apiPost } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { ImageUploader } from '@/components/image-uploader';

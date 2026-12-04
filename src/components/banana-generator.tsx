@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useLocation } from '@tanstack/react-router';
 import type {
   AccountCreditBalance,
   AccountImageTask,
@@ -28,11 +29,11 @@ import {
   Sparkles,
   Type,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import {
   CREATIVE_MODELS,
   getCreativeOutputLimit,
@@ -40,8 +41,18 @@ import {
   SELECTABLE_CREATIVE_MODELS,
   type CreativeModelId,
 } from '@/config/creative-studio';
-import { trackFunnelEvent } from '@/lib/analytics-events';
-import { apiGet, apiPost } from '@/lib/api-client';
+import { messageLocale } from '@/config/locale/content';
+import { seedreamWorkbenchCopy } from '@/config/seedream-workbench-copy';
+import {
+  normalizeSeedream55Size,
+  seedream55SizeFromProvider,
+} from '@/config/seedream55-size';
+import {
+  trackFunnelEvent,
+  trackGenerationOutcome,
+} from '@/lib/analytics-events';
+import { apiGet, apiGetBlob, apiPost } from '@/lib/api-client';
+import { FIRST_CREATION_KEY } from '@/lib/auth-analytics';
 import { registerAuthDraftSaver } from '@/lib/auth-draft-handoff';
 import {
   prepareBananaGenerator,
@@ -52,6 +63,7 @@ import {
   parseActiveCreativeTask,
 } from '@/lib/banana-task-resume';
 import { homepagePhotoSrcSet } from '@/lib/evidence-preview';
+import { generationFailureCategory } from '@/lib/generation-errors';
 import {
   createGenerationPurchaseIntent,
   GENERATION_PURCHASE_INTENT_KEY,
@@ -62,6 +74,7 @@ import {
   generatorDraftFromSelection,
   markGeneratorDraftAccepted,
   normalizeGeneratorDraft,
+  normalizePromptGeneratorDraft,
   PREVIOUS_GENERATOR_DRAFT_KEY,
   resolveGeneratorEntry,
   savePreviousGeneratorDraft,
@@ -73,14 +86,52 @@ import {
   selectGeneratorShape,
 } from '@/lib/generator-size-controls';
 import {
+  homeWorkflowFromSearch,
+  workflowMode,
+  type HomeWorkflowConfig,
+  type HomeWorkflowId,
+} from '@/lib/home-workflows';
+import type { ImageQueueSnapshot } from '@/lib/image-queue';
+import {
   clearLocalReferences,
   loadLocalReferences,
   referenceDraftContext,
   saveLocalReferences,
 } from '@/lib/local-reference-draft';
+import { localizeNotice } from '@/lib/localized-notice';
+import {
+  isQueuePurchaseReturn,
+  queuePurchaseReturnPath,
+} from '@/lib/queue-purchase-return';
+import { referencePrompt, referenceRoles } from '@/lib/reference-sets';
+import {
+  SEEDREAM_IMAGE_PACK,
+  seedreamPackSpendableBalance,
+  supportsSeedreamImagePack,
+} from '@/lib/seedream-image-pack';
+import { seedreamWorkflowsV2Enabled } from '@/lib/seedream-workflow-flags';
+import { toast } from '@/lib/toast';
+import {
+  hasPngTransparency,
+  requestsTransparentImage,
+  transparentInstruction,
+} from '@/lib/transparent-image';
+import { trackWorkflowEvent } from '@/lib/workflow-analytics';
+import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
+import { useEditWorkspace } from '@/hooks/use-edit-workspace';
+import { AccountStatusNotice } from '@/blocks/account-status';
+import {
+  SeedreamPackEntry,
+  SeedreamPackLowBalance,
+  useSeedreamImagePack,
+} from '@/blocks/seedream-image-pack';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import { FirstGenerationFeedback } from '@/components/first-generation-feedback';
 import { GenerationPurchaseDialog } from '@/components/generation-purchase-dialog';
+import { GenerationQueueProgress } from '@/components/generation-queue-progress';
+import { HomeWorkflowExamples } from '@/components/home-workflow-picker';
+import { ImageComparison } from '@/components/image-comparison';
 import {
   ImageUploader,
   type ImageUploaderValue,
@@ -89,22 +140,49 @@ import { ZoomableImageDialog } from '@/components/zoomable-image-dialog';
 
 type ModelState = { id: string; configured: boolean; enabled: boolean };
 type Task = {
+  queue?: ImageQueueSnapshot;
   id: string;
   status: string;
   images?: Array<{ imageUrl?: string }>;
   errorMessage?: string;
+  errorCategory?: ReturnType<typeof generationFailureCategory>;
   model?: string;
   createdAt?: string;
   costCredits?: number;
+  prompt?: string;
   inferenceTime?: number;
+  batchSettlement?: {
+    requested: number;
+    delivered: number;
+    refundedCredits: number;
+    refundedImages?: number;
+  };
   options?: Record<string, unknown>;
 };
+function batchSummary(settlement: NonNullable<Task['batchSettlement']>) {
+  const counts = {
+    requested: settlement.requested,
+    delivered: settlement.delivered,
+  };
+  return settlement.refundedImages !== undefined
+    ? m['generator_settings.pack_batch_summary']({
+        ...counts,
+        refund: settlement.refundedImages,
+      })
+    : m['generator_settings.batch_summary']({
+        ...counts,
+        refund: settlement.refundedCredits,
+      });
+}
+
 type GenerationPreflight = {
   credits: number;
   balance: number;
+  generalBalance?: number;
   shortfall: number;
   canGenerate: boolean;
 };
+
 export type NanoRecipe = { id: string; title: string; prompt: string };
 export type GeneratorExample = {
   id: string;
@@ -113,6 +191,18 @@ export type GeneratorExample = {
   alt: string;
   selection: BananaGeneratorSelection;
 };
+
+function reportGenerationFailure(
+  category: ReturnType<typeof generationFailureCategory>,
+  stage: 'submission' | 'preflight' | 'task'
+) {
+  trackFunnelEvent('generation_failed', { error_category: category, stage });
+  if (category === 'safety_block')
+    trackFunnelEvent('generation_safety_blocked', {
+      block_code: 'content_policy',
+      stage,
+    });
+}
 
 function RatioIcon({ ratio }: { ratio: string }) {
   ratio = displaySizeRatio(ratio);
@@ -185,19 +275,25 @@ const WORKBENCH_MODELS = [
 export function BananaGenerator({
   copy,
   recipes,
-  initialModel = 'seedream-5.5',
+  initialModel = TARGET_IMAGE_MODEL_ID,
   initialMode = 'generate',
+  initialDraft,
   returnPath = '/',
   allModels = false,
   examples = [],
   hideLegacyModels = false,
   rewardContent,
   resultOffer,
+  homeWorkflows,
+  focusedLayout = false,
 }: {
+  homeWorkflows?: HomeWorkflowConfig;
+  focusedLayout?: boolean;
   copy: Record<string, string>;
   recipes: NanoRecipe[];
   initialModel?: CreativeModelId;
   initialMode?: 'generate' | 'edit';
+  initialDraft?: GeneratorDraft;
   returnPath?: string;
   allModels?: boolean;
   examples?: GeneratorExample[];
@@ -210,14 +306,29 @@ export function BananaGenerator({
   resultOffer?: (quote: { cost?: number; ready: boolean }) => ReactNode;
 }) {
   const { data: session } = useSession();
+  const [homeWorkflow, setHomeWorkflow] = useState<HomeWorkflowId>('create');
+  const authReturnPath = homeWorkflows
+    ? `${returnPath}${returnPath.includes('?') ? '&' : '?'}workflow=${homeWorkflow}`
+    : returnPath;
+  const [homeExamplesOpen, setHomeExamplesOpen] = useState(false);
+  const homeReferenceFiles = useRef<File[]>([]);
+  const [homeReferenceSeed, setHomeReferenceSeed] = useState<File[]>([]);
+  const autoTransparent = useRef(false);
+  const autoReferenceSuffix = useRef('');
+  const [homeRoles, setHomeRoles] = useState<
+    Record<string, (typeof referenceRoles)[number]>
+  >({});
+  const workflowEntryApplied = useRef(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const router = useRouter();
   const fieldId = useId();
+  const defaultDraft = useRef(initialDraft).current;
   const [modelId, setModelId] = useState<CreativeModelId>(initialModel);
-  const [mode, setMode] = useState(initialMode);
+  const [mode, setMode] = useState(defaultDraft?.operation ?? initialMode);
   const [ratio, setRatio] = useState(
     () =>
+      defaultDraft?.aspectRatio ||
       CREATIVE_MODELS.find((item) => item.id === initialModel)?.sizes[0] ||
       '1:1'
   );
@@ -229,6 +340,9 @@ export function BananaGenerator({
   const [modelPickerOpen, setModelPickerOpen] = useState(false);
   const [modelSearch, setModelSearch] = useState('');
   const [resultIndex, setResultIndex] = useState(0);
+  const preservedResultIndex = useRef<
+    { taskId: string; index: number } | undefined
+  >(undefined);
   const [resultDimensions, setResultDimensions] = useState<{
     url: string;
     width: number;
@@ -244,6 +358,26 @@ export function BananaGenerator({
     []
   );
   const [selectedHistory, setSelectedHistory] = useState<AccountImageTask>();
+  const [editParent, setEditParent] = useState<{
+    id: string;
+    image: string;
+    round: number;
+    branchId?: string;
+  }>();
+  const [editChange, setEditChange] = useState('');
+  const [editKeep, setEditKeep] = useState('');
+  const [compareId, setCompareId] = useState('');
+  const [compareSplit, setCompareSplit] = useState(50);
+  const [alphaBackground, setAlphaBackground] = useState(0);
+  const [alphaStatus, setAlphaStatus] = useState<
+    'checking' | 'opaque' | 'error'
+  >();
+  const workbenchLocale = messageLocale(getLocale());
+  const launchCopy = seedreamWorkbenchCopy[workbenchLocale];
+  const roundLabel = (round: number) =>
+    workbenchLocale === 'zh'
+      ? `第 ${round} 轮`
+      : `${launchCopy.round} ${round}`;
   const [previewOpen, setPreviewOpen] = useState(false);
   const [scene, setScene] = useState('general');
   const [requestContext, setRequestContext] = useState<{
@@ -262,24 +396,40 @@ export function BananaGenerator({
   const previousUser = useRef(session?.user?.id);
   const resumeAttempted = useRef(false);
   const [purchaseOpen, setPurchaseOpen] = useState(false);
+  const [queuePurchaseTaskId, setQueuePurchaseTaskId] = useState<string>();
+  const queueCheckoutBusy = useRef(false);
   const [purchaseDraft, setPurchaseDraft] = useState<GeneratorDraft>();
   const [purchaseQuote, setPurchaseQuote] = useState<GenerationPreflight>();
   const [selectedProductId, setSelectedProductId] = useState<string>();
+  const latestRequest = useRef('');
   const queryClient = useQueryClient();
   const model = CREATIVE_MODELS.find((item) => item.id === modelId)!;
   const editSupported =
     !model.operations.length || model.operations.includes('edit');
   const availability = useQuery({
     queryKey: ['creative-models'],
-    queryFn: () => apiGet<ModelState[]>('/api/studio/models'),
+    queryFn: ({ signal }) =>
+      apiGet<ModelState[]>('/api/studio/models', {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+      }),
+    retry: false,
     staleTime: 30_000,
   });
   const state = availability.data?.find((item) => item.id === modelId);
   const ready =
     hydrated &&
+    !availability.isError &&
     model.productionEnabled &&
     Boolean(state?.configured && state.enabled);
-  const supportsBatch = getCreativeOutputLimit(modelId) > 1;
+  const outputRights = useQuery({
+    queryKey: ['image-output-rights', session?.user?.id],
+    queryFn: () => apiGet<{ maxOutputs: number | null }>('/api/images/usage'),
+    enabled: !!session?.user,
+    staleTime: 0,
+    refetchInterval: 10000,
+  });
+  const supportsBatch =
+    getCreativeOutputLimit(modelId) > 1 && outputRights.data?.maxOutputs !== 1;
   const count = supportsBatch ? outputCount : 1;
   const selectedResolution = model.resolutions?.includes(resolution || '')
     ? resolution
@@ -297,7 +447,9 @@ export function BananaGenerator({
     value.startsWith('auto_')
       ? value.slice(5)
       : value === 'square_hd'
-        ? copy.size_hd
+        ? focusedLayout
+          ? m['generator_settings.hd']()
+          : copy.size_hd
         : value === 'square'
           ? copy.size_standard
           : value === 'auto'
@@ -309,6 +461,7 @@ export function BananaGenerator({
     enabled: Boolean(session?.user),
     staleTime: 15000,
   });
+  const imagePack = useSeedreamImagePack(session?.user?.id);
   const checkoutProducts = useQuery({
     queryKey: ['checkout-products'],
     queryFn: () => apiGet<CheckoutProduct[]>('/api/payment/products'),
@@ -322,7 +475,8 @@ export function BananaGenerator({
   );
   const history = useQuery({
     queryKey: ['banana-recent-images', session?.user?.id],
-    queryFn: () => apiGet<{ items: AccountImageTask[] }>('/api/images?limit=8'),
+    queryFn: () =>
+      apiGet<{ items: AccountImageTask[] }>('/api/images?limit=24'),
     enabled: Boolean(session?.user),
     staleTime: 15_000,
     refetchInterval: (query) =>
@@ -347,9 +501,23 @@ export function BananaGenerator({
           ? 2500
           : false,
   });
+  useEffect(() => {
+    if (task.data?.status === 'success') void outputRights.refetch();
+  }, [task.data?.status]);
   const run = useMutation({
-    mutationFn: (draft: GeneratorDraft) =>
-      apiPost<{ id: string }>('/api/studio/run', {
+    mutationFn: async (draft: GeneratorDraft) => {
+      if (
+        seedreamWorkflowsV2Enabled &&
+        draft.operation === 'edit' &&
+        editParent
+      )
+        await editWorkspace.save({
+          parent: editParent,
+          change: editChange,
+          keep: editKeep,
+          compareId: compareId || undefined,
+        });
+      return apiPost<{ id: string }>('/api/studio/run', {
         model: draft.model,
         operation: draft.operation,
         prompt: draft.prompt,
@@ -358,7 +526,16 @@ export function BananaGenerator({
         outputFormat: 'png',
         outputCount: draft.outputCount,
         imageUrls: draft.imageUrls,
-      }),
+        editBranchId:
+          draft.operation === 'edit' ? editParent?.branchId : undefined,
+        editParentId:
+          draft.operation === 'edit' &&
+          editParent &&
+          draft.imageUrls.includes(editParent.image)
+            ? editParent.id
+            : undefined,
+      });
+    },
     onSuccess: (data, submitted) => {
       explicitSelection.current = false;
       try {
@@ -405,6 +582,10 @@ export function BananaGenerator({
     },
     onError: (error: Error) => {
       toast.error(error.message);
+      reportGenerationFailure(
+        generationFailureCategory(error.message),
+        'submission'
+      );
       trackFunnelEvent('generate_failed', {
         model: modelId,
         scene,
@@ -414,18 +595,26 @@ export function BananaGenerator({
   });
   const preflight = useMutation({
     mutationFn: (draft: GeneratorDraft) =>
-      apiPost<GenerationPreflight>('/api/studio/preflight', {
-        model: draft.model,
-        operation: draft.operation,
-        prompt: draft.prompt,
-        size: draft.aspectRatio,
-        resolution: draft.resolution,
-        outputFormat: 'png',
-        outputCount: draft.outputCount,
-        imageUrls: draft.imageUrls,
-      }),
+      apiPost<GenerationPreflight>(
+        '/api/studio/preflight',
+        {
+          model: draft.model,
+          operation: draft.operation,
+          prompt: draft.prompt,
+          size: draft.aspectRatio,
+          resolution: draft.resolution,
+          outputFormat: 'png',
+          outputCount: draft.outputCount,
+          imageUrls: draft.imageUrls,
+        },
+        AbortSignal.timeout(15_000)
+      ),
     onError: (error: Error) => {
       toast.error(error.message);
+      reportGenerationFailure(
+        generationFailureCategory(error.message),
+        'preflight'
+      );
       trackFunnelEvent('generate_failed', {
         model: modelId,
         scene,
@@ -441,7 +630,7 @@ export function BananaGenerator({
       !['success', 'failed', 'canceled'].includes(task.data?.status || '')
     );
   const form = useForm({
-    defaultValues: { prompt: '' },
+    defaultValues: { prompt: defaultDraft?.prompt ?? '' },
     validators: {
       onSubmit: z.object({ prompt: z.string().trim().min(1).max(32000) }),
     },
@@ -454,7 +643,13 @@ export function BananaGenerator({
         return;
       remember();
       setTaskId(undefined);
-      trackFunnelEvent('generate_clicked', { model: modelId, mode, scene });
+      trackFunnelEvent('generate_clicked', {
+        model: modelId,
+        model_id: modelId,
+        mode,
+        scene,
+        user_status: 'signed_in',
+      });
       const submitted = normalizeGeneratorDraft(
         {
           prompt: value.prompt.trim(),
@@ -477,11 +672,13 @@ export function BananaGenerator({
       const quote = await preflight
         .mutateAsync(submitted)
         .catch(() => undefined);
-      if (!quote) return;
+      if (!quote || latestRequest.current !== JSON.stringify(submitted)) return;
       queryClient.setQueryData<AccountCreditBalance>(
         ['account-balance', session.user.id],
         (current) =>
-          current ? { ...current, balance: quote.balance } : current
+          current && typeof quote.generalBalance === 'number'
+            ? { ...current, balance: quote.generalBalance }
+            : current
       );
       trackFunnelEvent('generation_preflight_passed', {
         model: modelId,
@@ -497,6 +694,7 @@ export function BananaGenerator({
         quote.shortfall
       );
       setPurchaseDraft(submitted);
+      setQueuePurchaseTaskId(undefined);
       setPurchaseQuote(quote);
       setSelectedProductId(recommended?.productId);
       setPurchaseOpen(true);
@@ -510,6 +708,79 @@ export function BananaGenerator({
   });
 
   const pricedPrompt = useStore(form.store, (state) => state.values.prompt);
+  const editWorkspace = useEditWorkspace(
+    session?.user?.id,
+    seedreamWorkflowsV2Enabled && draftLoaded,
+    {
+      parent: editParent,
+      change: editChange,
+      keep: editKeep,
+      selectedTaskId: taskId || selectedHistory?.id,
+      compareId: compareId || undefined,
+    },
+    (saved) => {
+      if (explicitSelection.current) return;
+      // The accepted task journal is newer than an unfinished draft autosave.
+      try {
+        if (sessionStorage.getItem(`banana:active-task:${session?.user?.id}`))
+          return;
+      } catch {
+        /* Server history still works. */
+      }
+      setEditParent(saved.parent);
+      setEditChange(saved.change);
+      setEditKeep(saved.keep);
+      setCompareId(saved.compareId || '');
+      if (saved.parent) {
+        restoringTask.current = true;
+        setModelId(TARGET_IMAGE_MODEL_ID);
+        setMode('edit');
+        setInitialReferenceUrls([saved.parent.image]);
+        form.setFieldValue(
+          'prompt',
+          [
+            saved.change.trim() && `Change: ${saved.change.trim()}`,
+            saved.keep.trim() && `Keep: ${saved.keep.trim()}`,
+          ]
+            .filter(Boolean)
+            .join('\n')
+        );
+      }
+      if (saved.selectedTaskId) setTaskId(saved.selectedTaskId);
+    }
+  );
+  useEffect(() => {
+    const current = normalizeGeneratorDraft(
+      {
+        model: modelId,
+        operation: mode,
+        prompt: pricedPrompt.trim(),
+        aspectRatio: ratio,
+        resolution: selectedResolution,
+        outputCount: count,
+        imageUrls: references
+          .filter((item) => item.status === 'uploaded' && item.url)
+          .map((item) => item.url),
+      },
+      modelId,
+      true
+    );
+    latestRequest.current =
+      ready && session?.user ? JSON.stringify(current) : '';
+    return () => {
+      latestRequest.current = '';
+    };
+  }, [
+    modelId,
+    mode,
+    pricedPrompt,
+    ratio,
+    selectedResolution,
+    count,
+    references,
+    ready,
+    session?.user,
+  ]);
   const unitCost = getCreativeUnitCredits(model, mode, selectedResolution, {
     size: ratio,
     prompt: pricedPrompt,
@@ -521,6 +792,7 @@ export function BananaGenerator({
   });
   const cost = unitCost ? unitCost * count : undefined;
   const reportedModelStates = useRef(new Set<string>());
+  const reportedReadyOperations = useRef(new Set<string>());
   const reportedQuotes = useRef(new Set<string>());
   const [quoteElement, setQuoteElement] = useState<HTMLElement | null>(null);
   const [quoteVisible, setQuoteVisible] = useState(false);
@@ -543,7 +815,16 @@ export function BananaGenerator({
         source: 'generator',
       });
     }
-    if (!quoteVisible || cost === undefined) return;
+    if (cost === undefined) return;
+    const operationKey = `${modelId}:${mode}`;
+    if (!reportedReadyOperations.current.has(operationKey)) {
+      reportedReadyOperations.current.add(operationKey);
+      trackFunnelEvent('generator_ready', {
+        model_id: modelId,
+        operation: mode,
+      });
+    }
+    if (!quoteVisible) return;
     const key = [modelId, mode, ratio, selectedResolution, count, cost].join(
       ':'
     );
@@ -567,10 +848,18 @@ export function BananaGenerator({
     count,
     cost,
   ]);
-  const insufficient =
+  const packImages = supportsSeedreamImagePack(
+    modelId,
+    mode,
+    ratio,
+    0,
+    selectedResolution
+  )
+    ? (balance.data?.seedreamPackImages ?? 0)
+    : 0;
+  const packCoversRequest =
     typeof cost === 'number' &&
-    typeof balance.data?.balance === 'number' &&
-    balance.data.balance < cost;
+    packImages * SEEDREAM_IMAGE_PACK.creditsPerImage >= cost;
   const applyGeneratorDraft = useCallback(
     (
       draft: GeneratorDraft,
@@ -602,6 +891,9 @@ export function BananaGenerator({
         }
       }
 
+      setEditParent(undefined);
+      setEditChange('');
+      setEditKeep('');
       applyingDraft.current = true;
       explicitSelection.current = true;
       form.setFieldValue('prompt', draft.prompt);
@@ -680,7 +972,20 @@ export function BananaGenerator({
       }
       applyGeneratorDraft(intent.draft, { backupCurrent: false, track: false });
       const refreshed = await balance.refetch();
-      const available = refreshed.data?.balance ?? 0;
+      const packImages = supportsSeedreamImagePack(
+        intent.draft.model,
+        intent.draft.operation,
+        intent.draft.aspectRatio,
+        intent.draft.imageUrls.length,
+        intent.draft.resolution
+      )
+        ? (refreshed.data?.seedreamPackImages ?? 0)
+        : 0;
+      const available = seedreamPackSpendableBalance(
+        refreshed.data?.balance ?? 0,
+        packImages,
+        intent.credits
+      );
       if (available < intent.credits) {
         const quote = {
           credits: intent.credits,
@@ -693,6 +998,7 @@ export function BananaGenerator({
           quote.shortfall
         );
         setPurchaseDraft(intent.draft);
+        setQueuePurchaseTaskId(undefined);
         setPurchaseQuote(quote);
         setSelectedProductId(recommended?.productId);
         setPurchaseOpen(true);
@@ -720,6 +1026,9 @@ export function BananaGenerator({
     working,
   ]);
 
+  const entryNavigation = useLocation({
+    select: (location) => `${location.href}:${location.state.__TSR_key || ''}`,
+  });
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setScene(normalizeCreativeScene(params.get('scene')));
@@ -736,20 +1045,8 @@ export function BananaGenerator({
       stored &&
       typeof stored === 'object' &&
       ['/editor', '/nano-banana-pro'].includes(returnPath)
-        ? { ...stored, model: initialModel, operation: initialMode }
-        : returnPath === '/' &&
-            initialModel === 'seedream-5-pro' &&
-            stored &&
-            typeof stored === 'object' &&
-            'model' in stored &&
-            stored.model === 'seedream-5.5' &&
-            !(
-              'pendingSelection' in stored && stored.pendingSelection === true
-            ) &&
-            !CREATIVE_MODELS.find((item) => item.id === 'seedream-5.5')
-              ?.productionEnabled
-          ? { ...stored, model: initialModel }
-          : stored;
+        ? { ...stored, operation: initialMode }
+        : stored;
     const entry = resolveGeneratorEntry(
       params,
       saved,
@@ -772,7 +1069,9 @@ export function BananaGenerator({
         allModels
       )
     );
-    const draft = entry.draft;
+    const usePreset =
+      defaultDraft && !entry.explicit && !entry.draft?.prompt.trim();
+    const draft = usePreset ? defaultDraft : entry.draft;
     if (draft) {
       form.setFieldValue('prompt', draft.prompt);
       setModelId(draft.model as CreativeModelId);
@@ -781,7 +1080,7 @@ export function BananaGenerator({
       setResolution(draft.resolution);
       setOutputCount(draft.outputCount);
       setInitialReferenceUrls(draft.imageUrls);
-      setDraftRestored(!entry.explicit && Boolean(draft.prompt));
+      setDraftRestored(!entry.explicit && !usePreset && Boolean(draft.prompt));
       if (entry.explicit && entry.source !== 'saved-selection')
         trackFunnelEvent('recipe_prefilled', {
           source: entry.source,
@@ -834,7 +1133,14 @@ export function BananaGenerator({
       }
     }
     setDraftLoaded(true);
-  }, [form, initialModel, returnPath, allModels]);
+  }, [
+    form,
+    initialModel,
+    returnPath,
+    allModels,
+    defaultDraft,
+    entryNavigation,
+  ]);
   useEffect(() => {
     if (!draftLoaded) return;
     const save = () => {
@@ -905,7 +1211,7 @@ export function BananaGenerator({
     // Restore only on entry/auth transition, never over an in-progress selection.
   }, [draftLoaded, ready, session?.user?.id]);
   useEffect(() => {
-    if (draftLoaded && mode === 'generate') {
+    if (draftLoaded && mode === 'generate' && !homeWorkflows) {
       referenceSelectionVersion.current += 1;
       setRestoredFiles([]);
       void clearLocalReferences().catch(() => {});
@@ -956,6 +1262,14 @@ export function BananaGenerator({
     setTaskId(undefined);
     setSelectedHistory(undefined);
     setInitialReferenceUrls([]);
+    setEditParent(undefined);
+    setEditChange('');
+    setEditKeep('');
+    setCompareId('');
+    homeReferenceFiles.current = [];
+    setHomeReferenceSeed([]);
+    setHomeRoles({});
+    setHomeWorkflow('create');
   }, [session?.user?.id]);
   useEffect(() => {
     if (!session?.user || !draftLoaded) return;
@@ -964,12 +1278,26 @@ export function BananaGenerator({
         `banana:active-task:${session.user.id}`
       );
       if (!raw) return;
-      if (explicitSelection.current) {
+      const queueReturn = isQueuePurchaseReturn(
+        window.location.search,
+        JSON.parse(raw)?.id || ''
+      );
+      if (explicitSelection.current && !queueReturn) {
         toast.info(copy.active_preserved);
         return;
       }
       const saved = parseActiveCreativeTask(raw);
       if (!saved) return;
+      if (queueReturn) {
+        explicitSelection.current = false;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('queue_task');
+        window.history.replaceState(
+          window.history.state,
+          '',
+          url.pathname + url.search + url.hash
+        );
+      }
       const selected = saved.model;
       if (!allModels && !WORKBENCH_MODELS.some((id) => id === selected.id))
         return;
@@ -1001,16 +1329,35 @@ export function BananaGenerator({
     )
       return;
     refreshedTask.current = taskId;
-    trackFunnelEvent(
-      task.data?.status === 'success' ? 'generate_success' : 'generate_failed',
+    const observed = trackGenerationOutcome(
+      taskId,
+      task.data!.status as 'success' | 'failed' | 'canceled',
       {
         model: requestContext?.model || modelId,
+        model_id: requestContext?.model || modelId,
+        operation: requestContext?.mode || mode,
         scene: requestContext?.scene || scene,
+        error_category: task.data?.errorCategory ?? 'none',
       }
     );
+    if (observed && task.data?.status === 'failed') {
+      reportGenerationFailure(task.data.errorCategory ?? 'unknown', 'task');
+    }
     if (task.data?.status === 'success' && requestContext?.mode === 'edit')
       trackFunnelEvent('image_edit_success', { model: requestContext.model });
+    const editRound = task.data?.options?.edit_round;
+    if (task.data?.status === 'success' && typeof editRound === 'number')
+      trackFunnelEvent('edit_round_n', { round: editRound });
     try {
+      if (
+        task.data?.status === 'success' &&
+        sessionStorage.getItem(FIRST_CREATION_KEY)
+      ) {
+        sessionStorage.removeItem(FIRST_CREATION_KEY);
+        trackFunnelEvent('first_generation', {
+          model: requestContext?.model || modelId,
+        });
+      }
       sessionStorage.removeItem(`banana:active-task:${session?.user?.id}`);
     } catch {
       /* Optional storage. */
@@ -1018,6 +1365,9 @@ export function BananaGenerator({
     void queryClient.invalidateQueries({ queryKey: ['banana-recent-images'] });
     void queryClient.invalidateQueries({ queryKey: ['user-credits'] });
     void queryClient.invalidateQueries({ queryKey: ['account-balance'] });
+    void queryClient.invalidateQueries({
+      queryKey: ['seedream-image-pack', session?.user?.id, null],
+    });
   }, [taskId, task.data?.status, queryClient]);
 
   function remember() {
@@ -1082,7 +1432,7 @@ export function BananaGenerator({
           referenceDraftContext(form.state.values.prompt, modelId, mode)
         );
         if (!target.searchParams.has('callbackUrl'))
-          target.searchParams.set('callbackUrl', returnPath + '#generator');
+          target.searchParams.set('callbackUrl', authReturnPath + '#generator');
         trackFunnelEvent('generator_auth_requested', {
           model: modelId,
           mode,
@@ -1107,7 +1457,7 @@ export function BananaGenerator({
     mode,
     modelId,
     form,
-    returnPath,
+    authReturnPath,
     authPreparing,
   ]);
   useEffect(() => {
@@ -1144,18 +1494,115 @@ export function BananaGenerator({
       return false;
     }
   }
-  function continueToCheckout() {
-    if (!selectedProductId || !savePurchaseIntent()) return;
+  function openQueuePurchase() {
+    if (
+      !session?.user ||
+      task.data?.status !== 'pending' ||
+      task.data.queue?.source !== 'local' ||
+      purchaseOpen
+    )
+      return;
+    setQueuePurchaseTaskId(task.data.id);
+    setPurchaseDraft(undefined);
+    setPurchaseQuote(undefined);
+    setSelectedProductId(undefined);
+    setPurchaseOpen(true);
+  }
+  useEffect(() => {
+    if (
+      purchaseOpen &&
+      queuePurchaseTaskId &&
+      task.data?.id === queuePurchaseTaskId &&
+      (task.data.status !== 'pending' || task.data.queue?.source !== 'local')
+    ) {
+      setPurchaseOpen(false);
+      setQueuePurchaseTaskId(undefined);
+    }
+  }, [
+    purchaseOpen,
+    queuePurchaseTaskId,
+    task.data?.id,
+    task.data?.status,
+    task.data?.queue?.source,
+  ]);
+  function saveQueuePurchaseReturn() {
+    if (!queuePurchaseTaskId || !session?.user) return null;
+    const path = queuePurchaseReturnPath(
+      window.location.pathname + window.location.search,
+      queuePurchaseTaskId
+    );
+    if (!path) return null;
+    remember();
+    try {
+      sessionStorage.setItem(
+        `banana:active-task:${session.user.id}`,
+        JSON.stringify({
+          id: queuePurchaseTaskId,
+          model: requestContext?.model || modelId,
+          mode: requestContext?.mode || mode,
+          ratio,
+          scene,
+          outputCount: count,
+          resolution: selectedResolution,
+        })
+      );
+      sessionStorage.removeItem(GENERATION_PURCHASE_INTENT_KEY);
+      return path;
+    } catch {
+      toast.error(copy.purchase_storage_failed);
+      return null;
+    }
+  }
+  async function continueToCheckout(productId = selectedProductId) {
+    if (queuePurchaseTaskId) {
+      if (!productId || queueCheckoutBusy.current) return;
+      queueCheckoutBusy.current = true;
+      try {
+        const current = await task.refetch();
+        if (current.isError) {
+          toast.error(copy.error);
+          return;
+        }
+        if (
+          current.data?.id !== queuePurchaseTaskId ||
+          current.data.status !== 'pending' ||
+          current.data.queue?.source !== 'local'
+        ) {
+          setPurchaseOpen(false);
+          setQueuePurchaseTaskId(undefined);
+          return;
+        }
+        const path = saveQueuePurchaseReturn();
+        if (!path) return;
+        setPurchaseOpen(false);
+        await router.push(
+          `/checkout?product=${encodeURIComponent(productId)}&redirect=${encodeURIComponent(path)}`
+        );
+        setQueuePurchaseTaskId(undefined);
+      } finally {
+        queueCheckoutBusy.current = false;
+      }
+      return;
+    }
+    if (!productId || !savePurchaseIntent()) return;
     setPurchaseOpen(false);
     trackFunnelEvent('recommended_product_selected', {
-      product: selectedProductId,
+      product: productId,
       source: 'generation_paywall',
     });
     router.push(
-      `/checkout?product=${encodeURIComponent(selectedProductId)}&redirect=${encodeURIComponent('/?generation=resume#generator')}`
+      `/checkout?product=${encodeURIComponent(productId)}&redirect=${encodeURIComponent('/?generation=resume#generator')}`
     );
   }
   function compareMonthlyPlans() {
+    if (queuePurchaseTaskId) {
+      const path = saveQueuePurchaseReturn();
+      if (!path) return;
+      setPurchaseOpen(false);
+      router.push(`/pricing?redirect=${encodeURIComponent(path)}`);
+      setQueuePurchaseTaskId(undefined);
+      return;
+    }
     if (!savePurchaseIntent()) return;
     setPurchaseOpen(false);
     router.push(
@@ -1200,6 +1647,128 @@ export function BananaGenerator({
   const result = rawResult?.startsWith('https://') ? rawResult : undefined;
   const resultTask =
     task.data?.status === 'success' ? task.data : selectedHistory;
+  const transparentResult = requestsTransparentImage(resultTask?.prompt);
+  const downloadHref = `/api/images/${encodeURIComponent(resultTask?.id || '')}/download?index=${resultIndex}`;
+  const resultRound = Number(resultTask?.options?.edit_round || 0);
+  const rootId = String(resultTask?.options?.edit_root || resultTask?.id || '');
+  const relatedRounds = (history.data?.items ?? [])
+    .filter(
+      (item) =>
+        item.id !== resultTask?.id &&
+        item.status === 'success' &&
+        (item.id === rootId || item.options?.edit_root === rootId) &&
+        item.images[0]?.imageUrl?.startsWith('https://')
+    )
+    .reverse();
+  const compareTask = relatedRounds.find((item) => item.id === compareId);
+  const compareImage = compareTask?.images[0]?.imageUrl;
+  useEffect(() => setCompareSplit(50), [result, compareImage]);
+  useEffect(() => setAlphaStatus(undefined), [downloadHref]);
+  function startResultEdit(parent: Task, image: string, newBranch = false) {
+    let parentSize = seedream55SizeFromProvider(parent.options?.image_size);
+    if (typeof parent.options?.aspect_ratio === 'string') {
+      try {
+        parentSize = normalizeSeedream55Size(
+          parent.options.aspect_ratio,
+          typeof parent.options.resolution === 'string'
+            ? parent.options.resolution
+            : undefined
+        );
+      } catch {
+        /* Other models retain the current compatible settings. */
+      }
+    }
+    setEditChange('');
+    setEditKeep('');
+    prepareBananaGenerator({
+      model: TARGET_IMAGE_MODEL_ID,
+      mode: 'edit',
+      prompt: '',
+      ...(parentSize
+        ? {
+            aspectRatio: parentSize.aspectRatio,
+            resolution: parentSize.resolution,
+          }
+        : {}),
+      imageUrls: [image],
+      outputCount: 1,
+    });
+    setEditParent({
+      id: parent.id,
+      image,
+      round: Number(parent.options?.edit_round || 0) + 1,
+      branchId: newBranch
+        ? crypto.randomUUID()
+        : typeof parent.options?.edit_branch === 'string'
+          ? parent.options.edit_branch
+          : undefined,
+    });
+    const selectedIndex = Math.max(
+      0,
+      (parent.images ?? []).findIndex((item) => item.imageUrl === image)
+    );
+    preservedResultIndex.current = { taskId: parent.id, index: selectedIndex };
+    setResultIndex(selectedIndex);
+    setTaskId(undefined);
+    setSelectedHistory({
+      ...parent,
+      images: parent.images ?? [],
+      prompt: parent.prompt ?? '',
+      model: parent.model ?? TARGET_IMAGE_MODEL_ID,
+      costCredits: parent.costCredits ?? 0,
+      createdAt: parent.createdAt ?? '',
+    });
+    requestAnimationFrame(() => {
+      const input = document.getElementById(`${fieldId}-edit-change`);
+      input?.focus({ preventScroll: true });
+      input?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    trackFunnelEvent('edit_this_result', { model: TARGET_IMAGE_MODEL_ID });
+    trackWorkflowEvent(newBranch ? 'workflow_branch' : 'workflow_open', {
+      workflow: 'edit',
+    });
+  }
+  function setEditBrief(change: string, keep: string) {
+    setEditChange(change);
+    setEditKeep(keep);
+    form.setFieldValue(
+      'prompt',
+      [
+        change.trim() && `Change: ${change.trim()}`,
+        keep.trim() && `Keep: ${keep.trim()}`,
+        requestsTransparentImage(pricedPrompt) && transparentInstruction,
+      ]
+        .filter(Boolean)
+        .join('\n')
+    );
+  }
+  async function checkTransparentDownload() {
+    setAlphaStatus('checking');
+    try {
+      const verification = seedreamWorkflowsV2Enabled
+        ? await apiGet<{ verified: boolean }>(`${downloadHref}&verifyAlpha=1`)
+        : { verified: true };
+      if (!verification.verified) {
+        setAlphaStatus('opaque');
+        return;
+      }
+      const blob = await apiGetBlob(downloadHref);
+      if (!(await hasPngTransparency(blob))) {
+        setAlphaStatus('opaque');
+        return;
+      }
+      trackFunnelEvent('transparent_download', { transparent: true });
+      setAlphaStatus(undefined);
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = 'seedream-image.png';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setAlphaStatus('error');
+    }
+  }
   const resultSettings = Object.entries(resultTask?.options ?? {}).filter(
     ([key, value]) =>
       [
@@ -1212,7 +1781,14 @@ export function BananaGenerator({
         'seed',
       ].includes(key) && ['string', 'number'].includes(typeof value)
   );
-  useEffect(() => setResultIndex(0), [taskId, selectedHistory?.id]);
+  useEffect(() => {
+    setResultIndex(
+      !taskId && selectedHistory?.id === preservedResultIndex.current?.taskId
+        ? (preservedResultIndex.current?.index ?? 0)
+        : 0
+    );
+    preservedResultIndex.current = undefined;
+  }, [taskId, selectedHistory?.id]);
   const pendingCopy =
     !hydrated || availability.isPending
       ? copy.checking
@@ -1229,7 +1805,7 @@ export function BananaGenerator({
   const filteredModelOptions = modelOptions.filter(
     (option) =>
       (!hideLegacyModels || !option.id.startsWith('nano-banana')) &&
-      option.label.toLowerCase().includes(modelSearch.toLowerCase())
+      modelName(option).toLowerCase().includes(modelSearch.toLowerCase())
   );
   const recommendedProduct = purchaseQuote
     ? recommendGenerationProduct(creditProducts, purchaseQuote.shortfall)
@@ -1247,6 +1823,14 @@ export function BananaGenerator({
     const prepare = (event: Event) => {
       const detail = (event as CustomEvent<BananaGeneratorSelection>).detail;
       if (!detail) return;
+      if (homeWorkflows)
+        setHomeWorkflow(
+          detail.mode === 'edit'
+            ? 'edit'
+            : requestsTransparentImage(detail.prompt)
+              ? 'transparent'
+              : 'create'
+        );
       const promptSelection = typeof detail.prompt === 'string';
       const current = normalizeGeneratorDraft(
         {
@@ -1299,6 +1883,110 @@ export function BananaGenerator({
     references,
     selectedResolution,
   ]);
+  function homeReferenceKey(item: ImageUploaderValue) {
+    return item.localFile
+      ? `${item.localFile.name}:${item.localFile.size}:${item.localFile.lastModified}`
+      : item.url || item.id;
+  }
+  function selectHomeWorkflow(id: HomeWorkflowId, writeUrl = true) {
+    if (!homeWorkflows || working || preflight.isPending) return;
+    let prompt = form.state.values.prompt;
+    if (autoReferenceSuffix.current) {
+      prompt = prompt.replace(autoReferenceSuffix.current, '').trim();
+      autoReferenceSuffix.current = '';
+    }
+    if (id !== 'transparent' && autoTransparent.current) {
+      prompt = prompt.replace(transparentInstruction, '').trim();
+      autoTransparent.current = false;
+    }
+    restoringTask.current =
+      modelId !== TARGET_IMAGE_MODEL_ID || mode !== workflowMode(id);
+    if (mode !== 'edit' && workflowMode(id) === 'edit')
+      setHomeReferenceSeed(homeReferenceFiles.current);
+    setModelId(TARGET_IMAGE_MODEL_ID);
+    setMode(workflowMode(id));
+    if (id === 'transparent' && !requestsTransparentImage(prompt)) {
+      prompt = [prompt.trim(), transparentInstruction]
+        .filter(Boolean)
+        .join('\n');
+      autoTransparent.current = true;
+    }
+    form.setFieldValue('prompt', prompt);
+    setHomeWorkflow(id);
+    if (writeUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('workflow', id);
+      window.history.replaceState(window.history.state, '', url);
+    }
+    trackFunnelEvent('cta_click', { source: 'homepage_workflow', action: id });
+  }
+  useEffect(() => {
+    if (!homeWorkflows || !draftLoaded || workflowEntryApplied.current) return;
+    workflowEntryApplied.current = true;
+    const id = homeWorkflowFromSearch(location.search);
+    if (id) selectHomeWorkflow(id, false);
+  }, [draftLoaded, homeWorkflows]);
+  useEffect(() => {
+    if (homeWorkflows && modelId !== TARGET_IMAGE_MODEL_ID)
+      setHomeWorkflow('create');
+  }, [modelId, homeWorkflows]);
+  useEffect(() => {
+    if (!homeWorkflows || working) return;
+    const available = references.filter((item) => item.url || item.localFile);
+    const items =
+      mode === 'edit' &&
+      modelId === TARGET_IMAGE_MODEL_ID &&
+      available.length > 1
+        ? available.slice(0, 10)
+        : [];
+    const suffix = items.length
+      ? '\n\n' +
+        referencePrompt({
+          id: 'homepage',
+          name: 'Homepage references',
+          items: items.map((item, index) => ({
+            assetId: `home-reference-${index}`,
+            role: homeRoles[homeReferenceKey(item)] || 'Subject',
+          })),
+        })
+      : '';
+    const current = form.state.values.prompt;
+    const plain = autoReferenceSuffix.current
+      ? current.replace(autoReferenceSuffix.current, '').trim()
+      : current.trim();
+    autoReferenceSuffix.current = suffix;
+    if (current !== plain + suffix)
+      form.setFieldValue('prompt', plain + suffix);
+  }, [mode, modelId, homeRoles, references, working]);
+  function loadHomeExample(id: HomeWorkflowId) {
+    const item = homeWorkflows?.items.find((item) => item.id === id);
+    if (!item || working || preflight.isPending) return;
+    selectHomeWorkflow(id);
+    form.setFieldValue('prompt', item.prompt);
+    if (copy.example_applied) toast.success(copy.example_applied);
+    autoTransparent.current = false;
+    autoReferenceSuffix.current = '';
+    setHomeRoles((current) => ({ ...current }));
+    setHomeExamplesOpen(false);
+    trackFunnelEvent('example_load', {
+      source: 'homepage_workflow',
+      action: id,
+    });
+    const prompt = document.getElementById(`${fieldId}-prompt`);
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      // Wait for the mobile examples to collapse before measuring the prompt.
+      // Otherwise scroll anchoring can undo the scroll during React's commit.
+      requestAnimationFrame(() => {
+        prompt?.scrollIntoView({
+          block: 'center',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'instant'
+            : 'smooth',
+        });
+      });
+    } else prompt?.focus({ preventScroll: true });
+  }
   function modelName(item: { id: CreativeModelId; label: string }) {
     return item.id === 'flux-2-pro' ? 'FLUX.2 [pro]' : item.label;
   }
@@ -1325,20 +2013,379 @@ export function BananaGenerator({
             : 'model_2_summary';
     return copy[key];
   }
+
+  function chooseModel(option: (typeof CREATIVE_MODELS)[number]) {
+    const nextResolution = option.resolutions?.includes(
+      selectedResolution || ''
+    )
+      ? selectedResolution
+      : option.resolutions?.[0];
+    if (selectedResolution && selectedResolution !== nextResolution) {
+      toast.info(
+        m['banana.model_resolution_changed']({
+          model: modelName(option),
+          previous: selectedResolution,
+          resolution: nextResolution || copy.provider_default,
+        })
+      );
+    }
+    setModelId(option.id);
+    if (option.operations.length && !option.operations.includes(mode))
+      setMode('generate');
+    setResolution(nextResolution);
+    setInitialReferenceUrls([]);
+  }
+  const PreviewSubheading = focusedLayout ? 'h3' : 'h4';
+
+  const modelControl = (
+    <div className="banana-generator__field">
+      <span id={`${fieldId}-model-label`}>{copy.model}</span>
+      <button
+        type="button"
+        id={`${fieldId}-model-trigger`}
+        className="banana-generator__model"
+        aria-label={copy.model}
+        aria-expanded={modelPickerOpen}
+        aria-controls={`${fieldId}-model-options`}
+        disabled={working}
+        onClick={() => {
+          setModelPickerOpen((value) => !value);
+          setModelSearch('');
+        }}
+      >
+        <ModelBrandTile modelId={model.id} className="size-8" />
+        <span className="banana-generator__model-copy">
+          <strong>{modelName(model)}</strong>
+          {!focusedLayout && <small>{modelSummary(modelId)}</small>}
+        </span>
+        <ChevronDown size={16} aria-hidden />
+      </button>
+      {modelPickerOpen && (
+        <fieldset
+          id={`${fieldId}-model-options`}
+          className="banana-generator__inline-models"
+          disabled={working}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.preventDefault();
+              setModelPickerOpen(false);
+              document.getElementById(`${fieldId}-model-trigger`)?.focus();
+            }
+          }}
+        >
+          <div className="banana-generator__search">
+            <Search size={16} aria-hidden />
+            <input
+              autoFocus
+              type="search"
+              value={modelSearch}
+              onChange={(event) => setModelSearch(event.target.value)}
+              aria-label={copy.search_models}
+              placeholder={copy.search_models}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  event.preventDefault();
+                  const items = document
+                    .getElementById(`${fieldId}-model-options`)
+                    ?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+                  if (items?.length)
+                    items[
+                      event.key === 'ArrowDown' ? 0 : items.length - 1
+                    ]?.focus();
+                }
+              }}
+            />
+          </div>
+          <div
+            role="radiogroup"
+            className="banana-generator__model-list"
+            aria-labelledby={`${fieldId}-model-label`}
+          >
+            {filteredModelOptions.map((option, index) => (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                data-value={option.id}
+                aria-label={modelName(option)}
+                aria-checked={modelId === option.id}
+                tabIndex={
+                  modelId === option.id ||
+                  (!filteredModelOptions.some((item) => item.id === modelId) &&
+                    index === 0)
+                    ? 0
+                    : -1
+                }
+                className="banana-generator__model-option"
+                onClick={() => {
+                  chooseModel(option);
+                  setModelPickerOpen(false);
+                  document.getElementById(`${fieldId}-model-trigger`)?.focus();
+                }}
+                onKeyDown={(event) =>
+                  moveChoice(
+                    event,
+                    filteredModelOptions.map((item) => item.id),
+                    option.id,
+                    (id) => {
+                      const next = modelOptions.find((item) => item.id === id)!;
+                      chooseModel(next);
+                    }
+                  )
+                }
+              >
+                <ModelBrandTile modelId={option.id} />
+                <span className="banana-generator__model-copy">
+                  <strong>{modelName(option)}</strong>
+                  <small>{modelSummary(option.id)}</small>
+                </span>
+                {modelId === option.id && <Check size={16} aria-hidden />}
+              </button>
+            ))}
+          </div>
+          {!modelOptions.some(
+            (option) =>
+              (!hideLegacyModels || !option.id.startsWith('nano-banana')) &&
+              option.label.toLowerCase().includes(modelSearch.toLowerCase())
+          ) && (
+            <p className="banana-generator__no-models" role="status">
+              {copy.no_models}
+            </p>
+          )}
+        </fieldset>
+      )}
+    </div>
+  );
+  const ratioToggle = sizeControls.shapes.length > commonRatios.length && (
+    <button
+      type="button"
+      disabled={working}
+      className="banana-generator__more-ratios"
+      aria-expanded={showAllRatios}
+      onClick={() => setShowAllRatios((value) => !value)}
+    >
+      {showAllRatios ? copy.fewer_ratios : copy.more_ratios}
+      <ChevronDown size={14} aria-hidden />
+    </button>
+  );
+
+  const promptControl = (
+    <form.Field name="prompt">
+      {(field) => (
+        <label
+          className="banana-generator__field"
+          htmlFor={`${fieldId}-prompt`}
+        >
+          <span>
+            {copy.prompt}
+            <span className="banana-generator__required" aria-hidden>
+              *
+            </span>
+          </span>
+          <textarea
+            id={`${fieldId}-prompt`}
+            aria-label={copy.prompt}
+            value={field.state.value}
+            onBlur={field.handleBlur}
+            onChange={(e) => {
+              field.handleChange(e.target.value);
+              if (e.target.value.trim() && !promptStarted.current) {
+                promptStarted.current = true;
+                trackFunnelEvent('prompt_started', {
+                  model: modelId,
+                  mode,
+                  ui_source: 'homepage_generator',
+                });
+              }
+            }}
+            placeholder={copy.placeholder}
+            maxLength={model.maxPromptLength}
+            rows={6}
+            disabled={working}
+            aria-required="true"
+            aria-invalid={field.state.meta.errors.length > 0}
+          />
+          <span
+            className="banana-generator__character-count"
+            hidden={!field.state.value.length}
+          >
+            {field.state.value.length}/{model.maxPromptLength}
+          </span>
+          {field.state.meta.errors.length > 0 && (
+            <span role="alert" className="banana-generator__error">
+              {copy.prompt_required}
+            </span>
+          )}
+        </label>
+      )}
+    </form.Field>
+  );
+  const applyPromptTemplate = (prompt: string) => {
+    const draft = normalizePromptGeneratorDraft(
+      {
+        prompt,
+        model: modelId,
+        operation: mode,
+        aspectRatio: ratio,
+        resolution: selectedResolution,
+        outputCount: count,
+        imageUrls: references
+          .filter((item) => item.status === 'uploaded' && item.url)
+          .map((item) => item.url),
+      },
+      modelId,
+      allModels
+    );
+    if (draft) applyGeneratorDraft(draft);
+  };
+  const starterControls = (
+    <div className="banana-generator__starters" aria-label={copy.starter_title}>
+      {recipes
+        .filter((recipe) => recipe.id !== 'edit')
+        .slice(0, 6)
+        .map((recipe) => (
+          <button
+            key={recipe.id}
+            type="button"
+            disabled={working}
+            onClick={() => {
+              applyPromptTemplate(recipe.prompt);
+              setScene(
+                normalizeCreativeScene(
+                  recipe.id === 'portrait'
+                    ? 'character'
+                    : recipe.id === 'story'
+                      ? 'social'
+                      : recipe.id
+                )
+              );
+              document
+                .getElementById(`${fieldId}-prompt`)
+                ?.focus({ preventScroll: true });
+            }}
+          >
+            {recipe.title}
+          </button>
+        ))}
+    </div>
+  );
+  const auxiliaryControls = (
+    <>
+      <div className="banana-generator__studio">
+        <Link href="/settings" title={copy.studio_description}>
+          <Sparkles size={16} aria-hidden /> {copy.studio_title}
+          <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      </div>
+      {(homeWorkflows || examples.length > 0) && (
+        <button
+          type="button"
+          data-content-update="mobile-example-jump"
+          className="banana-generator__example-jump"
+          aria-expanded={homeWorkflows ? homeExamplesOpen : undefined}
+          aria-controls={`${fieldId}-examples`}
+          onClick={() => {
+            if (homeWorkflows) setHomeExamplesOpen(true);
+            requestAnimationFrame(() => {
+              const target = document.getElementById(`${fieldId}-examples`);
+              target?.focus({ preventScroll: true });
+              target?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                  .matches
+                  ? 'instant'
+                  : 'smooth',
+                block: 'start',
+              });
+            });
+          }}
+        >
+          <Images size={16} aria-hidden />
+          {copy.choose_example}
+          <ArrowUpRight size={16} aria-hidden />
+        </button>
+      )}
+    </>
+  );
   return (
-    <section aria-label={copy.workbench} className="banana-generator">
+    <section
+      aria-label={copy.workbench}
+      className={
+        focusedLayout
+          ? 'banana-generator banana-generator--focused'
+          : 'banana-generator'
+      }
+    >
+      <AccountStatusNotice />
       <GenerationPurchaseDialog
         open={purchaseOpen}
-        onOpenChange={setPurchaseOpen}
+        onOpenChange={(open) => {
+          setPurchaseOpen(open);
+          if (!open) setQueuePurchaseTaskId(undefined);
+        }}
+        purpose={queuePurchaseTaskId ? 'queue' : 'generation'}
         products={creditProducts}
-        recommendedProductId={recommendedProduct?.productId}
+        monthlyProducts={(checkoutProducts.data || [])
+          .filter((product) =>
+            ['starter_monthly', 'creator_monthly', 'pro_monthly'].includes(
+              product.productId
+            )
+          )
+          .map((product) => ({
+            ...product,
+            productName:
+              product.productId === 'starter_monthly'
+                ? m['landing.pricing.starter']()
+                : product.productId === 'creator_monthly'
+                  ? m['landing.pricing.creator']()
+                  : m['landing.pricing.pro'](),
+          }))}
+        recommendedProductId={
+          queuePurchaseTaskId ? undefined : recommendedProduct?.productId
+        }
         selectedProductId={selectedProductId}
         requiredCredits={purchaseQuote?.credits ?? 0}
         balance={purchaseQuote?.balance ?? 0}
-        copy={copy}
+        copy={{
+          ...copy,
+          ...(queuePurchaseTaskId
+            ? {
+                purchase_title: m['banana.queue_faster'](),
+                purchase_description: m['banana.queue_benefit'](),
+              }
+            : {}),
+          upgrade_month_unit: m['pricing.unit.month'](),
+          upgrade_monthly: m['landing.pricing.monthly'](),
+          upgrade_credit_packs: m['landing.pricing.credit_packs'](),
+          upgrade_popular: m['landing.pricing.popular'](),
+          upgrade_monthly_credits: m['account.upgrade.credits_month'](),
+          upgrade_billing: m['landing.pricing.auto_renew_note'](),
+          upgrade_private: m['account.upgrade.feature_private'](),
+          upgrade_refund: m['account.upgrade.feature_refund'](),
+          upgrade_all_plans: m['account.upgrade.regular'](),
+          upgrade_skip: m['account.upgrade.skip'](),
+        }}
         onSelect={setSelectedProductId}
         onCheckout={continueToCheckout}
         onComparePlans={compareMonthlyPlans}
+        featuredOffer={
+          !queuePurchaseTaskId &&
+          purchaseDraft &&
+          supportsSeedreamImagePack(
+            purchaseDraft.model,
+            purchaseDraft.operation,
+            purchaseDraft.aspectRatio,
+            purchaseDraft.imageUrls.length,
+            purchaseDraft.resolution
+          ) &&
+          imagePack.data?.eligible &&
+          imagePack.data.available &&
+          imagePack.data.remainingPurchases > 0 ? (
+            <SeedreamPackEntry
+              source="generation_paywall"
+              onOpen={() => setPurchaseOpen(false)}
+            />
+          ) : undefined
+        }
       />
       <div
         className="banana-generator__tabs"
@@ -1355,7 +2402,11 @@ export function BananaGenerator({
             aria-controls={`${fieldId}-panel`}
             tabIndex={mode === value ? 0 : -1}
             disabled={working || (value === 'edit' && !editSupported)}
-            onClick={() => setMode(value)}
+            onClick={() => {
+              if (homeWorkflows)
+                selectHomeWorkflow(value === 'edit' ? 'edit' : 'create');
+              else setMode(value);
+            }}
             onKeyDown={(event) => {
               if (
                 !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
@@ -1370,7 +2421,9 @@ export function BananaGenerator({
                     : value === 'generate'
                       ? 'edit'
                       : 'generate';
-              setMode(next);
+              if (homeWorkflows)
+                selectHomeWorkflow(next === 'edit' ? 'edit' : 'create');
+              else setMode(next);
               const tabs =
                 event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
                   '[role="tab"]'
@@ -1400,194 +2453,34 @@ export function BananaGenerator({
             void form.handleSubmit();
           }}
         >
-          <div className="banana-generator__studio">
-            <Link href="/settings" title={copy.studio_description}>
-              <Sparkles size={16} aria-hidden /> {copy.studio_title}
-              <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </div>
-          {examples.length > 0 && (
-            <button
-              type="button"
-              data-content-update="mobile-example-jump"
-              className="banana-generator__example-jump"
-              onClick={() => {
-                const target = document.getElementById(`${fieldId}-examples`);
-                target?.focus({ preventScroll: true });
-                target?.scrollIntoView({
-                  behavior: window.matchMedia(
-                    '(prefers-reduced-motion: reduce)'
-                  ).matches
-                    ? 'instant'
-                    : 'smooth',
-                  block: 'start',
-                });
-              }}
-            >
-              <Images size={16} aria-hidden />
-              {copy.choose_example}
-              <ArrowUpRight size={16} aria-hidden />
-            </button>
-          )}
-          <div className="banana-generator__field">
-            <span id={`${fieldId}-model-label`}>{copy.model}</span>
-            <button
-              type="button"
-              id={`${fieldId}-model-trigger`}
-              className="banana-generator__model"
-              aria-label={copy.model}
-              aria-expanded={modelPickerOpen}
-              aria-controls={`${fieldId}-model-options`}
-              disabled={working}
-              onClick={() => {
-                setModelPickerOpen((value) => !value);
-                setModelSearch('');
-              }}
-            >
-              <ModelBrandTile modelId={model.id} className="size-8" />
-              <span className="banana-generator__model-copy">
-                <strong>{modelName(model)}</strong>
-                <small>{modelSummary(modelId)}</small>
-              </span>
-              <ChevronDown size={16} aria-hidden />
-            </button>
-            {modelPickerOpen && (
-              <fieldset
-                id={`${fieldId}-model-options`}
-                className="banana-generator__inline-models"
-                disabled={working}
-                onKeyDown={(event) => {
-                  if (event.key === 'Escape') {
-                    event.preventDefault();
-                    setModelPickerOpen(false);
-                    document
-                      .getElementById(`${fieldId}-model-trigger`)
-                      ?.focus();
-                  }
-                }}
-              >
-                <div className="banana-generator__search">
-                  <Search size={16} aria-hidden />
-                  <input
-                    autoFocus
-                    type="search"
-                    value={modelSearch}
-                    onChange={(event) => setModelSearch(event.target.value)}
-                    aria-label={copy.search_models}
-                    placeholder={copy.search_models}
-                    onKeyDown={(event) => {
-                      if (
-                        event.key === 'ArrowDown' ||
-                        event.key === 'ArrowUp'
-                      ) {
-                        event.preventDefault();
-                        const items = document
-                          .getElementById(`${fieldId}-model-options`)
-                          ?.querySelectorAll<HTMLButtonElement>(
-                            '[role="radio"]'
-                          );
-                        if (items?.length)
-                          items[
-                            event.key === 'ArrowDown' ? 0 : items.length - 1
-                          ]?.focus();
-                      }
-                    }}
-                  />
-                </div>
-                <div
-                  role="radiogroup"
-                  className="banana-generator__model-list"
-                  aria-labelledby={`${fieldId}-model-label`}
-                >
-                  {filteredModelOptions.map((option, index) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      role="radio"
-                      data-value={option.id}
-                      aria-label={modelName(option)}
-                      aria-checked={modelId === option.id}
-                      tabIndex={
-                        modelId === option.id ||
-                        (!filteredModelOptions.some(
-                          (item) => item.id === modelId
-                        ) &&
-                          index === 0)
-                          ? 0
-                          : -1
-                      }
-                      className="banana-generator__model-option"
-                      onClick={() => {
-                        setModelId(option.id);
-                        if (
-                          option.operations.length &&
-                          !option.operations.includes(mode)
-                        )
-                          setMode('generate');
-                        setResolution(option.resolutions?.[0]);
-                        setInitialReferenceUrls([]);
-                        setModelPickerOpen(false);
-                        document
-                          .getElementById(`${fieldId}-model-trigger`)
-                          ?.focus();
-                      }}
-                      onKeyDown={(event) =>
-                        moveChoice(
-                          event,
-                          filteredModelOptions.map((item) => item.id),
-                          option.id,
-                          (id) => {
-                            const next = modelOptions.find(
-                              (item) => item.id === id
-                            )!;
-                            setModelId(next.id);
-                            if (
-                              next.operations.length &&
-                              !next.operations.includes(mode)
-                            )
-                              setMode('generate');
-                            setResolution(next.resolutions?.[0]);
-                            setInitialReferenceUrls([]);
-                          }
-                        )
-                      }
-                    >
-                      <ModelBrandTile modelId={option.id} />
-                      <span className="banana-generator__model-copy">
-                        <strong>{modelName(option)}</strong>
-                        <small>{modelSummary(option.id)}</small>
-                      </span>
-                      {modelId === option.id && <Check size={16} aria-hidden />}
-                    </button>
-                  ))}
-                </div>
-                {!modelOptions.some(
-                  (option) =>
-                    (!hideLegacyModels ||
-                      !option.id.startsWith('nano-banana')) &&
-                    option.label
-                      .toLowerCase()
-                      .includes(modelSearch.toLowerCase())
-                ) && (
-                  <p className="banana-generator__no-models" role="status">
-                    {copy.no_models}
-                  </p>
-                )}
-              </fieldset>
-            )}
-          </div>
+          {!focusedLayout && auxiliaryControls}
+          {!focusedLayout && modelControl}
           {mode === 'edit' && (
             <div className="banana-generator__uploader">
               <ImageUploader
                 key={`${modelId}:${ready}:${session?.user?.id || 'guest'}`}
                 allowMultiple
-                maxImages={model.maxReferences}
+                maxImages={
+                  homeWorkflow === 'references'
+                    ? Math.min(10, model.maxReferences)
+                    : model.maxReferences
+                }
                 maxSizeMB={10}
                 uploadMode={ready && session?.user ? 'server' : 'local'}
                 defaultPreviews={initialReferenceUrls}
-                initialFiles={ready ? restoredFiles : undefined}
+                initialFiles={
+                  homeWorkflows && homeReferenceSeed.length
+                    ? homeReferenceSeed
+                    : ready
+                      ? restoredFiles
+                      : undefined
+                }
                 onChange={(items) => {
                   setReferences(items);
+                  if (homeWorkflows)
+                    homeReferenceFiles.current = items.flatMap((item) =>
+                      item.localFile ? [item.localFile] : []
+                    );
                   // Keep restored/default references in sync after removal or a
                   // completed replacement, so changing tabs cannot revive old images.
                   if (
@@ -1623,6 +2516,39 @@ export function BananaGenerator({
               />
             </div>
           )}
+          {homeWorkflows &&
+            modelId === TARGET_IMAGE_MODEL_ID &&
+            references.filter((item) => item.url || item.localFile).length >
+              1 &&
+            mode === 'edit' && (
+              <div className="home-reference-roles">
+                {references
+                  .filter((item) => item.url || item.localFile)
+                  .map((item, index) => (
+                    <label key={item.id}>
+                      {homeWorkflows.reference} {index + 1}
+                      <select
+                        disabled={working || item.status !== 'uploaded'}
+                        aria-label={`${homeWorkflows.reference} ${index + 1}`}
+                        value={homeRoles[homeReferenceKey(item)] || 'Subject'}
+                        onChange={(event) =>
+                          setHomeRoles((previous) => ({
+                            ...previous,
+                            [homeReferenceKey(item)]: event.target
+                              .value as (typeof referenceRoles)[number],
+                          }))
+                        }
+                      >
+                        {referenceRoles.map((role) => (
+                          <option key={role} value={role}>
+                            {homeWorkflows.roles[role]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+              </div>
+            )}
           {(previousDraft || (returnPath === '/free' && draftRestored)) && (
             <div
               className="border-border bg-muted/30 rounded-lg border p-3 text-sm"
@@ -1657,10 +2583,9 @@ export function BananaGenerator({
                     onClick={() => {
                       prepareBananaGenerator({
                         prompt: '',
-                        model: 'nano-banana-2.1',
+                        model: initialModel,
                         mode: 'generate',
                         aspectRatio: '1:1',
-                        resolution: '1K',
                         outputCount: 1,
                         imageUrls: [],
                       });
@@ -1673,93 +2598,124 @@ export function BananaGenerator({
               </div>
             </div>
           )}
-          <form.Field name="prompt">
-            {(field) => (
-              <label
-                className="banana-generator__field"
-                htmlFor={`${fieldId}-prompt`}
-              >
-                <span>
-                  {copy.prompt}
-                  <span className="banana-generator__required" aria-hidden>
-                    *
-                  </span>
-                </span>
+          {editParent && mode === 'edit' && (
+            <fieldset
+              className="banana-generator__edit-brief space-y-3 rounded-lg border p-3"
+              disabled={working}
+            >
+              <legend className="px-1 text-sm font-semibold">
+                {roundLabel(editParent?.round || 1)}
+              </legend>
+              <label className="block text-sm">
+                {launchCopy.change}
                 <textarea
-                  id={`${fieldId}-prompt`}
-                  aria-label={copy.prompt}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(e) => {
-                    field.handleChange(e.target.value);
-                    if (e.target.value.trim() && !promptStarted.current) {
-                      promptStarted.current = true;
-                      trackFunnelEvent('prompt_started', {
-                        model: modelId,
-                        mode,
-                        ui_source: 'homepage_generator',
-                      });
-                    }
-                  }}
-                  placeholder={copy.placeholder}
-                  maxLength={model.maxPromptLength}
-                  rows={6}
-                  disabled={working}
-                  aria-required="true"
-                  aria-invalid={field.state.meta.errors.length > 0}
+                  id={`${fieldId}-edit-change`}
+                  placeholder={m['generator_loop.edit_placeholder']()}
+                  maxLength={Math.max(
+                    0,
+                    model.maxPromptLength - editKeep.length - 32
+                  )}
+                  rows={3}
+                  className="bg-background mt-1 block w-full rounded-md border p-2"
+                  value={editChange}
+                  onChange={(e) => setEditBrief(e.target.value, editKeep)}
                 />
-                <span
-                  className="banana-generator__character-count"
-                  hidden={!field.state.value.length}
-                >
-                  {field.state.value.length}/{model.maxPromptLength}
-                </span>
-                {field.state.meta.errors.length > 0 && (
-                  <span role="alert" className="banana-generator__error">
-                    {copy.prompt_required}
-                  </span>
-                )}
               </label>
-            )}
-          </form.Field>
-          <div
-            className="banana-generator__starters"
-            aria-label={copy.starter_title}
-          >
-            {recipes
-              .filter((recipe) => recipe.id !== 'edit')
-              .slice(0, 6)
-              .map((recipe) => (
-                <button
-                  key={recipe.id}
-                  type="button"
-                  disabled={working}
-                  onClick={() => {
-                    form.setFieldValue('prompt', recipe.prompt);
-                    setScene(
-                      normalizeCreativeScene(
-                        recipe.id === 'portrait'
-                          ? 'character'
-                          : recipe.id === 'story'
-                            ? 'social'
-                            : recipe.id
-                      )
-                    );
-                    document
-                      .getElementById(`${fieldId}-prompt`)
-                      ?.focus({ preventScroll: true });
-                  }}
-                >
-                  {recipe.title}
-                </button>
-              ))}
-          </div>
+              <label className="block text-sm">
+                {launchCopy.keep}
+                <textarea
+                  rows={2}
+                  className="bg-background mt-1 block w-full rounded-md border p-2"
+                  value={editKeep}
+                  maxLength={Math.max(
+                    0,
+                    model.maxPromptLength - editChange.length - 32
+                  )}
+                  onChange={(e) => setEditBrief(editChange, e.target.value)}
+                />
+              </label>
+            </fieldset>
+          )}
+          {seedreamWorkflowsV2Enabled && editWorkspace.error && (
+            <p role="alert" className="text-destructive text-sm">
+              {workbenchLocale === 'es'
+                ? 'No se pudo guardar el borrador o se modificó en otra pestaña. Recarga la página para continuar.'
+                : workbenchLocale === 'zh'
+                  ? '编辑草稿未保存或已在其他页面更新。请刷新后继续。'
+                  : workbenchLocale === 'ja'
+                    ? '編集の保存に失敗したか、別のタブで更新されました。再読み込みしてください。'
+                    : 'The edit draft could not be saved or changed in another tab. Reload before continuing.'}
+            </p>
+          )}
+          {editParent && mode === 'edit' ? (
+            <button
+              type="button"
+              className="banana-generator__leave-edit"
+              disabled={working}
+              onClick={() => {
+                setEditParent(undefined);
+                setEditChange('');
+                setEditKeep('');
+              }}
+            >
+              {m['generator_loop.free_edit']()}
+            </button>
+          ) : (
+            promptControl
+          )}
+          {focusedLayout ? (
+            <details className="banana-generator__starter-disclosure">
+              <summary>{copy.starter_title}</summary>
+              {starterControls}
+            </details>
+          ) : (
+            starterControls
+          )}
+          {focusedLayout && modelControl}
           <div className="banana-generator__settings banana-generator__settings--choices">
+            {modelId === TARGET_IMAGE_MODEL_ID && (
+              <div className="space-y-1 rounded-lg border p-3 text-sm">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    disabled={working}
+                    checked={requestsTransparentImage(pricedPrompt)}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      const next = checked
+                        ? [pricedPrompt.trim(), transparentInstruction]
+                            .filter(Boolean)
+                            .join('\n')
+                        : pricedPrompt
+                            .replace(transparentInstruction, '')
+                            .replace(/\btransparent background\.?/gi, '')
+                            .trim();
+                      form.setFieldValue('prompt', next);
+                      trackFunnelEvent('transparent_toggle', {
+                        transparent: checked,
+                      });
+                    }}
+                  />
+                  {launchCopy.transparent}
+                </label>
+                <p className="text-muted-foreground text-xs">
+                  {launchCopy.alphaHelp}
+                </p>
+              </div>
+            )}
             <fieldset
               className="banana-generator__choice-field"
               disabled={working}
             >
-              <legend id={`${fieldId}-shape-label`}>{copy.shape}</legend>
+              <legend
+                id={`${fieldId}-shape-label`}
+                className={
+                  focusedLayout ? 'banana-generator__choice-heading' : undefined
+                }
+              >
+                <span>{copy.shape}</span>
+                {focusedLayout && ratioToggle}
+              </legend>
               <div
                 role="radiogroup"
                 aria-labelledby={`${fieldId}-shape-label`}
@@ -1797,17 +2753,7 @@ export function BananaGenerator({
                   </button>
                 ))}
               </div>
-              {sizeControls.shapes.length > commonRatios.length && (
-                <button
-                  type="button"
-                  className="banana-generator__more-ratios"
-                  aria-expanded={showAllRatios}
-                  onClick={() => setShowAllRatios((value) => !value)}
-                >
-                  {showAllRatios ? copy.fewer_ratios : copy.more_ratios}
-                  <ChevronDown size={14} aria-hidden />
-                </button>
-              )}
+              {!focusedLayout && ratioToggle}
             </fieldset>
             <fieldset
               className="banana-generator__choice-field"
@@ -1821,6 +2767,9 @@ export function BananaGenerator({
                   role="radiogroup"
                   aria-labelledby={`${fieldId}-resolution-label`}
                   className="banana-generator__resolution-grid"
+                  style={{
+                    gridTemplateColumns: `repeat(${model.resolutions?.length || sizeControls.sizeChoices.length}, minmax(0, 1fr))`,
+                  }}
                 >
                   {model.resolutions.map((value) => (
                     <button
@@ -1842,10 +2791,6 @@ export function BananaGenerator({
                       }
                     >
                       <strong>{value}</strong>
-                      <small>
-                        {getCreativeUnitCredits(model, mode, value)}{' '}
-                        {copy.credits}
-                      </small>
                     </button>
                   ))}
                 </div>
@@ -1854,6 +2799,9 @@ export function BananaGenerator({
                   role="radiogroup"
                   aria-labelledby={`${fieldId}-resolution-label`}
                   className="banana-generator__resolution-grid"
+                  style={{
+                    gridTemplateColumns: `repeat(${model.resolutions?.length || sizeControls.sizeChoices.length}, minmax(0, 1fr))`,
+                  }}
                 >
                   {sizeControls.sizeChoices.map((value) => (
                     <button
@@ -1886,34 +2834,50 @@ export function BananaGenerator({
                     : copy.provider_default}
                 </div>
               )}
-              <p className="banana-generator__option-hint">
-                {model.resolutions?.length
-                  ? copy.resolution_hint
-                  : sizeControls.shape === 'auto'
+              {!model.resolutions?.length && (
+                <p className="banana-generator__option-hint">
+                  {sizeControls.shape === 'auto'
                     ? sizeControls.automatic.some((value) =>
                         value.startsWith('auto_')
                       )
-                      ? copy.size_auto_hint
+                      ? focusedLayout
+                        ? copy.settings_auto_hint
+                        : copy.size_auto_hint
                       : copy.resolution_fixed
                     : model.sizeParameter === 'image_size'
-                      ? copy.size_preset_hint
+                      ? focusedLayout
+                        ? copy.settings_preset_hint
+                        : copy.size_preset_hint
                       : copy.resolution_fixed}
-              </p>
+                </p>
+              )}
             </fieldset>
           </div>
           <div className="banana-generator__field banana-generator__output-card">
             <span id={`${fieldId}-outputs`}>{copy.output_count}</span>
             <div
               className="banana-generator__outputs"
+              data-single-output={
+                (focusedLayout && !supportsBatch) || undefined
+              }
               role="radiogroup"
               aria-labelledby={`${fieldId}-outputs`}
+              aria-describedby={
+                focusedLayout && getCreativeOutputLimit(modelId) <= 1
+                  ? `${fieldId}-output-limit`
+                  : undefined
+              }
             >
               {[1, 2, 3, 4].map((number) => (
                 <button
                   key={number}
                   type="button"
                   role="radio"
-                  aria-label={`×${number}`}
+                  aria-label={
+                    number === 1
+                      ? m['generator_loop.one_image']()
+                      : m['generator_loop.images']({ count: number })
+                  }
                   disabled={working || (!supportsBatch && number !== 1)}
                   aria-checked={count === number}
                   tabIndex={count === number ? 0 : -1}
@@ -1945,164 +2909,235 @@ export function BananaGenerator({
                 </button>
               ))}
             </div>
-          </div>
-          <section
-            ref={setQuoteElement}
-            className="banana-generator__quote"
-            aria-label={copy.flow_quote}
-          >
-            <dl>
-              <div>
-                <dt>{copy.cost_label || copy.flow_cost}</dt>
-                <dd>
-                  {ready && typeof cost === 'number'
-                    ? `${cost} ${copy.credits}`
-                    : copy.flow_unknown}
-                </dd>
-              </div>
-              {hydrated && session?.user && (
-                <>
-                  <div>
-                    <dt>{copy.balance_label || copy.flow_balance}</dt>
-                    <dd>{balance.data?.balance ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>{copy.after_label || copy.flow_after}</dt>
-                    <dd>
-                      {ready && typeof cost === 'number' && balance.data
-                        ? Math.max(0, balance.data.balance - cost)
-                        : '—'}
-                    </dd>
-                  </div>
-                </>
-              )}
-            </dl>
-            {insufficient && (
-              <p className="banana-generator__status" role="status">
-                {copy.purchase_final_step}
+            {focusedLayout && getCreativeOutputLimit(modelId) <= 1 && (
+              <p
+                id={`${fieldId}-output-limit`}
+                className="banana-generator__option-hint"
+              >
+                {copy.settings_single_output}
               </p>
             )}
-            {rewardContent?.({ cost, ready, signedIn: !!session?.user })}
-          </section>
-          <form.Subscribe selector={(s) => s.values.prompt}>
-            {(prompt) => (
-              <>
-                {!session?.user && prompt.trim() ? (
-                  <Link
-                    href={`/sign-in?callbackUrl=${encodeURIComponent(returnPath + (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('recipe') ? '?recipe=' + encodeURIComponent(new URLSearchParams(window.location.search).get('recipe')!) : '') + '#generator')}`}
-                    aria-busy={authPreparing}
-                    onClick={async (event) => {
-                      event.preventDefault();
-                      if (authPreparing) return;
-                      const destination = new URL(event.currentTarget.href);
-                      setAuthPreparing(true);
-                      remember();
-                      try {
-                        await saveLocalReferences(
-                          mode === 'edit'
-                            ? references.flatMap((item) =>
-                                item.localFile ? [item.localFile] : []
-                              )
-                            : [],
-                          referenceDraftContext(prompt, modelId, mode)
-                        );
-                      } catch {
-                        toast.error(copy.reference_save_failed);
-                        setAuthPreparing(false);
-                        return;
-                      }
-                      trackFunnelEvent('generate_clicked', {
-                        model: modelId,
-                        mode,
-                        scene,
-                        authenticated: false,
-                      });
-                      trackFunnelEvent('generator_auth_requested', {
-                        model: modelId,
-                        mode,
-                        ui_source: 'homepage_generator',
-                      });
-                      router.push(
-                        destination.pathname.replace(/^\/zh(?=\/)/, '') +
-                          destination.search +
-                          destination.hash
-                      );
-                    }}
-                    className="banana-generator__submit"
+          </div>
+          <div
+            className={focusedLayout ? 'banana-generator__decision' : undefined}
+          >
+            <section
+              ref={setQuoteElement}
+              className="banana-generator__quote"
+              aria-label={copy.flow_quote}
+            >
+              {ready &&
+                typeof cost === 'number' &&
+                count > 1 &&
+                !packCoversRequest && (
+                  <p className="banana-generator__unit-cost">
+                    {m['generator_loop.unit_cost']({
+                      cost: cost / count,
+                      count,
+                    })}
+                  </p>
+                )}
+              <dl>
+                <div
+                  className={
+                    focusedLayout ? 'banana-generator__cost-total' : undefined
+                  }
+                >
+                  <dt>
+                    {focusedLayout
+                      ? copy.settings_total
+                      : copy.cost_label || copy.flow_cost}
+                  </dt>
+                  <dd
+                    aria-live={focusedLayout ? 'polite' : undefined}
+                    aria-atomic={focusedLayout ? true : undefined}
                   >
-                    <Sparkles size={16} aria-hidden />
-                    {copy.signin}
-                  </Link>
-                ) : (
-                  <button
-                    type="submit"
-                    className="banana-generator__submit"
-                    disabled={
-                      !ready ||
-                      !prompt.trim() ||
-                      working ||
-                      preflight.isPending ||
-                      (mode === 'edit' &&
-                        !references.some(
-                          (item) => item.status === 'uploaded' && item.url
-                        ))
-                    }
-                  >
-                    {working || preflight.isPending ? (
-                      <Loader2 size={16} className="animate-spin" aria-hidden />
-                    ) : (
-                      prompt.trim() && <Sparkles size={16} aria-hidden />
-                    )}
-                    {working
-                      ? copy.working
-                      : preflight.isPending
-                        ? copy.purchase_preflight
-                        : mode === 'edit' &&
-                            !references.some(
-                              (item) => item.status === 'uploaded' && item.url
+                    {focusedLayout && preflight.isPending
+                      ? copy.settings_checking
+                      : ready && typeof cost === 'number'
+                        ? packCoversRequest
+                          ? m['seedream_pack.usage']({ count })
+                          : `${cost} ${copy.credits}`
+                        : pendingCopy}
+                  </dd>
+                </div>
+                {hydrated && session?.user && (
+                  <>
+                    <div>
+                      <dt>{copy.balance_label || copy.flow_balance}</dt>
+                      <dd>{balance.data?.balance ?? '—'}</dd>
+                    </div>
+                    <div>
+                      <dt>{copy.after_label || copy.flow_after}</dt>
+                      <dd>
+                        {ready && typeof cost === 'number' && balance.data
+                          ? Math.max(
+                              0,
+                              balance.data.balance -
+                                (packCoversRequest ? 0 : cost)
                             )
-                          ? copy.upload_first
-                          : !prompt.trim()
-                            ? copy.prompt_first
-                            : copy.run}
-                  </button>
+                          : '—'}
+                      </dd>
+                    </div>
+                  </>
                 )}
-                {(availability.isError || !ready || working) && (
-                  <p className="banana-generator__status" role="status">
-                    {pendingCopy}
-                    {ready && cost ? ` ${cost} ${copy.credits}.` : ''}
-                  </p>
-                )}
-                <details className="banana-generator__extras">
-                  <summary>{copy.prompt_tools}</summary>
-                  <p className="banana-generator__draft">
-                    {draftRestored ? copy.draft_restored : copy.draft_saved}
-                  </p>
-                  <div className="banana-generator__utilities">
+              </dl>
+              {hydrated && session?.user && packImages > 0 && (
+                <p className="banana-generator__status">
+                  {m['seedream_pack.balance']({ count: packImages })}
+                </p>
+              )}
+              {!focusedLayout &&
+                rewardContent?.({ cost, ready, signedIn: !!session?.user })}
+            </section>
+            <form.Subscribe selector={(s) => s.values.prompt}>
+              {(prompt) => (
+                <>
+                  {!session?.user && prompt.trim() ? (
+                    <Link
+                      href={`/sign-in?callbackUrl=${encodeURIComponent(authReturnPath + (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('recipe') ? (authReturnPath.includes('?') ? '&recipe=' : '?recipe=') + encodeURIComponent(new URLSearchParams(window.location.search).get('recipe')!) : '') + '#generator')}`}
+                      aria-busy={authPreparing}
+                      onClick={async (event) => {
+                        event.preventDefault();
+                        if (authPreparing) return;
+                        const destination = new URL(event.currentTarget.href);
+                        setAuthPreparing(true);
+                        remember();
+                        try {
+                          await saveLocalReferences(
+                            mode === 'edit'
+                              ? references.flatMap((item) =>
+                                  item.localFile ? [item.localFile] : []
+                                )
+                              : [],
+                            referenceDraftContext(prompt, modelId, mode)
+                          );
+                        } catch {
+                          toast.error(copy.reference_save_failed);
+                          setAuthPreparing(false);
+                          return;
+                        }
+                        trackFunnelEvent('generate_clicked', {
+                          model: modelId,
+                          model_id: modelId,
+                          mode,
+                          scene,
+                          user_status: 'guest',
+                          authenticated: false,
+                        });
+                        trackFunnelEvent('generator_auth_requested', {
+                          model: modelId,
+                          mode,
+                          ui_source: 'homepage_generator',
+                        });
+                        router.push(
+                          destination.pathname.replace(/^\/zh(?=\/)/, '') +
+                            destination.search +
+                            destination.hash
+                        );
+                      }}
+                      className="banana-generator__submit"
+                    >
+                      <Sparkles size={16} aria-hidden />
+                      {copy.signin}
+                    </Link>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="banana-generator__submit"
+                      disabled={
+                        !ready ||
+                        !prompt.trim() ||
+                        working ||
+                        preflight.isPending ||
+                        (mode === 'edit' &&
+                          !references.some(
+                            (item) => item.status === 'uploaded' && item.url
+                          ))
+                      }
+                    >
+                      {working || preflight.isPending ? (
+                        <Loader2
+                          size={16}
+                          className="animate-spin"
+                          aria-hidden
+                        />
+                      ) : (
+                        prompt.trim() && <Sparkles size={16} aria-hidden />
+                      )}
+                      {working
+                        ? copy.working
+                        : preflight.isPending
+                          ? copy.purchase_preflight
+                          : mode === 'edit' &&
+                              !references.some(
+                                (item) => item.status === 'uploaded' && item.url
+                              )
+                            ? copy.upload_first
+                            : !prompt.trim()
+                              ? copy.prompt_first
+                              : count === 1
+                                ? m['generator_loop.generate_one']()
+                                : m['generator_loop.generate']({ count })}
+                    </button>
+                  )}
+                  <SeedreamPackEntry source="generator" />
+                  <SeedreamPackLowBalance status={imagePack.data} />
+                  {(availability.isError || !ready || working) && (
+                    <p className="banana-generator__status" role="status">
+                      {pendingCopy}
+                      {ready && cost ? ` ${cost} ${copy.credits}.` : ''}
+                    </p>
+                  )}
+                  {availability.isError && (
                     <button
                       type="button"
-                      onClick={copyPrompt}
-                      disabled={!prompt.trim()}
+                      onClick={() => void availability.refetch()}
                     >
-                      <Copy size={13} aria-hidden />
-                      {copy.copy}
+                      {m['tool_flow.retry_availability']()}
                     </button>
-                    <button
-                      type="button"
-                      onClick={downloadBrief}
-                      disabled={!prompt.trim()}
-                    >
-                      <Download size={13} aria-hidden />
-                      {copy.save}
-                    </button>
-                  </div>
-                </details>
-              </>
-            )}
-          </form.Subscribe>
+                  )}
+                  <details className="banana-generator__extras">
+                    <summary>{copy.prompt_tools}</summary>
+                    <p className="banana-generator__draft">
+                      {draftRestored ? copy.draft_restored : copy.draft_saved}
+                    </p>
+                    <div className="banana-generator__utilities">
+                      <button
+                        type="button"
+                        onClick={copyPrompt}
+                        disabled={!prompt.trim()}
+                      >
+                        <Copy size={13} aria-hidden />
+                        {copy.copy}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={downloadBrief}
+                        disabled={!prompt.trim()}
+                      >
+                        <Download size={13} aria-hidden />
+                        {copy.save}
+                      </button>
+                    </div>
+                  </details>
+                </>
+              )}
+            </form.Subscribe>
+          </div>
+          {focusedLayout && (
+            <div className="banana-generator__support">
+              {rewardContent?.({ cost, ready, signedIn: !!session?.user })}
+            </div>
+          )}
+          {focusedLayout && auxiliaryControls}
           {(run.error || task.isError || task.data?.status === 'failed') && (
             <p role="alert" className="banana-generator__error">
-              {run.error?.message || task.data?.errorMessage || copy.error}{' '}
+              {localizeNotice(
+                run.error?.message || task.data?.errorMessage || copy.error,
+                undefined,
+                'error'
+              )}{' '}
               {copy.flow_failed}
             </p>
           )}
@@ -2126,7 +3161,7 @@ export function BananaGenerator({
                     type="button"
                     disabled={working}
                     onClick={() => {
-                      form.setFieldValue('prompt', recipe.prompt);
+                      applyPromptTemplate(recipe.prompt);
                       if (recipe.id === 'edit') setMode('edit');
                     }}
                   >
@@ -2140,13 +3175,21 @@ export function BananaGenerator({
         <div
           id={`${fieldId}-preview`}
           className="banana-generator__preview"
-          aria-live="polite"
-          aria-busy={working}
+          aria-live={task.data?.status === 'pending' ? 'off' : 'polite'}
+          aria-busy={working && task.data?.status !== 'pending'}
         >
           <div className="banana-generator__preview-heading">
-            <h3>{copy.preview_heading}</h3>
+            {focusedLayout ? (
+              <h2>{copy.preview_heading}</h2>
+            ) : (
+              <h3>{copy.preview_heading}</h3>
+            )}
             <span className="banana-generator__state" data-ready={ready}>
-              {working ? copy.working : pendingCopy}
+              {working
+                ? task.data?.status === 'pending'
+                  ? m['account_assets.status_pending']()
+                  : copy.working
+                : pendingCopy}
             </span>
           </div>
           {result ? (
@@ -2156,6 +3199,18 @@ export function BananaGenerator({
                 onClick={() => setPreviewOpen(true)}
                 aria-label={copy.view_result}
                 className="banana-generator__result-canvas"
+                style={
+                  transparentResult
+                    ? {
+                        background:
+                          alphaBackground === 1
+                            ? '#fff'
+                            : alphaBackground === 2
+                              ? '#000'
+                              : 'repeating-conic-gradient(#ddd 0% 25%, #f8f8f8 0% 50%) 0 0 / 20px 20px',
+                      }
+                    : undefined
+                }
               >
                 <img
                   src={result}
@@ -2174,15 +3229,82 @@ export function BananaGenerator({
                   {copy.view_result}
                 </span>
               </button>
-              <a
-                href={`/api/images/${encodeURIComponent(taskId || selectedHistory?.id || '')}/download?index=${resultIndex}`}
-                className="banana-generator__download"
-                onClick={() =>
-                  trackFunnelEvent('image_download', { model: modelId, scene })
-                }
-              >
-                {copy.download_image} <Download size={14} aria-hidden />
-              </a>
+              {transparentResult ? (
+                <>
+                  {seedreamWorkflowsV2Enabled && (
+                    <div
+                      className="flex flex-wrap gap-2"
+                      role="group"
+                      aria-label={launchCopy.previewBackground}
+                    >
+                      {launchCopy.backgrounds.map((label, index) => (
+                        <button
+                          type="button"
+                          key={label}
+                          aria-pressed={alphaBackground === index}
+                          className="rounded border px-3 py-2 text-sm aria-pressed:border-cyan-400"
+                          onClick={() => setAlphaBackground(index)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="banana-generator__download"
+                    disabled={alphaStatus === 'checking'}
+                    onClick={() => void checkTransparentDownload()}
+                  >
+                    {alphaStatus === 'checking'
+                      ? launchCopy.checking
+                      : copy.download_image}{' '}
+                    <Download size={14} aria-hidden />
+                  </button>
+                </>
+              ) : (
+                <a
+                  href={downloadHref}
+                  className="banana-generator__download"
+                  onClick={() =>
+                    trackFunnelEvent('image_download', {
+                      model: modelId,
+                      scene,
+                    })
+                  }
+                >
+                  {copy.download_image} <Download size={14} aria-hidden />
+                </a>
+              )}
+              {(alphaStatus === 'opaque' || alphaStatus === 'error') && (
+                <div role="status" className="rounded-md border p-3 text-sm">
+                  <p>
+                    {alphaStatus === 'opaque'
+                      ? launchCopy.noAlpha
+                      : launchCopy.checkFailed}
+                  </p>
+                  <button
+                    type="button"
+                    className="mr-4 underline"
+                    onClick={() =>
+                      document.getElementById(`${fieldId}-prompt`)?.focus()
+                    }
+                  >
+                    {launchCopy.retry}
+                  </button>
+                  <a
+                    className="underline"
+                    href={downloadHref}
+                    onClick={() =>
+                      trackFunnelEvent('transparent_download', {
+                        transparent: false,
+                      })
+                    }
+                  >
+                    {launchCopy.keepFile}
+                  </a>
+                </div>
+              )}
               <details className="banana-generator__extras">
                 <summary>{copy.result_details}</summary>
                 <dl className="text-xs leading-6 break-words">
@@ -2212,6 +3334,12 @@ export function BananaGenerator({
                   ))}
                 </dl>
               </details>
+              {resultTask?.batchSettlement &&
+                resultTask.batchSettlement.requested > 1 && (
+                  <p className="banana-generator__batch-summary" role="status">
+                    {batchSummary(resultTask.batchSettlement)}
+                  </p>
+                )}
               {resultImages.length > 1 && (
                 <div
                   className="banana-generator__batch-results"
@@ -2236,24 +3364,33 @@ export function BananaGenerator({
                   )}
                 </div>
               )}
+              <p className="banana-generator__selection-hint" role="status">
+                {m['generator_loop.selected']({
+                  index: resultIndex + 1,
+                  count: resultImages.length,
+                })}
+              </p>
               <div className="banana-result-actions">
                 <button
                   type="button"
-                  disabled={working || !model.operations.includes('edit')}
+                  disabled={working || !resultTask}
                   onClick={() => {
-                    setMode('edit');
-                    setInitialReferenceUrls([result]);
-                    setTaskId(undefined);
-                    setSelectedHistory(undefined);
-                    form.setFieldValue('prompt', '');
-                    trackFunnelEvent('image_edit_started', {
-                      model: modelId,
-                      scene,
-                    });
+                    if (resultTask) startResultEdit(resultTask, result);
                   }}
                 >
-                  {copy.flow_edit}
+                  {m['generator_loop.continue']()}
                 </button>
+                {seedreamWorkflowsV2Enabled && resultRound > 0 && (
+                  <button
+                    type="button"
+                    disabled={working || !resultTask}
+                    onClick={() => {
+                      if (resultTask) startResultEdit(resultTask, result, true);
+                    }}
+                  >
+                    {launchCopy.branch}
+                  </button>
+                )}
                 <button
                   type="button"
                   disabled={working}
@@ -2264,41 +3401,156 @@ export function BananaGenerator({
                       action: 'variation',
                       scene,
                     });
-                    document.getElementById(`${fieldId}-prompt`)?.focus();
+                    (
+                      document.getElementById(`${fieldId}-edit-change`) ||
+                      document.getElementById(`${fieldId}-prompt`)
+                    )?.focus();
                   }}
                 >
-                  {copy.flow_variation}
+                  {m['generator_loop.another']()}
                 </button>
                 <Link href="/settings/assets">{copy.flow_assets}</Link>
               </div>
+              <FirstGenerationFeedback
+                taskId={taskId}
+                status={task.data?.status}
+                modelId={modelId}
+              />
+              {relatedRounds.length > 0 && (
+                <section className="banana-comparison-panel">
+                  <PreviewSubheading className="font-semibold">
+                    {launchCopy.rounds} ·{' '}
+                    {resultRound
+                      ? roundLabel(resultRound)
+                      : launchCopy.original}
+                  </PreviewSubheading>
+                  <label className="banana-comparison-panel__select">
+                    {launchCopy.compare}
+                    <select
+                      value={compareImage ? compareId : ''}
+                      onChange={(e) => setCompareId(e.target.value)}
+                    >
+                      <option value="">—</option>
+                      {relatedRounds.map((item) => (
+                        <option value={item.id} key={item.id}>
+                          {item.options?.edit_round
+                            ? roundLabel(Number(item.options.edit_round))
+                            : launchCopy.original}{' '}
+                          · {new Date(item.createdAt).toLocaleTimeString()}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {compareImage && (
+                    <ImageComparison
+                      key={`${result}|${compareImage}`}
+                      before={compareImage}
+                      after={result}
+                      beforeLabel={
+                        compareTask?.options?.edit_round
+                          ? roundLabel(Number(compareTask.options.edit_round))
+                          : launchCopy.original
+                      }
+                      afterLabel={launchCopy.compareAfter}
+                      value={compareSplit}
+                      onValueChange={setCompareSplit}
+                      copy={{
+                        label: launchCopy.compare,
+                        hint: launchCopy.compareHint,
+                        reset: launchCopy.compareReset,
+                        error: launchCopy.compareError,
+                      }}
+                    />
+                  )}
+                  <div className="banana-comparison-panel__history">
+                    {relatedRounds.map((item) => (
+                      <button
+                        type="button"
+                        key={item.id}
+                        disabled={working}
+                        className="banana-comparison-panel__thumbnail"
+                        onClick={() => {
+                          setTaskId(undefined);
+                          setSelectedHistory(item);
+                          setCompareId('');
+                        }}
+                      >
+                        <img
+                          src={item.images[0].imageUrl}
+                          alt=""
+                          loading="lazy"
+                          className="aspect-square w-full rounded object-cover"
+                        />
+                        {item.options?.edit_round
+                          ? roundLabel(Number(item.options.edit_round))
+                          : launchCopy.original}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
               <p className="banana-generator__result-hint">
                 {copy.flow_prompt_warning}
               </p>
               {resultOffer?.({ cost, ready })}
             </>
           ) : working ? (
-            <div className="banana-generator__processing" role="status">
-              <div className="banana-generator__processing-icon">
-                <Loader2 size={28} className="animate-spin" aria-hidden />
-              </div>
-              <h4>{copy.preview_working}</h4>
-              <p>{copy.preview_working_hint}</p>
+            <div
+              className="banana-generator__processing"
+              data-queued={task.data?.status === 'pending' || undefined}
+              role={task.data?.status === 'pending' ? undefined : 'status'}
+            >
+              {task.data?.status !== 'pending' && (
+                <>
+                  <div className="banana-generator__processing-icon">
+                    <Loader2 size={28} className="animate-spin" aria-hidden />
+                  </div>
+                  <PreviewSubheading>{copy.preview_working}</PreviewSubheading>
+                </>
+              )}
+              {task.data?.status !== 'pending' && (
+                <p>{copy.preview_working_hint}</p>
+              )}
+              {task.data?.status === 'pending' && (
+                <GenerationQueueProgress
+                  queue={task.data.queue}
+                  onAccelerate={
+                    session?.user && task.data.queue?.source === 'local'
+                      ? openQueuePurchase
+                      : undefined
+                  }
+                  copy={{
+                    queued: m['account_assets.status_pending'](),
+                    waiting: m['banana.queue_wait_progress'](),
+                    checking: m['banana.queue_checking'](),
+                    benefit: m['banana.queue_benefit'](),
+                    accelerate: m['banana.queue_accelerate'](),
+                    users: (count) => m['banana.queue_ahead_users']({ count }),
+                    tasks: (count) => m['banana.queue_ahead_tasks']({ count }),
+                    startsIn: (seconds) =>
+                      m['banana.queue_starts_in']({ seconds }),
+                    submitting: m['banana.queue_submitting'](),
+                  }}
+                />
+              )}
               <div className="banana-generator__request-details">
-                <span>{model.label}</span>
+                <span>{modelName(model)}</span>
                 <span>{ratio === 'auto' ? copy.auto_label : ratio}</span>
                 <span>×{count}</span>
               </div>
             </div>
-          ) : task.data?.status === 'failed' ||
-            selectedHistory?.status === 'failed' ? (
-            <div className="banana-generator__processing" role="alert">
+          ) : task.data?.status === 'canceled' ||
+            selectedHistory?.status === 'canceled' ? (
+            <div
+              className="banana-generator__processing"
+              role="status"
+              data-generation-canceled
+            >
               <ImagePlus size={28} aria-hidden />
-              <h4>{copy.preview_failed_title}</h4>
-              <p>
-                {task.data?.errorMessage ||
-                  selectedHistory?.errorMessage ||
-                  copy.preview_failed}
-              </p>
+              <PreviewSubheading>
+                {m['banana.preview_canceled_title']()}
+              </PreviewSubheading>
+              <p>{m['banana.preview_canceled_body']()}</p>
               <button
                 type="button"
                 className="banana-generator__retry"
@@ -2308,19 +3560,70 @@ export function BananaGenerator({
                   document.getElementById(`${fieldId}-prompt`)?.focus();
                 }}
               >
+                {m['banana.preview_canceled_retry']()}
+              </button>
+            </div>
+          ) : task.data?.status === 'failed' ||
+            selectedHistory?.status === 'failed' ? (
+            <div className="banana-generator__processing" role="alert">
+              <ImagePlus size={28} aria-hidden />
+              <PreviewSubheading>{copy.preview_failed_title}</PreviewSubheading>
+              <p>
+                {localizeNotice(
+                  task.data?.errorMessage ||
+                    selectedHistory?.errorMessage ||
+                    copy.preview_failed,
+                  undefined,
+                  'error'
+                )}
+              </p>
+              {(task.data || selectedHistory)?.batchSettlement && (
+                <p>
+                  {batchSummary(
+                    (task.data || selectedHistory)!.batchSettlement!
+                  )}
+                </p>
+              )}
+              <button
+                type="button"
+                className="banana-generator__retry"
+                onClick={() => {
+                  setTaskId(undefined);
+                  setSelectedHistory(undefined);
+                  (
+                    document.getElementById(`${fieldId}-edit-change`) ||
+                    document.getElementById(`${fieldId}-prompt`)
+                  )?.focus();
+                }}
+              >
                 {copy.reuse_prompt}
               </button>
             </div>
           ) : (
-            <div className="banana-generator__showcase">
+            <div
+              className={
+                homeWorkflows
+                  ? 'banana-generator__showcase home-workflow-showcase'
+                  : 'banana-generator__showcase'
+              }
+              data-expanded={homeExamplesOpen}
+            >
               <div className="banana-generator__showcase-intro">
                 <span className="banana-generator__eyebrow">
                   {copy.example_label}
                 </span>
-                <h4>{copy.starter_title}</h4>
+                <PreviewSubheading>{copy.starter_title}</PreviewSubheading>
                 <p>{copy.preview_hint}</p>
               </div>
-              {examples.length > 0 ? (
+              {homeWorkflows ? (
+                <HomeWorkflowExamples
+                  config={homeWorkflows}
+                  id={`${fieldId}-examples`}
+                  expanded={homeExamplesOpen}
+                  onSelect={loadHomeExample}
+                  disabled={working || preflight.isPending}
+                />
+              ) : examples.length > 0 ? (
                 <div
                   id={`${fieldId}-examples`}
                   className="banana-generator__example-grid"
@@ -2359,9 +3662,11 @@ export function BananaGenerator({
                   <span>{copy.empty}</span>
                 </div>
               )}
-              <p className="banana-generator__example-note">
-                {copy.example_note}
-              </p>
+              {!homeWorkflows && (
+                <p className="banana-generator__example-note">
+                  {copy.example_note}
+                </p>
+              )}
             </div>
           )}
           {hydrated && session?.user && (
@@ -2381,7 +3686,7 @@ export function BananaGenerator({
                 </div>
               ) : history.data?.items.length ? (
                 <div className="banana-generator__recent-grid">
-                  {history.data.items.map((item) => (
+                  {history.data.items.slice(0, 8).map((item) => (
                     <button
                       type="button"
                       key={item.id}
@@ -2455,11 +3760,6 @@ export function BananaGenerator({
         imageUrl={result}
         alt={copy.result}
         title={copy.view_result}
-      />
-      <FirstGenerationFeedback
-        taskId={taskId}
-        status={task.data?.status}
-        modelId={modelId}
       />
     </section>
   );

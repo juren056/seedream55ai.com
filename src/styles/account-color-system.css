@@ -1,0 +1,366 @@
+/* Account-only palette. Color decorates existing actions; it never determines state. */
+.banana-account .banana-account-credit-panel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.banana-account .banana-account-credit-panel p {
+  overflow-wrap: normal;
+}
+.banana-account .banana-account-credit-panel p strong {
+  display: block;
+  white-space: nowrap;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+.banana-account .banana-account-credit-panel > button {
+  width: 100%;
+  max-width: none;
+}
+.account-plan-label {
+  --plan-accent: var(--account-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--plan-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--plan-accent) 10%, var(--account-panel));
+  color: var(--plan-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.account-plan-label[data-plan-tone='subscription'] {
+  --plan-accent: var(--account-violet);
+}
+.account-plan-label[data-plan-tone='unknown'] {
+  --plan-accent: var(--account-muted);
+}
+.account-plan-label > svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.account-plan-label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.banana-account-profile-identity .account-plan-label {
+  margin-top: 10px;
+}
+.banana-account-menu .banana-account-pass-heading > .account-plan-label {
+  max-width: 70%;
+}
+.account-plan-label[data-featured] {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  gap: 14px;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 650;
+}
+.account-plan-label[data-featured] > svg {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--plan-accent) 12%, transparent);
+}
+.banana-account-shell .banana-account-plan-summary {
+  border-color: color-mix(
+    in srgb,
+    var(--account-blue) 28%,
+    var(--account-border)
+  );
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--account-blue) 7%, var(--account-panel)),
+    var(--account-panel) 75%
+  );
+}
+.banana-account-shell
+  .banana-account-plan-summary:has([data-plan-tone='subscription']) {
+  border-color: color-mix(
+    in srgb,
+    var(--account-violet) 30%,
+    var(--account-border)
+  );
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--account-violet) 7%, var(--account-panel)),
+    var(--account-panel) 75%
+  );
+}
+.banana-account:is(
+  .banana-account-shell,
+  .banana-account-menu,
+  .banana-account-mobile-sidebar
+) {
+  --account-bg: #f3f6fa;
+  --account-sidebar: #f8fafc;
+  --account-panel: #fff;
+  --account-border: #dce4ee;
+  --account-fg: #17263b;
+  --account-muted: #52647a;
+  --account-hover: #eaf1f8;
+  --account-cyan: #08778d;
+  --account-blue: #2563b6;
+  --account-violet: #7350b5;
+  --account-gold: #91610b;
+  --account-mint: #117957;
+  --account-rose: #b83e58;
+  --account-action-foreground: #fff;
+}
+.dark
+  .banana-account:is(
+    .banana-account-shell,
+    .banana-account-menu,
+    .banana-account-mobile-sidebar
+  ) {
+  --account-bg: #0c1420;
+  --account-sidebar: #0f1927;
+  --account-panel: #152235;
+  --account-border: #2b3b50;
+  --account-fg: #edf3fc;
+  --account-muted: #a8b7cc;
+  --account-hover: #203149;
+  --account-cyan: #64deef;
+  --account-blue: #91baff;
+  --account-violet: #c0a4f5;
+  --account-gold: #efc577;
+  --account-mint: #7bd5b1;
+  --account-rose: #f29ab0;
+  --account-action-foreground: #10212d;
+}
+.banana-account.banana-account-shell {
+  --primary-foreground: var(--account-action-foreground);
+  --background: var(--account-bg);
+  --card: var(--account-panel);
+  --border: var(--account-border);
+  --foreground: var(--account-fg);
+  --muted-foreground: var(--account-muted);
+}
+.banana-account.banana-account-menu {
+  border-color: color-mix(
+    in srgb,
+    var(--account-cyan) 18%,
+    var(--account-border)
+  );
+  box-shadow:
+    0 16px 48px #07112130,
+    0 2px 6px #07112114;
+}
+.banana-account-menu [data-accent='cyan'] {
+  --item-accent: var(--account-cyan);
+}
+.banana-account-menu [data-accent='blue'] {
+  --item-accent: var(--account-blue);
+}
+.banana-account-menu [data-accent='violet'] {
+  --item-accent: var(--account-violet);
+}
+.banana-account-menu [data-accent='gold'] {
+  --item-accent: var(--account-gold);
+}
+.banana-account-menu [data-accent='rose'] {
+  --item-accent: var(--account-rose);
+}
+.banana-account.banana-account-menu [data-accent] > svg {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  flex-shrink: 0;
+  color: var(--item-accent);
+  background: color-mix(in srgb, var(--item-accent) 12%, transparent);
+  border-radius: 8px;
+}
+.banana-account.banana-account-menu
+  [data-accent]:is(:hover, [data-highlighted]) {
+  background: color-mix(in srgb, var(--item-accent) 10%, var(--account-panel));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--item-accent) 28%, transparent);
+}
+.banana-account.banana-account-menu .banana-account-shortcuts [data-accent] {
+  background: color-mix(in srgb, var(--item-accent) 7%, var(--account-panel));
+}
+.banana-account-menu .banana-account-plan {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--account-cyan) 10%, var(--account-panel)),
+    var(--account-panel) 80%
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--account-cyan) 25%,
+    var(--account-border)
+  );
+}
+.banana-account-menu .banana-account-pass-balance strong {
+  color: var(--account-cyan);
+}
+.banana-account-menu .banana-account-plan-badge {
+  color: var(--account-blue);
+  background: color-mix(in srgb, var(--account-blue) 9%, transparent);
+  border-color: color-mix(in srgb, var(--account-blue) 20%, transparent);
+}
+.banana-account-menu .banana-account-preferences {
+  background: color-mix(in srgb, var(--account-blue) 5%, var(--account-panel));
+}
+.banana-account-shell .banana-account-sidebar {
+  border-inline-end: 1px solid var(--account-border);
+}
+.banana-account-shell .banana-account-header {
+  background: var(--account-bg);
+}
+.banana-account-shell .banana-account-nav > a[aria-current],
+.banana-account-mobile-sidebar .banana-account-nav > a[aria-current] {
+  background: color-mix(in srgb, var(--account-cyan) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--account-cyan);
+  color: var(--account-cyan);
+}
+.banana-account-shell .banana-account-tabs > a[aria-current='page'] {
+  background: color-mix(in srgb, var(--account-cyan) 12%, var(--account-panel));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--account-cyan) 28%, transparent);
+  color: var(--account-cyan);
+}
+.banana-account-shell .banana-account-tabs {
+  background: var(--account-panel);
+}
+.banana-account-shell .banana-account-create-action,
+.banana-account-mobile-sidebar .banana-account-create-action {
+  color: var(--account-action-foreground);
+}
+.banana-account-shell .banana-account-reward-entry,
+.banana-account-mobile-sidebar .banana-account-reward-entry {
+  color: var(--account-gold);
+}
+.banana-account-shell .banana-account-credit-panel,
+.banana-account-mobile-sidebar .banana-account-credit-panel {
+  border-color: color-mix(
+    in srgb,
+    var(--account-cyan) 25%,
+    var(--account-border)
+  );
+}
+.banana-account-shell .banana-account-credit-panel strong {
+  color: var(--account-cyan);
+}
+.banana-account-shell .banana-account-card {
+  background: var(--account-panel);
+  border-color: var(--account-border);
+  box-shadow: 0 3px 12px #07112106;
+}
+.banana-account-shell
+  .banana-account-card:has(> .banana-account-profile-identity) {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--account-cyan) 9%, var(--account-panel)),
+    var(--account-panel) 65%
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--account-cyan) 25%,
+    var(--account-border)
+  );
+}
+.banana-account-shell .banana-account-metrics > .banana-account-card {
+  --metric-accent: var(--account-cyan);
+}
+.banana-account-shell
+  .banana-account-metrics
+  > .banana-account-card:nth-child(2) {
+  --metric-accent: var(--account-violet);
+}
+.banana-account-shell
+  .banana-account-metrics
+  > .banana-account-card:nth-child(3) {
+  --metric-accent: var(--account-gold);
+}
+.banana-account-shell .banana-account-metrics > .banana-account-card {
+  border-top: 2px solid
+    color-mix(in srgb, var(--metric-accent) 55%, var(--account-border));
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--metric-accent) 6%, var(--account-panel)),
+    var(--account-panel) 80%
+  );
+}
+.banana-account-shell .banana-account-metrics > .banana-account-card > svg {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--metric-accent);
+  background: color-mix(in srgb, var(--metric-accent) 12%, transparent);
+}
+.banana-account-shell .banana-account-metric {
+  color: var(--metric-accent);
+}
+.banana-account-shell .banana-account-section-title,
+.banana-account-shell .banana-account-card-heading h2 {
+  color: var(--account-fg);
+}
+.banana-account-shell .banana-account-secondary {
+  background: color-mix(in srgb, var(--account-cyan) 7%, var(--account-panel));
+  border-color: color-mix(
+    in srgb,
+    var(--account-cyan) 24%,
+    var(--account-border)
+  );
+  color: var(--account-cyan);
+}
+.banana-account-shell .banana-account-primary {
+  color: var(--account-action-foreground);
+}
+.banana-account-shell .banana-account-segments button[aria-pressed='true'] {
+  color: var(--account-cyan);
+  background: color-mix(in srgb, var(--account-cyan) 12%, var(--account-panel));
+}
+.banana-account-shell
+  :is(.banana-account-balance-bar, .banana-account-balance-legend)
+  [data-kind='purchased'] {
+  background: var(--account-cyan);
+}
+.banana-account-shell
+  :is(.banana-account-balance-bar, .banana-account-balance-legend)
+  [data-kind='promotional'] {
+  background: var(--account-gold);
+}
+.banana-account-shell
+  :is(.banana-account-balance-bar, .banana-account-balance-legend)
+  [data-kind='subscription'] {
+  background: var(--account-violet);
+}
+.banana-account-shell .banana-account-delta.is-positive {
+  color: var(--account-mint);
+  background: color-mix(in srgb, var(--account-mint) 12%, var(--account-panel));
+}
+.banana-account-shell .banana-account-activity-icon {
+  color: var(--account-blue);
+  background: color-mix(in srgb, var(--account-blue) 10%, var(--account-panel));
+}
+.banana-account-shell
+  :is(
+    .banana-account-pages button,
+    .banana-account-pages a,
+    .banana-account-search
+  ):focus-visible,
+.banana-account.banana-account-menu [role='menuitem']:focus-visible {
+  outline: 2px solid var(--account-cyan);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banana-account.banana-account-menu [data-accent],
+  .banana-account-shell
+    :is(.banana-account-tabs > a, .banana-account-secondary) {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+}

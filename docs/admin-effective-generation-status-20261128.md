@@ -1,0 +1,15 @@
+# Effective generation status in admin users — 2026-11-28
+
+The owner reported an account shown as active despite a temporary generation restriction email. Read-only production D1 inspection found no user_safety_state/user_account_state row for the affected account. Five distinct provider content-policy rejection tasks in 24 hours produced a derived cooldown. The admin users API previously displayed only the persisted safety row, defaulting a missing row to active; generation guards, account-status endpoint and notifications already used the derived cooldown.
+
+Observed times (Asia/Shanghai): three rejection tasks on Nov 27 around 21:09–21:11 triggered a 30-minute restriction; another rejection occurred Nov 28 05:07; last successful task was created 05:54 and completed before the fifth rejection at Nov 28 06:00:13.159. The fifth rejection triggered an effective end of Nov 29 06:00:13.159 (UTC Nov 28 22:00:13.159). No successful task was found after that restriction began. Email provider acceptance is delivery status, not permission-state proof. Account active is compatible with generation restricted.
+
+Fix: admin users now resolves effectiveGenerationStatus with both persisted state and the same violation cooldown used by generation access checks. Return effective status and deadline. Added getUserViolationCooldowns for page-sized bulk reads in two queries, with per-user latest administrator reset cutoff and the unchanged violation classifier/window rules; single-user gate delegates to that shared reader. No penalty threshold, notification trigger, account record, credit balance or production state changed. No manual suspension or ban applied.
+
+Regression: extended in-memory D1/SQLite integration suite verifies restriction with no persisted safety row, batch isolation for unrelated user, empty input, permanent-ban precedence, expired restriction and administrator reset; existing suite proves denial before charge/provider call, expiry, false-positive handling and generic 422 exclusion. Pure cooldown tests pass. Live task evidence reconstructed read-only and matched the exact notification deadline. Raw evidence stays in ignored .artifacts, not in this document. Test evidence directory: .artifacts/restriction-status-20261128/.
+
+Validation complete: precise cooldown unit tests, extended in-memory D1 ledger/generation integration regression and TypeScript passed. pnpm cf:build passed, generating 420 pages and passing source/built homepage baseline gates. No deployment performed.
+
+## Production release and UI verification
+
+Deployed successfully on 2026-11-28. Cloudflare version: b36cef7a-5bb2-471c-b46c-1abcc8f56220. The authenticated production /admin/users page was inspected after deployment: the affected account displays account status active, generation status restricted, and local deadline 2026/11/29 06:00:13 (Asia/Shanghai), matching the derived cooldown deadline 2026-11-28T22:00:13.159Z. Other visible unaffected users display active with no restriction deadline. No account or credit state was changed during verification.

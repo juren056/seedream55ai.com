@@ -10,17 +10,13 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { tDynamic } from '@/core/i18n/lookups/settings-billing';
 import { Link } from '@/core/i18n/navigation';
-import {
-  buildGa4PurchaseEvent,
-  trackFunnelEvent,
-} from '@/lib/analytics-events';
 import { isMonthlyTrancheAnnual } from '@/lib/annual-credit-policy';
 import { ApiError, apiGet, apiPost, type PageResult } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import {
@@ -122,39 +118,6 @@ function BillingPage() {
   useEffect(() => {
     const url = new URL(window.location.href);
     if (url.searchParams.get('purchase') !== 'success') return;
-    void apiGet<
-      PageResult<{
-        id: string;
-        orderNo: string;
-        status: string;
-        amount: number;
-        currency: string;
-      }>
-    >('/api/user/orders?page=1&pageSize=1&status=paid')
-      .then((result) => {
-        const paidOrder = result.items[0];
-        if (paidOrder?.status === 'paid') {
-          const receiptKey = `image-studio:purchase-receipt:${paidOrder.id}`;
-          if (!window.localStorage.getItem(receiptKey)) {
-            trackFunnelEvent('purchase_success');
-            window.localStorage.setItem(receiptKey, 'recorded');
-          }
-          const stagedPurchase = buildGa4PurchaseEvent({
-            transactionId: paidOrder.orderNo,
-            amountMinor: paidOrder.amount,
-            currency: paidOrder.currency,
-          });
-          if (stagedPurchase) {
-            window.sessionStorage.setItem(
-              'image-studio:pending-ga4-purchase',
-              JSON.stringify(stagedPurchase)
-            );
-          }
-        }
-      })
-      .catch(() => {
-        /* Payment status remains available through the order-history retry. */
-      });
     url.searchParams.delete('purchase');
     window.history.replaceState(
       null,

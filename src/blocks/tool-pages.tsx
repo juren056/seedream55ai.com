@@ -1,6 +1,7 @@
 import { tDynamic } from '@/core/i18n/lookups/tools';
 import { Link } from '@/core/i18n/navigation';
 import { PUBLIC_TOOL_PAGES } from '@/config/public-creative';
+import { publicToolTranslations } from '@/config/public-tool-localization';
 import {
   TOOL_IMAGES,
   TOOL_PATHS,
@@ -8,6 +9,8 @@ import {
   type ToolKind,
 } from '@/lib/tools';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
+import { FreeToolsBanner } from '@/blocks/free-tools-banner';
 import { getToolFaqs } from '@/blocks/public-faq-copy';
 import { getLocalizedTools } from '@/blocks/tool-catalog';
 import type { ScenarioGeneratorCopy } from '@/components/scenario-generator-workspace';
@@ -103,7 +106,9 @@ function contentFor(kind: ScenarioToolKind): ToolLandingPageProps {
   const otherKind: ScenarioToolKind =
     kind === 'poster' ? 'product_photo' : 'poster';
   const guidePath =
-    kind === 'poster' ? '/ai-poster-generator' : '/ai-product-photo-generator';
+    kind === 'poster'
+      ? '/blog/seedream-bilingual-poster-guide'
+      : '/blog/product-photo-prompts';
 
   return {
     kind,
@@ -187,6 +192,7 @@ export function ToolPage({ kind }: { kind: ScenarioToolKind }) {
 }
 
 export function ToolsDirectory() {
+  const locale = getLocale();
   const workflowKinds = new Set<ToolKind>([
     'poster',
     'product_photo',
@@ -246,6 +252,10 @@ export function ToolsDirectory() {
     });
   const publicItems: ToolsDirectoryItem[] = PUBLIC_TOOL_PAGES.map(
     (tool, index) => {
+      const translated =
+        locale === 'zh' || locale === 'ja' || locale === 'es'
+          ? publicToolTranslations[locale][tool.id]
+          : undefined;
       const remote = [
         'generate',
         'edit',
@@ -268,17 +278,26 @@ export function ToolsDirectory() {
         creativeToolId: tool.id,
         href: tool.path,
         image: tool.cardImage,
-        title: tool.name,
-        description: tool.summary,
-        features: [
-          `${tool.category} task-specific controls`,
-          remote
-            ? 'Server-verified model and credits'
-            : 'Preview before export',
-          'Dedicated public workspace',
-        ],
-        action: tool.action,
-        alt: `${tool.name} task illustration`,
+        title: translated?.[0] ?? tool.name,
+        description: translated?.[1] ?? tool.summary,
+        features:
+          locale === 'ja'
+            ? [
+                remote
+                  ? '実行前にモデルとクレジットを確認'
+                  : '書き出し前のプレビュー',
+              ]
+            : locale === 'zh'
+              ? [remote ? '提交前确认模型和积分' : '导出前查看预览']
+              : [
+                  `${tool.category} task-specific controls`,
+                  remote
+                    ? 'Server-verified model and credits'
+                    : 'Preview before export',
+                  'Dedicated public workspace',
+                ],
+        action: translated ? m['landing.tools_launchpad.open']() : tool.action,
+        alt: translated?.[0] ?? `${tool.name} task illustration`,
         category: tool.category === 'Create' ? 'image' : 'edit',
         input: noImage ? (remote ? ['prompt'] : []) : ['image'],
         output: 'image',
@@ -287,7 +306,12 @@ export function ToolsDirectory() {
           : utility
             ? { type: 'fixed' as const, credits: 5 }
             : { type: 'fixed' as const, credits: 0 },
-        keywords: [tool.name, tool.category, tool.panel],
+        keywords: [
+          translated?.[0] ?? tool.name,
+          tool.name,
+          tool.category,
+          tool.panel,
+        ],
         popular: ['T03', 'T04', 'T05', 'T07', 'T10', 'T18'].includes(tool.id),
         isNew: true,
         directoryRank: 20 + index,
@@ -351,20 +375,8 @@ export function ToolsDirectory() {
 
   return (
     <>
-      <section
-        className="mx-auto w-full max-w-7xl px-4 pt-10"
-        data-content-update="seedream-core-workflows"
-      >
-        <h2 className="text-xl font-semibold">{m['seo.tools.core']()}</h2>
-        <p className="text-muted-foreground mt-3 max-w-3xl leading-7">
-          {m['seo.tools.core_body']()}
-        </p>
-        <nav className="text-primary mt-4 flex flex-wrap gap-5 underline">
-          <Link href="/prompts/product">{m['seo.links.product']()}</Link>
-          <Link href="/prompts/poster">{m['seo.links.poster']()}</Link>
-        </nav>
-      </section>
       <ToolsDirectoryPage
+        freeTools={<FreeToolsBanner />}
         eyebrow={m['tools.directory.eyebrow']()}
         title={m['tools.directory.title']()}
         description={m['tools.directory.description']()}
@@ -397,6 +409,19 @@ export function ToolsDirectory() {
           noResultsDescription: m['tools.directory.no_results_description'](),
         }}
       />
+      <section
+        className="mx-auto w-full max-w-7xl px-4 pt-10"
+        data-content-update="seedream-core-workflows"
+      >
+        <h2 className="text-xl font-semibold">{m['seo.tools.core']()}</h2>
+        <p className="text-muted-foreground mt-3 max-w-3xl leading-7">
+          {m['seo.tools.core_body']()}
+        </p>
+        <nav className="text-primary mt-4 flex flex-wrap gap-5 underline">
+          <Link href="/prompts/product">{m['seo.links.product']()}</Link>
+          <Link href="/prompts/poster">{m['seo.links.poster']()}</Link>
+        </nav>
+      </section>
     </>
   );
 }

@@ -77,3 +77,9 @@ package-lock.json
 # Python verification caches
 __pycache__/
 *.pyc
+
+# Local browser automation scratch files
+/.codex-tmp/
+# Local UI review captures
+/.taste-skill/ui-audit-*/
+

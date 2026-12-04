@@ -213,8 +213,55 @@ try {
     usersAfterSignup,
     'Returning Google user must not be registered twice'
   );
+  cookies.clear();
+  const verifiedEmail = 'verified-password@gmail.com';
+  const verifiedSignup = await request('/sign-up/email', {
+    name: 'Verified password account',
+    email: verifiedEmail,
+    password,
+  });
+  assert.equal(verifiedSignup.status, 200);
+  const verifiedId = (await verifiedSignup.json()).user.id;
+  database.user.find((user) => user.id === verifiedId).emailVerified = true;
+  providerUser = {
+    id: 'verified-google',
+    name: 'Google name',
+    email: verifiedEmail,
+    emailVerified: true,
+  };
+  cookies.clear();
+  assert.equal(
+    (await oauth('/sign-in/social')).searchParams.get('error'),
+    null
+  );
+  assert.equal(
+    (await (await request('/get-session')).json()).user.id,
+    verifiedId
+  );
+  assert.equal(
+    database.user.filter((user) => user.email === verifiedEmail).length,
+    1
+  );
+  assert.equal(
+    database.account.filter((account) => account.userId === verifiedId).length,
+    2
+  );
+  assert.equal(
+    database.user.find((user) => user.id === verifiedId).name,
+    'Verified password account'
+  );
+  cookies.clear();
+  assert.equal(
+    (await request('/sign-in/email', { email: verifiedEmail, password }))
+      .status,
+    200
+  );
+  assert.equal(
+    (await (await request('/get-session')).json()).user.id,
+    verifiedId
+  );
   console.log(
-    'Google linking integration passed: implicit rejection, authenticated same-email linking, subsequent login, anonymous rejection, email mismatch, unverified provider and account conflict. No production accounts or external services used.'
+    'Google linking integration passed: verified automatic linking, unverified implicit rejection, authenticated same-email linking, subsequent login, anonymous rejection, email mismatch, unverified provider and account conflict. No production accounts or external services used.'
   );
 } finally {
   globalThis.fetch = originalFetch;

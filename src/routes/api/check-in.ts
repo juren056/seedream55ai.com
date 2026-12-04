@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { freeCreditsBlocked } from '@/core/credit-geo';
 import {
   claimDailyCheckIn,
   getDailyCheckInState,
@@ -16,6 +17,8 @@ async function GET({ request }: { request: Request }) {
   try {
     const session = await requireUser(request);
     if (!session?.user) return respErr('Unauthorized');
+    if (await freeCreditsBlocked(session.user.id))
+      return respData({ available: false });
     return respData(await getDailyCheckInState(session.user.id));
   } catch (error) {
     return respErr(
@@ -34,6 +37,12 @@ async function POST({ request }: { request: Request }) {
   try {
     const session = await requireUser(request);
     if (!session?.user) return respErr('Unauthorized');
+    if (await freeCreditsBlocked(session.user.id))
+      return respErr('This feature is unavailable.', { status: 403 });
+    if (!session.user.emailVerified)
+      return respErr('Verify your email before claiming free credits.', {
+        status: 403,
+      });
     return respData(
       await claimDailyCheckIn({
         userId: session.user.id,

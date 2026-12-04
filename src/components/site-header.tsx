@@ -13,16 +13,17 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import type { CreativeToolId } from '@/config/creative-tools';
 import { apiGet, apiPost } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import {
   CreativeToolTile,
   ModelBrandTile,
@@ -80,11 +81,13 @@ type CheckInState = {
 };
 
 function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
+  const showRewards = useRewardVisibility();
+  const { data: rewardSession } = useSession();
   const queryClient = useQueryClient();
   const stateQuery = useQuery({
-    queryKey: ['daily-check-in'],
+    queryKey: ['daily-check-in', rewardSession?.user?.id],
     queryFn: () => apiGet<CheckInState>('/api/check-in'),
-    enabled: signedIn,
+    enabled: signedIn && showRewards,
     staleTime: 30_000,
   });
   const claimMutation = useMutation({
@@ -93,7 +96,10 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
         '/api/check-in'
       ),
     onSuccess: (data) => {
-      queryClient.setQueryData(['daily-check-in'], data);
+      queryClient.setQueryData(
+        ['daily-check-in', rewardSession?.user?.id],
+        data
+      );
       queryClient.invalidateQueries({ queryKey: ['user-credits'] });
       if (data.claimed) {
         toast.success(m['growth.rewards.claimed']({ credits: data.reward }));
@@ -116,6 +122,7 @@ function DailyCheckInMenu({ signedIn }: { signedIn: boolean }) {
     </>
   );
 
+  if (!showRewards) return null;
   if (!signedIn) {
     return (
       <Link

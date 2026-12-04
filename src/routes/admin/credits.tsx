@@ -22,6 +22,7 @@ interface Credit {
   balanceAfter: number | null;
   description: string | null;
   expiresAt: string | null;
+  mixedExpiresAt?: boolean;
   status: string;
   createdAt: string;
 }
@@ -30,6 +31,79 @@ const PAGE_SIZE = 10;
 
 const TABS = ['all', 'grant', 'consume'] as const;
 type Tab = (typeof TABS)[number];
+
+type RefundLot = {
+  id: string;
+  sourceCreditId: string;
+  credits: number;
+  transactionScene: string | null;
+  expiresAt: string | null;
+};
+
+function RefundDetails({ credit }: { credit: Credit }) {
+  const [open, setOpen] = useState(false);
+  const details = useQuery({
+    queryKey: ['admin-credit-refund', credit.id],
+    queryFn: () =>
+      apiGet<RefundLot[]>(
+        `/api/admin/credits?refundId=${encodeURIComponent(credit.id.slice('refund:'.length))}`
+      ),
+    enabled: open,
+  });
+  return (
+    <details
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className="max-w-[300px]"
+    >
+      <summary className="focus-visible:outline-ring cursor-pointer rounded-sm py-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2">
+        <span className="font-mono">{credit.transactionNo}</span>
+        <span className="text-muted-foreground ml-2">
+          {m['admin.credits.refund_details']()}
+        </span>
+      </summary>
+      {open && (
+        <div
+          className="mt-2 space-y-2 border-l pl-3 text-xs whitespace-normal"
+          aria-live="polite"
+        >
+          {details.isPending && <p>{m['admin.credits.refund_loading']()}</p>}
+          {details.isError && (
+            <button
+              type="button"
+              className="underline"
+              onClick={() => details.refetch()}
+            >
+              {m['admin.credits.refund_retry']()}
+            </button>
+          )}
+          {details.data?.length === 0 && (
+            <p>{m['admin.credits.refund_empty']()}</p>
+          )}
+          {details.data?.map((lot) => (
+            <div key={lot.id} className="space-y-1 border-b pb-2 last:border-0">
+              <p>
+                <span className="font-medium text-green-600">
+                  +{lot.credits}
+                </span>{' '}
+                · {lot.transactionScene || '—'}
+              </p>
+              <p className="text-muted-foreground">
+                {m['admin.credits.expires_at']()}:{' '}
+                {lot.expiresAt
+                  ? new Date(lot.expiresAt).toLocaleString()
+                  : m['admin.credits.refund_no_expiry']()}
+              </p>
+              <p className="text-muted-foreground break-all">
+                {m['admin.credits.refund_source']()}:{' '}
+                <span className="font-mono">{lot.sourceCreditId}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+    </details>
+  );
+}
 
 function CreditsPage() {
   const [page, setPage] = useState(1);
@@ -66,7 +140,12 @@ function CreditsPage() {
   const columns: Column<Credit>[] = [
     {
       header: m['admin.credits.transaction_no'](),
-      cell: (c) => <span className="font-mono text-xs">{c.transactionNo}</span>,
+      cell: (c) =>
+        c.id.startsWith('refund:') && c.transactionScene === 'refund' ? (
+          <RefundDetails key={c.id} credit={c} />
+        ) : (
+          <span className="font-mono text-xs">{c.transactionNo}</span>
+        ),
     },
     {
       header: m['admin.credits.user'](),
@@ -123,7 +202,11 @@ function CreditsPage() {
       header: m['admin.credits.expires_at'](),
       cell: (c) => (
         <span className="text-muted-foreground text-sm">
-          {c.expiresAt ? new Date(c.expiresAt).toLocaleDateString() : '—'}
+          {c.mixedExpiresAt
+            ? m['admin.credits.multiple_expiries']()
+            : c.expiresAt
+              ? new Date(c.expiresAt).toLocaleDateString()
+              : '—'}
         </span>
       ),
     },

@@ -1,0 +1,65 @@
+{
+  "url": "https://seedream55ai.com/llms.txt",
+  "status_code": 200,
+  "content": "# Seedream 5.5\n\n> Independent Seedream 5.5 workspace and prompt guidance. Check the live generator f",
+  "raw_content": "# Seedream 5.5\n\n> Independent Seedream 5.5 workspace and prompt guidance. Check the live generator f",
+  "is_spa": null,
+  "extracted_text": null,
+  "publication_date": null,
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Fri, 20 Nov 2026 16:13:59 GMT",
+    "Content-Type": "text/plain; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Cache-Status": "HIT",
+    "Cache-Control": "public, max-age=3600, must-revalidate",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Link": "<https://seedream55ai.com/llms.txt>; rel=\"canonical\", <https://seedream55ai.com/llms.txt>; rel=\"describedby\"",
+    "x-content-type-options": "nosniff",
+    "Server-Timing": "cfCacheStatus;desc=\"HIT\", cfEdge;dur=26,cfOrigin;dur=0",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=MoXBIgRRhMov8ULpZMoI7ZU08GYQgnmTKtI0e6vAgfjpRkWxzvGZuIrRekypN0lNBDBInId2cAbAhby0GYE6r%2B3wuU7mI0dYrwv95iuC%2BwBpaAM7wN7ISO718tRGtN%2FpGCsx\"}]}",
+    "ETag": "W/\"a3d648bee39b526ccf5a9f4770c5d45e\"",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "CF-RAY": "a5d8bec00a258be0-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "error": null,
+  "ttfb_ms": 581,
+  "response_time_ms": 581,
+  "fetch_duration_ms": 602,
+  "content_bytes": 3021,
+  "structured_data": {
+    "block_count": 0,
+    "processed_count": 0,
+    "total_bytes": 0,
+    "truncated": false,
+    "blocks": []
+  },
+  "truncation": {
+    "limit": 100,
+    "fields": {
+      "content": {
+        "original_chars": 3021,
+        "returned_chars": 100,
+        "truncated": true
+      },
+      "raw_content": {
+        "original_chars": 3021,
+        "returned_chars": 100,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

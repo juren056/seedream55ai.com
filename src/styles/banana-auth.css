@@ -266,6 +266,68 @@
   max-width: 420px;
   margin: auto;
 }
+/* Login method selection is navigation; reserve the filled accent for submission. */
+.auth-login .auth-form-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.auth-login .auth-form-heading h1 {
+  font-size: 28px;
+  letter-spacing: -0.025em;
+}
+.auth-login .auth-login-divider {
+  margin-block: 24px 12px;
+  font-size: 13px;
+}
+.auth-login-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--auth-line);
+  margin-bottom: 24px;
+}
+.auth-login-methods button {
+  position: relative;
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--auth-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.auth-login-methods button[aria-pressed='true'] {
+  color: var(--auth-text);
+  font-weight: 600;
+}
+.auth-login-methods button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 16px;
+  height: 2px;
+  background: var(--auth-focus);
+}
+.auth-login-methods button:hover {
+  color: var(--auth-text);
+  background: var(--auth-input);
+}
+.auth-login-methods button:focus-visible {
+  outline: 2px solid var(--auth-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.auth-gallery-form .auth-login input:not([type='checkbox']) {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-login-methods button {
+    transition: none;
+  }
+}
 .auth-form-heading {
   margin-bottom: 30px;
 }

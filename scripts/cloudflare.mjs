@@ -87,6 +87,7 @@ if (process.argv.includes('--prebuilt')) {
   run('scripts/prerender-public.mjs', []);
   run('scripts/verify-homepage-baseline.mjs', ['--built']);
 }
+run('scripts/check-breadcrumbs.mjs', []);
 if (process.argv[2] === 'deploy') {
   const productionConfig = JSON.parse(
     readFileSync(
@@ -148,4 +149,14 @@ if (process.argv[2] === 'deploy') {
     'node_modules/wrangler/bin/wrangler.js',
     releaseConfigPath ? ['deploy', '--config', releaseConfigPath] : ['deploy']
   );
+  // Notify only after a successful release. Keep failed submissions retryable.
+  const indexnow = spawnSync(process.execPath, ['scripts/indexnow.mjs'], {
+    stdio: 'inherit',
+    env: process.env,
+  });
+  if (indexnow.error || indexnow.status !== 0) {
+    console.warn(
+      'Deployment succeeded; IndexNow notification pending. Retry node scripts/indexnow.mjs with the same NITRO_OUTPUT_DIR.'
+    );
+  }
 }

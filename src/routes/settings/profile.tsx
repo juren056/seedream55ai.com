@@ -8,6 +8,7 @@ import { apiGet } from '@/lib/api-client';
 import { safeInternalAuthDestination } from '@/lib/auth-navigation';
 import { m } from '@/paraglide/messages.js';
 import { AccountLoginMethods } from '@/blocks/account-login-methods';
+import { AccountPlanLabel } from '@/components/account-plan-label';
 import {
   AccountBalanceCard,
   AccountCard,
@@ -60,6 +61,12 @@ function SettingsPage() {
         planQuery.data?.productName ||
         m['banana.account.free_plan']();
   const user = userQuery.data;
+  const planTone =
+    planQuery.isError || planQuery.isPending
+      ? 'unknown'
+      : planQuery.data
+        ? 'subscription'
+        : 'free';
   return (
     <div className="banana-account-pages">
       <h1 className="sr-only">{m['settings.profile.title']()}</h1>
@@ -95,7 +102,7 @@ function SettingsPage() {
                 {user.name || user.email}
               </h2>
               <p className="banana-account-profile-email">{user.email}</p>
-              <span className="banana-account-plan-badge">{planLabel}</span>
+              <AccountPlanLabel label={planLabel} tone={planTone} />
             </div>
           </div>
         )}
@@ -174,14 +181,14 @@ function SettingsPage() {
           }}
         />
       )}
-      <AccountCard>
+      <AccountCard className="banana-account-plan-summary">
         <div className="banana-account-card-heading">
           <h2>{m['banana.account.current_plan']()}</h2>
           <Link href="/settings/billing" className="banana-account-secondary">
             {m['settings.billing.title']()}
           </Link>
         </div>
-        <p className="banana-account-subscription-name">{planLabel}</p>
+        <AccountPlanLabel label={planLabel} tone={planTone} featured />
         <AccountQueryState
           loading={false}
           error={planQuery.isError}

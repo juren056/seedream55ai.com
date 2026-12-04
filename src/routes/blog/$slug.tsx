@@ -8,8 +8,10 @@ import imageSrcsets from '@/config/editorial-image-srcsets.json';
 import { seoHead } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import { ArticleWorkflowGuide } from '@/blocks/article-workflow-guide';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { MarkdownContent } from '@/components/markdown-content';
 import { mdxComponents } from '@/components/mdx-components';
 import { formatPostDate, loadLocalPost } from '@/content/posts';
@@ -55,13 +57,7 @@ function BlogPostPage() {
       <Header />
       <main className="flex-1 px-6 py-12 md:px-8 md:py-16">
         <article className="mx-auto max-w-3xl">
-          <Link
-            href="/blog"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm font-medium transition-colors"
-          >
-            <ArrowLeft className="size-4" />
-            {m['blog.back_to_blog']()}
-          </Link>
+          <PageBreadcrumbs current={post.title} />
 
           <header className="border-border mt-8 mb-6 border-b pb-6">
             <h1 className="text-foreground text-3xl font-semibold tracking-tight md:text-4xl">
@@ -70,7 +66,7 @@ function BlogPostPage() {
             {post.description && (
               <p className="text-muted-foreground mt-3">{post.description}</p>
             )}
-            <div className="text-muted-foreground mt-4 flex items-center gap-4 text-sm">
+            <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-4" />
                 {formatPostDate(post.createdAt, locale)}
@@ -92,7 +88,9 @@ function BlogPostPage() {
             </div>
           </header>
 
-          {post.image && (
+          {post.slug === 'seedream-getting-started' ? (
+            <ArticleWorkflowGuide locale={locale} />
+          ) : post.image ? (
             <img
               src={post.image}
               srcSet={imageSrcsets[post.image as keyof typeof imageSrcsets]}
@@ -104,16 +102,19 @@ function BlogPostPage() {
               fetchPriority="high"
               className="border-border mb-8 w-full rounded-2xl border object-cover"
             />
-          )}
+          ) : null}
 
           {LocalContent ? (
-            <div className="text-foreground/90 text-[15px] leading-7">
+            <div className="text-foreground/90 text-base leading-8">
               <MDXProvider components={mdxComponents}>
                 <LocalContent />
               </MDXProvider>
             </div>
           ) : (
             <MarkdownContent content={post.content || ''} />
+          )}
+          {post.slug === 'seedream-getting-started' && (
+            <ArticleWorkflowGuide locale={locale} compare />
           )}
         </article>
       </main>

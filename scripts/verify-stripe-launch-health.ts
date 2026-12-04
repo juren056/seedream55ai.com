@@ -39,7 +39,22 @@ try {
   const incomplete = await check();
   assert.equal(incomplete.success, false);
   assert.match(incomplete.details!['Missing events'], /charge.refunded/);
+  const checkManaged = () =>
+    runTest(
+      'stripe',
+      { action: 'health' },
+      {
+        ...configs,
+        stripe_managed_payments_tax_code: 'txcd_10105001',
+      }
+    );
+  const managedIncomplete = await checkManaged();
+  assert.match(
+    managedIncomplete.details!['Missing events'],
+    /checkout\.session\.async_payment_succeeded.*checkout\.session\.async_payment_failed/
+  );
   events = ['*'];
+  assert.equal((await checkManaged()).success, true);
   url = 'https://other.example/api/payment/notify/stripe';
   assert.equal((await check()).success, false);
   url = webhook;

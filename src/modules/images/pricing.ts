@@ -1,10 +1,19 @@
+import { freeImageSchedule } from '@/core/ai/free-image-schedule';
+import {
+  creativeAssetId,
+  readCreativeAsset,
+} from '@/core/storage/creative-assets';
 import { getImageBucket, MEDIA_KEY_PATTERN } from '@/core/storage/r2-binding';
 import {
   CREATIVE_PRICING_VERSION,
   parameterUnitCredits,
 } from '@/config/creative-pricing';
-import { validateCreativeRequest } from '@/config/creative-studio';
+import {
+  findCreativeModel,
+  validateCreativeRequest,
+} from '@/config/creative-studio';
 import { readImageDimensions } from '@/lib/image-dimensions';
+import { LAYERIZE_MODEL, layerizePricing } from '@/lib/layerize-pricing';
 
 async function referenceMegapixels(value: string) {
   const url = new URL(value);
@@ -49,8 +58,80 @@ async function referenceMegapixels(value: string) {
 
 /** No inference, moderation, task creation or credit mutation. */
 export async function priceCreativeRequest(
-  input: Parameters<typeof validateCreativeRequest>[0] & { maskUrl?: string }
+  input: Parameters<typeof validateCreativeRequest>[0] & {
+    maskUrl?: string;
+    userId?: string;
+  }
 ) {
+  if (
+    input.userId &&
+    Number(input.outputCount || 1) > 1 &&
+    (await freeImageSchedule(input.userId)).maxOutputs === 1
+  )
+    throw new Error('Only one image can be generated at a time.');
+  if (input.operation === 'layerize') {
+    if (input.model !== 'seedream-5.5' || !input.userId)
+      throw new Error('Sign in to separate layers');
+    if (input.maxImages !== 6 && input.maxImages !== 15)
+      throw new Error('Choose at most 6 or 15 images, including the base');
+    if (typeof input.recognizeText !== 'boolean')
+      throw new Error('Invalid OCR option');
+    if (
+      input.outputCount !== 1 ||
+      input.outputFormat !== 'png' ||
+      input.maskUrl ||
+      input.resolution
+    )
+      throw new Error('Layer separation requires one PNG task');
+    if (input.quality) throw new Error('Unsupported layer quality');
+    const prompt = (input.prompt ?? '').trim();
+    if (prompt.length > 4000)
+      throw new Error('Layer instructions must be at most 4000 characters');
+    if (
+      !Array.isArray(input.imageUrls) ||
+      input.imageUrls.length !== 1 ||
+      typeof input.imageUrls[0] !== 'string'
+    )
+      throw new Error('Upload exactly one source image');
+    const id = creativeAssetId(input.imageUrls[0]);
+    const image = id && (await readCreativeAsset(id, input.userId, 'HEAD'));
+    if (!image) throw new Error('Upload an image owned by this account');
+    const width = Number(image.headers.get('X-Image-Width'));
+    const height = Number(image.headers.get('X-Image-Height'));
+    const bytes = Number(image.headers.get('Content-Length'));
+    if (
+      !width ||
+      !height ||
+      bytes <= 0 ||
+      bytes > 30 * 1024 ** 2 ||
+      width * height < 512 ** 2 ||
+      width * height > 6000 ** 2 ||
+      width / height < 1 / 16 ||
+      width / height > 16
+    )
+      throw new Error(
+        'Source image dimensions or file size are outside layer limits'
+      );
+    const size = String(input.size ?? 'auto_1.5K');
+    const quote = layerizePricing(size, input.maxImages);
+    return {
+      version: quote.version,
+      inputMegapixels: [(width * height) / 1024 ** 2],
+      request: {
+        model: findCreativeModel('seedream-5.5')!,
+        operation: 'layerize' as const,
+        providerModel: LAYERIZE_MODEL,
+        prompt,
+        imageUrls: [input.imageUrls[0]],
+        size,
+        quality: '',
+        resolution: undefined,
+        outputFormat: 'png',
+        outputCount: 1,
+        credits: quote.credits,
+      },
+    };
+  }
   const request = validateCreativeRequest(input);
   const measured: number[] = [];
   const references = [...request.imageUrls];

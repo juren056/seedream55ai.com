@@ -3,7 +3,7 @@ export const meta = {
   description:
     '在已上线的 Seedream 工作台生成和编辑图片，根据参考图、输出设置与实时积分报价选择已连接模型。',
   created_at: '2026-10-25',
-  updated_at: '2026-10-29',
+  updated_at: '2026-11-13',
   author_name: 'Seedream55 Editorial',
   image: '/images/seedream55/scenes/feature-sketch-interior.webp',
 };
@@ -20,7 +20,20 @@ export const meta = {
 
 ## 如何看待 Seedream 5.5
 
-独立运营的 Seedream 5.5 创作工作台已上线，支持文字生成图片和参考图编辑。登录后选择已连接模型，填写提示词、按需添加参考图，确认积分报价即可提交。Seedream 5.5 是本站产品名称，服务商的模型版本与接口属于独立的技术身份。每次请求以支持的控件与任务记录为准；编辑示例用于创作启发，不作为受控性能排名。
+独立运营的 Seedream 5.5 创作工作台已上线，支持文字生成图片和参考图编辑。登录后选择模型，填写提示词、按需添加参考图，查看积分报价后即可提交。
+
+## 各渠道的公开状态
+
+公开资料核对日期为 2026 年 11 月 13 日。
+
+| 渠道              | 公开资料能确认的信息                                       |
+| ----------------- | ---------------------------------------------------------- |
+| 即梦 Dreamina     | 已有 Seedream 5.5 产品介绍页，实际使用资格以账号显示为准。 |
+| BytePlus ModelArk | 查阅的图像 API 文档未证实原生 5.5 模型 ID。                |
+| fal               | 已公开 Seedream 5.5 文生图和参考图编辑接口。               |
+| 第三方 API        | WaveSpeedAI 列有 5.5 API，属于该供应方的公开说明。         |
+
+[Dreamina](https://dreamina.capcut.com/seedream/seedream-5-5) · [BytePlus ModelArk](https://docs.byteplus.com/en/docs/modelark/image-generation-api) · [fal](https://fal.ai/models/bytedance/seedream/v5.5/text-to-image) · [WaveSpeedAI](https://wavespeed.ai/models/bytedance/seedream-v5.5)
 
 ## 区分模型能力与网站设置
 
@@ -67,9 +80,7 @@ export const meta = {
 
 ## 规划OCR流程之前，先核对版本与输出格式
 
-截至2026年10月29日本次核查，[字节官方模型目录](https://seed.bytedance.com/en/models)列出Seedream 5.0 Pro。本次查阅的资料未能证实原生Seedream 5.5 OCR／字体API或准确发布日期。这是对指定来源的日期化核查，不代表排除了其他渠道。文档标题或第三方截图不能单独证明模型ID、可调用参数或本站已经接入。
-
-[BytePlus图片API参考](https://docs.byteplus.com/en/docs/ModelArk/image-generation-api)介绍图片生成和特定模型的图层拆分。服务商返回的图片图层，并不自动等于恢复了原字体的可编辑文字对象。承诺PSD、原始字体或精确排版之前，需要检查实际返回格式。
+Seedream 5.5 创作入口已上线，可用于文生图和参考图编辑。设计文字流程时，先确认工具的输出。OCR 提取字符，图片编辑重绘文字，图层导出则可能得到分开的图像。[BytePlus 图像 API 文档](https://docs.byteplus.com/en/docs/modelark/image-generation-api)说明了特定模型的图层拆分能力。恢复原字体、导出可编辑文字或 PSD，需要所用工具明确支持对应的输出格式。
 
 实际创作中，应区分识别字符、生成替换字形与添加可编辑文字。[图片改字案例](/blog/readable-text-in-ai-images#text-editing-guide)标明实际使用的模型。必须准确的最终文案，可以用[添加文字工具](/add-text-to-image)排版；已有图片素材则可以用[图层编辑器](/image-layers-editor)排列组合。
 

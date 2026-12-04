@@ -16,9 +16,9 @@ import {
   Sparkles,
   UserRoundCheck,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useRouter } from '@/core/i18n/navigation';
+import type { AcquisitionView } from '@/lib/acquisition';
 import {
   apiDelete,
   apiGet,
@@ -27,7 +27,18 @@ import {
   pageQuery,
   type PageResult,
 } from '@/lib/api-client';
+import { countryLabel } from '@/lib/country-label';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
+import {
+  AcquisitionDetails,
+  AcquisitionFilters,
+  AcquisitionSummary,
+  emptyAcquisitionFilters,
+} from '@/blocks/admin-acquisition';
+import { AdminNotifications } from '@/blocks/admin-notifications';
+import { CountryLocation } from '@/components/country-location';
 import { DataTable, type Column } from '@/components/data-table';
 import { SiteSelect } from '@/components/site-select';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -59,6 +70,9 @@ interface User {
   image: string | null;
   createdAt: string;
   credits: number;
+  acquisition: AcquisitionView | null;
+  registrationCountry: string | null;
+  registrationIp: string | null;
   accountStatus: 'active' | 'suspended' | 'banned';
   accountReasonCode: string;
   accountSuspendedUntil: string | null;
@@ -126,6 +140,24 @@ function UsersPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [sourceFilters, setSourceFilters] = useState(emptyAcquisitionFilters);
+  const [debouncedSourceFilters, setDebouncedSourceFilters] = useState(
+    emptyAcquisitionFilters
+  );
+  const [acquisitionUser, setAcquisitionUser] = useState<{
+    email: string;
+    value: AcquisitionView;
+  } | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setDebouncedSourceFilters(sourceFilters),
+      300
+    );
+    return () => clearTimeout(timer);
+  }, [sourceFilters]);
+  const sourceQuery = new URLSearchParams(
+    Object.entries(debouncedSourceFilters).filter(([, value]) => !!value)
+  ).toString();
   const [exporting, setExporting] = useState(false);
   const [cleanupOpen, setCleanupOpen] = useState(false);
   const [cleanupPreview, setCleanupPreview] =
@@ -144,10 +176,12 @@ function UsersPage() {
     useState<User['generationStatus']>('active');
   const [statusReasonCode, setStatusReasonCode] = useState('policy_violation');
   const [statusReason, setStatusReason] = useState('');
+  const [publicReasonCode, setPublicReasonCode] = useState('manual_review');
   const [statusUntil, setStatusUntil] = useState('');
   const [statusConfirmation, setStatusConfirmation] = useState('');
 
   // Role management dialog
+  const [notificationUser, setNotificationUser] = useState<User | null>(null);
   const [managingUser, setManagingUser] = useState<User | null>(null);
 
   // Credits dialog
@@ -166,21 +200,23 @@ function UsersPage() {
   useEffect(() => {
     setPage(1);
     setSelectedUserIds(new Set());
-  }, [debouncedSearch, userId]);
+  }, [debouncedSearch, userId, sourceQuery]);
 
   useEffect(() => {
     setSelectedUserIds(new Set());
   }, [page]);
 
   const listQuery = useQuery({
-    queryKey: ['admin-users', page, debouncedSearch, userId],
+    queryKey: ['admin-users', page, debouncedSearch, userId, sourceQuery],
     queryFn: () =>
       apiGet<PageResult<User>>(
         pageQuery('/api/admin/users', {
           page,
           pageSize: PAGE_SIZE,
           search: debouncedSearch,
-        }) + (userId ? `&userId=${encodeURIComponent(userId)}` : '')
+        }) +
+          (userId ? `&userId=${encodeURIComponent(userId)}` : '') +
+          (sourceQuery ? `&${sourceQuery}` : '')
       ),
     placeholderData: userId ? undefined : keepPreviousData,
   });
@@ -234,6 +270,7 @@ function UsersPage() {
     setGenerationStatus(users[0].generationStatus);
     setStatusReasonCode('policy_violation');
     setStatusReason('');
+    setPublicReasonCode('manual_review');
     setStatusUntil('');
     setStatusConfirmation('');
   }
@@ -258,6 +295,7 @@ function UsersPage() {
             : undefined,
         reasonCode: statusReasonCode,
         reason: statusReason,
+        publicReasonCode,
         effectiveUntil: statusUntil
           ? new Date(statusUntil).toISOString()
           : null,
@@ -409,7 +447,7 @@ function UsersPage() {
     if (exporting) return;
     setExporting(true);
     try {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams(sourceQuery);
       if (debouncedSearch) params.set('search', debouncedSearch);
       if (userId) params.set('userId', userId);
       const response = await fetch(
@@ -516,6 +554,26 @@ function UsersPage() {
       cell: (u) => u.email,
     },
     {
+      header: m['admin.users.registration_location'](),
+      cell: (u) => (
+        <div className="min-w-36 space-y-1" data-registration-location>
+          <div>
+            <CountryLocation
+              code={u.registrationCountry}
+              label={countryLabel(
+                u.registrationCountry,
+                getLocale(),
+                m['admin.users.location_unknown']()
+              )}
+            />
+          </div>
+          <div className="text-muted-foreground max-w-56 font-mono text-xs break-all">
+            {u.registrationIp || m['admin.users.location_unknown']()}
+          </div>
+        </div>
+      ),
+    },
+    {
       header: m['admin.users.verification_col'](),
       cell: (u) => (
         <Badge variant={u.emailVerified ? 'default' : 'secondary'}>
@@ -540,6 +598,18 @@ function UsersPage() {
             </div>
           )}
         </div>
+      ),
+    },
+    {
+      header: m['acquisition.column'](),
+      cell: (u) => (
+        <AcquisitionSummary
+          value={u.acquisition}
+          onOpen={() => {
+            if (u.acquisition)
+              setAcquisitionUser({ email: u.email, value: u.acquisition });
+          }}
+        />
       ),
     },
     {
@@ -572,6 +642,16 @@ function UsersPage() {
             }
           />
           <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              onClick={() =>
+                router.push(`/admin/user-timeline/${encodeURIComponent(u.id)}`)
+              }
+            >
+              {m['conversion.timeline']()}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setNotificationUser(u)}>
+              {m['notifications.manage']()}
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => openCreditsDialog(u)}>
               <Coins className="size-4" />
               {m['admin.users.manage_credits_title']()}
@@ -598,6 +678,14 @@ function UsersPage() {
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
+      <AcquisitionDetails
+        selected={acquisitionUser}
+        onClose={() => setAcquisitionUser(null)}
+      />
+      <AdminNotifications
+        recipient={notificationUser}
+        onClose={() => setNotificationUser(null)}
+      />
       <div>
         <h1 className="text-2xl font-bold">{m['admin.users.title']()}</h1>
         <p className="text-muted-foreground">
@@ -607,6 +695,13 @@ function UsersPage() {
 
       <Card>
         <CardContent>
+          <AcquisitionFilters
+            value={sourceFilters}
+            onChange={setSourceFilters}
+          />
+          <p className="text-muted-foreground mb-3 text-xs break-words">
+            {m['admin.users.search_hint']()}
+          </p>
           <DataTable
             columns={columns}
             data={listQuery.data?.items ?? []}
@@ -617,6 +712,8 @@ function UsersPage() {
             rowKey={(u) => u.id}
             emptyText={m['admin.users.no_users']()}
             search={search}
+            searchPlaceholder={m['admin.users.search_placeholder']()}
+            searchClassName="basis-full sm:w-96 sm:basis-auto"
             onSearchChange={setSearch}
             toolbar={
               <div className="flex flex-wrap gap-2">
@@ -867,8 +964,44 @@ function UsersPage() {
             </div>
 
             <div className="space-y-1.5 sm:col-span-2">
+              <label
+                id="status-public-reason-label"
+                className="text-sm font-medium"
+              >
+                {m['account_status.public_reason']()}
+              </label>
+              <SiteSelect
+                aria-labelledby="status-public-reason-label"
+                value={publicReasonCode}
+                onChange={(e) => setPublicReasonCode(e.target.value)}
+                className="border-input bg-background h-11 w-full rounded-md border px-3"
+              >
+                <option value="content_policy">
+                  {m['account_status.reason_content_policy']()}
+                </option>
+                <option value="repeated_violations">
+                  {m['account_status.reason_repeated_violations']()}
+                </option>
+                <option value="account_security">
+                  {m['account_status.reason_account_security']()}
+                </option>
+                <option value="abuse">
+                  {m['account_status.reason_abuse']()}
+                </option>
+                <option value="payment_review">
+                  {m['account_status.reason_payment_review']()}
+                </option>
+                <option value="manual_review">
+                  {m['account_status.reason_manual_review']()}
+                </option>
+              </SiteSelect>
+              <p className="text-muted-foreground text-xs">
+                {m['account_status.reason_help']()}
+              </p>
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
               <label className="text-sm font-medium">
-                {m['admin.users.status_reason']()}
+                {m['account_status.internal_note']()}
               </label>
               <textarea
                 className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"

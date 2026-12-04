@@ -9,6 +9,7 @@ import {
   validateCreativeRequest,
 } from '../../src/config/creative-studio';
 import {
+  getAdditionalMembershipProducts,
   getPricingProduct,
   isRetiredPricingProduct,
   listPricingProducts,
@@ -123,7 +124,30 @@ async function main() {
       getPricingProduct(tier + '_yearly_v2')?.creditSchedule?.installments,
       12
     );
+    const monthly = getAdditionalMembershipProducts(`${tier}_monthly`)!;
+    const annual = getAdditionalMembershipProducts(`${tier}_yearly_v2`)!;
+    const prepaid = getAdditionalMembershipProducts(`${tier}_prepaid_monthly`)!;
+    assert.equal(monthly.length, 2);
+    for (const [index, product] of monthly.entries()) {
+      assert.equal(getPricingProduct(product.productId), product);
+      assert.equal(product.plan?.interval, 'month');
+      assert.deepEqual(product.paymentMethodTypes, ['card']);
+      assert.equal(getPricingProduct(annual[index].productId), annual[index]);
+      assert.equal(annual[index].plan?.interval, 'year');
+      assert.equal(
+        annual[index].creditSchedule?.monthlyCredits,
+        product.credits
+      );
+      assert.equal(annual[index].creditSchedule?.installments, 12);
+      assert(annual[index].priceInCents < product.priceInCents * 12);
+      assert.equal(getPricingProduct(prepaid[index].productId), prepaid[index]);
+      assert.equal(prepaid[index].priceInCents, product.priceInCents);
+      assert.equal(prepaid[index].credits, product.credits);
+      assert.equal(prepaid[index].membership?.durationMonths, 1);
+      assert.deepEqual(prepaid[index].paymentMethodTypes, ['alipay']);
+    }
   }
+  assert.equal(listPricingProducts().length, 30);
   assert.deepEqual(
     ['starter', 'creator', 'pro'].map(
       (t) => getPricingProduct(t + '_monthly')?.credits

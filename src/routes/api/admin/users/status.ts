@@ -7,6 +7,7 @@ import {
   getUserStatusDetails,
 } from '@/modules/account-status/service';
 import { hasAnyPermission, hasPermission } from '@/modules/rbac/service';
+import { PUBLIC_STATUS_REASONS } from '@/lib/account-status-view';
 import { respData, respErr } from '@/lib/resp';
 
 const updateSchema = z.object({
@@ -18,6 +19,7 @@ const updateSchema = z.object({
     .optional(),
   reasonCode: z.string().trim().min(2).max(80),
   reason: z.string().trim().min(8).max(1000),
+  publicReasonCode: z.enum(PUBLIC_STATUS_REASONS).optional(),
   effectiveUntil: z.string().datetime().nullable().optional(),
   expectedVersion: z.number().int().min(0).optional(),
 });

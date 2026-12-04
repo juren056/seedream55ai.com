@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { apiPost } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
 
 const KEY = 'image-studio:referral-code';

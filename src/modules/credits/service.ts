@@ -7,14 +7,30 @@ import {
   isNull,
   like,
   lte,
+  ne,
   or,
   sql,
   sum,
 } from 'drizzle-orm';
 
+import { getRegistrationRewards } from '@/core/auth/registration-rewards';
+import {
+  freeCreditsBlocked,
+  FreeCreditsUnavailable,
+  isFreeCreditScene,
+} from '@/core/credit-geo';
+import { creditHistory } from '@/core/credits/history';
+import { settleCreditRefund } from '@/core/credits/refunds';
+import { insertGuardedReward } from '@/core/credits/reward-abuse';
 import { db } from '@/core/db';
-import { credit, user } from '@/config/db/schema';
+import { configuredD1Binding } from '@/core/db/d1';
+import { publishBusinessNotice } from '@/core/notifications/events';
+import { envConfigs } from '@/config';
+import { credit, order, user } from '@/config/db/schema';
 import { getSnowId, getUuid } from '@/lib/hash';
+import { GOOGLE_BINDING_REWARDS_ENABLED } from '@/lib/registration-rewards';
+import { SEEDREAM_IMAGE_PACK } from '@/lib/seedream-image-pack';
+import { noticeGrantKind } from '@/lib/system-notifications';
 
 // --- Enums ---
 
@@ -106,9 +122,51 @@ function validCreditConditions(userId: string, now = new Date()) {
     eq(credit.userId, userId),
     eq(credit.transactionType, CreditTransactionType.GRANT),
     eq(credit.status, CreditStatus.ACTIVE),
+    or(
+      isNull(credit.transactionScene),
+      ne(credit.transactionScene, SEEDREAM_IMAGE_PACK.scene)
+    ),
     gt(credit.remainingCredits, 0),
     or(isNull(credit.expiresAt), gt(credit.expiresAt, now))
   );
+}
+
+export async function getSeedreamPackImages(userId: string) {
+  if (envConfigs.database_provider !== 'd1') return 0;
+  const [row] = await db()
+    .select({ total: sum(credit.remainingCredits) })
+    .from(credit)
+    .innerJoin(order, eq(credit.orderNo, order.orderNo))
+    .where(
+      and(
+        eq(credit.userId, userId),
+        eq(credit.transactionScene, SEEDREAM_IMAGE_PACK.scene),
+        eq(credit.transactionType, CreditTransactionType.GRANT),
+        eq(credit.status, CreditStatus.ACTIVE),
+        isNull(credit.deletedAt),
+        gt(credit.remainingCredits, 0),
+        sql`${order.status} IN ('paid','partially_refunded')`
+      )
+    );
+  return Math.floor(
+    Number(row?.total ?? 0) / SEEDREAM_IMAGE_PACK.creditsPerImage
+  );
+}
+
+function paidCreditSource() {
+  return sql`${credit.transactionScene} in ('payment', 'subscription', 'renewal')`;
+}
+
+export async function getPaidCreditBalance(
+  userId: string,
+  now = new Date(),
+  executor = db()
+) {
+  const [row] = await executor
+    .select({ total: sum(credit.remainingCredits) })
+    .from(credit)
+    .where(and(validCreditConditions(userId, now), paidCreditSource()));
+  return Number(row?.total ?? 0);
 }
 
 async function getBalanceWithExecutor(
@@ -276,6 +334,15 @@ export async function grant(params: {
   }
 
   const execute = async (executor: any) => {
+    if (
+      isFreeCreditScene(params.scene) &&
+      (await freeCreditsBlocked(
+        params.userId,
+        executor,
+        Boolean(params.transactionNo?.startsWith('signup-v2:'))
+      ))
+    )
+      throw new FreeCreditsUnavailable();
     await lockCreditAccount(executor, params.userId);
     await settleExpiredCreditsWithExecutor(executor, params.userId);
     const balanceBefore = await getBalanceWithExecutor(executor, params.userId);
@@ -298,12 +365,31 @@ export async function grant(params: {
       metadata: params.metadata || '',
     };
 
-    await executor.insert(credit).values(newCredit);
+    const automaticSignup = params.transactionNo?.startsWith('signup-v2:');
+    const automaticCheckIn = params.description === 'Daily check-in reward';
+    if (
+      envConfigs.database_provider === 'd1' &&
+      (automaticSignup || automaticCheckIn)
+    )
+      await insertGuardedReward(newCredit, automaticCheckIn);
+    else await executor.insert(credit).values(newCredit);
     return newCredit;
   };
 
   if (params.tx) return execute(params.tx);
-  return db().transaction(execute);
+  const result = await db().transaction(execute);
+  await publishBusinessNotice({
+    userId: result.userId,
+    type: 'credits_received',
+    sourceId: result.id,
+    payload: {
+      grantKind: noticeGrantKind(result.transactionScene),
+      credits: result.credits,
+      until: result.expiresAt?.toISOString() || null,
+      reference: result.transactionNo,
+    },
+  });
+  return result;
 }
 
 /** Idempotent grant for retries from webhooks and growth flows. */
@@ -469,6 +555,7 @@ export async function consume(params: {
   scene?: string;
   description?: string;
   metadata?: string;
+  paidOnly?: boolean;
   tx?: any;
 }): Promise<{ success: boolean; consumedCredit?: any }> {
   const {
@@ -492,7 +579,11 @@ export async function consume(params: {
     // 1. Check balance
     const balanceBefore = await getBalanceWithExecutor(tx, userId, now);
 
-    if (balanceBefore < amount) {
+    if (
+      balanceBefore < amount ||
+      (params.paidOnly &&
+        (await getPaidCreditBalance(userId, now, tx)) < amount)
+    ) {
       return { success: false };
     }
 
@@ -513,6 +604,11 @@ export async function consume(params: {
             eq(credit.transactionType, CreditTransactionType.GRANT),
             eq(credit.status, CreditStatus.ACTIVE),
             gt(credit.remainingCredits, 0),
+            or(
+              isNull(credit.transactionScene),
+              ne(credit.transactionScene, SEEDREAM_IMAGE_PACK.scene)
+            ),
+            params.paidOnly ? paidCreditSource() : undefined,
             or(isNull(credit.expiresAt), gt(credit.expiresAt, now))
           )
         )
@@ -588,104 +684,7 @@ export async function consume(params: {
 // --- Revoke (restore credits from a consumed record) ---
 
 export async function revoke(consumeCreditId: string, tx?: any) {
-  const execute = async (executor: any) => {
-    const consumeQuery = executor
-      .select()
-      .from(credit)
-      .where(
-        and(
-          eq(credit.id, consumeCreditId),
-          eq(credit.transactionType, CreditTransactionType.CONSUME),
-          eq(credit.status, CreditStatus.ACTIVE)
-        )
-      )
-      .limit(1);
-    const [consumeRecord] = await forUpdate(consumeQuery);
-
-    if (!consumeRecord || !consumeRecord.consumedDetail) {
-      return { restored: 0 };
-    }
-    await lockCreditAccount(executor, consumeRecord.userId);
-
-    const items = JSON.parse(consumeRecord.consumedDetail) as Array<{
-      creditId: string;
-      creditsConsumed: number;
-    }>;
-
-    // Atomic increment per source grant — no read-modify-write race.
-    const now = new Date();
-    const replacementExpiry = new Date(now);
-    replacementExpiry.setDate(replacementExpiry.getDate() + 7);
-
-    let restored = 0;
-
-    for (const item of items) {
-      const sourceQuery = executor
-        .select()
-        .from(credit)
-        .where(eq(credit.id, item.creditId))
-        .limit(1);
-      const [source] = await forUpdate(sourceQuery);
-      if (!source) continue;
-
-      const restoredAmount = Math.max(0, Math.floor(item.creditsConsumed));
-      if (!restoredAmount) continue;
-
-      const expiresAt =
-        source.expiresAt && new Date(source.expiresAt) <= now
-          ? replacementExpiry
-          : source.expiresAt;
-      const balanceBefore = await getBalanceWithExecutor(
-        executor,
-        consumeRecord.userId,
-        now
-      );
-
-      // A restoration is a new immutable lot. Mutating the original grant
-      // would rewrite history and make its old batch balance misleading.
-      await executor.insert(credit).values({
-        id: getUuid(),
-        userId: consumeRecord.userId,
-        userEmail: consumeRecord.userEmail || source.userEmail || '',
-        orderNo: source.orderNo || '',
-        subscriptionNo: source.subscriptionNo || '',
-        transactionNo: `restore:${consumeRecord.transactionNo}:${source.id}`,
-        transactionType: CreditTransactionType.GRANT,
-        transactionScene:
-          source.transactionScene || CreditTransactionScene.REFUND,
-        credits: restoredAmount,
-        remainingCredits: restoredAmount,
-        balanceBefore,
-        balanceAfter: balanceBefore + restoredAmount,
-        status: CreditStatus.ACTIVE,
-        description: 'Credits restored after failed task',
-        expiresAt,
-        metadata: JSON.stringify({
-          restoredFromConsumeId: consumeRecord.id,
-          restoredFromCreditId: source.id,
-        }),
-      });
-      restored += restoredAmount;
-    }
-
-    const expectedRestoration = Math.abs(consumeRecord.credits);
-    if (restored !== expectedRestoration) {
-      throw new Error(
-        `Credit restoration mismatch: expected ${expectedRestoration}, restored ${restored}`
-      );
-    }
-
-    // Preserve the debit for auditing, but make its reversal explicit.
-    await executor
-      .update(credit)
-      .set({ status: CreditStatus.REVERSED })
-      .where(eq(credit.id, consumeCreditId));
-
-    return { restored };
-  };
-
-  if (tx) return execute(tx);
-  return db().transaction(execute);
+  return settleCreditRefund({ debitId: consumeCreditId, executor: tx });
 }
 
 /**
@@ -867,79 +866,99 @@ export async function restoreOrderDisputeCredits(orderNo: string) {
 
 // --- Auto-grant for new user ---
 
-export async function grantForNewUser(params: {
-  userId: string;
-  userEmail?: string;
-  configs: Record<string, string>;
-}) {
-  const { userId, userEmail, configs } = params;
+export async function welcomeTrialNeedsChallenge(_userId: string) {
+  // Registration rewards no longer require a post-registration challenge.
+  return false;
+}
 
-  if (configs.initial_credits_enabled !== 'true') return;
-
-  const credits = parseInt(configs.initial_credits_amount) || 0;
-  if (credits <= 0) return;
-
-  const validDays = parseInt(configs.initial_credits_valid_days) || 0;
-  const description = configs.initial_credits_description || 'Initial credits';
-  const transactionNo = `signup:${userId}`;
-
-  // The email-verification hook may be retried. Keep the welcome grant
-  // idempotent, and recognize grants created by the older create-user hook so
-  // existing users are not credited twice after this upgrade.
-  const [existingGrant] = await db()
+/** New registrations only. Each reward has its own unique ledger transaction. */
+export async function welcomeRewardForGoogleLink(
+  userId: string,
+  _configs: Record<string, string>
+) {
+  if (!GOOGLE_BINDING_REWARDS_ENABLED || (await freeCreditsBlocked(userId)))
+    return { status: 'unavailable' as const, credits: 0 };
+  const [signup] = await db()
     .select()
     .from(credit)
-    .where(
-      and(
-        eq(credit.userId, userId),
-        eq(credit.transactionType, CreditTransactionType.GRANT),
-        or(
-          eq(credit.transactionNo, transactionNo),
-          and(
-            eq(credit.transactionScene, CreditTransactionScene.GIFT),
-            eq(credit.credits, credits),
-            eq(credit.description, description)
-          )
-        )
-      )
-    )
+    .where(eq(credit.transactionNo, `signup-v2:${userId}`))
     .limit(1);
-  if (existingGrant) return existingGrant;
+  if (!signup) return { status: 'unavailable' as const, credits: 0 };
+  const [bonus] = await db()
+    .select()
+    .from(credit)
+    .where(eq(credit.transactionNo, `google-verification-v2:${userId}`))
+    .limit(1);
+  const rewards = await getRegistrationRewards();
+  return {
+    status: bonus ? ('claimed' as const) : ('available' as const),
+    credits: bonus ? bonus.credits : rewards.googleCredits,
+    signupCredits: signup.credits,
+    validDays: rewards.validDays,
+  };
+}
 
-  const expiresAt = calculateCreditExpirationTime({
-    creditsValidDays: validDays,
+export async function grantForNewUser(params: {
+  userId: string;
+  configs: Record<string, string>;
+  verifiedChallenge?: string;
+  registration?: boolean;
+}) {
+  // Only the registration hook enrolls an account; login/verification never enrolls old users.
+  if (!params.registration) return;
+  if (await freeCreditsBlocked(params.userId, db(), true)) return;
+  const [owner] = await db()
+    .select()
+    .from(user)
+    .where(eq(user.id, params.userId))
+    .limit(1);
+  if (!owner) return;
+  const rewards = await getRegistrationRewards();
+  return grantOnce({
+    userId: owner.id,
+    userEmail: owner.email,
+    transactionNo: `signup-v2:${owner.id}`,
+    credits: rewards.signupCredits,
+    scene: 'signup_v2',
+    description: 'Registration reward',
+    expiresAt: calculateCreditExpirationTime({
+      creditsValidDays: rewards.validDays,
+    }),
   });
+}
 
-  try {
-    return await grant({
-      userId,
-      userEmail,
-      transactionNo,
-      credits,
-      description,
-      scene: CreditTransactionScene.SIGNUP,
-      expiresAt,
-    });
-  } catch (error) {
-    // A concurrent verification request can race the initial lookup. The
-    // unique transaction number makes the database the final idempotency gate.
-    const [concurrentGrant] = await db()
-      .select()
-      .from(credit)
-      .where(eq(credit.transactionNo, transactionNo))
-      .limit(1);
-    if (concurrentGrant) return concurrentGrant;
-    throw error;
-  }
+/** Call only after the server has verified Google token claims and matched the user's email. */
+export async function grantGoogleVerificationReward(userId: string) {
+  if (!GOOGLE_BINDING_REWARDS_ENABLED) return;
+  if (await freeCreditsBlocked(userId)) return;
+  const [signup] = await db()
+    .select()
+    .from(credit)
+    .where(eq(credit.transactionNo, `signup-v2:${userId}`))
+    .limit(1);
+  if (!signup) return;
+  const [owner] = await db()
+    .select()
+    .from(user)
+    .where(eq(user.id, userId))
+    .limit(1);
+  if (!owner?.emailVerified) return;
+  const rewards = await getRegistrationRewards();
+  return grantOnce({
+    userId,
+    userEmail: owner.email,
+    transactionNo: `google-verification-v2:${userId}`,
+    credits: rewards.googleCredits,
+    scene: 'google_verification_v2',
+    description: 'Google email verification reward',
+    expiresAt: calculateCreditExpirationTime({
+      creditsValidDays: rewards.validDays,
+    }),
+  });
 }
 
 // --- History ---
 
 export async function getHistory(userId: string, limit = 50) {
-  return db()
-    .select()
-    .from(credit)
-    .where(and(eq(credit.userId, userId), isNull(credit.deletedAt)))
-    .orderBy(desc(credit.createdAt))
-    .limit(limit);
+  return (await creditHistory({ userId, pageSize: limit })).items;
 }

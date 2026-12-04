@@ -70,7 +70,13 @@
     "test:startup-js": "node scripts/verify-client-startup.mjs",
     "db:generate:offers": "drizzle-kit generate --config=drizzle.offer.config.ts",
     "db:migrate:offers": "node scripts/migrate-welcome-offer.mjs",
-    "test:welcome-offer": "tsx scripts/tests/welcome-offer.test.ts"
+    "test:welcome-offer": "tsx scripts/tests/welcome-offer.test.ts",
+    "db:generate:acquisition": "drizzle-kit generate --config=drizzle.acquisition.config.ts",
+    "db:migrate:acquisition": "node scripts/migrate-acquisition.mjs",
+    "test:acquisition": "tsx scripts/tests/acquisition.test.ts && tsx scripts/tests/acquisition-client.test.ts",
+    "db:generate:notifications": "drizzle-kit generate --config=drizzle.notification.config.ts",
+    "db:migrate:notifications": "node scripts/migrate-notifications.mjs",
+    "test:notifications": "tsx scripts/tests/notifications.test.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": "prettier --write",
@@ -101,6 +107,7 @@
     "@tiptap/react": "^3.30.5",
     "@tiptap/starter-kit": "^3.30.5",
     "@types/mdx": "^2.0.13",
+    "@waffo/pancake-ts": "^0.28.0",
     "aws4fetch": "^1.0.0",
     "better-auth": "^1.6.23",
     "class-variance-authority": "^0.7.1",

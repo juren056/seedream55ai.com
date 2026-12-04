@@ -1,7 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Check, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { Nov10Tools } from '@/components/nov10-tools';
+
+import '@/styles/header-refinement.css';
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,11 +24,21 @@ import {
 export type BananaNavLink = { href: string; label: string };
 type BananaHeaderProps = {
   brand: string;
+  currentPath?: string;
   logo: string;
   navLabel: string;
   links: BananaNavLink[];
   announcement?: { text: string; cta: string; dismiss: string };
-  promotion?: (onDismiss: () => void) => ReactNode;
+  promotion?: (
+    onDismiss: () => void,
+    dismissed: boolean,
+    dismissalReady: boolean
+  ) => ReactNode;
+  beforeNavigation?: ReactNode;
+  enhanced?: boolean;
+  offerBadge?: boolean;
+  offerBadgeLabel?: string;
+  creationLabel?: string;
   loginLabel: string;
   signupLabel: string;
   mobileSignupLabel: string;
@@ -47,12 +61,14 @@ export function BananaHeader(props: BananaHeaderProps) {
     : 'banana21-announcement-dismissed-v1';
   const [menuOpen, setMenuOpen] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [dismissalReady, setDismissalReady] = useState(false);
   useEffect(() => {
     try {
       setBannerDismissed(sessionStorage.getItem(bannerStorageKey) === '1');
     } catch {
       /* Storage is optional. */
     }
+    setDismissalReady(true);
   }, [bannerStorageKey]);
   const dismissBanner = () => {
     setBannerDismissed(true);
@@ -103,9 +119,20 @@ export function BananaHeader(props: BananaHeaderProps) {
       )}
     </button>
   );
+  const badge = (href: string) =>
+    !props.enhanced ? null : href === '/settings/studio' ? (
+      <span aria-hidden="true" className="nov-nav-badge nov-nav-new">
+        {props.activeLanguage === 'es' ? 'Nuevo' : 'New'}
+      </span>
+    ) : href === '/pricing' && props.offerBadge ? (
+      <span aria-hidden="true" className="nov-nav-badge nov-nav-off">
+        {props.offerBadgeLabel || '50% OFF'}
+      </span>
+    ) : null;
   return (
     <>
-      {!bannerDismissed && props.promotion?.(dismissBanner)}
+      {props.promotion?.(dismissBanner, bannerDismissed, dismissalReady)}
+      {props.beforeNavigation}
       {props.announcement && !bannerDismissed && (
         <aside className="banana-announcement">
           <span>{props.announcement.text}</span>
@@ -122,7 +149,7 @@ export function BananaHeader(props: BananaHeaderProps) {
           </button>
         </aside>
       )}
-      <header className="banana-header">
+      <header className="banana-header seedream-refined-header">
         <div className="banana-header-inner">
           <div className="banana-header-brand-group">
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -131,6 +158,9 @@ export function BananaHeader(props: BananaHeaderProps) {
                 aria-label={props.openMenuLabel}
               >
                 <Menu size={20} aria-hidden="true" />
+                {props.offerBadge && (
+                  <span className="nov-mobile-offer-dot" aria-hidden="true" />
+                )}
               </SheetTrigger>
               <SheetContent
                 side="left"
@@ -156,28 +186,49 @@ export function BananaHeader(props: BananaHeaderProps) {
                 </Link>
                 <nav aria-label={props.navLabel} className="banana-sheet-links">
                   {props.links.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
+                    <Fragment key={link.href}>
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        {link.label}
+                        {badge(link.href)}
+                      </Link>
+                      {link.href === '/#tool-generator' && (
+                        <Nov10Tools
+                          language={props.activeLanguage}
+                          mobile
+                          onNavigate={() => setMenuOpen(false)}
+                        />
+                      )}
+                    </Fragment>
                   ))}
                 </nav>
                 <div className="banana-sheet-controls">
                   {themeControl}
                   {languageControl}
                 </div>
-                {!props.account && (
-                  <Link
-                    href="/sign-in?callbackUrl=%2F%23tool-generator"
-                    className="banana-sheet-login"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {props.loginLabel}
-                  </Link>
-                )}
+                <div className="nov-drawer-actions">
+                  {!props.account && (
+                    <Link
+                      href="/sign-in?callbackUrl=%2F%23tool-generator"
+                      className="banana-sheet-login"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {props.loginLabel}
+                    </Link>
+                  )}
+                  {props.enhanced && (
+                    <Link
+                      href="/#tool-generator"
+                      className="banana-button nov-sheet-create"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {props.creationLabel}
+                    </Link>
+                  )}
+                </div>
               </SheetContent>
             </Sheet>
             <Link href="/" className="banana-header-brand">
@@ -187,9 +238,21 @@ export function BananaHeader(props: BananaHeaderProps) {
           </div>
           <nav className="banana-desktop-nav" aria-label={props.navLabel}>
             {props.links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
+              <Fragment key={link.href}>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={
+                    props.currentPath === link.href ? 'page' : undefined
+                  }
+                >
+                  {link.label}
+                  {badge(link.href)}
+                </Link>
+                {link.href === '/#tool-generator' && (
+                  <Nov10Tools language={props.activeLanguage} />
+                )}
+              </Fragment>
             ))}
           </nav>
           <div className="banana-header-actions">

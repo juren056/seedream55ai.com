@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { envConfigs } from '@/config';
 import { getNanoSiteDataFn } from '@/lib/nano-site-data';
 import { nanoSiteRouteOptions } from '@/lib/nano-site-routes';
 import { m } from '@/paraglide/messages.js';
@@ -44,13 +45,15 @@ function BlogPage() {
             </p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
+              {posts.map((post, index) => (
                 <BlogCard
                   key={post.slug}
                   href={`/blog/${post.slug}`}
                   title={post.title}
                   description={post.description}
                   image={post.image}
+                  eager={index === 0}
+                  placeholderLogo={envConfigs.app_logo}
                   date={formatPostDate(post.createdAt, locale)}
                   authorName={post.authorName}
                   authorImage={post.authorImage}

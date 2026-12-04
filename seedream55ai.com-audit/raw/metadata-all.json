@@ -1,0 +1,1407 @@
+[
+  {
+    "description": "Explore Seedream 5.5 creative workflows: photo-to-3D characters, fashion portraits, sketch-to-room concepts, pet art, comics and campaign visuals.",
+    "title": "Seedream 5.5 AI Image Generator & Editor",
+    "url": "https://seedream55ai.com/"
+  },
+  {
+    "description": "探索 Seedream 5.5 创作工作流：照片转 3D 人物、时尚写真、草图转空间、宠物角色、漫画与营销视觉。",
+    "title": "Seedream 5.5 AI 图片生成与编辑工具",
+    "url": "https://seedream55ai.com/zh"
+  },
+  {
+    "description": "Seedream 5.5で写真を3Dキャラクターに、スケッチを部屋の完成イメージに。ファッション、ペット、コミック、広告の制作を試せます。",
+    "title": "Seedream 5.5 AI画像生成・編集",
+    "url": "https://seedream55ai.com/ja"
+  },
+  {
+    "description": "ByteDance Seed introduced Seedream 5.5 on November 9, 2026. The release focuses on repeated edits, native RGBA output and clearer text and materials. Use the examples below to plan a brief and try the available workflow in the Seedream55ai workspace.",
+    "title": "Seedream 5.5 Released (Nov 9, 2026): What's New & How to Use It",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-release"
+  },
+  {
+    "description": "字节跳动 Seed 团队于 2026 年 11 月 9 日发布 Seedream 5.5，重点改进连续编辑、原生 RGBA 输出、小字和材质表现。可参考下方示例编写创作简报，在 Seedream55ai 工作台尝试。",
+    "title": "Seedream 5.5 发布：连续编辑、透明素材与小字海报",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-release"
+  },
+  {
+    "description": "ByteDance Seed は2026年11月9日に Seedream 5.5 を発表しました。繰り返し編集、RGBA 出力、小さな文字と素材の描写が主な更新点です。制作例を参考に、Seedream55ai で使う指示を組み立ててみましょう。",
+    "title": "Seedream 5.5 リリース：繰り返し編集・透過素材・小さな文字",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-release"
+  },
+  {
+    "description": "In its November 9 release, ByteDance Seed said a Pro version would follow. That announcement gave no Pro release date or pricing.",
+    "title": "Seedream 5.5 Pro: Release Updates and Confirmed Details",
+    "url": "https://seedream55ai.com/seedream-5-5-pro"
+  },
+  {
+    "description": "字节跳动 Seed 在 11 月 9 日的发布说明中确认后续会推出 Pro 版本，未公布 Pro 的上线日期、价格或 API 参数。",
+    "title": "Seedream 5.5 Pro 发布进展与已确认信息",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-pro"
+  },
+  {
+    "description": "ByteDance Seed は11月9日の発表で Pro 版を予告しました。その発表では Pro 版の公開日、価格、API の仕様は示されていません。",
+    "title": "Seedream 5.5 Pro の発表と公開情報",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-pro"
+  },
+  {
+    "description": "Explore creative examples for products, edits, transparent assets, posters and portraits. Load a recipe and adapt it to your own brief.",
+    "title": "Seedream 5.5 Examples: Creative Recipes and Prompts",
+    "url": "https://seedream55ai.com/examples"
+  },
+  {
+    "description": "浏览商品图、局部编辑、透明素材、海报和人像示例，载入提示词后按自己的简报调整。",
+    "title": "Seedream 5.5 创作示例与提示词",
+    "url": "https://seedream55ai.com/zh/examples"
+  },
+  {
+    "description": "商品写真、画像編集、透過素材、ポスター、人物の制作例を確認できます。気になるプロンプトを読み込み、目的に合わせて調整してください。",
+    "title": "Seedream 5.5 の制作例とプロンプト",
+    "url": "https://seedream55ai.com/ja/examples"
+  },
+  {
+    "description": "A standard image uses 12 credits and a standard edit with one reference uses 14. The final quote depends on image size, references and output count.",
+    "title": "Seedream 5.5 Price Per Image: Credits and Pack Estimates",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-price-per-image"
+  },
+  {
+    "description": "标准尺寸生成一张图需 12 积分，使用一张参考图编辑需 14 积分。实际报价取决于图片尺寸、参考图和输出数量。",
+    "title": "Seedream 5.5 单图价格与积分估算",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-price-per-image"
+  },
+  {
+    "description": "標準サイズの生成は12クレジット、参考画像1枚を使う標準編集は14クレジットです。画像サイズ、参考画像、出力枚数によって見積もりが変わります。",
+    "title": "Seedream 5.5 の画像1枚あたりの料金とクレジット",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-price-per-image"
+  },
+  {
+    "description": "字节跳动 Seed 团队于 2026 年 11 月 9 日发布 Seedream 5.5，重点改进连续编辑、原生 RGBA 输出、小字和材质表现。可参考下方示例编写创作简报，在 Seedream55ai 工作台尝试。",
+    "title": "Seedream 5.5 怎么用：从提示词到连续编辑",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-how-to-use"
+  },
+  {
+    "description": "Use a sharp product reference with the full silhouette and the readable face of the package. Start with one controlled studio frame before asking for a lifestyle setting.",
+    "title": "Seedream 5.5 Product Photo Generator: Realistic Shots, Clean Labels",
+    "url": "https://seedream55ai.com/seedream-5-5-product-photo"
+  },
+  {
+    "description": "上传能看清轮廓和标签的商品参考图，先制作一张灯光可控的棚拍图。",
+    "title": "Seedream 5.5 商品图",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-product-photo"
+  },
+  {
+    "description": "商品の輪郭とラベルが読める参照画像を用意し、まず照明を調整しやすいスタジオ写真を作ります。",
+    "title": "Seedream 5.5 商品写真",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-product-photo"
+  },
+  {
+    "description": "Start with one clearly separated subject, such as a product cutout, sticker or wordmark. Decide where you will place it before choosing the crop and size.",
+    "title": "Seedream 5.5 Transparent PNG Generator: Check and Export Alpha",
+    "url": "https://seedream55ai.com/seedream-5-5-transparent-png"
+  },
+  {
+    "description": "选一个容易分离的主体，例如商品、贴纸或字标，先确定使用场景和画幅。",
+    "title": "Seedream 5.5 透明 PNG",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-transparent-png"
+  },
+  {
+    "description": "背景から分離しやすい商品やステッカーを選び、使う場所と比率を決めます。",
+    "title": "Seedream 5.5 透過 PNG",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-transparent-png"
+  },
+  {
+    "description": "Define one recognizable character before building a set. Keep its silhouette, face, outfit and palette consistent across the poses.",
+    "title": "AI Transparent Sticker Generator with Seedream 5.5",
+    "url": "https://seedream55ai.com/transparent-sticker-generator"
+  },
+  {
+    "description": "先确定一个容易识别的角色，再制作表情或动作套图。",
+    "title": "Seedream 5.5 透明贴纸",
+    "url": "https://seedream55ai.com/zh/transparent-sticker-generator"
+  },
+  {
+    "description": "セットを作る前に、シルエットや配色で見分けやすいキャラクターを決めます。",
+    "title": "Seedream 5.5 透過ステッカー",
+    "url": "https://seedream55ai.com/ja/transparent-sticker-generator"
+  },
+  {
+    "description": "Start with an original wordmark or symbol. Use the fewest elements you need and put the exact spelling in quotes.",
+    "title": "Transparent Logo Generator: Seedream 5.5 Lettering & Marks",
+    "url": "https://seedream55ai.com/transparent-logo-generator"
+  },
+  {
+    "description": "从原创字标或标志开始，用引号写出准确拼写。",
+    "title": "Seedream 5.5 透明 Logo",
+    "url": "https://seedream55ai.com/zh/transparent-logo-generator"
+  },
+  {
+    "description": "オリジナルの文字や記号を用意し、正確なつづりを引用符で囲みます。",
+    "title": "Seedream 5.5 透過ロゴ",
+    "url": "https://seedream55ai.com/ja/transparent-logo-generator"
+  },
+  {
+    "description": "Separate the headline, subtitle, date and footer in the brief. Give each a priority and a fixed location so they remain distinct.",
+    "title": "Seedream 5.5 Poster Generator: Sharp Headlines & Small Text",
+    "url": "https://seedream55ai.com/seedream-5-5-poster-generator"
+  },
+  {
+    "description": "把主标题、副标题、日期和页脚分开，指定每一行的位置和大小。",
+    "title": "Seedream 5.5 小字海报",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-poster-generator"
+  },
+  {
+    "description": "見出し、日付、補足を別々の行にして、位置と大きさを指定します。",
+    "title": "Seedream 5.5 文字入りポスター",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-poster-generator"
+  },
+  {
+    "description": "Start from a result or a reference you can reuse. Give the first revision a single goal, such as changing the optical glass color or softening the shadows.",
+    "title": "Seedream 5.5 Multi-Turn Editing: Refine One Image Across Rounds",
+    "url": "https://seedream55ai.com/seedream-5-5-multi-turn-editing"
+  },
+  {
+    "description": "从可以复用的结果或参考图开始，每轮只设一个编辑目标。",
+    "title": "Seedream 5.5 连续编辑",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-multi-turn-editing"
+  },
+  {
+    "description": "再利用できる出力や参照画像を選び、最初の編集では変更を一つに絞ります。",
+    "title": "Seedream 5.5 画像の繰り返し編集",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-multi-turn-editing"
+  },
+  {
+    "description": "Upload a photo you have permission to edit. A clear adult portrait with an unobstructed face gives you a better reference for pose and identity.",
+    "title": "Seedream 5.5 Portrait Editor: Natural Skin, Same Face",
+    "url": "https://seedream55ai.com/seedream-5-5-portrait-editor"
+  },
+  {
+    "description": "上传有权编辑的清晰人像参考图，确保脸部没有遮挡。",
+    "title": "Seedream 5.5 人像编辑",
+    "url": "https://seedream55ai.com/zh/seedream-5-5-portrait-editor"
+  },
+  {
+    "description": "編集する権利のある写真を用意します。顔が隠れていない画像を選びます。",
+    "title": "Seedream 5.5 ポートレート編集",
+    "url": "https://seedream55ai.com/ja/seedream-5-5-portrait-editor"
+  },
+  {
+    "description": "Start with a product reference and a square brief. Keep the complete item inside the frame, with room around the silhouette.",
+    "title": "AI Ecommerce Main Image Generator (Seedream 5.5): Marketplace-Ready",
+    "url": "https://seedream55ai.com/ai-ecommerce-main-image"
+  },
+  {
+    "description": "上传清晰商品参考图，主体完整入镜。先做干净的方形白底图。",
+    "title": "Seedream 5.5 电商主图",
+    "url": "https://seedream55ai.com/zh/ai-ecommerce-main-image"
+  },
+  {
+    "description": "全体が写る商品画像を用意し、余白のある正方形に構図を整えます。",
+    "title": "Seedream 5.5 EC 商品メイン画像",
+    "url": "https://seedream55ai.com/ja/ai-ecommerce-main-image"
+  },
+  {
+    "description": "Start with one clearly separated subject, such as a product cutout, sticker or wordmark. Decide where you will place it before choosing the crop and size.",
+    "title": "Transparent background prompts | Seedream 5.5",
+    "url": "https://seedream55ai.com/prompts/transparent-assets"
+  },
+  {
+    "description": "Start from a result or a reference you can reuse. Give the first revision a single goal, such as changing the optical glass color or softening the shadows.",
+    "title": "Change and Keep editing prompts | Seedream 5.5",
+    "url": "https://seedream55ai.com/prompts/multi-round-editing"
+  },
+  {
+    "description": "Separate the headline, subtitle, date and footer in the brief. Give each a priority and a fixed location so they remain distinct.",
+    "title": "Posters and small text prompts | Seedream 5.5",
+    "url": "https://seedream55ai.com/prompts/small-text"
+  },
+  {
+    "description": "Compare Seedream 5.5 and Nano Banana 2.1 by inputs, output formats and the kind of review each project needs.",
+    "title": "Seedream 5.5 vs Nano Banana 2.1: Workflows, Settings and How to Compare",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-vs-nano-banana-2-1"
+  },
+  {
+    "description": "按输入条件、输出格式和项目所需的检查项对比 Seedream 5.5 与 Nano Banana 2.1，并了解如何复现测试。",
+    "title": "Seedream 5.5 与 Nano Banana 2.1 对比：工作流程、设置与验证方法",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-nano-banana-2-1"
+  },
+  {
+    "description": "入力条件、出力形式、制作時の確認項目をもとに Seedream 5.5 と Nano Banana 2.1 を比較し、同じ条件で試す方法を紹介します。",
+    "title": "Seedream 5.5 と Nano Banana 2.1 の比較：制作手順、設定と確認方法",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-nano-banana-2-1"
+  },
+  {
+    "description": "Compare Seedream 5.5 and GPT Image 2.5 by inputs, output formats and the kind of review each project needs.",
+    "title": "Seedream 5.5 vs GPT Image 2.5: Workflows, Settings and How to Compare",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-vs-gpt-image-2-5"
+  },
+  {
+    "description": "按输入条件、输出格式和项目所需的检查项对比 Seedream 5.5 与 GPT Image 2.5，并了解如何复现测试。",
+    "title": "Seedream 5.5 与 GPT Image 2.5 对比：工作流程、设置与验证方法",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-gpt-image-2-5"
+  },
+  {
+    "description": "入力条件、出力形式、制作時の確認項目をもとに Seedream 5.5 と GPT Image 2.5 を比較し、同じ条件で試す方法を紹介します。",
+    "title": "Seedream 5.5 と GPT Image 2.5 の比較：制作手順、設定と確認方法",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-gpt-image-2-5"
+  },
+  {
+    "description": "Compare Seedream 5.5 and Seedream 5.0 Pro by inputs, output formats and the kind of review each project needs.",
+    "title": "Seedream 5.5 vs Seedream 5.0 Pro: Workflows, Settings and How to Compare",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-vs-seedream-5-0-pro"
+  },
+  {
+    "description": "按输入条件、输出格式和项目所需的检查项对比 Seedream 5.5 与 Seedream 5.0 Pro，并了解如何复现测试。",
+    "title": "Seedream 5.5 与 Seedream 5.0 Pro 对比：工作流程、设置与验证方法",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-seedream-5-0-pro"
+  },
+  {
+    "description": "入力条件、出力形式、制作時の確認項目をもとに Seedream 5.5 と Seedream 5.0 Pro を比較し、同じ条件で試す方法を紹介します。",
+    "title": "Seedream 5.5 と Seedream 5.0 Pro の比較：制作手順、設定と確認方法",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-seedream-5-0-pro"
+  },
+  {
+    "description": "Compare Seedream 5.5 and Midjourney by inputs, output formats and the kind of review each project needs.",
+    "title": "Seedream 5.5 vs Midjourney: Workflows, Settings and How to Compare",
+    "url": "https://seedream55ai.com/blog/seedream-5-5-vs-midjourney"
+  },
+  {
+    "description": "按输入条件、输出格式和项目所需的检查项对比 Seedream 5.5 与 Midjourney，并了解如何复现测试。",
+    "title": "Seedream 5.5 与 Midjourney 对比：工作流程、设置与验证方法",
+    "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-midjourney"
+  },
+  {
+    "description": "入力条件、出力形式、制作時の確認項目をもとに Seedream 5.5 と Midjourney を比較し、同じ条件で試す方法を紹介します。",
+    "title": "Seedream 5.5 と Midjourney の比較：制作手順、設定と確認方法",
+    "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-midjourney"
+  },
+  {
+    "description": "Understand website credits, subscription plans and direct API costs for Seedream 5.5 workflows. Check model-specific quotes before buying or generating.",
+    "title": "Seedream 5.5 Pricing: Credits, Plans & API Costs",
+    "url": "https://seedream55ai.com/pricing"
+  },
+  {
+    "description": "了解 Seedream 5.5 创作中的网站积分、订阅套餐与 API 成本。购买或生成前核对模型专属报价。",
+    "title": "Seedream 5.5 价格：积分、套餐与 API 成本",
+    "url": "https://seedream55ai.com/zh/pricing"
+  },
+  {
+    "description": "Seedream 5.5のサイト内クレジット、定期プラン、提供元APIの直接料金の違いを解説します。購入・生成前にモデル別の見積もりをご確認ください。",
+    "title": "Seedream 5.5の料金・クレジット・プラン",
+    "url": "https://seedream55ai.com/ja/pricing"
+  },
+  {
+    "description": "Adapt original Seedream 5.5 prompts for product photos, readable posters, reference edits and scientific schematics. Copy a brief and review it step by step.",
+    "title": "Seedream 5.5 Prompts: Products, Posters & Reference Edits",
+    "url": "https://seedream55ai.com/prompts"
+  },
+  {
+    "description": "使用原创 Seedream 5.5 提示词规划商品照、文字海报、参考图编辑与科研示意图。复制说明，调整细节，并按检查清单逐步审核。",
+    "title": "Seedream 5.5 提示词：商品、海报与参考图编辑",
+    "url": "https://seedream55ai.com/zh/prompts"
+  },
+  {
+    "description": "商品写真、文字入りポスター、参考画像の編集、研究の模式図などに使えるプロンプト例。制作案をコピーし、目的に合わせて調整できます。",
+    "title": "Seedream 5.5のプロンプト集：商品・ポスター・画像編集",
+    "url": "https://seedream55ai.com/ja/prompts"
+  },
+  {
+    "description": "Copy Seedream poster prompts for event flyers, café menus, book covers and product ads. Review exact wording, aspect ratios and labeled editing examples.",
+    "title": "Seedream Poster Prompts: Events, Menus & Ad Examples",
+    "url": "https://seedream55ai.com/prompts/poster"
+  },
+  {
+    "description": "Plan Seedream product photography with six briefs for jewelry, glass, shoes, packaging and studio scenes. Compare reference edits with new product concepts.",
+    "title": "Seedream Product Photography Prompts: Light & Materials",
+    "url": "https://seedream55ai.com/prompts/product"
+  },
+  {
+    "description": "Use Seedream typography prompts for headline changes, bilingual layouts, packaging and display lettering. Copy briefs and check every word before publishing.",
+    "title": "Seedream Typography Prompts: Hierarchy & Text Checks",
+    "url": "https://seedream55ai.com/prompts/typography"
+  },
+  {
+    "description": "Build Seedream infographic prompts from supplied facts: six process, classroom and comparison briefs with exact labels, copyable prompts and accuracy checks.",
+    "title": "Seedream Infographic Prompts: Processes & Teaching Cards",
+    "url": "https://seedream55ai.com/prompts/infographic"
+  },
+  {
+    "description": "Copy six Seedream ecommerce briefs for product listings, detail crops, seasonal ads and packaging localization. Preserve your SKU and verify every claim.",
+    "title": "Seedream Ecommerce Prompts: Listings, Details & Ads",
+    "url": "https://seedream55ai.com/prompts/ecommerce"
+  },
+  {
+    "description": "ui prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+    "title": "AI Image ui Prompts and Examples",
+    "url": "https://seedream55ai.com/prompts/ui"
+  },
+  {
+    "description": "illustration prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+    "title": "AI Image illustration Prompts and Examples",
+    "url": "https://seedream55ai.com/prompts/illustration"
+  },
+  {
+    "description": "photography prompt examples with copy-ready instructions, reference images, and practical generation workflows.",
+    "title": "AI Image photography Prompts and Examples",
+    "url": "https://seedream55ai.com/prompts/photography"
+  },
+  {
+    "description": "Write Seedream prompts for Chinese headlines, labels and bilingual posters. Specify exact copy, layout and margins, then proofread every output.",
+    "title": "Seedream Chinese Text Prompts: Posters & Layouts",
+    "url": "https://seedream55ai.com/prompts/chinese"
+  },
+  {
+    "description": "为 Seedream 编写中文标题、标签和双语海报提示词：指定准确文案、布局与留白，逐字检查实际输出。",
+    "title": "Seedream 中文文字提示词：海报与排版",
+    "url": "https://seedream55ai.com/zh/prompts/chinese"
+  },
+  {
+    "description": "中国語の見出し、ラベル、バイリンガル ポスター用の Seedream プロンプトを作成します。正確なコピー、レイアウト、余白を指定して、すべての出力を校正します。",
+    "title": "Seedream 中国語テキストのプロンプト: ポスターとレイアウト",
+    "url": "https://seedream55ai.com/ja/prompts/chinese"
+  },
+  {
+    "description": "Explore ten focused AI image, video and editing tools in one clear creative workspace.",
+    "title": "AI Image and Video Tools | AI Image",
+    "url": "https://seedream55ai.com/tools"
+  },
+  {
+    "description": "在一个清晰的创作空间中探索十个专注的 AI 图片、视频和图片处理工具。",
+    "title": "AI 图片与视频工具中心 | AI Image",
+    "url": "https://seedream55ai.com/zh/tools"
+  },
+  {
+    "description": "画像生成、ポスター制作、商品写真、サムネイル、背景除去など、目的に合う画像ツールを選べます。",
+    "title": "AI画像ツール一覧 | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/tools"
+  },
+  {
+    "description": "Compare image generation and editing models, then open a dedicated generator with accurate inputs, limits, and credit pricing.",
+    "title": "AI Image Models for Generation & Editing | Seedream 5.5",
+    "url": "https://seedream55ai.com/models"
+  },
+  {
+    "description": "按生成、参考编辑和画幅要求比较模型。进入专属工作台后，可以确认输入限制和本次积分报价。",
+    "title": "按任务选择图片模型 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/models"
+  },
+  {
+    "description": "画像生成、参照画像を使った編集、構図に適したモデルを比較できます。各制作画面で入力条件と必要なクレジットを確認してください。",
+    "title": "目的に合う画像モデルを選ぶ | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/models"
+  },
+  {
+    "description": "Generate or edit detailed campaign images with rich prompt control. Use the dedicated GPT Image 2.5 Flare workflow with accurate inputs, reference limits, and server-verified credit pricing.",
+    "title": "GPT Image 2.5 Flare Image Generator & Editor | Seedream 5.5",
+    "url": "https://seedream55ai.com/gpt-image-2-5-flare"
+  },
+  {
+    "description": "用 GPT Image 2.5 Flare 生成或修改广告创意。先选择画幅和质量，再逐项检查构图、文字与商品细节。",
+    "title": "GPT Image 2.5 Flare 图片生成与编辑",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-flare"
+  },
+  {
+    "description": "GPT Image 2.5 Flare で広告素材の候補を作成・編集できます。縦横比と品質を選び、構図、文字、商品の細部を順に確認します。",
+    "title": "GPT Image 2.5 Flare の画像生成と編集",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-flare"
+  },
+  {
+    "description": "Create and revise images with an independent Sunburst endpoint and price. Use the dedicated GPT Image 2.5 Sunburst workflow with accurate inputs, reference limits, and server-verified credit pricing.",
+    "title": "GPT Image 2.5 Sunburst Image Generator & Editor | Seedream 5.5",
+    "url": "https://seedream55ai.com/gpt-image-2-5-sunburst"
+  },
+  {
+    "description": "用 GPT Image 2.5 Sunburst 生成图片或修改参考图。可以明确要求只调整背景、光线或局部细节，再与源图对照。",
+    "title": "GPT Image 2.5 Sunburst 图片生成与编辑",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-sunburst"
+  },
+  {
+    "description": "GPT Image 2.5 Sunburst で画像を生成し、参照画像を編集できます。背景、照明、一部の細部など変更する範囲を指定し、元画像と見比べます。",
+    "title": "GPT Image 2.5 Sunburst の画像生成と編集",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-sunburst"
+  },
+  {
+    "description": "Generate or edit high-resolution images with verified registry settings. Use the dedicated Seedream 5.0 Pro workflow with accurate inputs, reference limits, and server-verified credit pricing.",
+    "title": "Seedream 5.0 Pro Image Generator & Editor | Seedream 5.5",
+    "url": "https://seedream55ai.com/seedream-5-pro"
+  },
+  {
+    "description": "使用 Seedream 5.0 Pro 生成高分辨率图片，或以参考图为起点修改商品、材质与构图。提交前可查看积分报价。",
+    "title": "Seedream 5.0 Pro 图片生成与编辑",
+    "url": "https://seedream55ai.com/zh/seedream-5-pro"
+  },
+  {
+    "description": "Seedream 5.0 Pro で高解像度の画像を生成し、参照画像を使って商品、質感、構図を調整できます。実行前に必要なクレジットを確認できます。",
+    "title": "Seedream 5.0 Pro の画像生成と編集",
+    "url": "https://seedream55ai.com/ja/seedream-5-pro"
+  },
+  {
+    "description": "Use the dedicated pro endpoint for controlled generation and reference edits. Use the dedicated FLUX.2 [pro] workflow with accurate inputs, reference limits, and server-verified credit pricing.",
+    "title": "FLUX.2 [pro] Image Generator & Editor | Seedream 5.5",
+    "url": "https://seedream55ai.com/flux-2-pro"
+  },
+  {
+    "description": "使用 FLUX.2 [pro] 探索构图、材质和灯光方向。参考编辑前，先在提示词里写清哪些特征需要保留。",
+    "title": "FLUX.2 [pro] 图片生成与编辑",
+    "url": "https://seedream55ai.com/zh/flux-2-pro"
+  },
+  {
+    "description": "FLUX.2 [pro] で構図、質感、光の当て方を検討できます。参照画像を編集するときは、残したい特徴を指示に含めます。",
+    "title": "FLUX.2 [pro] の画像生成と編集",
+    "url": "https://seedream55ai.com/ja/flux-2-pro"
+  },
+  {
+    "description": "Compare GPT Image 2.5 Flare and Sunburst by speed, editing precision, quality controls, and workflow. Then test either model in the same generator.",
+    "title": "GPT Image 2.5 Flare vs Sunburst: Compare & Test Both",
+    "url": "https://seedream55ai.com/gpt-image-2-5-flare-vs-sunburst"
+  },
+  {
+    "description": "在同一工作台分别运行 Flare 和 Sunburst，使用相同输入比较构图、局部编辑和细节。",
+    "title": "GPT Image 2.5 Flare 与 Sunburst 对比",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-flare-vs-sunburst"
+  },
+  {
+    "description": "同じ画面から Flare と Sunburst を切り替え、同じ入力で構図、部分編集、細部を見比べます。",
+    "title": "GPT Image 2.5 Flare と Sunburst の比較",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-flare-vs-sunburst"
+  },
+  {
+    "description": "Upload a product photo, describe the new setting, and edit it with GPT Image 2.5 Sunburst while keeping product geometry, labels, and brand details explicit.",
+    "title": "GPT Image 2.5 Product Photo Editor – Edit Product Images",
+    "url": "https://seedream55ai.com/gpt-image-2-5-product-photo-editor"
+  },
+  {
+    "description": "使用商品参考图重新布置背景或调整光线，同时要求保留标签、结构与材质。",
+    "title": "GPT Image 2.5 商品图编辑器",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-product-photo-editor"
+  },
+  {
+    "description": "商品の参照画像を使って背景や照明を変え、ラベル、形状、質感を維持するよう指定します。",
+    "title": "GPT Image 2.5 の商品画像エディター",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-product-photo-editor"
+  },
+  {
+    "description": "Create poster concepts with GPT Image 2.5 Flare. Define headline, hierarchy, format, imagery, and safe margins, then inspect typography before export.",
+    "title": "GPT Image 2.5 Poster Generator – Create Poster Concepts",
+    "url": "https://seedream55ai.com/gpt-image-2-5-poster-generator"
+  },
+  {
+    "description": "从海报构图、准确文字和层级要求出发，生成活动或商品海报草稿。",
+    "title": "GPT Image 2.5 海报生成器",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-poster-generator"
+  },
+  {
+    "description": "構図、掲載する文字、情報の優先順位を指定し、イベントや商品のポスター案を作成します。",
+    "title": "GPT Image 2.5 のポスター生成",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-poster-generator"
+  },
+  {
+    "description": "Build a high-resolution GPT Image 2.5 workflow: generate the composition, inspect details, then upscale and verify a true 4K export.",
+    "title": "GPT Image 2.5 4K Generator – High-Resolution Workflow",
+    "url": "https://seedream55ai.com/gpt-image-2-5-4k-generator"
+  },
+  {
+    "description": "在工作台查看模型支持的画幅和质量选项，并确认生成图片是否适合用作大尺寸交付。",
+    "title": "GPT Image 2.5 4K 图片生成指南",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-4k-generator"
+  },
+  {
+    "description": "モデルが対応する縦横比と品質を確認し、大きなサイズで納品できるかを判断します。",
+    "title": "GPT Image 2.5 の 4K 画像制作ガイド",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-4k-generator"
+  },
+  {
+    "description": "See the official GPT Image 2.5 Flare and Sunburst token rates, understand what changes real image cost, and test the workflow with visible site credits.",
+    "title": "GPT Image 2.5 API Pricing: Flare vs Sunburst Costs",
+    "url": "https://seedream55ai.com/gpt-image-2-5-api-pricing"
+  },
+  {
+    "description": "区分服务商 API 的计费方式与本站的积分报价，运行前在工作台确认所选参数的价格。",
+    "title": "GPT Image 2.5 API 定价与积分",
+    "url": "https://seedream55ai.com/zh/gpt-image-2-5-api-pricing"
+  },
+  {
+    "description": "提供元の API 料金と当サイトのクレジットを区別し、選んだ設定の見積もりを実行前に確認します。",
+    "title": "GPT Image 2.5 の API 料金とクレジット",
+    "url": "https://seedream55ai.com/ja/gpt-image-2-5-api-pricing"
+  },
+  {
+    "description": "Choose an available model and turn a prompt into a new image. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Image Generator Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-image-generator"
+  },
+  {
+    "description": "用文字描述主体、构图和光线，生成图片并检查输出。",
+    "title": "AI 图片生成器",
+    "url": "https://seedream55ai.com/zh/ai-image-generator"
+  },
+  {
+    "description": "被写体、構図、光を文章で指定し、生成した画像を確認します。",
+    "title": "AI画像ジェネレーター",
+    "url": "https://seedream55ai.com/ja/ai-image-generator"
+  },
+  {
+    "description": "Upload reference images, choose an editing model, and describe the change. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Image Editor Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-image-editor"
+  },
+  {
+    "description": "上传参考图，指明要改的内容与应保留的细节。",
+    "title": "AI 图片编辑器",
+    "url": "https://seedream55ai.com/zh/ai-image-editor"
+  },
+  {
+    "description": "参照画像をアップロードし、変更する箇所と残す部分を指定します。",
+    "title": "AI画像編集",
+    "url": "https://seedream55ai.com/ja/ai-image-editor"
+  },
+  {
+    "description": "Apply a solid, gradient, uploaded, or generated scene behind a subject. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Background Changer Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/background-changer"
+  },
+  {
+    "description": "将主体放在纯色、渐变或新场景中。",
+    "title": "更换图片背景",
+    "url": "https://seedream55ai.com/zh/background-changer"
+  },
+  {
+    "description": "被写体を単色、グラデーション、別の風景に重ねます。",
+    "title": "画像の背景変更",
+    "url": "https://seedream55ai.com/ja/background-changer"
+  },
+  {
+    "description": "Create a product shadow with visible direction, blur, opacity, and offset controls. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Add Shadow to Image Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/add-shadow-to-image"
+  },
+  {
+    "description": "调整阴影的透明度、模糊和偏移。",
+    "title": "给图片添加阴影",
+    "url": "https://seedream55ai.com/zh/add-shadow-to-image"
+  },
+  {
+    "description": "影の濃さ、ぼかし、位置を調整します。",
+    "title": "画像に影を追加",
+    "url": "https://seedream55ai.com/ja/add-shadow-to-image"
+  },
+  {
+    "description": "Relight a photo with a selected lighting setup and optional direction. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Relight Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-relight"
+  },
+  {
+    "description": "选择光线方向和氛围，检查主体的颜色与阴影。",
+    "title": "AI 图片打光",
+    "url": "https://seedream55ai.com/zh/ai-relight"
+  },
+  {
+    "description": "光の向きと雰囲気を選び、被写体の色と影を確認します。",
+    "title": "AI画像の照明調整",
+    "url": "https://seedream55ai.com/ja/ai-relight"
+  },
+  {
+    "description": "Mark an unwanted object and remove only the selected area. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Object Remover Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/remove-object-from-photo"
+  },
+  {
+    "description": "框选要移除的物体，并检查填补区域的边缘。",
+    "title": "图片物体移除",
+    "url": "https://seedream55ai.com/zh/remove-object-from-photo"
+  },
+  {
+    "description": "消す範囲を選び、補完された部分の境界を確認します。",
+    "title": "写真から物体を消す",
+    "url": "https://seedream55ai.com/ja/remove-object-from-photo"
+  },
+  {
+    "description": "Paint a mask and replace the selected region from a local description. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Inpainting Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-inpainting"
+  },
+  {
+    "description": "标记需要替换的区域，并描述填补内容。",
+    "title": "AI 局部重绘",
+    "url": "https://seedream55ai.com/zh/ai-inpainting"
+  },
+  {
+    "description": "置き換える部分を選択し、追加したい内容を指定します。",
+    "title": "AI部分修正",
+    "url": "https://seedream55ai.com/ja/ai-inpainting"
+  },
+  {
+    "description": "Choose new boundaries and extend an image without stretching the original. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Image Extender Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-image-extender"
+  },
+  {
+    "description": "扩展画布边界，保留原图的尺寸和构图。",
+    "title": "AI 图片扩展",
+    "url": "https://seedream55ai.com/zh/ai-image-extender"
+  },
+  {
+    "description": "元画像を引き伸ばさず、キャンバスの外側を補います。",
+    "title": "画像の外側を拡張",
+    "url": "https://seedream55ai.com/ja/ai-image-extender"
+  },
+  {
+    "description": "Upscale an image at 2× or 4× and compare the output dimensions. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Image Upscaler Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-image-upscaler"
+  },
+  {
+    "description": "以 2 倍或 4 倍放大图片，并比较输出尺寸。",
+    "title": "AI 图片放大",
+    "url": "https://seedream55ai.com/zh/ai-image-upscaler"
+  },
+  {
+    "description": "画像を2倍または4倍に拡大し、出力サイズを比較します。",
+    "title": "AI画像アップスケーラー",
+    "url": "https://seedream55ai.com/ja/ai-image-upscaler"
+  },
+  {
+    "description": "Arrange, hide, lock, reorder, and adjust the opacity of image layers. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Image Layers Editor Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/image-layers-editor"
+  },
+  {
+    "description": "排列、隐藏、锁定图层并调整透明度。",
+    "title": "图片图层编辑器",
+    "url": "https://seedream55ai.com/zh/image-layers-editor"
+  },
+  {
+    "description": "レイヤーの順番、表示、ロック、不透明度を調整します。",
+    "title": "画像のレイヤー編集",
+    "url": "https://seedream55ai.com/ja/image-layers-editor"
+  },
+  {
+    "description": "Place editable text with independent size, color, alignment, and position. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Add Text to Image Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/add-text-to-image"
+  },
+  {
+    "description": "放置独立的文字图层，调整大小、颜色和位置。",
+    "title": "给图片加字",
+    "url": "https://seedream55ai.com/zh/add-text-to-image"
+  },
+  {
+    "description": "文字を別レイヤーに置き、サイズ、色、位置を調整します。",
+    "title": "画像に文字を入れる",
+    "url": "https://seedream55ai.com/ja/add-text-to-image"
+  },
+  {
+    "description": "Crop, rotate, resize, and export an image in one focused workspace. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Online Image Editor Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/online-image-editor"
+  },
+  {
+    "description": "在浏览器中调整裁剪、旋转和翻转，再导出文件。",
+    "title": "在线图片编辑器",
+    "url": "https://seedream55ai.com/zh/online-image-editor"
+  },
+  {
+    "description": "ブラウザーで画像を切り抜き、回転、反転して書き出します。",
+    "title": "オンライン画像編集",
+    "url": "https://seedream55ai.com/ja/online-image-editor"
+  },
+  {
+    "description": "Queue multiple images, follow item-level progress, and retry failed items only. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Batch Image Editor Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/batch-image-editor"
+  },
+  {
+    "description": "为一组图片选择相同的处理操作，逐张检查结果。",
+    "title": "批量图片编辑",
+    "url": "https://seedream55ai.com/zh/batch-image-editor"
+  },
+  {
+    "description": "同じ処理を複数の画像に適用し、個別に結果を確認します。",
+    "title": "画像の一括編集",
+    "url": "https://seedream55ai.com/ja/batch-image-editor"
+  },
+  {
+    "description": "Export one design to platform sizes with contain, cover, or image extension. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Image Resizer Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/image-resizer"
+  },
+  {
+    "description": "设置目标宽高和适配方式，预览后导出。",
+    "title": "图片尺寸调整",
+    "url": "https://seedream55ai.com/zh/image-resizer"
+  },
+  {
+    "description": "幅と高さ、配置方法を指定して、プレビューしてから書き出します。",
+    "title": "画像サイズ変更",
+    "url": "https://seedream55ai.com/ja/image-resizer"
+  },
+  {
+    "description": "Set a brand name, logo, colors, and fonts for reusable designs. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Brand Kit Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/brand-kit"
+  },
+  {
+    "description": "在一个项目里保存配色、标志和风格方向。",
+    "title": "品牌素材包",
+    "url": "https://seedream55ai.com/zh/brand-kit"
+  },
+  {
+    "description": "配色、ロゴ、制作の方向性をまとめて管理します。",
+    "title": "ブランドキット",
+    "url": "https://seedream55ai.com/ja/brand-kit"
+  },
+  {
+    "description": "Create a selected set of white, studio, lifestyle, and ad-layout product images. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Product Image Set Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/product-image-set-generator"
+  },
+  {
+    "description": "从同一件商品生成白底图、场景图或广告构图。",
+    "title": "商品套图生成",
+    "url": "https://seedream55ai.com/zh/product-image-set-generator"
+  },
+  {
+    "description": "同じ商品から白背景、使用シーン、広告向けの画像を作ります。",
+    "title": "商品画像セット作成",
+    "url": "https://seedream55ai.com/ja/product-image-set-generator"
+  },
+  {
+    "description": "Vectorize an image into editable SVG paths. Upload PNG, JPG, or WebP artwork, inspect the result, and download the traced vector file.",
+    "title": "Vectorize Image Online - PNG/JPG to Editable SVG",
+    "url": "https://seedream55ai.com/image-to-svg"
+  },
+  {
+    "description": "将适合追踪轮廓的图片转换成矢量图。",
+    "title": "图片转 SVG",
+    "url": "https://seedream55ai.com/zh/image-to-svg"
+  },
+  {
+    "description": "輪郭を追跡しやすい画像をベクター形式に変換します。",
+    "title": "画像を SVG に変換",
+    "url": "https://seedream55ai.com/ja/image-to-svg"
+  },
+  {
+    "description": "Paste or upload safe SVG markup, recolor it, resize it, and export SVG. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "SVG Editor Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/svg-editor"
+  },
+  {
+    "description": "预览和调整 SVG 的颜色与尺寸。",
+    "title": "SVG 编辑器",
+    "url": "https://seedream55ai.com/zh/svg-editor"
+  },
+  {
+    "description": "SVG をプレビューし、色やサイズを調整します。",
+    "title": "SVG エディター",
+    "url": "https://seedream55ai.com/ja/svg-editor"
+  },
+  {
+    "description": "Create a logo brief from brand, industry, style, and graphic type. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "AI Logo Generator Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/ai-logo-generator"
+  },
+  {
+    "description": "用名称和风格说明探索字标、图标和组合标志。",
+    "title": "AI 标志生成器",
+    "url": "https://seedream55ai.com/zh/ai-logo-generator"
+  },
+  {
+    "description": "名前とデザインの指示から文字ロゴやアイコンの案を作ります。",
+    "title": "AIロゴジェネレーター",
+    "url": "https://seedream55ai.com/ja/ai-logo-generator"
+  },
+  {
+    "description": "Choose a visual template, fill its fields, preview it, and continue editing. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Design Templates Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/templates"
+  },
+  {
+    "description": "用预设版式开始商品、活动与社交素材设计。",
+    "title": "设计模板",
+    "url": "https://seedream55ai.com/zh/templates"
+  },
+  {
+    "description": "商品、イベント、SNS 向けに用意された配置から始めます。",
+    "title": "デザインテンプレート",
+    "url": "https://seedream55ai.com/ja/templates"
+  },
+  {
+    "description": "Draw or upload a sketch and pass it as the actual generation reference. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Sketch to Image Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/sketch-to-image"
+  },
+  {
+    "description": "上传草图或在画布上绘制，作为布局参考。",
+    "title": "草图生成图片",
+    "url": "https://seedream55ai.com/zh/sketch-to-image"
+  },
+  {
+    "description": "アップロードしたスケッチやキャンバスに描いた絵を構図の参考にします。",
+    "title": "スケッチから画像を生成",
+    "url": "https://seedream55ai.com/ja/sketch-to-image"
+  },
+  {
+    "description": "Place numbered notes, arrows, boxes, and brush marks before applying edits. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Annotate & Edit Image Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/annotate-image-edit"
+  },
+  {
+    "description": "用框、箭头或画笔标记修改区域。",
+    "title": "标注并编辑图片",
+    "url": "https://seedream55ai.com/zh/annotate-image-edit"
+  },
+  {
+    "description": "四角、矢印、ブラシで変更する場所を示します。",
+    "title": "画像に印を付けて編集",
+    "url": "https://seedream55ai.com/ja/annotate-image-edit"
+  },
+  {
+    "description": "Build a reusable prompt recipe from variables and share a redacted copy. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Prompt Builder & Sharing Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/prompt-builder"
+  },
+  {
+    "description": "整理可复用的创作指令，再检查分享内容。",
+    "title": "提示词制作与分享",
+    "url": "https://seedream55ai.com/zh/prompt-builder"
+  },
+  {
+    "description": "再利用できる指示を組み立て、共有前に内容を確認します。",
+    "title": "プロンプトの作成と共有",
+    "url": "https://seedream55ai.com/ja/prompt-builder"
+  },
+  {
+    "description": "Build a visible sequence of image steps with per-step cost and results. Open a task-specific workspace with visible controls, result preview, and clear processing costs.",
+    "title": "Image Workflow Builder Online | Seedream 5.5",
+    "url": "https://seedream55ai.com/image-workflow-builder"
+  },
+  {
+    "description": "按顺序准备编辑、增强和导出步骤，并检查各步成本。",
+    "title": "图片工作流编排",
+    "url": "https://seedream55ai.com/zh/image-workflow-builder"
+  },
+  {
+    "description": "編集、画質調整、書き出しを順に組み立て、各工程の費用を確認します。",
+    "title": "画像ワークフローの作成",
+    "url": "https://seedream55ai.com/ja/image-workflow-builder"
+  },
+  {
+    "description": "Upload your design, choose a shirt color, adjust print placement, and export an 1800px PNG mockup in your browser.",
+    "title": "Shirt Mockup Generator - Preview Your Design on a T-Shirt | AI Image Studio",
+    "url": "https://seedream55ai.com/shirt-mockup-generator"
+  },
+  {
+    "description": "上传图案、选择衣服颜色、调整印花位置，在浏览器导出高清 PNG 样机。",
+    "title": "T 恤样机生成器 – 上传设计并预览效果 | AI Image Studio",
+    "url": "https://seedream55ai.com/zh/shirt-mockup-generator"
+  },
+  {
+    "description": "デザインをアップロードし、シャツの色を選択し、プリントの配置を調整して、ブラウザーで 1800 ピクセルの PNG モックアップをエクスポートします。",
+    "title": "Tシャツモックアップ作成ツール | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/shirt-mockup-generator"
+  },
+  {
+    "description": "Create pixel art from an upload or text prompt, adjust grid and color levels, and export a crisp PNG.",
+    "title": "Pixel Art Generator - Create Grid-Clean Sprites | AI Image Studio",
+    "url": "https://seedream55ai.com/pixel-art-generator"
+  },
+  {
+    "description": "上传图片或输入文字制作像素画，自选网格和色彩层级，导出清晰 PNG。",
+    "title": "像素画生成器 – 控制网格与颜色并导出 PNG | AI Image Studio",
+    "url": "https://seedream55ai.com/zh/pixel-art-generator"
+  },
+  {
+    "description": "アップロードまたはテキスト プロンプトからピクセル アートを作成し、グリッドとカラー レベルを調整して、鮮明な PNG をエクスポートします。",
+    "title": "AIドット絵ジェネレーター | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/pixel-art-generator"
+  },
+  {
+    "description": "Create event, promotional and editorial poster concepts with exact headline input and practical layout, style and aspect-ratio controls.",
+    "title": "AI Poster Generator with Accurate Text | AI Image",
+    "url": "https://seedream55ai.com/ai-poster-generator"
+  },
+  {
+    "description": "输入准确标题，通过实用的布局、风格和比例控制，生成活动、促销和编辑类海报概念。",
+    "title": "文字准确的 AI 海报生成器 | AI Image",
+    "url": "https://seedream55ai.com/zh/ai-poster-generator"
+  },
+  {
+    "description": "正確な見出し入力と実用的なレイアウト、スタイル、アスペクト比のコントロールを使用して、イベント、プロモーション、エディトリアルのポスターのコンセプトを作成します。",
+    "title": "AIポスター作成ツール | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/ai-poster-generator"
+  },
+  {
+    "description": "Generate polished product-photo concepts from a detailed product description, commercial setting, lighting direction and output format with AI Image.",
+    "title": "AI Product Photo Generator for Commercial Scenes | AI Image",
+    "url": "https://seedream55ai.com/ai-product-photo-generator"
+  },
+  {
+    "description": "根据详细商品描述、商业场景、光线方向和输出比例，使用 AI Image 生成精致产品摄影概念。",
+    "title": "商业场景 AI 产品图生成器 | AI Image",
+    "url": "https://seedream55ai.com/zh/ai-product-photo-generator"
+  },
+  {
+    "description": "AI Image を使用して、詳細な製品説明、商用設定、照明方向、出力形式から洗練された製品写真のコンセプトを生成します。",
+    "title": "AI商品写真ジェネレーター | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/ai-product-photo-generator"
+  },
+  {
+    "description": "Create original 16:9 YouTube thumbnail concepts with a clear focal subject, readable title, curiosity hook and mobile-first visual controls.",
+    "title": "AI YouTube Thumbnail Generator | AI Image",
+    "url": "https://seedream55ai.com/ai-youtube-thumbnail-generator"
+  },
+  {
+    "description": "用明确主体、好奇钩子、可读标题和移动端视觉控制，生成原创 16:9 YouTube 缩略图。",
+    "title": "AI YouTube 缩略图生成器 | AI Image",
+    "url": "https://seedream55ai.com/zh/ai-youtube-thumbnail-generator"
+  },
+  {
+    "description": "明確な焦点となる主題、読みやすいタイトル、興味を引くフック、モバイル ファーストのビジュアル コントロールを備えたオリジナルの 16:9 YouTube サムネイル コンセプトを作成します。",
+    "title": "AI YouTubeサムネイル作成ツール | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/ai-youtube-thumbnail-generator"
+  },
+  {
+    "description": "Review the Wan 3.0 text-to-video endpoint, duration, aspect ratios, audio and task workflow. Distinguish provider capabilities, site settings and preview sources.",
+    "title": "Wan 3.0: Model Guide, Parameters & Video Workflow",
+    "url": "https://seedream55ai.com/wan-3-0"
+  },
+  {
+    "description": "了解 Wan 3.0 文生视频端点、时长、画幅、音频及异步任务流程。区分提供方能力、本站实际设置和演示素材来源。",
+    "title": "Wan 3.0：模型说明、参数与视频流程",
+    "url": "https://seedream55ai.com/zh/wan-3-0"
+  },
+  {
+    "description": "公開されている Wan 3.0 プレビュー ビデオを視聴し、公式モデル API、ライセンスおよび可用性の更新をカバーする事実確認済みのリリース トラッカーに従ってください。",
+    "title": "Wan 3.0 プレビューおよびリリース トラッカー |ビデオデモ",
+    "url": "https://seedream55ai.com/ja/wan-3-0"
+  },
+  {
+    "description": "Estimate draft and final-render costs with editable assumptions. The calculator works; Draft-to-Final generation is unavailable pending API verification.",
+    "title": "Seedance 2.5 Draft Mode Calculator & API Status",
+    "url": "https://seedream55ai.com/seedance-2-5-draft-mode"
+  },
+  {
+    "description": "使用可编辑假设估算草稿与最终渲染费用。计算器可用，Draft-to-Final 生成尚待 API 验证，当前不可提交生成。",
+    "title": "Seedance 2.5 Draft Mode 费用计算器与 API 状态",
+    "url": "https://seedream55ai.com/zh/seedance-2-5-draft-mode"
+  },
+  {
+    "description": "低解像度のドラフトを比較し、必要なクレジットと最終出力の条件を見積もります。ドラフトから最終出力に進む API の提供状況も確認できます。",
+    "title": "Seedance 2.5 ドラフトモード | 480p の試作と最終出力の計画",
+    "url": "https://seedream55ai.com/ja/seedance-2-5-draft-mode"
+  },
+  {
+    "description": "Upload a photo, remove its background and inspect the transparent PNG using an interactive before-and-after reveal.",
+    "title": "AI Image Background Remover with Transparent PNG",
+    "url": "https://seedream55ai.com/image-background-remover"
+  },
+  {
+    "description": "上传图片并去除背景，通过可拖动的前后对比检查透明 PNG。",
+    "title": "AI 图片去背景工具 | 透明 PNG 下载",
+    "url": "https://seedream55ai.com/zh/image-background-remover"
+  },
+  {
+    "description": "写真をアップロードし、その背景を削除し、インタラクティブな前後の表示を使用して透明な PNG を検査します。",
+    "title": "透明PNGによるAI画像背景除去ツール",
+    "url": "https://seedream55ai.com/ja/image-background-remover"
+  },
+  {
+    "description": "Remove the viral matcha-green filter from photos with AI. Restore natural skin tones, neutral whites and realistic colors while preserving the original scene.",
+    "title": "Remove Matcha Filter Online with AI | Natural Color Restorer",
+    "url": "https://seedream55ai.com/remove-matcha-filter"
+  },
+  {
+    "description": "在线去除照片中的抹茶绿滤镜，用 AI 还原自然肤色、中性白色与真实色彩，同时尽量保持人物、背景和构图不变。",
+    "title": "AI 去抹茶滤镜在线工具｜还原自然肤色与白平衡",
+    "url": "https://seedream55ai.com/zh/remove-matcha-filter"
+  },
+  {
+    "description": "AI で写真からウイルスの抹茶グリーンフィルターを除去します。元のシーンを維持しながら、自然な肌のトーン、ニュートラルな白、リアルな色を復元します。",
+    "title": "写真の緑かぶりを補正するAIツール | Seedream55ai",
+    "url": "https://seedream55ai.com/ja/remove-matcha-filter"
+  },
+  {
+    "description": "Plan a Seedream API workflow with verified model identifiers, server-side credentials, reference inputs, task status and cost checks before submission.",
+    "title": "Seedream API Integration Guide: Tasks, References & Costs",
+    "url": "https://seedream55ai.com/api"
+  },
+  {
+    "description": "规划 Seedream API 工作流：核实模型标识、服务端凭证、参考图输入、任务状态，并在提交前检查成本。",
+    "title": "Seedream API 接入指南：任务、参考图与成本",
+    "url": "https://seedream55ai.com/zh/api"
+  },
+  {
+    "description": "検証済みのモデル識別子、サーバー側認証情報、参照入力、タスク ステータス、コスト チェックを送信前に使用して、Seedream API ワークフローを計画します。",
+    "title": "Seedream API 統合ガイド: タスク、参照、コスト",
+    "url": "https://seedream55ai.com/ja/api"
+  },
+  {
+    "description": "Prepare image prompts for free and explore account credit options. Check your balance, available model and live quote before generating.",
+    "title": "Seedream 5.5 Free Options: Prompts & Account Credits",
+    "url": "https://seedream55ai.com/free"
+  },
+  {
+    "description": "免费准备图片提示词，了解账户积分与奖励选项。生成前查看实际余额、可用模型和实时报价。",
+    "title": "Seedream 5.5 免费选项：提示词与账户积分",
+    "url": "https://seedream55ai.com/zh/free"
+  },
+  {
+    "description": "無料で画像プロンプトを準備し、アカウント クレジット オプションを検討します。生成する前に残高、利用可能なモデル、ライブ見積りを確認してください。",
+    "title": "Seedream 5.5 無料オプション: プロンプトとアカウント クレジット",
+    "url": "https://seedream55ai.com/ja/free"
+  },
+  {
+    "description": "Draft conceptual scientific figures with structured Seedream 5.5 prompts. Plan panels and arrows, verify labels, separate real data and keep editable sources.",
+    "title": "Seedream 5.5 Scientific Figures: Prompts & Review",
+    "url": "https://seedream55ai.com/scientific-figures"
+  },
+  {
+    "description": "使用结构化 Seedream 5.5 提示词起草概念科研配图。规划分区与箭头、核对标签、区分真实数据，并保留可编辑源文件。",
+    "title": "Seedream 5.5 科研配图：提示词与审核流程",
+    "url": "https://seedream55ai.com/zh/scientific-figures"
+  },
+  {
+    "description": "構造化された Seedream 5.5 prompt を使用して概念的な科学図を草案します。パネルと矢印を計画し、ラベルを確認し、実際のデータを分離し、編集可能なソースを保持します。",
+    "title": "Seedream 5.5 科学的数値: プロンプトとレビュー",
+    "url": "https://seedream55ai.com/ja/scientific-figures"
+  },
+  {
+    "description": "Edit reference images in the Seedream 5.5 workspace. Upload a reference, describe what to change and keep, then review the output settings and credit quote.",
+    "title": "Seedream 5.5 Editor: Plan Reference Image Edits",
+    "url": "https://seedream55ai.com/editor"
+  },
+  {
+    "description": "在 Seedream 5.5 工作台编辑参考图。上传图片，说明要修改和保留的内容，再查看输出设置与积分报价。",
+    "title": "Seedream 5.5 编辑器：规划参考图片编辑",
+    "url": "https://seedream55ai.com/zh/editor"
+  },
+  {
+    "description": "Seedream 5.5 のワークスペースで参考画像を編集できます。画像をアップロードし、変える部分と残す部分を指定して、出力設定と必要なクレジットを確認してください。",
+    "title": "Seedream 5.5 エディター: プラン参照画像の編集",
+    "url": "https://seedream55ai.com/ja/editor"
+  },
+  {
+    "description": "Prepare your first Seedream 5.5 image: choose a task, write a brief, add references and review text and identity before saving the final result.",
+    "title": "How to Use Seedream 5.5: Prompt, Edit & Review",
+    "url": "https://seedream55ai.com/guide"
+  },
+  {
+    "description": "为首次 Seedream 5.5 创作选择任务、编写说明、准备参考图，并学会在保存成品前检查文字、主体一致性和编辑结果。",
+    "title": "如何使用 Seedream 5.5：提示词、编辑与检查",
+    "url": "https://seedream55ai.com/zh/guide"
+  },
+  {
+    "description": "最初の Seedream 5.5 画像を準備します。最終結果を保存する前に、タスクを選択し、概要を書き、参照を追加し、テキストとアイデンティティを確認します。",
+    "title": "Seedream 5.5 の使用方法: プロンプト、編集、レビュー",
+    "url": "https://seedream55ai.com/ja/guide"
+  },
+  {
+    "description": "Evaluate external MCP image tools for Seedream workflows. Check tool identity, permissions, provider model, reference privacy, task status and billing.",
+    "title": "Seedream MCP Workflow Guide: Tools, Permissions & Costs",
+    "url": "https://seedream55ai.com/mcp"
+  },
+  {
+    "description": "评估用于 Seedream 工作流的外部 MCP 图片工具：检查工具身份、权限、真实模型、参考图隐私、任务状态与计费。",
+    "title": "Seedream MCP 工作流指南：工具、权限与成本",
+    "url": "https://seedream55ai.com/zh/mcp"
+  },
+  {
+    "description": "Seedream ワークフロー用の外部 MCP 画像ツールを評価します。ツールの ID、権限、プロバイダー モデル、参照のプライバシー、タスクのステータス、請求を確認します。",
+    "title": "Seedream MCP ワークフロー ガイド: ツール、権限、コスト",
+    "url": "https://seedream55ai.com/ja/mcp"
+  },
+  {
+    "description": "Prepare original Seedream 5.5 logo concepts with a clear brief, reusable prompts and small-size review. Plan vector finishing and practical export checks.",
+    "title": "Seedream 5.5 Logo Prompts: Create and Review a Mark",
+    "url": "https://seedream55ai.com/logo"
+  },
+  {
+    "description": "用明确的品牌任务、原创提示词和小尺寸审校准备 Seedream 5.5 Logo 方案，了解矢量整理、透明导出与图标文件检查。",
+    "title": "Seedream 5.5 Logo 提示词：原创图标设计与审校",
+    "url": "https://seedream55ai.com/zh/logo"
+  },
+  {
+    "description": "明確な概要、再利用可能なプロンプト、および小規模なレビューを使用して、オリジナルの Seedream 5.5 ロゴ コンセプトを準備します。ベクターの仕上げと実際のエクスポート チェックを計画します。",
+    "title": "Seedream 5.5 ロゴ プロンプト: マークの作成と確認",
+    "url": "https://seedream55ai.com/ja/logo"
+  },
+  {
+    "description": "Learn Seedream prompting, reference editing, model selection and account credits with practical steps and reusable examples.",
+    "title": "Seedream Guides: Models, Prompts and Creative Workflows",
+    "url": "https://seedream55ai.com/blog"
+  },
+  {
+    "description": "学习 Seedream 提示词、参考图编辑、模型选择与积分规则，用具体步骤推进创作。",
+    "title": "Seedream 创作指南：模型、提示词与编辑流程",
+    "url": "https://seedream55ai.com/zh/blog"
+  },
+  {
+    "description": "Seedreamのプロンプト、参考画像の編集、モデルの選び方、クレジットを実用的な手順で解説します。",
+    "title": "Seedreamガイド：モデル・プロンプト・制作手順",
+    "url": "https://seedream55ai.com/ja/blog"
+  },
+  {
+    "description": "Write product-photo prompts with a reusable subject, lighting and composition brief. Preserve references and review images before listing them.",
+    "title": "Seedream 5.5 Product Photo Prompts: A Reusable Brief",
+    "url": "https://seedream55ai.com/blog/product-photo-prompts"
+  },
+  {
+    "description": "用主体、光线与构图编写商品图提示词，明确参考图保留规则，检查包装、比例和细节后再用于产品展示。",
+    "title": "Seedream 5.5 商品图提示词：可复用的任务描述",
+    "url": "https://seedream55ai.com/zh/blog/product-photo-prompts"
+  },
+  {
+    "description": "再利用可能な主題、照明、構成の概要を使用して、商品写真のプロンプトを作成します。参考資料を保存し、出品する前に画像を確認してください。",
+    "title": "Seedream 5.5 Product 写真プロンプト: 再利用可能なブリーフ",
+    "url": "https://seedream55ai.com/ja/blog/product-photo-prompts"
+  },
+  {
+    "description": "Plan exact wording, hierarchy and spacing in AI images. Learn how to inspect generated lettering and finish accurate text in editable layers.",
+    "title": "Readable Text in AI Images: A Seedream 5.5 Prompt Guide",
+    "url": "https://seedream55ai.com/blog/readable-text-in-ai-images"
+  },
+  {
+    "description": "先确定准确文案，再安排 AI 图片中的层级、留白与字体。逐字检查生成文字，并用可编辑图层完成重要排版。",
+    "title": "AI 图片文字清晰指南：Seedream 5.5 提示词与排版",
+    "url": "https://seedream55ai.com/zh/blog/readable-text-in-ai-images"
+  },
+  {
+    "description": "AI 画像内の正確な文言、階層、間隔を計画します。生成されたレタリングを検査し、編集可能なレイヤーで正確なテキストを仕上げる方法を学びます。",
+    "title": "AI 画像内の可読テキスト: Seedream 5.5 Prompt ガイド",
+    "url": "https://seedream55ai.com/ja/blog/readable-text-in-ai-images"
+  },
+  {
+    "description": "Prepare character references, define fixed details and review a Seedream 5.5 image series. Reduce conflicting instructions across poses and scenes.",
+    "title": "Consistent Characters: Seedream 5.5 Reference Image Guide",
+    "url": "https://seedream55ai.com/blog/consistent-characters"
+  },
+  {
+    "description": "整理角色参考图，区分固定身份与场景变化，逐项检查 Seedream 5.5 系列图片，减少姿势和环境修改中的描述冲突。",
+    "title": "角色一致性指南：Seedream 5.5 参考图准备与编辑",
+    "url": "https://seedream55ai.com/zh/blog/consistent-characters"
+  },
+  {
+    "description": "キャラクターリファレンスを準備し、修正された詳細を定義し、Seedream 5.5 画像シリーズを確認します。ポーズやシーン間で矛盾する指示を減らします。",
+    "title": "一貫した文字: Seedream 5.5 参考画像ガイド",
+    "url": "https://seedream55ai.com/ja/blog/consistent-characters"
+  },
+  {
+    "description": "Choose AI image dimensions for web, social and print. Understand aspect ratio, pixels, cropping, transparency and final-file checks.",
+    "title": "AI Image Export: Resolution, Aspect Ratio and File Format",
+    "url": "https://seedream55ai.com/blog/image-export-resolution"
+  },
+  {
+    "description": "按网站、社交平台和印刷位置选择 AI 图片尺寸，理解画幅、像素、裁切与透明格式，并检查实际导出文件。",
+    "title": "AI 图片导出指南：分辨率、画幅与文件格式",
+    "url": "https://seedream55ai.com/zh/blog/image-export-resolution"
+  },
+  {
+    "description": "Web、ソーシャル、印刷用の AI 画像のサイズを選択します。アスペクト比、ピクセル、トリミング、透明度、最終ファイルのチェックについて理解します。",
+    "title": "AI 画像のエクスポート: 解像度、アスペクト比、ファイル形式",
+    "url": "https://seedream55ai.com/ja/blog/image-export-resolution"
+  },
+  {
+    "description": "Organise input permissions, provider terms, visible marks and AI image provenance before commercial delivery. Keep a clear record with the final file.",
+    "title": "AI Images: Commercial Use, Watermarks and Review Records",
+    "url": "https://seedream55ai.com/blog/commercial-use-and-watermarks"
+  },
+  {
+    "description": "商业交付前分别检查输入授权、服务商条款、可见标记和 AI 图片来源信息，给最终文件保留清楚的制作与审校记录。",
+    "title": "AI 图片商用、水印与交付审查记录",
+    "url": "https://seedream55ai.com/zh/blog/commercial-use-and-watermarks"
+  },
+  {
+    "description": "商用配信前に、入力許可、プロバイダー条件、目に見えるマーク、AI 画像の出所を整理します。最終ファイルに明確な記録を残してください。",
+    "title": "AI 画像: 商用利用、ウォーターマーク、レビュー記録",
+    "url": "https://seedream55ai.com/ja/blog/commercial-use-and-watermarks"
+  },
+  {
+    "description": "How Seedream 5.5 collects, uses, shares, retains, and protects account, generation, payment, and analytics data.",
+    "title": "Privacy Policy",
+    "url": "https://seedream55ai.com/privacy-policy"
+  },
+  {
+    "description": "Seedream 5.5 如何收集、使用、共享、保留并保护账号、生成、支付和分析数据。",
+    "title": "隐私政策",
+    "url": "https://seedream55ai.com/zh/privacy-policy"
+  },
+  {
+    "description": "アカウント、生成、決済、アクセス解析に関する情報の収集・利用・共有・保存と、お客様の選択について。",
+    "title": "プライバシーポリシー",
+    "url": "https://seedream55ai.com/ja/privacy-policy"
+  },
+  {
+    "description": "Terms governing accounts, AI generation, subscriptions, credits, payments, and acceptable use of Seedream 5.5.",
+    "title": "Terms of Service",
+    "url": "https://seedream55ai.com/terms-of-service"
+  },
+  {
+    "description": "适用于 Seedream 5.5 账号、AI 生成、订阅、积分、支付和合理使用的服务条款。",
+    "title": "服务条款",
+    "url": "https://seedream55ai.com/zh/terms-of-service"
+  },
+  {
+    "description": "Seedream55ai.com のアカウント、画像生成・編集、定期プラン、クレジットと決済に関する利用条件。",
+    "title": "Seedream55ai.com 利用規約",
+    "url": "https://seedream55ai.com/ja/terms-of-service"
+  },
+  {
+    "description": "Rules for subscription cancellation, refunds, credits, payment disputes, and billing support at Seedream 5.5.",
+    "title": "Refund and Cancellation Policy",
+    "url": "https://seedream55ai.com/refund-policy"
+  },
+  {
+    "description": "Seedream 5.5 关于订阅取消、退款、积分、支付争议和账单支持的规则。",
+    "title": "退款与取消政策",
+    "url": "https://seedream55ai.com/zh/refund-policy"
+  },
+  {
+    "description": "定期プランの解約、返金、クレジット、決済紛争、請求に関するサポートについて。",
+    "title": "返金・解約ポリシー",
+    "url": "https://seedream55ai.com/ja/refund-policy"
+  },
+  {
+    "description": "Contact our service for account, billing, privacy, and technical support.",
+    "title": "Contact Us",
+    "url": "https://seedream55ai.com/contact"
+  },
+  {
+    "description": "联系本站，获取账号、账单、隐私和技术支持。",
+    "title": "联系我们",
+    "url": "https://seedream55ai.com/zh/contact"
+  },
+  {
+    "description": "アカウント、料金、返金、プライバシー、技術的な問題のお問い合わせ。",
+    "title": "お問い合わせ",
+    "url": "https://seedream55ai.com/ja/contact"
+  },
+  {
+    "description": "Learn why seedream55ai.com exists, how the independent studio approaches AI Image generation, editing, examples and user privacy.",
+    "title": "About seedream55ai.com",
+    "url": "https://seedream55ai.com/about"
+  },
+  {
+    "description": "了解独立平台 seedream55ai.com 为什么存在，以及我们如何处理 AI Image 生成、编辑、案例与用户隐私。",
+    "title": "关于 seedream55ai.com",
+    "url": "https://seedream55ai.com/zh/about"
+  },
+  {
+    "description": "Seedream 5.5の独立した画像制作サービス、制作例の扱い、プライバシーと運営方針について。",
+    "title": "このサイトについて | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/about"
+  },
+  {
+    "description": "A repeatable Seedream review protocol for prompt fidelity, reference edits, text accuracy, output files and total task cost. No invented benchmark rankings.",
+    "title": "Seedream evaluation method: image quality, edits and costs",
+    "url": "https://seedream55ai.com/evaluation-method"
+  },
+  {
+    "description": "可复用的 Seedream 评估流程，检查提示词符合度、参考图保留、文字准确性、原始文件和任务总成本，不编造模型跑分与排名。",
+    "title": "Seedream 评估方法：图片质量、参考图编辑与成本",
+    "url": "https://seedream55ai.com/zh/evaluation-method"
+  },
+  {
+    "description": "プロンプトへの忠実さ、参考画像の編集、文字、出力ファイル、必要クレジットを確認する手順。架空のランキングは使用しません。",
+    "title": "Seedreamの検証方法：画質・編集・コスト",
+    "url": "https://seedream55ai.com/ja/evaluation-method"
+  },
+  {
+    "description": "Start a Seedream creative task with a clear brief, choose generation or reference editing, review the quote and refine one problem at a time.",
+    "title": "Seedream Image Creation and Editing: A Practical First Workflow | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-getting-started"
+  },
+  {
+    "description": "用清晰简报开始 Seedream 创作，区分生成与参考图编辑，核对报价，再围绕具体问题修改。",
+    "title": "Seedream 图片生成与编辑入门：从简报到第一次修改 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-getting-started"
+  },
+  {
+    "description": "目的の整理からプロンプト、参考画像、必要クレジットの確認、結果の修正まで。最初の一枚をつくる手順です。",
+    "title": "Seedreamの使い方：画像生成・参考画像編集の基本 | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-getting-started"
+  },
+  {
+    "description": "Use the live Seedream workspace for generation and reference editing. Compare connected models by references, output settings and the current credit quote.",
+    "title": "Seedream Model Guide: 5.5, 5.0 Pro, 5.0 Lite and 4.5 | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-model-guide"
+  },
+  {
+    "description": "在已上线的 Seedream 工作台生成和编辑图片，根据参考图、输出设置与实时积分报价选择已连接模型。",
+    "title": "Seedream 系列模型指南：5.5、5.0 Pro、5.0 Lite 与 4.5 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-model-guide"
+  },
+  {
+    "description": "制作の目的、参考画像、対応サイズ、必要クレジットからモデルを選ぶ方法。公式の機能情報と当サイトの利用状況を分けて確認します。",
+    "title": "Seedreamモデルガイド：5.5・5.0 Pro・Lite・4.5 | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-model-guide"
+  },
+  {
+    "description": "Turn an adult portrait into a collectible character concept with a clear identity reference, material brief and full-body framing checklist.",
+    "title": "Seedream Photo to 3D Figurine: A Reference Editing Brief | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-photo-to-3d-figurine"
+  },
+  {
+    "description": "以成年人物照片为参考，规划收藏手办概念图，说明身份保留项、材质、姿态与完整取景。",
+    "title": "Seedream 照片转 3D 手办：身份、材质与全身构图提示词 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-photo-to-3d-figurine"
+  },
+  {
+    "description": "人物写真の特徴、服装、素材、飾り方を指定して、3Dフィギュア風の画像を検討する手順。",
+    "title": "写真から3Dフィギュア風の画像をつくる | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-photo-to-3d-figurine"
+  },
+  {
+    "description": "Plan an adult fashion portrait edit with a specific outfit, photographic lighting and a short identity-preservation list.",
+    "title": "Seedream Fashion Portrait Prompts: Outfit, Light and Identity | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-fashion-portrait-prompts"
+  },
+  {
+    "description": "从成年人物参考出发，规划服装、表情与摄影光线，并用简短保留清单检查身份。",
+    "title": "Seedream 时尚写真提示词：服装、光线与身份保留 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-fashion-portrait-prompts"
+  },
+  {
+    "description": "成人の参考写真から、服装、表情、背景、光を具体的に指定し、その人らしさを確認する制作ガイド。",
+    "title": "Seedreamでファッションポートレートをつくる | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-fashion-portrait-prompts"
+  },
+  {
+    "description": "Create English and Chinese poster concepts with a locked copy sheet, one visual hierarchy and character-by-character review.",
+    "title": "Seedream Bilingual Poster Guide: Exact Text and Clear Hierarchy | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-bilingual-poster-guide"
+  },
+  {
+    "description": "先锁定中英文文案，再安排海报层级、构图与逐字检查，让画面服务于真实信息。",
+    "title": "Seedream 中英文海报创作：准确文案与清晰层级 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-bilingual-poster-guide"
+  },
+  {
+    "description": "正確な文言、読み順、配置を指定して多言語ポスターを制作し、書体と可読性を確認する方法。",
+    "title": "多言語ポスターの文字とレイアウトを整える | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-bilingual-poster-guide"
+  },
+  {
+    "description": "Understand Seedream account credits, one-time packs, monthly subscriptions and generation quotes without mixing website credits with provider API prices.",
+    "title": "Seedream Credits and Plans: Budget for Tasks, Not Promised Images | Seedream 5.5",
+    "url": "https://seedream55ai.com/blog/seedream-credits-and-plans"
+  },
+  {
+    "description": "理解账户积分、一次性积分包、月度订阅与单次生成报价，区分网站积分和提供商 API 费用。",
+    "title": "Seedream 积分与套餐：按任务预算，不按承诺成品数预算 | Seedream 5.5",
+    "url": "https://seedream55ai.com/zh/blog/seedream-credits-and-plans"
+  },
+  {
+    "description": "買い切りパック、月額・年額プラン、タスクの見積もり、有効期限と更新条件を確認するガイド。",
+    "title": "Seedreamのクレジットと料金プランの選び方 | Seedream 5.5",
+    "url": "https://seedream55ai.com/ja/blog/seedream-credits-and-plans"
+  },
+  {
+    "description": "Seedream 5.5で写真を3Dキャラクターに、スケッチを部屋の完成イメージに。ファッション、ペット、コミック、広告の制作を試せます。",
+    "title": "Seedream 5.5 AI画像生成・編集",
+    "url": "https://seedream55ai.com/ja/"
+  },
+  {
+    "description": "探索 Seedream 5.5 创作工作流：照片转 3D 人物、时尚写真、草图转空间、宠物角色、漫画与营销视觉。",
+    "title": "Seedream 5.5 AI 图片生成与编辑工具",
+    "url": "https://seedream55ai.com/zh/"
+  }
+]

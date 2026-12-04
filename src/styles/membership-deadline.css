@@ -1,0 +1,185 @@
+.membership-deadline {
+  --deal-ink: #123043;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  color: var(--deal-ink);
+  background:
+    radial-gradient(ellipse at 0 0, #55e5ef 0, transparent 52%),
+    linear-gradient(115deg, #d7faff, #dce4ff 64%, #c8b6f5);
+  box-shadow: 0 16px 36px #071c3626;
+}
+.membership-deadline::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: 320px;
+  height: 320px;
+  right: -110px;
+  top: -190px;
+  border: 1px solid #ffffffb3;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px #ffffff1a,
+    0 0 0 48px #ffffff12;
+}
+.membership-deadline__offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 26px;
+  border-right: 1px dashed #12304355;
+}
+.membership-deadline__seal {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #ffffff66;
+  transform: rotate(-9deg);
+}
+.membership-deadline__discount {
+  display: grid;
+  line-height: 1;
+  gap: 6px;
+}
+.membership-deadline__discount > strong {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.membership-deadline__discount strong span {
+  font-size: 32px;
+}
+.membership-deadline__discount > span {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.membership-deadline__message h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.membership-deadline__message h3 svg {
+  flex-shrink: 0;
+}
+.membership-deadline__message p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.membership-deadline__message small {
+  display: block;
+  max-width: 42ch;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #304961;
+}
+.membership-deadline__clock {
+  position: relative;
+}
+.membership-deadline__clock > p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.membership-deadline__digits {
+  display: flex;
+  gap: 8px;
+}
+.membership-deadline__digits > div {
+  display: grid;
+  min-width: 62px;
+  text-align: center;
+  gap: 6px;
+}
+.membership-deadline__digits strong {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #0d1c31;
+  color: #f0fcff;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 5px 9px #10263a26;
+}
+.membership-deadline__digits span {
+  font-size: 10px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .membership-deadline {
+    grid-template-columns: auto 1fr;
+    padding: 24px;
+    gap: 22px;
+  }
+  .membership-deadline__clock {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px dashed #12304344;
+  }
+  .membership-deadline__clock > p {
+    margin: 0;
+  }
+}
+@media (max-width: 520px) {
+  .membership-deadline {
+    padding: 22px 18px;
+    gap: 18px 14px;
+  }
+  .membership-deadline__offer {
+    padding-right: 14px;
+  }
+  .membership-deadline__seal {
+    display: none;
+  }
+  .membership-deadline__discount > strong {
+    font-size: 48px;
+  }
+  .membership-deadline__discount strong span {
+    font-size: 24px;
+  }
+  .membership-deadline__message h3 {
+    font-size: 18px;
+  }
+  .membership-deadline__message p {
+    font-size: 12px;
+  }
+  .membership-deadline__clock {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .membership-deadline__digits {
+    width: 100%;
+    gap: 10px;
+    justify-content: center;
+  }
+  .membership-deadline__digits > div {
+    width: 72px;
+  }
+}

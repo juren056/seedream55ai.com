@@ -16,6 +16,10 @@ const procEnv: Record<string, string | undefined> =
 const publicEnv = (key: string) => metaEnv[key] ?? procEnv[key];
 
 export const envConfigs: Record<string, string> = {
+  seedream55_layerize_enabled:
+    publicEnv('VITE_SEEDREAM55_LAYERIZE_ENABLED') ?? 'false',
+  seedream55_workflows_v2_enabled:
+    publicEnv('VITE_SEEDREAM55_WORKFLOWS_V2_ENABLED') ?? 'false',
   // App (public)
   app_url: publicEnv('VITE_APP_URL') ?? 'http://localhost:3000',
   app_name: publicEnv('VITE_APP_NAME') ?? 'Seedream 5.5',
@@ -47,6 +51,10 @@ export const envConfigs: Record<string, string> = {
   stripe_secret_key: procEnv.STRIPE_SECRET_KEY ?? '',
   stripe_publishable_key: procEnv.STRIPE_PUBLISHABLE_KEY ?? '',
   stripe_signing_secret: procEnv.STRIPE_SIGNING_SECRET ?? '',
+  waffo_private_key: procEnv.WAFFO_PRIVATE_KEY ?? '',
+  waffo_merchant_id: procEnv.WAFFO_MERCHANT_ID ?? '',
+  waffo_store_id: procEnv.WAFFO_STORE_ID ?? '',
+  waffo_environment: procEnv.WAFFO_ENVIRONMENT ?? '',
 
   // Payment - PayPal
   paypal_client_id: procEnv.PAYPAL_CLIENT_ID ?? '',

@@ -1,6 +1,17 @@
 import { envConfigs } from '@/config';
 import { TARGET_IMAGE_MODEL_NAME } from '@/config/brand';
 import { pricingCatalog } from '@/config/pricing';
+import { launchUseCases, seedreamReleasePath } from '@/config/seedream-launch';
+import { SEEDREAM_IMAGE_PACK } from '@/lib/seedream-image-pack';
+
+const launchLinks = () => [
+  `- [Seedream 5.5 release notes](${absolute(seedreamReleasePath)}): release details and practical workflows.`,
+  ...launchUseCases.map(
+    ([path, , label]) =>
+      `- [${label}](${absolute('/' + path)}): examples and a ready-to-load brief.`
+  ),
+  `- [Creative examples](${absolute('/examples')}): browse images and their starting prompts.`,
+];
 
 export const AGENT_DOCUMENT_PATHS = [
   '/llms.txt',
@@ -13,7 +24,7 @@ export const AGENT_DOCUMENT_PATHS = [
   '/prompts.md',
 ] as const;
 
-const reviewedOn = '2026-10-27';
+const reviewedOn = '2026-11-21';
 const siteUrl = envConfigs.app_url.replace(/\/$/, '');
 const absolute = (path: string) => `${siteUrl}${path}`;
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -22,6 +33,11 @@ const monthlyIds = [
   'starter_monthly',
   'creator_monthly',
   'pro_monthly',
+] as const;
+const annualIds = [
+  'starter_yearly_v2',
+  'creator_yearly_v2',
+  'pro_yearly_v2',
 ] as const;
 const prepaidIds = [
   'starter_prepaid_monthly',
@@ -51,7 +67,7 @@ const sourceLinks = [
 ];
 
 const targetAvailability = () =>
-  'The Seedream 5.5 workspace is live for text-to-image generation and reference-image editing. Sign in, choose a connected model, review the current credit quote and submit your task.';
+  'The Seedream 5.5 workspace is live for text-to-image generation and reference-image editing. Seedream 5.5 is selected by default for a new brief in the main generator. Sign in, review the current credit quote and submit your task.';
 
 export function buildIndexMarkdown() {
   return [
@@ -64,7 +80,6 @@ export function buildIndexMarkdown() {
     '## Current model availability',
     '',
     targetAvailability(),
-    'Seedream 5.5 is the independent website product name. Provider integrations and task records identify the underlying endpoint; the website brand does not establish a separate provider model release.',
     '',
     '## Creative workflows',
     '',
@@ -72,8 +87,6 @@ export function buildIndexMarkdown() {
     '- Posters: provide exact wording, layout and reading order.',
     '- Portraits: use authorized references and inspect identity across revisions.',
     '- Social images: plan the composition for the destination crop.',
-    '',
-    'New homepage artwork was created for editorial presentation using the built-in image generation tool. It is not recorded Seedream 5.5 API output. Historical examples retain their source model labels.',
     '',
     ...sourceLinks,
     '',
@@ -103,7 +116,9 @@ export function buildProductMarkdown() {
     '',
     '## Identity and evidence',
     '',
-    'This is an independent service, not an official ByteDance website. Model names belong to their owners. Original editorial artwork is separate from named-model tests. Site credits and subscriptions are separate from direct provider billing.',
+    'Independent site, not affiliated with ByteDance. Model names belong to their owners. Site credits and subscriptions are separate from direct provider billing.',
+    '',
+    ...launchLinks(),
     '',
     ...sourceLinks,
   ].join('\n');
@@ -125,7 +140,11 @@ export function buildPricingMarkdown() {
     '',
     '## Annual memberships',
     '',
-    'Starter: $91.70/year, 400 credits monthly × 12. Creator: $203.90/year, 1,100 monthly × 12. Pro: $458.90/year, 2,800 monthly × 12. Annual payment renews yearly; monthly credits expire at the next anniversary. Canceling renewal preserves the paid year. Refunds/disputes stop unfunded future grants.',
+    ...annualIds.map((id) => {
+      const product = pricingCatalog[id];
+      return `- ${product.planName}: ${money(product.priceInCents)} USD/year, ${product.creditSchedule!.monthlyCredits.toLocaleString('en-US')} credits released monthly × ${product.creditSchedule!.installments}.`;
+    }),
+    'Annual payment renews yearly; each monthly credit allotment expires at the next monthly anniversary. Canceling renewal preserves the paid year. Refunds/disputes stop unfunded future grants.',
     '',
     '## One-month prepaid memberships',
     '',
@@ -139,9 +158,15 @@ export function buildPricingMarkdown() {
     '',
     ...packIds.map(planLine),
     '',
+    '## Catalog prices and conditional offers',
+    '',
+    'The prices above are regular catalog prices, not a promise of an account-specific promotional checkout amount. Membership offers may depend on eligibility, purchase history, expiry and payment method. Check the current pricing page and checkout for the applicable discount, first-payment amount and renewal amount; an expired offer does not change the regular catalog.',
+    '',
+    `The separate Seedream 5.5 image offer is ${money(SEEDREAM_IMAGE_PACK.priceInCents)} USD for ${SEEDREAM_IMAGE_PACK.images} supported text-to-image outputs, with at most ${SEEDREAM_IMAGE_PACK.purchaseLimit} purchases per eligible account when available. These dedicated image credits are not a universal rate for editing, higher-size requests or other models. Live eligibility and the selected task quote apply.`,
+    '',
     '## Model credit rates',
     '',
-    'Seedream 5.5 / 5.0 Pro: up to 1536² pixels, generate 12 credits or edit 14; larger supported outputs, 24 or 26. Editing includes one reference; each additional reference adds 1. Other Seedream per-output rates: Flash 4, Lite 5, 4.5 6, 4.0 4, 3.0 generation 4.',
+    'Seedream 5.5 / 5.0 Pro: fixed aspect-ratio presets and Auto 1K / 1.5K use a website budget of 12 credits to generate or 14 to edit; Auto 2K uses 24 or 26. These are submitted-setting budgets, not measurements of the returned image. The provider may return different pixel dimensions for a named preset; successful output dimensions do not trigger an additional charge. Editing includes one reference; each additional reference adds 1. Other Seedream per-output rates: Flash 4, Lite 5, 4.5 6, 4.0 4, 3.0 generation 4.',
     '',
     'Nano Banana 2 default: 12 credits. Nano Banana Pro default: 24. Nano Banana 2.1 output budgets at 1K / 2K / 4K: 12 / 18 / 32, +2 per reference, +1 per 4,000 prompt characters after the first block. Nano Banana 2 Lite: 6, +2 per reference and +1 per additional prompt block.',
     '',
@@ -175,10 +200,6 @@ export function buildFaqMarkdown() {
     '## Do failed tasks restore credits?',
     '',
     'Provider tasks that reach the failed state follow the existing transactional credit-reversal flow. A completed output that needs creative changes is a separate case.',
-    '',
-    '## What are the homepage images?',
-    '',
-    'Original editorial artwork prepared for this website. They are not Seedream 5.5 API test results. Historical model results retain their original model labels.',
     '',
     '## Is this an official ByteDance website?',
     '',
@@ -252,7 +273,7 @@ export function buildLlmsIndex() {
   return [
     `# ${envConfigs.app_name}`,
     '',
-    `> Independent ${TARGET_IMAGE_MODEL_NAME} workspace, prompt guidance and editorial artwork. Check the live generator for actual model availability. Not an official ByteDance website.`,
+    `> Independent ${TARGET_IMAGE_MODEL_NAME} workspace and prompt guidance. Check the live generator for current models, settings and credit quotes.`,
     '',
     '## Essential documents',
     '',
@@ -264,6 +285,8 @@ export function buildLlmsIndex() {
     `- [Prompt guidance](${absolute('/prompts.md')}): reusable prompt structures and review checklist.`,
     '',
     '## Human-facing pages',
+    '',
+    ...launchLinks(),
     '',
     ...sourceLinks,
     '',

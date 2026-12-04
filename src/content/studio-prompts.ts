@@ -34,6 +34,26 @@ export const STUDIO_PROMPTS: StudioPrompt[] = [
     resolution: '2K',
   },
   {
+    slug: 'chinese-flower-market-poster',
+    title: '周末花市 · Weekend flower market',
+    category: 'chinese',
+    prompt:
+      'Design a vertical illustrated flower market poster. Set the exact Chinese headline “周末花市” and the smaller English line “WEEKEND FLOWER MARKET”. Place both in the upper third, align their left edges, and leave a blank footer for verified event details. Use warm cream and forest green. Add no extra words or dates.',
+    image: '/images/seedream55/scenes/capability-bilingual-poster.webp',
+    ratio: '3:4',
+    resolution: '2K',
+  },
+  {
+    slug: 'chinese-product-label-layout',
+    title: '桂花乌龙 · Product label layout',
+    category: 'chinese',
+    prompt:
+      'Create a square label concept for fictional osmanthus oolong tea. Use the exact text “桂花乌龙” on one horizontal line and “OSMANTHUS OOLONG” below it. Leave the lower third empty for verified ingredients and net weight. Use a plain ivory background and one small osmanthus motif. No brand marks, claims or extra text.',
+    image: '/imgs/seo/text-rendering-case.webp',
+    ratio: '1:1',
+    resolution: '2K',
+  },
+  {
     slug: 'editorial-type-poster',
     title: 'Editorial typography poster',
     category: 'typography',

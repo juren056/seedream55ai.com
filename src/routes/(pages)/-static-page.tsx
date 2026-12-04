@@ -4,6 +4,7 @@ import { notFound, useLoaderData } from '@tanstack/react-router';
 import { seoHead } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { baseLocale, getLocale } from '@/paraglide/runtime.js';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 
 type PageMeta = {
   title: string;
@@ -70,6 +71,11 @@ function StaticPage() {
 
   return (
     <article>
+      <PageBreadcrumbs
+        current={meta.title}
+        path={`/${slug}`}
+        className="mb-5"
+      />
       <header className="border-border mb-6 border-b pb-5">
         <h1 className="text-foreground text-3xl font-semibold tracking-tight md:text-4xl">
           {meta.title}

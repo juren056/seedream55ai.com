@@ -3,6 +3,7 @@ import { useTheme } from 'next-themes';
 
 import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import { AuthMarketingShell as AuthGallery } from '@/components/auth-marketing-shell';
 
 export function AuthMarketingShell({
@@ -14,6 +15,7 @@ export function AuthMarketingShell({
   starterCredits: number;
   mode: 'sign-in' | 'sign-up';
 }) {
+  const showRewards = useRewardVisibility();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -31,7 +33,7 @@ export function AuthMarketingShell({
             : m['common.sign.gallery_signup_headline'](),
         description: m['common.sign.reward_description'](),
         badge:
-          mode === 'sign-up' && starterCredits > 0
+          showRewards && mode === 'sign-up' && starterCredits > 0
             ? m['common.sign.reward_badge']({ credits: starterCredits })
             : null,
         back: m['common.pages.back_to_home'](),
@@ -68,16 +70,18 @@ export function AuthMarketingShell({
             kind: 'social',
           },
         ],
-        rewards: [
-          {
-            title: m['common.sign.checkin_title'](),
-            description: m['common.sign.checkin_description'](),
-          },
-          {
-            title: m['common.sign.invite_title'](),
-            description: m['common.sign.invite_purchase_description'](),
-          },
-        ],
+        rewards: showRewards
+          ? [
+              {
+                title: m['common.sign.checkin_title'](),
+                description: m['common.sign.checkin_description'](),
+              },
+              {
+                title: m['common.sign.invite_title'](),
+                description: m['common.sign.invite_purchase_description'](),
+              },
+            ]
+          : [],
         benefits: [
           m['common.sign.reward_benefit_create'](),
           m['common.sign.reward_benefit_private'](),

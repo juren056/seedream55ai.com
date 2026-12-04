@@ -59,16 +59,74 @@ const contentUpdates = new Map<string, string>([
     '/prompts/infographic',
     '/prompts/ecommerce',
   ].map((path): [string, string] => [path, '2026-10-31']),
+  ...[
+    '/',
+    '/models',
+    '/pricing',
+    '/free',
+    '/guide',
+    '/ai-product-photo-generator',
+    '/ai-poster-generator',
+    '/prompts/product',
+    '/blog/product-photo-prompts',
+    '/prompts/chinese',
+    '/blog/readable-text-in-ai-images',
+    '/blog/seedream-bilingual-poster-guide',
+    '/blog/seedream-model-guide',
+  ].map((path): [string, string] => [path, '2026-11-09']),
+  ...[
+    '/models',
+    '/seedream-5-5-pro',
+    '/blog/seedream-5-5-release',
+    '/blog/image-export-resolution',
+    '/image-background-remover',
+    '/ai-image-upscaler',
+    '/remove-matcha-filter',
+    '/pixel-art-generator',
+  ].map((path): [string, string] => [path, '2026-11-15']),
+  // Reviewed homepage generator workflows and official-case content refresh.
+  ['/', '2026-11-18'],
+  // SEO audit repair: model-specific editorial guidance, discovery links and
+  // distinct collection/how-to summaries. Only edited public pages are dated.
+  ...[
+    '/guide',
+    '/blog',
+    '/pricing',
+    '/blog/seedream-5-5-vs-midjourney',
+    '/blog/seedream-5-5-vs-gpt-image-2-5',
+    '/blog/seedream-5-5-vs-seedream-5-0-pro',
+    '/blog/seedream-5-5-vs-nano-banana-2-1',
+    '/blog/seedream-5-5-how-to-use',
+    '/prompts/transparent-assets',
+    '/prompts/multi-round-editing',
+    '/prompts/small-text',
+  ].map((path): [string, string] => [path, '2026-11-21']),
+  // Verified sizing exercise and localized delivery links.
+  ['/blog/image-export-resolution', '2026-11-26'],
+  ['/pixel-art-generator', '2026-11-26'],
+  ['/remove-matcha-filter', '2026-11-26'],
+  ['/prompts', '2026-12-03'],
+  // New free-tool directory and discovery links published in all four locales.
+  ['/tools', '2026-12-03'],
 ]);
 
 export function sitemapLastModified(
   path: string,
-  previous?: string
+  previous?: string,
+  locale?: string
 ): string | undefined {
   const updated = contentUpdates.get(path || '/');
-  if (!updated) return previous;
-  // A later editorial/DB date must never be replaced by this historical record.
-  return previous && Date.parse(previous) > Date.parse(updated)
+  const contentDate = !updated
     ? previous
-    : updated;
+    : previous && Date.parse(previous) > Date.parse(updated)
+      ? previous
+      : updated;
+  // Spanish publication is a lower bound, never an override of newer edits.
+  if (
+    locale === 'es' &&
+    (!contentDate || Date.parse(contentDate) < Date.parse('2026-11-26'))
+  )
+    return '2026-11-26';
+  // A later editorial/DB date must never be replaced by this historical record.
+  return contentDate;
 }

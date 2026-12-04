@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Sparkles } from 'lucide-react';
@@ -17,6 +15,8 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { UserMenu } from '@/components/user-menu';
+
+('use client');
 
 export function AppLayout({
   children,

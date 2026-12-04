@@ -1,12 +1,8 @@
-// Plausible script — rendered as native <script> elements (not next/script)
-// so the tags land in the SSR HTML directly. next/script in App Router is a
-// Client Component; inside an async Server Component it only emits an RSC
-// reference and the real <script> is injected post-hydration — invisible in
-// View Source and to crawlers. Plain <script async defer> loads in parallel
-// with the HTML and is visible to everyone.
+// Mount once in the document head: parser-executed initialization must run
+// before the asynchronous site script. The SDK tracks History API navigation.
 export function Plausible({
   domain,
-  src = 'https://plausible.io/js/script.js',
+  src = 'https://plausible.io/js/pa-BPZRtCCOh7oq9u8_C0816.js',
 }: {
   domain: string;
   src?: string;
@@ -14,22 +10,13 @@ export function Plausible({
   if (!domain) return null;
   return (
     <>
-      {/* async={true} flags this to React 19 as a hoistable resource —
-          see google-analytics.tsx for the full rationale. */}
       <script
         id="plausible-init"
-        async
         dangerouslySetInnerHTML={{
-          __html: `window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};`,
+          __html: `window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};window.plausible.init=window.plausible.init||function(i){window.plausible.o=i||{}};window.plausible.init();`,
         }}
       />
-      <script
-        id="plausible-loader"
-        data-domain={domain}
-        src={src}
-        defer
-        async
-      />
+      <script id="plausible-loader" data-domain={domain} src={src} async />
     </>
   );
 }

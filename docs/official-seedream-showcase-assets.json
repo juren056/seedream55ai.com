@@ -1,0 +1,85 @@
+{
+  "source": "https://seed.bytedance.com/zh/seedream5_5",
+  "editing": [
+    {
+      "id": 1,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e01c-82a14c50.gif",
+      "video": "1.mp4",
+      "bytes": 1375659
+    },
+    {
+      "id": 2,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e02c-81f62174.gif",
+      "video": "2.mp4",
+      "bytes": 3232551
+    },
+    {
+      "id": 3,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e07c-c0792c79.gif",
+      "video": "3.mp4",
+      "bytes": 138522
+    },
+    {
+      "id": 4,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e04c-11c52018.gif",
+      "video": "4.mp4",
+      "bytes": 561998
+    },
+    {
+      "id": 5,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e05c-3b26ab45.gif",
+      "video": "5.mp4",
+      "bytes": 1329785
+    },
+    {
+      "id": 6,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e06c-1d0fd793.gif",
+      "video": "6.mp4",
+      "bytes": 740961
+    },
+    {
+      "id": 7,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-e03c-b830455e.gif",
+      "video": "7.mp4",
+      "bytes": 67010
+    }
+  ],
+  "transparency": [
+    {
+      "id": 1,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r01zc-f71df658.gif",
+      "video": "1.mp4",
+      "bytes": 1835831
+    },
+    {
+      "id": 2,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r03zc-34532bd0.gif",
+      "video": "2.mp4",
+      "bytes": 2698574
+    },
+    {
+      "id": 3,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r02zc-0e366699.gif",
+      "video": "3.mp4",
+      "bytes": 3591839
+    },
+    {
+      "id": 4,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r04zc-5368ca8b.gif",
+      "video": "4.mp4",
+      "bytes": 974091
+    },
+    {
+      "id": 5,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r05zc-d14ae933.gif",
+      "video": "5.mp4",
+      "bytes": 1416794
+    },
+    {
+      "id": 6,
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/bdeh7uhpsuht/sd55-r06zc-3f8ef942.gif",
+      "video": "6.mp4",
+      "bytes": 913038
+    }
+  ]
+}

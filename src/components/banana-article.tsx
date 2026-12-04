@@ -2,6 +2,7 @@ import { Children, type ReactNode } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 
 export type NanoPageCopy = {
   path: string;
@@ -10,7 +11,11 @@ export type NanoPageCopy = {
   title: string;
   description: string;
   sections: Array<{ id: string; title: string; paragraphs: string[] }>;
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{
+    question: string;
+    answer: string;
+    links?: Array<{ href: string; label: string }>;
+  }>;
 };
 
 export function BananaArticle({
@@ -22,6 +27,7 @@ export function BananaArticle({
   sample,
   primaryHref,
   editorial,
+  compact = false,
 }: {
   page: NanoPageCopy;
   copy: Record<string, string>;
@@ -31,44 +37,47 @@ export function BananaArticle({
   sample?: string;
   primaryHref?: string;
   editorial?: ReactNode;
+  compact?: boolean;
 }) {
   const hasContent = Children.toArray(children).length > 0;
   return (
     <main className="banana-container pb-20">
-      <nav
-        aria-label={copy.home}
-        className="text-muted-foreground pt-6 text-sm"
+      <PageBreadcrumbs
+        current={page.heading}
+        path={page.path}
+        className="pt-6"
+      />
+      <header
+        className={
+          compact
+            ? 'nano-functional-heading'
+            : 'mx-auto max-w-4xl pt-8 pb-12 text-center sm:pt-12 sm:pb-16'
+        }
       >
-        <Link
-          href="/"
-          className="inline-flex min-h-10 items-center underline underline-offset-4"
-        >
-          {copy.home}
-        </Link>
-      </nav>
-      <header className="mx-auto max-w-4xl pt-8 pb-12 text-center sm:pt-12 sm:pb-16">
         <h1 className="text-3xl leading-tight font-semibold tracking-tight whitespace-pre-line sm:text-4xl lg:text-[44px]">
           {page.heading}
         </h1>
         <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-base leading-7 sm:text-lg">
           {page.intro}
         </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link
-            href={
-              primaryHref ?? (hasContent ? '#generator' : '/#tool-generator')
-            }
-            className="banana-button"
-          >
-            {copy.start}
-          </Link>
-          <Link
-            href="/prompts"
-            className="border-border inline-flex min-h-10 items-center rounded-lg border px-5 text-sm"
-          >
-            {copy.browse}
-          </Link>
-        </div>
+        {!compact && (
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href={
+                primaryHref ?? (hasContent ? '#generator' : '/#tool-generator')
+              }
+              className="banana-button"
+            >
+              {copy.start}
+            </Link>
+            <Link
+              href="/prompts"
+              className="border-border inline-flex min-h-10 items-center rounded-lg border px-5 text-sm"
+            >
+              {copy.browse}
+            </Link>
+          </div>
+        )}
       </header>
       {hasContent && (
         <div id="generator" className="scroll-mt-8">

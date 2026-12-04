@@ -299,7 +299,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.banana-app, .nano-site) * {
+  /* The homepage showcase explicitly retains motion at the owner's request. */
+  :is(.banana-app, .nano-site) :not(.homepage-showcase, .homepage-showcase *) {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;

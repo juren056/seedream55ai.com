@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+
 import {
   classifyGenerationFailure,
   listAdminGenerations,
@@ -51,11 +53,28 @@ for (const item of failedResult.items) {
 if (!Number.isFinite(result.total) || result.total < 0) {
   throw new Error('Admin generation query returned an invalid total');
 }
-for (const value of Object.values(result.summary)) {
+const {
+  failureTrend,
+  technicalFailureAlert,
+  technicalFailures,
+  rewards,
+  budget,
+  cohort,
+  ...daily
+} = result.summary;
+for (const value of Object.values(daily)) {
   if (!Number.isFinite(value) || value < 0) {
     throw new Error('Admin generation query returned invalid summary data');
   }
 }
+assert.equal(Object.keys(failureTrend).length, 7);
+assert.ok(Array.isArray(cohort));
+for (const [date, categories] of Object.entries(failureTrend)) {
+  assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+  for (const count of Object.values(categories))
+    assert.ok(Number.isInteger(count) && count > 0);
+}
+assert.equal(technicalFailureAlert, technicalFailures >= 5);
 if (result.items[0]) {
   const item = result.items[0];
   if (!item.id || !item.userEmail || !item.model || !item.status) {

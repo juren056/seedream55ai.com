@@ -28,7 +28,7 @@ async function POST({ request }: { request: Request }) {
               (value): value is string => typeof value === 'string'
             )
           : [],
-        size: typeof body.size === 'string' ? body.size : undefined,
+        size: body.size,
         quality: typeof body.quality === 'string' ? body.quality : undefined,
         resolution: body.resolution,
         outputFormat:

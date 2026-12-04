@@ -1,3 +1,4 @@
+import type { RetentionOfferView } from '@/lib/retention-offer';
 import type { WelcomeOfferView } from '@/lib/welcome-offer';
 
 export type CheckoutProduct = {
@@ -6,6 +7,7 @@ export type CheckoutProduct = {
   priceInCents: number;
   listPriceInCents?: number;
   offer?: WelcomeOfferView;
+  retentionOffer?: RetentionOfferView;
   checkoutExpiresAt?: number;
   currency: string;
   credits: number;

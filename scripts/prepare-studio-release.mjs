@@ -75,16 +75,23 @@ const previous = path.join(
   root,
   `.artifacts/prompt-research/release-${catalog.revision}`
 );
-const previousConfig = JSON.parse(
-  await readFile(path.join(previous, 'wrangler.json'), 'utf8')
-);
-assert.equal(previousConfig.name, config.name);
-assert.equal(
-  previousConfig.d1_databases[0].database_id,
-  config.d1_databases[0].database_id
-);
 let retained = 0;
-const previousReleases = [previous];
+const previousReleases = [];
+// Historical prompt-research artifacts are optional in a fresh checkout. The
+// last verified studio release below is also a source of retained browser assets.
+try {
+  const previousConfig = JSON.parse(
+    await readFile(path.join(previous, 'wrangler.json'), 'utf8')
+  );
+  assert.equal(previousConfig.name, config.name);
+  assert.equal(
+    previousConfig.d1_databases[0].database_id,
+    config.d1_databases[0].database_id
+  );
+  previousReleases.push(previous);
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 try {
   const lastConfigPath = (
     await readFile('.artifacts/studio-redesign/release-config-path.txt', 'utf8')

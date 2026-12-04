@@ -7,6 +7,7 @@ import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { getMatchaFilterFaqs } from '@/blocks/public-faq-copy';
 import { RemoveMatchaFilterToolPage } from '@/blocks/remove-matcha-filter';
+import { MatchaColorExample } from '@/blocks/search-workflow-examples';
 
 const path = '/remove-matcha-filter';
 
@@ -30,7 +31,7 @@ export const Route = createFileRoute('/remove-matcha-filter')({
           imageWidth: 1440,
           imageHeight: 960,
           datePublished: '2026-08-12',
-          dateModified: '2026-08-12',
+          dateModified: '2026-11-26',
           extraSchemas: [
             {
               '@type': 'WebApplication',
@@ -52,6 +53,7 @@ export const Route = createFileRoute('/remove-matcha-filter')({
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <Header />
       <RemoveMatchaFilterToolPage />
+      <MatchaColorExample />
       <Footer />
     </div>
   ),

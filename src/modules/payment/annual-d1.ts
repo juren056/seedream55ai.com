@@ -19,14 +19,14 @@ export async function fulfillAnnualD1(p: {
   if (!binding || !isMonthlyTrancheAnnual(p.source.productId)) return false;
   const info = p.session.subscriptionInfo;
   if (
-    p.provider !== 'stripe' ||
+    !['stripe', 'waffo'].includes(p.provider) ||
     p.session.paymentStatus !== 'paid' ||
     !p.session.subscriptionId ||
     !info?.currentPeriodStart ||
     !info?.currentPeriodEnd
   )
     throw new Error(
-      'Annual payment requires a verified successful Stripe billing period'
+      'Annual payment requires a verified successful billing period'
     );
   const start = new Date(info.currentPeriodStart),
     end = new Date(info.currentPeriodEnd),
@@ -216,9 +216,14 @@ export async function fulfillAnnualD1(p: {
 
 /** Refund claim, unused monthly-credit adjustment and order state are atomic.
  * The unique cumulative refund key makes replays and out-of-order events safe. */
-export async function refundAnnualD1(source: any, charge: any) {
+export async function refundAnnualD1(
+  source: any,
+  charge: any,
+  includeWaffo = false
+) {
   const binding = annualD1();
-  if (!binding || !isMonthlyTrancheAnnual(source.productId)) return false;
+  if (!binding || (!isMonthlyTrancheAnnual(source.productId) && !includeWaffo))
+    return false;
   const paid = Math.max(
     1,
     Number(charge.amount ?? source.paymentAmount ?? source.amount)
@@ -239,15 +244,18 @@ export async function refundAnnualD1(source: any, charge: any) {
   const delta = refunded - previous,
     now = new Date(),
     id = getUuid();
-  const key = `annual-refund:${source.orderNo}:${refunded}`;
+  const key = `${includeWaffo ? 'waffo' : 'annual'}-refund:${source.orderNo}:${refunded}`;
   const valid = `user_id=? AND transaction_type='grant' AND status='active' AND remaining_credits>0 AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at>?)`;
-  const deduct = `MIN(remaining_credits,CAST((COALESCE(json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,'$.monthlyCredits'),credits)*?+?-1)/? AS INTEGER))`;
+  const original = `COALESCE(json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,'$.monthlyCredits'),credits)`;
+  const rounded = `CAST((${original}*?+?-1)/? AS INTEGER)`;
+  const deduct = `MIN(remaining_credits,${includeWaffo ? `${rounded}-${rounded}` : rounded})`;
+  const deductionParams = includeWaffo
+    ? [refunded, paid, paid, previous, paid, paid]
+    : [delta, paid, paid];
   const total = `COALESCE((SELECT SUM(${deduct}) FROM credit WHERE order_no=? AND ${valid}),0)`;
   const balance = `COALESCE((SELECT SUM(remaining_credits) FROM credit WHERE ${valid}),0)`;
   const totalParams = [
-    delta,
-    paid,
-    paid,
+    ...deductionParams,
     source.orderNo,
     source.userId,
     now.getTime(),
@@ -256,7 +264,7 @@ export async function refundAnnualD1(source: any, charge: any) {
   const insert = binding
     .prepare(
       `INSERT INTO credit(id,user_id,order_no,transaction_no,transaction_type,transaction_scene,credits,remaining_credits,balance_before,balance_after,status,description,metadata,created_at,updated_at)
-    SELECT ?,?,?,?,'consume','refund',-${total},${balance}-${total},${balance},${balance}-${total},'active','Annual payment refund',?,?,?
+    SELECT ?,?,?,?,'consume','refund',-${total},${balance}-${total},${balance},${balance}-${total},'active',?,?,?,?
     WHERE EXISTS(SELECT 1 FROM "order" WHERE order_no=? AND user_id=? AND status IN ('paid','partially_refunded') AND COALESCE(json_extract(payment_result,'$.amount_refunded'),0)=?)
     ON CONFLICT(transaction_no) DO NOTHING`
     )
@@ -271,7 +279,11 @@ export async function refundAnnualD1(source: any, charge: any) {
       ...balanceParams,
       ...balanceParams,
       ...totalParams,
-      JSON.stringify({ annualRefund: true, refundedAmount: refunded }),
+      includeWaffo ? 'Waffo payment refund' : 'Annual payment refund',
+      JSON.stringify({
+        annualRefund: isMonthlyTrancheAnnual(source.productId),
+        refundedAmount: refunded,
+      }),
       now.getTime(),
       now.getTime(),
       source.orderNo,
@@ -283,9 +295,7 @@ export async function refundAnnualD1(source: any, charge: any) {
       `UPDATE credit SET remaining_credits=remaining_credits-${deduct},updated_at=? WHERE order_no=? AND ${valid} AND EXISTS(SELECT 1 FROM credit WHERE id=?)`
     )
     .bind(
-      delta,
-      paid,
-      paid,
+      ...deductionParams,
       now.getTime(),
       source.orderNo,
       ...balanceParams,
@@ -302,6 +312,8 @@ export async function refundAnnualD1(source: any, charge: any) {
       source.orderNo,
       id
     );
-  await binding.batch([insert, updateGrants, updateOrder]);
+  const [claim] = await binding.batch([insert, updateGrants, updateOrder]);
+  if (includeWaffo && !claim.meta?.changes)
+    throw new Error('Concurrent Waffo refund; retry');
   return true;
 }

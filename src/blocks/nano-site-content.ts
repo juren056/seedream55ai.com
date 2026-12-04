@@ -1,4 +1,8 @@
-import { contentLocale as resolveContentLocale } from '@/config/locale/content';
+import {
+  contentLocale as editorialLocale,
+  messageLocale as resolveContentLocale,
+} from '@/config/locale/content';
+import { spanishPageLinks } from '@/config/locale/spanish-pages';
 import { NANO_SITE_PAGES, type NanoPageId } from '@/config/nano-site';
 import seedreamGuides from '@/config/seedream-guides.json';
 import type { getLocale } from '@/paraglide/runtime.js';
@@ -7,6 +11,25 @@ import { bananaText } from '@/blocks/banana-messages';
 import { nanoSiteText } from '@/blocks/nano-site-messages';
 import { workflowCopy } from '@/blocks/workflow-copy';
 import type { NanoPageCopy } from '@/components/banana-article';
+
+// Locale-free routes are localized by the shared navigation component.
+const HOME_FAQ_LINKS = [
+  ['/blog/seedream-5-5-how-to-use'],
+  ['/free'],
+  ['/pricing'],
+  ['/api'],
+  [
+    '/blog/seedream-5-5-vs-seedream-5-0-pro',
+    '/blog/seedream-5-5-vs-nano-banana-2-1',
+  ],
+  ['/prompts/small-text'],
+  ['/seedream-5-5-multi-turn-editing'],
+  ['/seedream-5-5-transparent-png'],
+  ['/image-layers-editor'],
+  ['/api'],
+  ['/terms-of-service'],
+  ['/contact'],
+] as const;
 
 export function getNanoPageCopy(id: NanoPageId, locale: string): NanoPageCopy {
   const config = NANO_SITE_PAGES[id];
@@ -26,6 +49,14 @@ export function getNanoPageCopy(id: NanoPageId, locale: string): NanoPageCopy {
     faqs: Array.from({ length: config.faqs }, (_, i) => ({
       question: text(`faq_${i}.question`),
       answer: text(`faq_${i}.answer`),
+      ...(id === 'home'
+        ? {
+            links: HOME_FAQ_LINKS[i].map((href, linkIndex) => ({
+              href,
+              label: text(`faq_${i}.link_${linkIndex}`),
+            })),
+          }
+        : {}),
     })),
   };
 }
@@ -188,8 +219,8 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
   const blogs =
     id === 'blog'
       ? seedreamGuides.map((guide) => ({
-          ...guide[resolveContentLocale(locale)],
-          heading: guide[resolveContentLocale(locale)].title,
+          ...guide[editorialLocale(locale)],
+          heading: guide[editorialLocale(locale)].title,
           path: `/blog/${guide.slug}`,
         }))
       : [];
@@ -217,15 +248,18 @@ export function getNanoSitePresentation(id: NanoPageId, locale: string) {
     ? related
     : seedreamGuides.map((guide) => ({
         href: `/blog/${guide.slug}`,
-        label: guide[resolveContentLocale(locale)].title,
-        description: guide[resolveContentLocale(locale)].description,
+        label: guide[editorialLocale(locale)].title,
+        description: guide[editorialLocale(locale)].description,
       }));
   return {
     locale,
     page,
     copy,
     recipes,
-    related: currentRelated,
+    related:
+      locale === 'es'
+        ? spanishPageLinks.filter((item) => item.href !== page.path)
+        : currentRelated,
     blogs,
     categories,
   };

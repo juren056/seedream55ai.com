@@ -3,7 +3,10 @@ import type { StripeEmbeddedCheckout as EmbeddedCheckout } from '@stripe/stripe-
 import { loadStripe } from '@stripe/stripe-js/pure';
 import { Loader2 } from 'lucide-react';
 
+import { trackFunnelEvent } from '@/lib/analytics-events';
+
 type Props = {
+  productId: string;
   clientSecret: string;
   publishableKey: string;
   loadingLabel: string;
@@ -16,6 +19,7 @@ type Props = {
 
 /** Stripe owns the payment fields and final submit; card data never reaches us. */
 export function StripeEmbeddedCheckout({
+  productId,
   clientSecret,
   publishableKey,
   loadingLabel,
@@ -26,6 +30,7 @@ export function StripeEmbeddedCheckout({
   onFallback,
 }: Props) {
   const mount = useRef<HTMLDivElement>(null);
+  const reportedSession = useRef<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -33,6 +38,13 @@ export function StripeEmbeddedCheckout({
   useEffect(() => {
     let canceled = false;
     let checkout: EmbeddedCheckout | undefined;
+    let frame: HTMLIFrameElement | undefined;
+    let observer: MutationObserver | undefined;
+    const reportFrame = () => {
+      if (canceled || reportedSession.current === clientSecret) return;
+      reportedSession.current = clientSecret;
+      trackFunnelEvent('stripe_form_loaded', { product_id: productId });
+    };
     setLoading(true);
     setFailed(false);
     async function initialize() {
@@ -46,6 +58,15 @@ export function StripeEmbeddedCheckout({
           return;
         }
         checkout = initialized;
+        const target = mount.current;
+        observer = new MutationObserver(() => {
+          const iframe = target.querySelector('iframe');
+          if (!iframe || iframe === frame) return;
+          frame?.removeEventListener('load', reportFrame);
+          frame = iframe;
+          frame.addEventListener('load', reportFrame, { once: true });
+        });
+        observer.observe(target, { childList: true, subtree: true });
         initialized.mount(mount.current);
         setLoading(false);
       } catch {
@@ -59,9 +80,11 @@ export function StripeEmbeddedCheckout({
     void initialize();
     return () => {
       canceled = true;
+      observer?.disconnect();
+      frame?.removeEventListener('load', reportFrame);
       checkout?.destroy();
     };
-  }, [clientSecret, publishableKey, attempt]);
+  }, [clientSecret, publishableKey, productId, attempt]);
 
   return (
     <div className="checkout-embedded">

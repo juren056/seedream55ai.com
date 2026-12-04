@@ -79,6 +79,16 @@ export function hashAuthSource(
     .digest('hex');
 }
 
+export function hashSignupNetwork(
+  request: Request | undefined,
+  secret: string
+) {
+  const ip = request?.headers.get('cf-connecting-ip')?.trim();
+  return ip && secret
+    ? `network-v1:${createHmac('sha256', secret).update(ip).digest('hex')}`
+    : hashAuthSource(request, secret);
+}
+
 function authError(status: number, code: string, message: string) {
   return Response.json({ code, message }, { status });
 }
@@ -155,6 +165,28 @@ export function createAuthAbuseProtectionPlugin(
       );
       const isSignup = pathname === '/sign-up/email';
       const isOtp = pathname === '/email-otp/send-verification-otp';
+      if (
+        pathname === '/sign-in/email-otp' &&
+        configs.email_otp_sign_in_enabled === 'false'
+      ) {
+        return {
+          response: authError(
+            403,
+            'EMAIL_OTP_SIGN_IN_DISABLED',
+            'Sign in with your password or Google.'
+          ),
+        };
+      }
+      if (pathname === '/request-password-reset') {
+        const limited = await enforceAuthIntervals(
+          request,
+          await bodyEmail(request),
+          otpIntervalMs,
+          'auth-password-reset'
+        );
+        if (limited) return { response: limited };
+        return;
+      }
       if (!isSignup && !isOtp) return;
 
       const email = await bodyEmail(request);

@@ -6,6 +6,7 @@ import {
   saveProject,
   type StudioProjectState,
 } from '@/modules/creative-projects/service';
+import { assertSameOriginWrite } from '@/lib/request-origin';
 import { respData, respErr } from '@/lib/resp';
 
 async function sessionUser(request: Request) {
@@ -20,6 +21,7 @@ async function GET({ request }: { request: Request }) {
 
 async function POST({ request }: { request: Request }) {
   try {
+    assertSameOriginWrite(request);
     const user = await sessionUser(request);
     if (!user) return respErr('Unauthorized');
     const body = (await request.json()) as Record<string, unknown>;

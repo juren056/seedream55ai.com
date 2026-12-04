@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Copy, ExternalLink, Heart, Search, Sparkles } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useRouter } from '@/core/i18n/navigation';
 import {
@@ -10,6 +9,7 @@ import {
   type PromptExample,
 } from '@/lib/prompt-library';
 import { neutralPromptCopy } from '@/lib/public-brand';
+import { toast } from '@/lib/toast';
 import { SiteSelect } from '@/components/site-select';
 import {
   Dialog,
@@ -155,13 +155,13 @@ export function BananaPromptLibrary({
   const categoryLabel = (value: string) => copy[`category_${value}`] || value;
   return (
     <section
-      className={`banana-workflows banana-prompt-library${publicView ? 'is-public' : ''}`}
+      className={`banana-workflows banana-prompt-library ${publicView ? 'is-public' : ''}`}
       id="prompt-library"
     >
       <header className="banana-prompt-heading">
         <div>
           {heading}
-          <p>{copy.body}</p>
+          {!publicView && <p>{copy.body}</p>}
         </div>
       </header>
       <div className="banana-workflow-toolbar">
@@ -318,7 +318,7 @@ export function BananaPromptLibrary({
                 <div className="banana-prompt-credit">
                   {publicView ? copy.community : item.sourceModel}
                 </div>
-                <p>{publicCopy(item.prompt)}</p>
+                <p lang="en">{publicCopy(item.prompt)}</p>
                 <div className="banana-workflow-actions">
                   <button
                     className="banana-assets-primary"
@@ -339,6 +339,7 @@ export function BananaPromptLibrary({
           ))}
         </div>
       )}
+      {publicView && <p className="banana-workflow-note">{copy.body}</p>}
       <nav className="banana-prompt-pagination" aria-label={copy.results}>
         <button
           disabled={currentPage === 1}

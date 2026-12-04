@@ -12,14 +12,15 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { MINIMAX_H3_CREDITS_PER_SECOND } from '@/config/media-tools';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { consumeStagedVideoPrompt } from '@/lib/prompt-navigation';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -343,17 +344,11 @@ export function MinimaxH3Page({ copy }: { copy: MinimaxH3PageCopy }) {
       <section className="relative isolate overflow-hidden bg-[#0b0713] px-4 py-10 text-white sm:py-16">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_10%,#7c3aed55,transparent_32%),radial-gradient(circle_at_85%_80%,#2563eb33,transparent_35%)]" />
         <div className="mx-auto max-w-6xl">
-          <nav className="flex flex-wrap gap-2 text-xs text-white/50">
-            <Link href="/" className="hover:text-white">
-              {copy.breadcrumbHome}
-            </Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-white">
-              {copy.breadcrumbTools}
-            </Link>
-            <span>/</span>
-            <span className="text-white">MiniMax H3</span>
-          </nav>
+          <PageBreadcrumbs
+            current="MiniMax H3"
+            parents={[{ href: '/tools', label: copy.breadcrumbTools }]}
+            inverse
+          />
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[.72fr_1.28fr]">
             <div>
               <p className="text-xs font-semibold tracking-[.2em] text-violet-300 uppercase">

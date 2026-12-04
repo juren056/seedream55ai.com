@@ -1,14 +1,25 @@
-import { useState, type ReactNode } from 'react';
-import { ArrowRight, PanelLeft, Search, type LucideIcon } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import {
+  ChevronDown,
+  Coins,
+  PanelLeft,
+  Plus,
+  Search,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+
+import '@/styles/account-color-system.css';
 
 export type AccountNavItem = {
   href: string;
   label: string;
   icon: LucideIcon;
   badge?: string;
+  group?: 'primary' | 'create' | 'account' | 'more';
+  activePaths?: string[];
 };
 export function BananaAccountShell({
   children,
@@ -22,16 +33,18 @@ export function BananaAccountShell({
   creditsLabel,
   creditUnit,
   getCredits,
-  recent,
+  groupLabels,
   history,
   toggle,
   searchLabel,
   account,
+  notifications,
   balance,
   onUpgrade,
   onSearch,
   rewardLabel,
   onReward,
+  showRewards,
 }: {
   children: ReactNode;
   brand: string;
@@ -44,19 +57,49 @@ export function BananaAccountShell({
   creditsLabel: string;
   creditUnit: string;
   getCredits: string;
-  recent: string;
+  groupLabels: { create: string; account: string; more: string };
   history: AccountNavItem;
   toggle: string;
   searchLabel: string;
   account: ReactNode;
+  notifications?: ReactNode;
   balance: number | null;
   onUpgrade: () => void;
   onSearch: () => void;
   rewardLabel: string;
   onReward: () => void;
+  showRewards: boolean;
 }) {
+  const formattedBalance = balance === null ? '—' : balance.toLocaleString();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const moreActive = nav.some(
+    (item) =>
+      item.group === 'more' &&
+      (pathname === item.href || pathname.startsWith(item.href + '/'))
+  );
+  const [moreExpanded, setMoreExpanded] = useState(moreActive);
+  useEffect(() => setMoreExpanded(moreActive), [moreActive, pathname]);
+  const renderItem = (item: AccountNavItem) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      activeOptions={{ exact: true }}
+      onClick={() => setMobileOpen(false)}
+      aria-current={
+        pathname === item.href
+          ? 'page'
+          : item.activePaths?.includes(pathname)
+            ? 'location'
+            : undefined
+      }
+    >
+      <item.icon size={17} aria-hidden="true" />
+      <span>{item.label}</span>
+      {item.badge && <small>{item.badge}</small>}
+    </Link>
+  );
+  const primary = nav.find((item) => item.group === 'primary');
   const sidebar = (
     <>
       <div className="banana-account-brand">
@@ -68,54 +111,80 @@ export function BananaAccountShell({
           <Search size={17} />
         </button>
       </div>
+      {primary && (
+        <Link
+          href={primary.href}
+          className="banana-account-create-action"
+          onClick={() => setMobileOpen(false)}
+        >
+          <primary.icon size={17} aria-hidden="true" />
+          <span>{primary.label}</span>
+        </Link>
+      )}
       <div className="banana-account-sidebar-scroll">
-        <nav className="banana-account-nav" aria-label={accountLabel}>
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              activeOptions={{ exact: true }}
-              onClick={() => setMobileOpen(false)}
-              aria-current={pathname === item.href ? 'page' : undefined}
-            >
-              <item.icon size={17} />
-              <span>{item.label}</span>
-              {item.badge && <small>{item.badge}</small>}
-            </Link>
-          ))}
-        </nav>
-        <div className="banana-account-recent">
-          <span>{recent}</span>
-          <ArrowRight size={15} />
-        </div>
-        <nav className="banana-account-nav">
-          <Link
-            href={history.href}
-            onClick={() => setMobileOpen(false)}
-            aria-current={pathname === history.href ? 'page' : undefined}
+        <section className="banana-account-nav-group">
+          <p className="banana-account-group-label">{groupLabels.create}</p>
+          <nav className="banana-account-nav" aria-label={groupLabels.create}>
+            {nav.filter((item) => item.group === 'create').map(renderItem)}
+            {renderItem(history)}
+          </nav>
+        </section>
+        <section className="banana-account-nav-group">
+          <p className="banana-account-group-label">{groupLabels.account}</p>
+          <nav className="banana-account-nav" aria-label={groupLabels.account}>
+            {nav.filter((item) => item.group === 'account').map(renderItem)}
+          </nav>
+        </section>
+        <section className="banana-account-nav-group">
+          <button
+            type="button"
+            className="banana-account-more-toggle"
+            aria-expanded={moreExpanded}
+            onClick={() => setMoreExpanded((value) => !value)}
           >
-            <history.icon size={17} />
-            <span>{history.label}</span>
-          </Link>
-        </nav>
+            <ChevronDown size={15} aria-hidden="true" />
+            <span>{groupLabels.more}</span>
+          </button>
+          {moreExpanded && (
+            <nav className="banana-account-nav" aria-label={groupLabels.more}>
+              {nav.filter((item) => item.group === 'more').map(renderItem)}
+            </nav>
+          )}
+        </section>
       </div>
       <div className="banana-account-sidebar-bottom">
-        <button
-          type="button"
-          className="banana-account-reward-entry"
-          onClick={onReward}
-        >
-          {rewardLabel}
-        </button>
+        {showRewards && (
+          <button
+            type="button"
+            className="banana-account-reward-entry"
+            onClick={onReward}
+          >
+            {rewardLabel}
+          </button>
+        )}
         <div className="banana-account-credit-panel">
-          <span>{creditsLabel}</span>
+          <span>
+            <Coins size={14} aria-hidden="true" />
+            {creditsLabel}
+          </span>
           <p>
-            <strong>{balance === null ? '—' : balance.toLocaleString()}</strong>{' '}
-            {creditUnit}
+            <strong
+              style={{
+                fontSize: `${Math.max(12, Math.min(28, 240 / formattedBalance.length))}px`,
+              }}
+            >
+              {formattedBalance}
+            </strong>{' '}
+            <span className="sr-only">{creditUnit}</span>
           </p>
-          <button type="button" onClick={onUpgrade}>
+          <button
+            type="button"
+            onClick={onUpgrade}
+            aria-label={getCredits}
+            title={getCredits}
+          >
+            <Plus size={18} aria-hidden="true" />
             <span>{getCredits}</span>
-            <ArrowRight size={18} />
           </button>
         </div>
         {account}
@@ -156,7 +225,9 @@ export function BananaAccountShell({
           >
             <PanelLeft size={17} />
           </button>
-          <span>{title}</span>
+          <span className="banana-account-location" title={title}>
+            {title}
+          </span>
           {tabs.length > 0 && (
             <nav aria-label={accountLabel} className="banana-account-tabs">
               {tabs.map((tab) => (
@@ -170,6 +241,7 @@ export function BananaAccountShell({
               ))}
             </nav>
           )}
+          <div className="ml-auto shrink-0">{notifications}</div>
         </header>
         <main className="banana-account-main">{children}</main>
       </div>

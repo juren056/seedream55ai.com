@@ -11,6 +11,7 @@ export interface ImageBucketObject {
 }
 
 export interface ImageBucket {
+  delete?(key: string): Promise<unknown>;
   put(
     key: string,
     body: Uint8Array,

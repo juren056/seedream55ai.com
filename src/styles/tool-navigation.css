@@ -1,0 +1,108 @@
+.tool-directory {
+  grid-column: 1/-1;
+  min-width: 0;
+  font-family: system-ui, sans-serif;
+}
+.tool-directory-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 6px;
+}
+.tool-directory-title,
+.tool-directory-group summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--foreground);
+  font-size: 14px;
+}
+.tool-directory-title svg,
+.tool-directory-group summary svg {
+  color: var(--primary);
+  flex: none;
+}
+.tool-directory-group strong {
+  font-weight: 650;
+}
+.tool-directory-group small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.tool-directory-group ul {
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nov-tools-panel .tool-directory-group li a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--foreground);
+  text-decoration: none;
+}
+.nov-tools-panel .tool-directory a:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.nov-tools-panel .tool-directory :is(a, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.nov-tools-panel .tool-directory-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nov-tools-panel .tool-directory-all svg {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.nov-tools-mobile .tool-directory-groups {
+  display: block;
+  padding: 0;
+}
+.tool-directory-group summary {
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+  padding: 6px 10px;
+}
+.tool-directory-group summary::-webkit-details-marker {
+  display: none;
+}
+.tool-directory-group summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+  margin-inline-start: auto;
+}
+.tool-directory-group[open] summary::after {
+  transform: rotate(225deg);
+}
+details.tool-directory-group {
+  border-bottom: 1px solid var(--border);
+}
+.nov-tools-mobile .tool-directory-group li a {
+  min-height: 44px;
+  padding-inline-start: 36px;
+}

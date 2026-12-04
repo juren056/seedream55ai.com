@@ -1,0 +1,60 @@
+{
+  "captures": [
+    {
+      "url": "https://seedream55ai.com",
+      "output": "E:\\GitHub\\seedream55ai.com\\seedream55ai.com-audit\\screenshots\\seedream55ai_com_desktop.png",
+      "viewport": "desktop",
+      "success": true,
+      "sandbox": true,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://seedream55ai.com",
+      "output": "E:\\GitHub\\seedream55ai.com\\seedream55ai.com-audit\\screenshots\\seedream55ai_com_laptop.png",
+      "viewport": "laptop",
+      "success": true,
+      "sandbox": true,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://seedream55ai.com",
+      "output": "E:\\GitHub\\seedream55ai.com\\seedream55ai.com-audit\\screenshots\\seedream55ai_com_tablet.png",
+      "viewport": "tablet",
+      "success": true,
+      "sandbox": true,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://seedream55ai.com",
+      "output": "E:\\GitHub\\seedream55ai.com\\seedream55ai.com-audit\\screenshots\\seedream55ai_com_mobile.png",
+      "viewport": "mobile",
+      "success": true,
+      "sandbox": true,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    }
+  ]
+}

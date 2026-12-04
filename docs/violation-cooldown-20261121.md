@@ -1,0 +1,13 @@
+# Repeated content violations: temporary generation cooldown
+
+Owner authorizes this addition while preserving existing billing/refunds, public image reads, retention and 100/50 rewards.
+
+Server-side generation/preflight checks derive counts from unique durable task records across models. Three explicit violations within ten minutes trigger thirty minutes of cooldown; five within twenty-four hours trigger twenty-four hours. Expiry is anchored to the violating attempt, not to a page reload/check. A forty-eight-hour lookback preserves active day-long restrictions even when the original counting window has elapsed. Already-submitted jobs retain normal settlement; this is not cancellation of in-flight generation.
+
+Only confirmed site violations or positive provider content-policy rejections count. Generic HTTP 422, timeouts, detector outages, ambiguous detector mentions and administrator-marked false positives do not. Explicit provider blocks do not gain permanent strike points. Existing stricter confirmed-violation restrictions and account bans remain. No new automatic permanent ban.
+
+Durable task IDs prevent callback double counting and process-local counter resets. Administrator generation-access reset starts a new period; marking a task false-positive removes it. No new table, schema migration or live data rewrite. Existing error UI displays the restriction expiry and support route; no popup, image permission or reward behavior changes.
+
+Evidence: `.artifacts/violation-cooldown-20261121/`. Policy tests cover thresholds, expiry and duplicates. Actual SQLite/D1 service tests cover account denial before charging across model IDs, error classification, false positives and administrator reset. Existing refund/batch, content-safety and signup reward regressions are retained. No paid generation is used for testing.
+
+Released to `seedream55ai.com` / `seedream55ai-com`: version `11ee7c07-afcb-4a52-a01e-71d60ea70f59`, immutable release `e2d81fedeed3`. Node and Cloudflare builds, TypeScript, homepage baseline and startup budgets pass. 309 pages retain SEO metadata/structured data; robots and sitemap are identical. Security scan has zero high findings and two existing large audit screenshots. Production UI tested at 1440px and 390px with mocked API restrictions: expiry appears, draft stays, no model request is made. Actual cooldown behavior is covered by isolated service tests, without restricting a production account. All seven previously investigated PNG links pass anonymous HEAD/GET with matching hashes, and anonymous download passes. Ten protected retention/reward/credit file hashes remain unchanged.

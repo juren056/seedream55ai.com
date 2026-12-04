@@ -1,0 +1,54 @@
+{
+  "checked_at_local": "2026-11-21",
+  "url": "https://seedream55ai.com/",
+  "performance_score": null,
+  "cwv_status": "unavailable",
+  "cwv_reason": "PSI public keyless quota rate limited both mobile and desktop; no CrUX data returned",
+  "image_sample_score": 85,
+  "image_sample_scope": "18 homepage SSR img elements only",
+  "images_with_dimensions": 18,
+  "content_images_with_alt_webp_lazy_srcset": 11,
+  "empty_alt_contextually_acceptable": 7,
+  "logo_decoded_response_bytes": 582380,
+  "html_saved_uncompressed_bytes": 176031,
+  "modulepreload_count": 76,
+  "stylesheet_count": 8,
+  "browser_sandbox": true,
+  "findings": [
+    {
+      "title": "桌面自动促销注册弹窗遮挡落地页内容",
+      "severity": "High",
+      "category": "SXO",
+      "description": "今日1920x1080截图出现自动奖励注册modal，主内容被模糊遮挡；不代表Google处罚。",
+      "recommendation": "改为非遮挡提示或用户主动触发。"
+    },
+    {
+      "title": "首屏36px Logo资源为约569KiB SVG包装PNG",
+      "severity": "Medium",
+      "category": "Images",
+      "description": "live图片探测582380 bytes，首屏preload；本地同名文件内嵌512px PNG。",
+      "recommendation": "保持已批准标志外观，生成合理分辨率与压缩的透明资源。"
+    },
+    {
+      "title": "移动首屏尚未到达提示词输入区",
+      "severity": "Medium",
+      "category": "SXO",
+      "description": "375x812首屏主CTA可见，但核心输入需继续滚动。",
+      "recommendation": "压缩次级入口与说明，验证Start creating跳转和焦点。"
+    },
+    {
+      "title": "CWV数据未取得",
+      "severity": "Info",
+      "category": "Performance",
+      "description": "移动与桌面PSI均公共配额限流，无LCP/INP/CLS或Lighthouse分数。",
+      "recommendation": "有配额后重测并补充CrUX/GSC field data；未知不计零分。"
+    },
+    {
+      "title": "76个modulepreload需要覆盖率与waterfall复核",
+      "severity": "Medium",
+      "category": "Performance",
+      "description": "源码依赖数量提示优化机会，但未测量字节量或阻塞时间。",
+      "recommendation": "用Network/Coverage确认非首屏依赖，谨慎拆包，不盲删预加载。"
+    }
+  ]
+}

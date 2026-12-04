@@ -1,26 +1,44 @@
 import { betterAuth, type BetterAuthOptions } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { APIError } from 'better-auth/api';
 import { captcha, emailOTP, oneTap } from 'better-auth/plugins';
+import { and, eq, sql } from 'drizzle-orm';
 
 import { isAccountAccessAllowed } from '@/core/auth/account-access';
+import { markEmailDeliveryFailed } from '@/core/auth/email-delivery';
+import { rememberBlockedStatusIdentity } from '@/core/auth/status-access';
+import { recordConversion } from '@/core/conversion/events';
+import { observeCreditCountry } from '@/core/credit-geo';
 import { db } from '@/core/db';
 import type { EmailProvider } from '@/core/email';
 import { CloudflareEmailProvider } from '@/core/email/cloudflare';
 import { ResendProvider } from '@/core/email/resend';
 import { VerifyEmailOTP } from '@/core/email/templates/verify-email-otp';
+import { publishBusinessNotice } from '@/core/notifications/events';
+import { safelyReconcileBusinessNotices } from '@/core/notifications/reconcile';
 import { AUTH_SECRET_PLACEHOLDER, envConfigs } from '@/config';
 import * as schema from '@/config/db/schema';
+import {
+  acquisitionMethod,
+  bindAcquisition,
+} from '@/modules/acquisition/service';
 import { getAllConfigs } from '@/modules/config/service';
-import { grantForNewUser } from '@/modules/credits/service';
+import {
+  grantForNewUser,
+  grantGoogleVerificationReward,
+} from '@/modules/credits/service';
 import { redeemInviteCode } from '@/modules/invite-codes/service';
 import { grantRoleForNewUser } from '@/modules/rbac/service';
+import { recordRegistrationLocation } from '@/modules/registration-location/service';
 import { ensureWelcomeOffer } from '@/modules/welcome-offers/service';
+import { readAcquisition } from '@/lib/acquisition-cookie';
 import { applySiteAuthPolicy, SITE_ACCOUNT_LINKING } from '@/lib/auth-policy';
 import { getUuid } from '@/lib/hash';
+import { mayUseUnverifiedLegacyPassword } from '@/lib/password-verification-policy';
 
 import {
   createAuthAbuseProtectionPlugin,
-  hashAuthSource,
+  hashSignupNetwork,
   isDisposableEmail,
 } from './abuse-protection';
 
@@ -218,10 +236,14 @@ function getAuthPlugins(configs: Record<string, string> | undefined) {
         overrideDefaultEmailVerification: true,
         // Invite-only sites must keep new-user creation behind the invite-code
         // flow. Existing users can still use an email OTP to sign in.
-        disableSignUp: configs.invite_code_required === 'true',
+        disableSignUp:
+          !emailOtpSignInEnabled || configs.invite_code_required === 'true',
         rateLimit: { window: 60, max: 3 },
         sendVerificationOTP: async ({ email, otp, type }) => {
-          if (type !== 'email-verification' && type !== 'sign-in') {
+          if (
+            type !== 'email-verification' &&
+            !(type === 'sign-in' && emailOtpSignInEnabled)
+          ) {
             throw new Error('Unsupported verification code type');
           }
 
@@ -255,6 +277,7 @@ function getAuthPlugins(configs: Record<string, string> | undefined) {
           });
 
           if (!result.success) {
+            markEmailDeliveryFailed();
             throw new Error(
               result.error || 'Email provider rejected the message'
             );
@@ -266,36 +289,81 @@ function getAuthPlugins(configs: Record<string, string> | undefined) {
   return plugins;
 }
 
-async function initializeNewUser(user: {
-  id: string;
-  email?: string | null;
-  emailVerified?: boolean;
+/** Invoked only by better-auth after it accepts a provider account, never with request JSON. */
+async function finishGoogleAccount(account: {
+  providerId: string;
+  userId: string;
+  accountId: string;
+  idToken?: string | null;
 }) {
+  if (account.providerId !== 'google' || !account.idToken) return;
+  try {
+    const configs = await getAllConfigs();
+    // The token comes from better-auth's server-side OAuth exchange/verified ID-token flow.
+    // Check its claims again before treating a linked account as email verification.
+    const claims = JSON.parse(
+      Buffer.from(account.idToken.split('.')[1], 'base64url').toString('utf8')
+    );
+    if (
+      claims.email_verified !== true ||
+      typeof claims.email !== 'string' ||
+      String(claims.sub) !== account.accountId ||
+      claims.aud !== configs.google_client_id ||
+      !['accounts.google.com', 'https://accounts.google.com'].includes(
+        claims.iss
+      ) ||
+      !Number.isFinite(claims.exp) ||
+      claims.exp * 1000 <= Date.now()
+    )
+      return;
+    await db()
+      .update(schema.user)
+      .set({ emailVerified: true })
+      .where(
+        and(
+          eq(schema.user.id, account.userId),
+          sql`lower(${schema.user.email}) = ${claims.email.toLowerCase()}`
+        )
+      );
+    await observeCreditCountry(account.userId);
+    const [owner] = await db()
+      .select({ email: schema.user.email })
+      .from(schema.user)
+      .where(eq(schema.user.id, account.userId))
+      .limit(1);
+    if (owner?.email.toLowerCase() === claims.email.toLowerCase()) {
+      await initializeNewlyVerifiedUser({
+        id: account.userId,
+        emailVerified: true,
+      });
+      await grantGoogleVerificationReward(account.userId);
+    }
+  } catch {
+    console.warn('[auth-trial] Google welcome initialization unavailable');
+  }
+}
+
+async function initializeNewUser(
+  user: {
+    id: string;
+    email?: string | null;
+    emailVerified?: boolean;
+  },
+  registration = false
+) {
   const configs = applySiteAuthPolicy(await getAllConfigs());
 
-  // Better Auth must create a pending user row before it can issue a signed
-  // verification token. Do not grant credits or roles until that address has
-  // actually been verified.
-  const verificationRequired =
-    configs.email_verification_enabled === 'true' && isEmailConfigured(configs);
-  if (verificationRequired && user.emailVerified !== true) return;
-
   const results = await Promise.allSettled([
-    grantForNewUser({
-      userId: user.id,
-      userEmail: user.email || undefined,
-      configs,
-    }),
+    registration
+      ? grantForNewUser({ userId: user.id, configs, registration: true })
+      : Promise.resolve(),
     grantRoleForNewUser({ userId: user.id, configs }),
   ]);
 
   const labels = ['initial credits', 'initial role'];
   results.forEach((result, index) => {
     if (result.status === 'rejected') {
-      console.error(
-        `[auth] Failed to grant ${labels[index]} for new user:`,
-        result.reason
-      );
+      console.error(`[auth] Failed to grant ${labels[index]} for new user`);
     }
   });
 }
@@ -309,7 +377,15 @@ async function initializeNewlyVerifiedUser(user: {
   // update, rather than the emailVerification callback. Run the same
   // idempotent welcome initialization for that path.
   if (user.emailVerified !== true) return;
-  await initializeNewUser(user);
+  await observeCreditCountry(user.id);
+  const [pending] = await db()
+    .select({ id: schema.verification.id })
+    .from(schema.verification)
+    .where(eq(schema.verification.id, `signup-pending:${user.id}`))
+    .limit(1);
+  // Only accounts enrolled at creation can receive the deferred signup reward.
+  // Keep the marker for retry safety; the credit ledger enforces exactly-once grants.
+  await initializeNewUser(user, !!pending);
 }
 
 async function prepareNewUser(
@@ -332,7 +408,7 @@ async function prepareNewUser(
   return {
     data: {
       ...user,
-      ip: hashAuthSource(context?.request, envConfigs.auth_secret),
+      ip: hashSignupNetwork(context?.request, envConfigs.auth_secret),
     },
   };
 }
@@ -349,7 +425,43 @@ async function finishNewUser(
       throw new Error(result.error || 'Invite code could not be redeemed');
     }
   }
-  await initializeNewUser(user);
+  try {
+    await recordConversion({
+      id: `signup:${user.id}`,
+      userId: user.id,
+      kind: 'signup',
+      detail: { method: acquisitionMethod(context?.request) },
+    });
+    await recordRegistrationLocation(user.id);
+  } catch {
+    // Signup must remain available if optional registration metadata cannot be recorded.
+    console.warn('[registration-location] Snapshot could not be saved');
+  }
+  await observeCreditCountry(user.id);
+  if (user.emailVerified === true) {
+    await initializeNewUser(user, true);
+  } else {
+    await db()
+      .insert(schema.verification)
+      .values({
+        id: `signup-pending:${user.id}`,
+        identifier: `signup-reward-pending:${user.id}`,
+        value: user.id,
+        expiresAt: new Date('2100-01-01T00:00:00Z'),
+      })
+      .onConflictDoNothing();
+    await initializeNewUser(user);
+  }
+  try {
+    await bindAcquisition(
+      user.id,
+      readAcquisition(context?.request, envConfigs.auth_secret),
+      acquisitionMethod(context?.request)
+    );
+  } catch {
+    // Acquisition is optional; account creation and verification must keep working.
+    console.warn('[acquisition] Registration snapshot could not be saved');
+  }
 }
 
 export function getAuth(configs?: Record<string, string>) {
@@ -444,6 +556,46 @@ export function getAuth(configs?: Record<string, string>) {
       schema,
     }),
     databaseHooks: {
+      account: {
+        create: {
+          after: async (account) => {
+            await finishGoogleAccount(account);
+            if (account.providerId === 'google')
+              await publishBusinessNotice({
+                userId: account.userId,
+                type: 'security_changed',
+                sourceId: `google-link:${account.id}`,
+                payload: { change: 'google_linked' },
+              });
+          },
+        },
+        update: {
+          after: async (account, context) => {
+            await finishGoogleAccount(account);
+            if (
+              account.providerId === 'credential' &&
+              /(?:change-password|reset-password)$/.test(context?.path || '')
+            )
+              await publishBusinessNotice({
+                userId: account.userId,
+                type: 'security_changed',
+                sourceId: `password:${account.id}:${new Date(account.updatedAt).getTime()}`,
+                payload: { change: 'password' },
+              });
+          },
+        },
+        delete: {
+          after: async (account) => {
+            if (account.providerId === 'google')
+              await publishBusinessNotice({
+                userId: account.userId,
+                type: 'security_changed',
+                sourceId: `google-unlink:${account.id}`,
+                payload: { change: 'google_unlinked' },
+              });
+          },
+        },
+      },
       user: {
         create: {
           before: (user, context) =>
@@ -456,13 +608,64 @@ export function getAuth(configs?: Record<string, string>) {
       },
       session: {
         create: {
-          before: async (session) => isAccountAccessAllowed(session.userId),
+          before: async (session, context) => {
+            const allowed = await isAccountAccessAllowed(session.userId);
+            if (!allowed) rememberBlockedStatusIdentity(session.userId);
+            // This hook runs after Better Auth verifies the password. Exempt only
+            // historical accounts; never mislabel their email as verified.
+            if (allowed && context?.path === '/sign-in/email') {
+              const [user] = await db()
+                .select({
+                  emailVerified: schema.user.emailVerified,
+                  createdAt: schema.user.createdAt,
+                })
+                .from(schema.user)
+                .where(eq(schema.user.id, session.userId))
+                .limit(1);
+              if (!user?.emailVerified) {
+                const [enrollment] = await db()
+                  .select({ id: schema.verification.id })
+                  .from(schema.verification)
+                  .where(
+                    eq(
+                      schema.verification.id,
+                      `signup-pending:${session.userId}`
+                    )
+                  )
+                  .limit(1);
+                if (
+                  !user ||
+                  !mayUseUnverifiedLegacyPassword(user.createdAt, !!enrollment)
+                )
+                  throw new APIError('FORBIDDEN', {
+                    code: 'EMAIL_NOT_VERIFIED',
+                    message: 'Email not verified',
+                  });
+              }
+            }
+            return allowed;
+          },
           after: async (session) => {
+            await recordConversion({
+              id: `login:${session.id}`,
+              userId: session.userId,
+              kind: 'login',
+            });
+            await observeCreditCountry(session.userId);
+            try {
+              await grantForNewUser({
+                userId: session.userId,
+                configs: await getAllConfigs(),
+              });
+            } catch {
+              console.warn('[auth-trial] storage_unavailable');
+            }
             try {
               await ensureWelcomeOffer(session.userId);
             } catch {
               console.warn('Welcome offer initialization unavailable');
             }
+            await safelyReconcileBusinessNotices(session.userId);
           },
         },
       },
@@ -503,16 +706,16 @@ export function getAuth(configs?: Record<string, string>) {
     },
     emailAndPassword: {
       enabled: emailAndPasswordEnabled,
-      requireEmailVerification: emailVerificationEnabled,
-      autoSignIn: !emailVerificationEnabled,
+      // Per-user enforcement lives in session.create.before above.
+      requireEmailVerification: false,
+      // Password signup still cannot create a session before OTP verification.
+      autoSignIn: false,
       sendResetPassword: async ({ user, url }) => {
         const all = await getAllConfigs();
         const emailCtx = getEmailProvider(all);
         if (!emailCtx) {
-          console.error(
-            '[auth] sendResetPassword: No email provider configured'
-          );
-          return;
+          markEmailDeliveryFailed();
+          throw new Error('Email provider is not configured');
         }
         const appName = all.app_name || envConfigs.app_name;
         const greeting = user.name ? `Hi ${user.name},` : 'Hi,';
@@ -520,13 +723,10 @@ export function getAuth(configs?: Record<string, string>) {
           to: user.email,
           subject: `Reset your ${appName} password`,
           text: `${greeting}\n\nYou recently requested to reset your password for ${appName}. Use the link below to choose a new one:\n\n${url}\n\nThis link will expire in 1 hour. If you didn't request a password reset, you can safely ignore this email.`,
-          html: `<p>${greeting}</p>
-<p>You recently requested to reset your password for <strong>${appName}</strong>. Click the link below to choose a new one:</p>
-<p><a href="${url}">Reset your password</a></p>
-<p>This link will expire in 1 hour. If you didn't request a password reset, you can safely ignore this email.</p>`,
         });
         if (!result.success) {
-          console.error('[auth] sendResetPassword failed:', result.error);
+          markEmailDeliveryFailed();
+          throw new Error('Password email delivery failed');
         }
       },
     },
@@ -535,13 +735,14 @@ export function getAuth(configs?: Record<string, string>) {
           emailVerification: {
             sendOnSignUp: false,
             sendOnSignIn: false,
-            autoSignInAfterVerification: false,
+            autoSignInAfterVerification: true,
             afterEmailVerification: async (user: {
               id: string;
               email: string;
               emailVerified: boolean;
             }) => {
-              await initializeNewUser(user);
+              await observeCreditCountry(user.id);
+              await initializeNewlyVerifiedUser(user);
             },
           },
         }

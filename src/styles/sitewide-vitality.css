@@ -1,0 +1,111 @@
+/* Task pages lead with the thing users came to choose. Home keeps its reviewed composition. */
+.nano-functional-heading {
+  padding: 24px 0 28px;
+  max-width: 880px;
+}
+.nano-functional-heading h1 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.nano-functional-heading p {
+  margin: 14px 0 0;
+  max-width: 72ch;
+}
+.nano-site[data-page='prompts'] .banana-prompt-library.is-public {
+  margin: 0 0 48px;
+  padding: 0;
+  border: 0;
+  min-height: 0;
+}
+.nano-site[data-page='prompts'] .banana-prompt-heading {
+  margin-bottom: 16px;
+}
+.nano-site[data-page='prompts'] .banana-prompt-heading h2 {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+.nano-site[data-page='pricing'] #pricing {
+  padding: 24px 0 40px;
+}
+.nano-site[data-page='pricing'] [data-tour='subscription-overview'] {
+  margin-bottom: 24px;
+  text-align: left;
+}
+.nano-site[data-page='pricing'] [data-tour='subscription-overview'] h2 {
+  font-family: var(--font-body);
+  font-size: 24px;
+}
+.nano-site[data-page='pricing'] [data-tour='subscription-overview'] p {
+  margin-left: 0;
+  margin-right: 0;
+}
+.nano-site[data-page='pricing'] .seedream-pack-pricing-entries {
+  margin-top: 36px;
+}
+.tools-directory :is(h1, h2, button, input),
+.tool-landing :is(h1, h2, h3, button, input),
+.banana-prompt-library :is(button, input, select) {
+  font-family: var(--font-body);
+}
+.tools-directory button {
+  min-height: 44px;
+}
+.tools-directory .directory-results article {
+  border-radius: 16px;
+  box-shadow: none;
+}
+.tools-directory .directory-results article h2 {
+  font-size: 23px;
+  font-weight: 600;
+}
+.tools-directory .directory-results article:hover {
+  transform: translateY(-2px);
+}
+.tools-directory :is(a, button, input):focus-visible,
+.tool-landing a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.tool-landing-hero figure {
+  border-radius: 18px;
+  box-shadow: none;
+}
+.tool-landing-hero figure figcaption {
+  padding: 14px 18px;
+}
+.tool-landing-hero a[href='#generator'] {
+  margin-top: 20px;
+  border-radius: 10px;
+}
+@media (max-width: 767px) {
+  .nano-site[data-page='prompts'] .banana-workflow-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .nano-site[data-page='prompts'] .banana-workflow-categories button {
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+  .nano-functional-heading {
+    padding: 12px 0 24px;
+  }
+  .nano-functional-heading p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .tools-directory .directory-results {
+    gap: 24px;
+  }
+  .tool-landing-hero > div > div {
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools-directory .directory-results :is(article, img, svg) {
+    transition: none;
+  }
+  .tools-directory .directory-results article:hover,
+  .tools-directory .directory-results article:hover :is(img, svg) {
+    transform: none;
+  }
+}

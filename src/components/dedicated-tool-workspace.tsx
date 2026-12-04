@@ -25,28 +25,56 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
+import { TARGET_IMAGE_MODEL_ID } from '@/config/brand';
 import {
   CREATIVE_MODELS,
   SELECTABLE_CREATIVE_MODELS,
 } from '@/config/creative-studio';
 import type { CreativeToolId } from '@/config/creative-tools';
+import { contentLocale } from '@/config/locale/content';
 import {
   findPublicTool,
   PUBLIC_TOOL_PAGES,
   type PublicPanelType,
 } from '@/config/public-creative';
-import { apiGet, apiPost } from '@/lib/api-client';
-import { sanitizeSvgMarkup } from '@/lib/creative-canvas';
+import {
+  publicToolReview,
+  publicToolTranslation,
+  publicToolWorkspaceCopy,
+} from '@/config/public-tool-localization';
+import { apiGet, apiGetBlob, apiPost } from '@/lib/api-client';
+import { claimLocalArtworkExport } from '@/lib/artwork-download';
+import {
+  createEmptyStudioState,
+  sanitizeSvgMarkup,
+} from '@/lib/creative-canvas';
+import type { GenerationQuote } from '@/lib/generation-quote';
+import {
+  executeImageKit,
+  KitTaskFailed,
+  productScenes,
+  reusableProductJobs,
+  type ImageKit,
+  type ProductKitState,
+} from '@/lib/image-kit';
+import { boundedLayerZip } from '@/lib/layer-export';
+import { referencePrompt } from '@/lib/reference-sets';
+import { seedreamWorkflowsV2Enabled } from '@/lib/seedream-workflow-flags';
+import { spanishPublicLabel } from '@/lib/spanish-public-label';
 import {
   safeStudioSource,
   STUDIO_TOOL_LAYOUTS,
   type StudioDeskContext,
   type StudioToolDraft,
 } from '@/lib/studio-desk';
+import { toast } from '@/lib/toast';
+import { trackWorkflowEvent } from '@/lib/workflow-analytics';
+import { m } from '@/paraglide/messages.js';
+import { getLocale, localizeHref } from '@/paraglide/runtime.js';
+import { AccountStatusNotice } from '@/blocks/account-status';
 import { CreativeToolTile } from '@/components/creative-visuals';
 import {
   GeneratorGuideSections,
@@ -307,7 +335,8 @@ const UTILITY_OPERATION: Partial<
   T18: 'vectorize',
 };
 
-function downloadBlob(content: BlobPart, type: string, filename: string) {
+async function downloadBlob(content: BlobPart, type: string, filename: string) {
+  await claimLocalArtworkExport();
   const url = URL.createObjectURL(new Blob([content], { type }));
   const anchor = document.createElement('a');
   anchor.href = url;
@@ -353,7 +382,8 @@ async function canvasBlob(canvas: HTMLCanvasElement) {
   );
 }
 
-function triggerDownload(url: string, filename: string) {
+async function triggerDownload(url: string, filename: string) {
+  await claimLocalArtworkExport();
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = filename;
@@ -363,14 +393,40 @@ function triggerDownload(url: string, filename: string) {
 export function DedicatedToolWorkspace({
   toolId,
   studio,
+  initialModel,
+  authReturnPath,
+  initialSource,
+  initialPrompt,
+  emptyPreview,
+  promptPreset,
+  onBusyChange,
 }: {
   toolId: CreativeToolId;
   studio?: StudioDeskContext;
+  initialModel?: string;
+  authReturnPath?: string;
+  initialSource?: string;
+  initialPrompt?: string;
+  emptyPreview?: ReactNode;
+  promptPreset?: { prompt: string; version: number };
+  onBusyChange?: (busy: boolean) => void;
 }) {
-  const initial = useRef(studio?.initialDraft || {}).current;
+  const initial = useRef<NonNullable<StudioDeskContext['initialDraft']>>(
+    studio?.initialDraft || {
+      modelId: initialModel,
+      uploadUrls: initialSource ? [initialSource] : undefined,
+      prompt: initialPrompt,
+    }
+  ).current;
   const studioRef = useRef(studio);
   studioRef.current = studio;
   const tool = findPublicTool(toolId)!;
+  const locale = contentLocale(getLocale());
+  const translated = studio ? undefined : publicToolTranslation(toolId, locale);
+  const display = (en: string, zh: string, ja: string) =>
+    !translated ? en : locale === 'zh' ? zh : ja;
+  const words =
+    translated && locale !== 'en' ? publicToolWorkspaceCopy[locale] : undefined;
   const { data: session } = useSession();
   const [uploads, setUploads] = useState<ImageUploaderValue[]>(() => {
     const urls = initial.uploadUrls?.length
@@ -390,8 +446,14 @@ export function DedicatedToolWorkspace({
   );
   const [exampleVersion, setExampleVersion] = useState(0);
   const [prompt, setPrompt] = useState(initial.prompt ?? '');
+  useEffect(() => {
+    if (promptPreset) setPrompt(promptPreset.prompt);
+  }, [promptPreset]);
   const [modelId, setModelId] = useState(
-    initial.modelId ?? (studio ? 'seedream-5.5' : 'gpt-image-2.5-sunburst')
+    initial.modelId ??
+      (studio || AI_TOOL_OPERATION[toolId]
+        ? TARGET_IMAGE_MODEL_ID
+        : 'gpt-image-2.5-sunburst')
   );
   const [taskId, setTaskId] = useState<string | undefined>(
     initial.resultTaskId
@@ -479,8 +541,62 @@ export function DedicatedToolWorkspace({
     }
   }, [toolId]);
   const [selectedOutputs, setSelectedOutputs] = useState(
-    initial.selectedOutputs ?? ['Studio', 'Lifestyle']
+    initial.selectedOutputs ??
+      (seedreamWorkflowsV2Enabled
+        ? [...productScenes]
+        : ['Studio', 'Lifestyle'])
   );
+  const [productKit, setProductKit] = useState<ImageKit | undefined>(
+    initial.productKit
+  );
+  const productRunning = useRef(false);
+  const [productExporting, setProductExporting] = useState(false);
+  const productProjectId = useRef('');
+  const [productRestoreId, setProductRestoreId] = useState('');
+  const productRestored = useRef(false);
+  useEffect(() => {
+    if (!seedreamWorkflowsV2Enabled || toolId !== 'T17') return;
+    const id = new URLSearchParams(location.search).get('productProject');
+    if (id && /^[a-zA-Z0-9_-]{1,100}$/.test(id)) {
+      productProjectId.current = id;
+      setProductRestoreId(id);
+    }
+  }, [toolId]);
+  const productProject = useQuery({
+    queryKey: ['product-kit-project', productRestoreId],
+    enabled: Boolean(productRestoreId),
+    queryFn: () =>
+      apiGet<{ state: { productKit?: ProductKitState } }>(
+        `/api/studio/projects/${encodeURIComponent(productRestoreId)}`
+      ),
+  });
+  useEffect(() => {
+    const saved = productProject.data?.state.productKit;
+    if (!saved || productRestored.current) return;
+    productRestored.current = true;
+    setProductKit(saved);
+    setHandoffPreview(saved.imageUrls[0]);
+    setPrompt(saved.prompt);
+    setModelId(saved.modelId);
+    setSelectedOutputs(saved.jobs.map((job) => job.scene));
+    setUploads(
+      saved.imageUrls.map((url, index) => ({
+        id: `restored-product-${index}`,
+        url,
+        preview: url,
+        status: 'uploaded' as const,
+      }))
+    );
+    setBatchDownloads(
+      saved.jobs
+        .filter((job) => job.status === 'success' && job.url)
+        .map((job) => ({
+          name: `${job.scene}.png`,
+          url: job.url!,
+          taskId: job.taskId,
+        }))
+    );
+  }, [productProject.data]);
   const [steps, setSteps] = useState(
     initial.steps ?? ['Remove background', 'Upscale']
   );
@@ -632,11 +748,27 @@ export function DedicatedToolWorkspace({
                   : prompt;
         if (!finalPrompt.trim())
           throw new Error('Describe the result you want.');
+        const references = seedreamWorkflowsV2Enabled
+          ? studioRef.current?.references
+          : undefined;
+        if (
+          references &&
+          (operation !== 'edit' || activeModel.id !== 'seedream-5.5')
+        )
+          throw new Error(
+            'Saved reference sets currently require Seedream 5.5 editing.'
+          );
+        const rolePrompt = references
+          ? referencePrompt(references.set, Boolean(sourceUrl))
+          : '';
         return apiPost<{ id: string }>('/api/studio/run', {
           model: activeModel.id,
           operation,
-          prompt: finalPrompt,
-          imageUrls: sourceUrl ? [sourceUrl] : [],
+          prompt: rolePrompt ? `${finalPrompt}\n${rolePrompt}` : finalPrompt,
+          imageUrls: [
+            ...(sourceUrl ? [sourceUrl] : []),
+            ...(references?.urls || []),
+          ],
           size: activeModel.sizes[0],
           outputFormat: 'png',
           maskUrl,
@@ -655,13 +787,17 @@ export function DedicatedToolWorkspace({
     (Boolean(taskId) &&
       !['success', 'failed'].includes(taskQuery.data?.status || ''));
 
+  useEffect(() => {
+    onBusyChange?.(isWorking || productExporting);
+    return () => onBusyChange?.(false);
+  }, [isWorking, productExporting, onBusyChange]);
   function runRemote() {
     if (!session?.user) {
       window.sessionStorage.setItem(
         'image-studio:tool-draft',
         JSON.stringify({ toolId, prompt, modelId })
       );
-      window.location.href = `/sign-up?callbackUrl=${encodeURIComponent(tool.path)}`;
+      window.location.href = `${localizeHref('/sign-up')}?callbackUrl=${encodeURIComponent(localizeHref(authReturnPath || tool.path))}`;
       return;
     }
     setTaskId(undefined);
@@ -678,7 +814,7 @@ export function DedicatedToolWorkspace({
         return url;
       }
       if (task.status === 'failed')
-        throw new Error(task.errorMessage || 'The image task failed.');
+        throw new KitTaskFailed(task.errorMessage || 'The image task failed.');
       await new Promise((resolve) => window.setTimeout(resolve, 2000));
     }
     throw new Error(
@@ -692,10 +828,64 @@ export function DedicatedToolWorkspace({
       'image-studio:tool-draft',
       JSON.stringify({ toolId, prompt, modelId })
     );
-    window.location.href = `/sign-up?callbackUrl=${encodeURIComponent(tool.path)}`;
+    window.location.href = `${localizeHref('/sign-up')}?callbackUrl=${encodeURIComponent(localizeHref(authReturnPath || tool.path))}`;
     return true;
   }
 
+  async function exportProductKit() {
+    if (productExporting) return;
+    setProductExporting(true);
+    try {
+      const jobs =
+        productKit?.jobs.filter(
+          (job) => job.status === 'success' && job.taskId
+        ) || [];
+      if (!jobs.length || jobs.length > 4)
+        throw new Error('No completed product images');
+      const files = [];
+      for (const job of jobs) {
+        if (files.length)
+          await new Promise((resolve) => setTimeout(resolve, 800));
+        const blob = await apiGetBlob(
+          `/api/images/${encodeURIComponent(job.taskId!)}/preview`
+        );
+        if (blob.size > 30 * 1024 * 1024)
+          throw new Error('Image exceeds export budget');
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        if (
+          bytes[0] !== 137 ||
+          bytes[1] !== 80 ||
+          bytes[2] !== 78 ||
+          bytes[3] !== 71
+        )
+          throw new Error('Expected PNG output');
+        files.push({
+          name: `product-${productScenes.indexOf(job.scene as (typeof productScenes)[number]) + 1}.png`,
+          bytes,
+        });
+      }
+      const url = URL.createObjectURL(boundedLayerZip(files)),
+        link = document.createElement('a');
+      link.href = url;
+      await claimLocalArtworkExport();
+      link.download = 'product-kit.zip';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackWorkflowEvent('workflow_export', {
+        workflow: 'product_set',
+        format: 'zip',
+        count: jobs.length,
+      });
+    } catch (error) {
+      trackWorkflowEvent('workflow_export_failed', {
+        workflow: 'product_set',
+        format: 'zip',
+      });
+      toast.error(error instanceof Error ? error.message : 'Export failed');
+    } finally {
+      setProductExporting(false);
+    }
+  }
   async function runProductSet() {
     if (requireSignIn() || !source?.url) {
       if (session?.user) toast.error('Upload a product image first.');
@@ -709,6 +899,227 @@ export function DedicatedToolWorkspace({
       CREATIVE_MODELS.find(
         (item) => item.id === modelId && item.operations.includes('edit')
       ) || CREATIVE_MODELS.find((item) => item.operations.includes('edit'))!;
+    if (seedreamWorkflowsV2Enabled) {
+      if (productRunning.current) return;
+      trackWorkflowEvent('workflow_open', { workflow: 'product_set' });
+      productRunning.current = true;
+      setFlowBusy(true);
+      try {
+        if (productProjectId.current && !productRestored.current)
+          throw new Error(
+            display(
+              'Wait for the saved project to load before continuing.',
+              '请等待已保存的项目加载完成后再继续。',
+              spanishPublicLabel(
+                '保存済みプロジェクトの読み込み完了をお待ちください。',
+                getLocale()
+              )
+            )
+          );
+        const scenes = productScenes.filter((scene) =>
+          selectedOutputs.includes(scene)
+        );
+        if (scenes.length !== selectedOutputs.length)
+          throw new Error('Invalid product scenes');
+        const imageUrls = [new URL(source.url, window.location.origin).href];
+        const signature = JSON.stringify({
+          model: model.id,
+          prompt,
+          imageUrls,
+          scenes,
+        });
+        const requestFor = (scene: string) => ({
+          model: model.id,
+          operation: 'edit',
+          prompt: `Create a ${scene.toLowerCase()} product image. Image 1 is the authorized product reference. Preserve its shape, label, and proportions; consistency must be inspected. ${prompt}`,
+          imageUrls,
+          size: model.sizes[0],
+          outputFormat: 'png',
+          outputCount: 1,
+        });
+        const parentAssetId = imageUrls[0].match(
+          /\/api\/studio\/assets\/(asset_[a-f0-9]{40})$/
+        )?.[1];
+        const referenceSetId = parentAssetId
+          ? `product-${parentAssetId}`
+          : undefined;
+        const persistProduct = async (next: ImageKit) => {
+          if (parentAssetId)
+            next = {
+              ...next,
+              jobs: next.jobs.map((job) => ({
+                ...job,
+                parentAssetId,
+                referenceSetId,
+              })),
+            };
+          const referenceState = parentAssetId
+            ? {
+                assets: [
+                  {
+                    id: parentAssetId,
+                    url: imageUrls[0],
+                    version: 1,
+                    operation: 'upload',
+                    createdAt: new Date().toISOString(),
+                  },
+                  ...next.jobs
+                    .filter(
+                      (job) => job.status === 'success' && job.url && job.taskId
+                    )
+                    .map((job) => ({
+                      id: job.taskId!,
+                      url: job.url!,
+                      sourceTaskId: job.taskId,
+                      parentAssetId,
+                      version: 2,
+                      operation: 'edit',
+                      createdAt: new Date().toISOString(),
+                    })),
+                ],
+                referenceSets: [
+                  {
+                    id: referenceSetId!,
+                    name: 'Product reference',
+                    items: [
+                      { assetId: parentAssetId, role: 'Product' as const },
+                    ],
+                  },
+                ],
+                activeReferenceSetId: referenceSetId,
+              }
+            : {};
+
+          const saved = await apiPost<{ id: string }>('/api/studio/projects', {
+            id: productProjectId.current || undefined,
+            title: 'Product image set',
+            state: {
+              ...createEmptyStudioState(),
+              ...referenceState,
+              productKit: { ...next, modelId: model.id, prompt, imageUrls },
+            },
+          });
+          trackWorkflowEvent('workflow_saved', {
+            workflow: 'product_set',
+            count: next.jobs.length,
+          });
+          productProjectId.current = saved.id;
+          productRestored.current = true;
+          const url = new URL(location.href);
+          url.searchParams.set('productProject', saved.id);
+          history.replaceState(null, '', url);
+          setProductKit(next);
+          setStatuses(next.jobs.map((job) => `${job.scene}: ${job.status}`));
+          setBatchDownloads(
+            next.jobs
+              .filter((job) => job.status === 'success' && job.url)
+              .map((job) => ({
+                name: `${job.scene}.png`,
+                url: job.url!,
+                taskId: job.taskId,
+              }))
+          );
+        };
+        let plan: ImageKit;
+        {
+          const jobs: ImageKit['jobs'] = reusableProductJobs(
+            productKit,
+            signature,
+            scenes
+          );
+          for (const scene of scenes) {
+            if (jobs.some((job) => job.scene === scene)) continue;
+            if (jobs.length)
+              await new Promise((resolve) => setTimeout(resolve, 600));
+            const quote = await apiPost<GenerationQuote>(
+              '/api/studio/quote',
+              requestFor(scene)
+            );
+            jobs.push({
+              scene,
+              intent: crypto.randomUUID(),
+              status: 'ready',
+              credits: quote.credits,
+              version: quote.version,
+            });
+          }
+          plan = { signature, jobs };
+          setProductKit(plan);
+        }
+        plan = {
+          ...plan,
+          jobs: plan.jobs.map((job) =>
+            job.status === 'failed'
+              ? {
+                  ...job,
+                  taskId: undefined,
+                  intent: crypto.randomUUID(),
+                  status: 'ready',
+                }
+              : job
+          ),
+        };
+        const pending = plan.jobs.filter((job) => job.status !== 'success');
+        if (!pending.length) {
+          await persistProduct(plan);
+          return;
+        }
+        const total = pending
+          .filter((job) => !job.taskId)
+          .reduce((sum, job) => sum + job.credits, 0);
+        const details = pending
+          .map(
+            (job) =>
+              `${job.scene}: ${job.taskId ? m['notice_ui.resume']() : m['notice_ui.credits']({ count: job.credits })}`
+          )
+          .join('\n');
+        if (
+          !window.confirm(
+            `${details}\n${m['notice_ui.charge']()}: ${m['notice_ui.credits']({ count: total })}\n${m['notice_ui.continue']()}`
+          )
+        )
+          return;
+        setProductKit(plan);
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await executeImageKit(plan, {
+          submit: (job) =>
+            apiPost<{ id: string }>('/api/studio/run', {
+              ...requestFor(job.scene),
+              clientIntentId: job.intent,
+              confirmedCredits: job.credits,
+              pricingVersion: job.version,
+            }),
+          result: waitForTask,
+          changed: async (next) => {
+            // Durable intent journal must succeed before executeImageKit submits.
+            await persistProduct(next);
+            for (const job of next.jobs)
+              if (job.status === 'success' && job.url)
+                studioRef.current?.onResult(job.url, job.taskId);
+            setStatuses(next.jobs.map((job) => `${job.scene}: ${job.status}`));
+            setBatchDownloads(
+              next.jobs
+                .filter((job) => job.status === 'success' && job.url)
+                .map((job) => ({
+                  name: `${job.scene}.png`,
+                  url: job.url!,
+                  taskId: job.taskId,
+                }))
+            );
+          },
+        });
+      } catch (error) {
+        trackWorkflowEvent('workflow_error', { workflow: 'product_set' });
+        toast.error(
+          error instanceof Error ? error.message : 'Image set failed.'
+        );
+      } finally {
+        trackWorkflowEvent('workflow_exit', { workflow: 'product_set' });
+        productRunning.current = false;
+        setFlowBusy(false);
+      }
+      return;
+    }
     setFlowBusy(true);
     setStatuses([]);
     setBatchDownloads([]);
@@ -842,7 +1253,7 @@ export function DedicatedToolWorkspace({
       const safe = sanitizeSvgMarkup(svg)
         .replace(/\swidth\s*=\s*(?:"[^"]*"|'[^']*')/i, '')
         .replace(/<svg\b/i, `<svg width="${Math.max(1, svgWidth)}"`);
-      downloadBlob(safe, 'image/svg+xml', 'edited-artwork.svg');
+      await downloadBlob(safe, 'image/svg+xml', 'edited-artwork.svg');
       return;
     }
     if (!preview) {
@@ -883,7 +1294,7 @@ export function DedicatedToolWorkspace({
         ctx.restore();
       });
       const url = URL.createObjectURL(await canvasBlob(canvas));
-      triggerDownload(url, 'layer-composite.png');
+      await triggerDownload(url, 'layer-composite.png');
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       return;
     }
@@ -931,7 +1342,7 @@ export function DedicatedToolWorkspace({
           drawHeight
         );
         const url = URL.createObjectURL(await canvasBlob(canvas));
-        triggerDownload(url, `${name}.png`);
+        await triggerDownload(url, `${name}.png`);
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
       return;
@@ -978,7 +1389,8 @@ export function DedicatedToolWorkspace({
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, 'image/png')
     );
-    if (blob) downloadBlob(blob, 'image/png', `${tool.path.slice(1)}.png`);
+    if (blob)
+      await downloadBlob(blob, 'image/png', `${tool.path.slice(1)}.png`);
   }
 
   async function runLocalFlow(retryFailed = false) {
@@ -1119,6 +1531,7 @@ export function DedicatedToolWorkspace({
       svg,
       brand,
       selectedOutputs,
+      productKit,
       steps,
       template,
       industry,
@@ -1164,6 +1577,7 @@ export function DedicatedToolWorkspace({
       svg,
       brand,
       selectedOutputs,
+      productKit,
       steps,
       template,
       industry,
@@ -1235,31 +1649,32 @@ export function DedicatedToolWorkspace({
           : 'border-border bg-card shadow-foreground/5 mt-10 grid max-w-full overflow-hidden rounded-[2rem] border shadow-2xl lg:grid-cols-[minmax(0,26rem)_1fr]'
       }
     >
+      <AccountStatusNotice />
       <div
         className={
           studio ? 'studio-tool-controls' : 'min-w-0 space-y-5 p-4 sm:p-7'
         }
       >
-        <div
-          className={
-            studio
-              ? 'studio-controls-heading'
-              : 'border-border bg-muted/20 -mx-4 -mt-4 flex items-center justify-between gap-3 border-b px-4 py-4 sm:-mx-7 sm:-mt-7 sm:px-7 sm:py-5'
-          }
-        >
-          <div className="flex items-center gap-3">
-            <CreativeToolTile toolId={toolId} />
-            <div>
-              <p className="text-sm font-semibold">{tool.name}</p>
-              <p className="text-muted-foreground text-xs">
-                {studio?.copy.controls || 'Configure the input'}
-              </p>
+        {studio ? (
+          <h2 className="studio-controls-label">{studio.copy.controls}</h2>
+        ) : (
+          <div className="border-border bg-muted/20 -mx-4 -mt-4 flex items-center justify-between gap-3 border-b px-4 py-4 sm:-mx-7 sm:-mt-7 sm:px-7 sm:py-5">
+            <div className="flex items-center gap-3">
+              <CreativeToolTile toolId={toolId} />
+              <div>
+                <p className="text-sm font-semibold">
+                  {translated?.[0] ?? tool.name}
+                </p>
+                <p className="text-muted-foreground text-xs">
+                  {words?.controls || 'Configure the input'}
+                </p>
+              </div>
             </div>
+            <span className="bg-primary/10 text-primary rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[.12em] uppercase">
+              {words ? '01' : 'Step 01'}
+            </span>
           </div>
-          <span className="bg-primary/10 text-primary rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[.12em] uppercase">
-            {studio ? studio.copy.input : 'Step 01'}
-          </span>
-        </div>
+        )}
         {needsUpload ? (
           <div className="space-y-2">
             <ImageUploader
@@ -1269,9 +1684,13 @@ export function DedicatedToolWorkspace({
               maxSizeMB={10}
               title={
                 studio?.copy.upload ||
-                (allowsMultiple ? 'Upload images' : 'Start with an image')
+                (allowsMultiple
+                  ? words?.uploadMany || 'Upload images'
+                  : words?.upload || m['tool_flow.empty_title']())
               }
-              emptyHint="PNG, JPG or WebP, up to 10MB each."
+              emptyHint={
+                words?.fileHint || 'PNG, JPG or WebP, up to 10MB each.'
+              }
               defaultPreviews={uploadDefaults}
               onChange={(items) => {
                 setUploads(items);
@@ -1299,7 +1718,9 @@ export function DedicatedToolWorkspace({
               }}
               className="text-primary min-h-10 text-xs font-semibold"
             >
-              {studio?.copy.tryExample || 'Use an example image'}
+              {studio?.copy.tryExample ||
+                words?.example ||
+                'Use an example image'}
             </button>
           </div>
         ) : null}
@@ -1328,56 +1749,153 @@ export function DedicatedToolWorkspace({
                   ],
               }))}
               onChange={setModelId}
-              ariaLabel="Model"
+              ariaLabel={display(
+                'Model',
+                '模型',
+                spanishPublicLabel('モデル', getLocale())
+              )}
             />
           </div>
         ) : null}
 
         {toolId === 'T04' ? (
           <>
-            <FieldTitle>Background</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Background',
+                spanishPublicLabel('背景', getLocale()),
+                spanishPublicLabel('背景', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid grid-cols-2 gap-3">
-              <Color label="Start color" value={color} onChange={setColor} />
-              <Color label="End color" value={color2} onChange={setColor2} />
+              <Color
+                label={display(
+                  'Start color',
+                  '起始颜色',
+                  spanishPublicLabel('開始色', getLocale())
+                )}
+                value={color}
+                onChange={setColor}
+              />
+              <Color
+                label={display(
+                  'End color',
+                  '结束颜色',
+                  spanishPublicLabel('終了色', getLocale())
+                )}
+                value={color2}
+                onChange={setColor2}
+              />
             </div>
             <Textarea
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="Optional: describe a generated scene instead of a local gradient"
+              placeholder={display(
+                'Optional: describe a generated scene instead of a local gradient',
+                '如需生成背景，可描述场景',
+                spanishPublicLabel(
+                  '背景を生成する場合は場面を入力',
+                  getLocale()
+                )
+              )}
             />
           </>
         ) : null}
         {toolId === 'T05' ? (
           <>
-            <FieldTitle>Shadow controls</FieldTitle>
-            <Range label="Opacity" value={amount} onChange={setAmount} />
+            <FieldTitle>
+              {display(
+                'Shadow controls',
+                '阴影设置',
+                spanishPublicLabel('影の設定', getLocale())
+              )}
+            </FieldTitle>
             <Range
-              label="Blur"
+              label={display(
+                'Opacity',
+                spanishPublicLabel('不透明度', getLocale()),
+                spanishPublicLabel('不透明度', getLocale())
+              )}
+              value={amount}
+              onChange={setAmount}
+            />
+            <Range
+              label={display(
+                'Blur',
+                '模糊',
+                spanishPublicLabel('ぼかし', getLocale())
+              )}
               value={amount2}
               max={80}
               onChange={setAmount2}
             />
-            <Range label="Horizontal offset" value={x} onChange={setX} />
-            <Range label="Vertical offset" value={y} onChange={setY} />
+            <Range
+              label={display(
+                'Horizontal offset',
+                '水平偏移',
+                spanishPublicLabel('水平オフセット', getLocale())
+              )}
+              value={x}
+              onChange={setX}
+            />
+            <Range
+              label={display(
+                'Vertical offset',
+                '垂直偏移',
+                spanishPublicLabel('垂直オフセット', getLocale())
+              )}
+              value={y}
+              onChange={setY}
+            />
           </>
         ) : null}
         {toolId === 'T06' ? (
           <>
-            <FieldTitle>Lighting setup</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Lighting setup',
+                '布光设置',
+                spanishPublicLabel('照明設定', getLocale())
+              )}
+            </FieldTitle>
             <SiteSelect
               value={lighting}
               onChange={(event) => setLighting(event.target.value)}
               className="border-border bg-background min-h-11 w-full rounded-xl border px-3"
             >
-              <option>Warm window light</option>
-              <option>Clean product studio</option>
-              <option>Soft overcast daylight</option>
+              <option value="Warm window light">
+                {display(
+                  'Warm window light',
+                  '暖色窗光',
+                  spanishPublicLabel('暖かい窓明かり', getLocale())
+                )}
+              </option>
+              <option value="Clean product studio">
+                {display(
+                  'Clean product studio',
+                  '简洁商品棚拍',
+                  spanishPublicLabel('すっきりした商品撮影照明', getLocale())
+                )}
+              </option>
+              <option value="Soft overcast daylight">
+                {display(
+                  'Soft overcast daylight',
+                  '柔和阴天光',
+                  spanishPublicLabel('曇りの日のやわらかな光', getLocale())
+                )}
+              </option>
             </SiteSelect>
           </>
         ) : null}
         {['T07', 'T08'].includes(toolId) ? (
           <>
-            <FieldTitle>Selection</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Selection',
+                '选区',
+                spanishPublicLabel('選択範囲', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid grid-cols-2 gap-2">
               {(['brush', 'eraser'] as const).map((item) => (
                 <button
@@ -1391,7 +1909,11 @@ export function DedicatedToolWorkspace({
               ))}
             </div>
             <Range
-              label="Brush size"
+              label={display(
+                'Brush size',
+                '画笔大小',
+                spanishPublicLabel('ブラシサイズ', getLocale())
+              )}
               value={amount2}
               max={80}
               onChange={setAmount2}
@@ -1401,24 +1923,42 @@ export function DedicatedToolWorkspace({
                 mode={selectionMode}
                 brushSize={amount2}
                 onChange={setDrawingData}
-                label="Paint the editable area in white"
+                label={display(
+                  'Paint the editable area in white',
+                  '用白色涂出编辑区域',
+                  spanishPublicLabel('編集する範囲を白で塗る', getLocale())
+                )}
               />
             )}
           </>
         ) : null}
         {toolId === 'T09' ? (
           <>
-            <FieldTitle>New canvas boundary</FieldTitle>
+            <FieldTitle>
+              {display(
+                'New canvas boundary',
+                '新画布边界',
+                spanishPublicLabel('拡張後のキャンバス', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid grid-cols-2 gap-3">
               <NumberInput
-                label="Width"
+                label={display(
+                  'Width',
+                  '宽度',
+                  spanishPublicLabel('幅', getLocale())
+                )}
                 value={x * 20}
                 onChange={(value) =>
                   setX(Math.max(32, Math.min(204, Math.round(value / 20))))
                 }
               />
               <NumberInput
-                label="Height"
+                label={display(
+                  'Height',
+                  '高度',
+                  spanishPublicLabel('高さ', getLocale())
+                )}
                 value={y * 20}
                 onChange={(value) =>
                   setY(Math.max(32, Math.min(204, Math.round(value / 20))))
@@ -1433,7 +1973,13 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T10' ? (
           <>
-            <FieldTitle>Upscale size</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Upscale size',
+                '放大倍数',
+                spanishPublicLabel('拡大倍率', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid grid-cols-2 gap-2">
               {([2, 4] as const).map((value) => (
                 <button
@@ -1449,19 +1995,41 @@ export function DedicatedToolWorkspace({
           </>
         ) : null}
         {toolId === 'T11' ? (
-          <LayerControls layers={layers} setLayers={setLayers} />
+          <LayerControls
+            layers={layers}
+            setLayers={setLayers}
+            display={display}
+          />
         ) : null}
         {toolId === 'T12' ? (
           <>
-            <FieldTitle>Text style</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Text style',
+                '文字样式',
+                spanishPublicLabel('文字の書式', getLocale())
+              )}
+            </FieldTitle>
             <Input
               value={text}
               onChange={(event) => setText(event.target.value)}
             />
             <div className="grid grid-cols-2 gap-3">
-              <Color label="Text color" value={color} onChange={setColor} />
+              <Color
+                label={display(
+                  'Text color',
+                  '文字颜色',
+                  spanishPublicLabel('文字色', getLocale())
+                )}
+                value={color}
+                onChange={setColor}
+              />
               <label className="text-xs font-semibold">
-                Font size
+                {display(
+                  'Font size',
+                  '字号',
+                  spanishPublicLabel('文字サイズ', getLocale())
+                )}
                 <Input
                   type="number"
                   value={fontSize}
@@ -1470,21 +2038,51 @@ export function DedicatedToolWorkspace({
                 />
               </label>
             </div>
-            <Range label="Horizontal position" value={x} onChange={setX} />
-            <Range label="Vertical position" value={y} onChange={setY} />
+            <Range
+              label={display(
+                'Horizontal position',
+                spanishPublicLabel('水平位置', getLocale()),
+                spanishPublicLabel('水平位置', getLocale())
+              )}
+              value={x}
+              onChange={setX}
+            />
+            <Range
+              label={display(
+                'Vertical position',
+                spanishPublicLabel('垂直位置', getLocale()),
+                spanishPublicLabel('垂直位置', getLocale())
+              )}
+              value={y}
+              onChange={setY}
+            />
           </>
         ) : null}
         {toolId === 'T13' ? (
           <>
-            <FieldTitle>Quick edits</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Quick edits',
+                '快速编辑',
+                spanishPublicLabel('簡易編集', getLocale())
+              )}
+            </FieldTitle>
             <Range
-              label="Rotation"
+              label={display(
+                'Rotation',
+                '旋转',
+                spanishPublicLabel('回転', getLocale())
+              )}
               value={rotation + 180}
               max={360}
               onChange={(value) => setRotation(value - 180)}
             />
             <Range
-              label="Crop / zoom"
+              label={display(
+                'Crop / zoom',
+                '裁切和缩放',
+                spanishPublicLabel('切り抜き・拡大', getLocale())
+              )}
               value={crop}
               min={50}
               onChange={setCrop}
@@ -1495,14 +2093,22 @@ export function DedicatedToolWorkspace({
                 onClick={() => setFlipX((value) => !value)}
                 className={`min-h-11 rounded-xl border text-sm ${flipX ? 'border-primary bg-primary/10' : 'border-border'}`}
               >
-                Flip X
+                {display(
+                  'Flip X',
+                  '水平翻转',
+                  spanishPublicLabel('左右反転', getLocale())
+                )}
               </button>
               <button
                 type="button"
                 onClick={() => setFlipY((value) => !value)}
                 className={`min-h-11 rounded-xl border text-sm ${flipY ? 'border-primary bg-primary/10' : 'border-border'}`}
               >
-                Flip Y
+                {display(
+                  'Flip Y',
+                  '垂直翻转',
+                  spanishPublicLabel('上下反転', getLocale())
+                )}
               </button>
               <button
                 type="button"
@@ -1514,14 +2120,24 @@ export function DedicatedToolWorkspace({
                 }}
                 className="border-border min-h-11 rounded-xl border text-sm"
               >
-                Reset
+                {display(
+                  'Reset',
+                  '重置',
+                  spanishPublicLabel('リセット', getLocale())
+                )}
               </button>
             </div>
           </>
         ) : null}
         {toolId === 'T14' ? (
           <>
-            <FieldTitle>Batch operation</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Batch operation',
+                '批量操作',
+                spanishPublicLabel('一括操作', getLocale())
+              )}
+            </FieldTitle>
             <div className="border-border bg-muted/40 rounded-xl border p-3 text-sm">
               Resize oversized images to a maximum width of 1,600 px and export
               optimized PNG files locally.
@@ -1533,15 +2149,45 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T15' ? (
           <>
-            <FieldTitle>Output set</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Output set',
+                '输出尺寸组合',
+                spanishPublicLabel('出力サイズの組み合わせ', getLocale())
+              )}
+            </FieldTitle>
             <SiteSelect
               value={outputSet}
               onChange={(event) => setOutputSet(event.target.value)}
               className="border-border bg-background min-h-11 w-full rounded-xl border px-3"
             >
-              <option value="social">Instagram post + story</option>
-              <option value="youtube">YouTube thumbnail + community</option>
-              <option value="store">Store square + landscape</option>
+              <option value="social">
+                {display(
+                  'Instagram post + story',
+                  'Instagram 帖子与限时动态',
+                  spanishPublicLabel(
+                    'Instagram 投稿とストーリーズ',
+                    getLocale()
+                  )
+                )}
+              </option>
+              <option value="youtube">
+                {display(
+                  'YouTube thumbnail + community',
+                  'YouTube 缩略图与社区帖子',
+                  spanishPublicLabel(
+                    'YouTube サムネイルとコミュニティ投稿',
+                    getLocale()
+                  )
+                )}
+              </option>
+              <option value="store">
+                {display(
+                  'Store square + landscape',
+                  '店铺用方图与横图',
+                  spanishPublicLabel('ストア用の正方形と横長', getLocale())
+                )}
+              </option>
             </SiteSelect>
             <div className="grid grid-cols-3 gap-2">
               {(['contain', 'cover', 'extend'] as const).map((value) => (
@@ -1573,19 +2219,29 @@ export function DedicatedToolWorkspace({
             <ImageUploader
               maxImages={1}
               maxSizeMB={5}
-              title="Optional brand logo"
+              title={display(
+                'Optional brand logo',
+                '品牌标志（可选）',
+                spanishPublicLabel('ブランドロゴ（任意）', getLocale())
+              )}
               emptyHint="PNG, JPG or WebP. Signed-in uploads can be reused."
               defaultPreviews={
                 initial.brandLogoUrl ? [initial.brandLogoUrl] : undefined
               }
               onChange={setBrandLogoUploads}
             />
-            <BrandFields brand={brand} setBrand={setBrand} />
+            <BrandFields brand={brand} setBrand={setBrand} display={display} />
           </>
         ) : null}
         {toolId === 'T17' ? (
           <>
-            <FieldTitle>Choose the image set</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Choose the image set',
+                '选择商品图组合',
+                spanishPublicLabel('商品画像の組み合わせを選ぶ', getLocale())
+              )}
+            </FieldTitle>
             <CheckList
               values={['White background', 'Studio', 'Lifestyle', 'Ad layout']}
               selected={selectedOutputs}
@@ -1618,7 +2274,14 @@ export function DedicatedToolWorkspace({
             <Textarea
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="Optional campaign direction; product identity remains locked"
+              placeholder={display(
+                'Optional campaign direction; product identity remains locked',
+                '可补充宣传方向，并保留商品原有特征',
+                spanishPublicLabel(
+                  '商品の特徴を維持したまま販促イメージを指定（任意）',
+                  getLocale()
+                )
+              )}
             />
           </>
         ) : null}
@@ -1631,7 +2294,13 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T19' ? (
           <>
-            <FieldTitle>SVG source</FieldTitle>
+            <FieldTitle>
+              {display(
+                'SVG source',
+                'SVG 源码',
+                spanishPublicLabel('SVG ソース', getLocale())
+              )}
+            </FieldTitle>
             <Textarea
               value={svg}
               onChange={(event) => setSvg(event.target.value)}
@@ -1640,7 +2309,11 @@ export function DedicatedToolWorkspace({
             />
             <div className="grid grid-cols-2 gap-3">
               <Color
-                label="Primary color"
+                label={display(
+                  'Primary color',
+                  '主色',
+                  spanishPublicLabel('メインカラー', getLocale())
+                )}
                 value={color}
                 onChange={(value) => {
                   setColor(value);
@@ -1648,7 +2321,11 @@ export function DedicatedToolWorkspace({
                 }}
               />
               <NumberInput
-                label="Export width"
+                label={display(
+                  'Export width',
+                  '导出宽度',
+                  spanishPublicLabel('書き出し幅', getLocale())
+                )}
                 value={svgWidth}
                 onChange={setSvgWidth}
               />
@@ -1657,7 +2334,7 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T20' ? (
           <>
-            <BrandFields brand={brand} setBrand={setBrand} />
+            <BrandFields brand={brand} setBrand={setBrand} display={display} />
             <label className="block text-sm font-semibold">
               Industry
               <Input
@@ -1673,16 +2350,40 @@ export function DedicatedToolWorkspace({
                 onChange={(event) => setLogoStyle(event.target.value)}
                 className="border-border bg-background mt-2 min-h-11 w-full rounded-xl border px-3"
               >
-                <option>Wordmark</option>
-                <option>Icon</option>
-                <option>Combination mark</option>
+                <option value="Wordmark">
+                  {display(
+                    'Wordmark',
+                    '文字标志',
+                    spanishPublicLabel('文字ロゴ', getLocale())
+                  )}
+                </option>
+                <option value="Icon">
+                  {display(
+                    'Icon',
+                    '图标',
+                    spanishPublicLabel('アイコン', getLocale())
+                  )}
+                </option>
+                <option value="Combination mark">
+                  {display(
+                    'Combination mark',
+                    '组合标志',
+                    spanishPublicLabel('文字と図形のロゴ', getLocale())
+                  )}
+                </option>
               </SiteSelect>
             </label>
           </>
         ) : null}
         {toolId === 'T21' ? (
           <>
-            <FieldTitle>Choose a template</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Choose a template',
+                '选择模板',
+                spanishPublicLabel('テンプレートを選ぶ', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid gap-2">
               {[
                 'Product launch',
@@ -1708,24 +2409,48 @@ export function DedicatedToolWorkspace({
                   name: event.target.value,
                 }))
               }
-              placeholder="Brand or project name"
+              placeholder={display(
+                'Brand or project name',
+                '品牌或项目名称',
+                spanishPublicLabel(
+                  'ブランド名またはプロジェクト名',
+                  getLocale()
+                )
+              )}
             />
           </>
         ) : null}
         {toolId === 'T22' ? (
           <>
-            <FieldTitle>Sketch input</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Sketch input',
+                '草图输入',
+                spanishPublicLabel('スケッチ入力', getLocale())
+              )}
+            </FieldTitle>
             {!studio && (
               <DrawingCanvas
                 mode="brush"
                 brushSize={Math.max(2, amount2)}
                 onChange={setDrawingData}
-                label="Draw a sketch, or upload one above"
+                label={display(
+                  'Draw a sketch, or upload one above',
+                  '绘制草图，或在上方上传',
+                  spanishPublicLabel(
+                    'スケッチを描くか、上でアップロード',
+                    getLocale()
+                  )
+                )}
                 light
               />
             )}
             <Range
-              label="Follow sketch structure"
+              label={display(
+                'Follow sketch structure',
+                '遵循草图结构',
+                spanishPublicLabel('スケッチの構図に従う', getLocale())
+              )}
               value={amount}
               onChange={setAmount}
             />
@@ -1733,7 +2458,13 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T23' ? (
           <>
-            <FieldTitle>Annotation tools</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Annotation tools',
+                '标注工具',
+                spanishPublicLabel('注釈ツール', getLocale())
+              )}
+            </FieldTitle>
             <div className="grid grid-cols-3 gap-2">
               {(['arrow', 'box', 'brush'] as const).map((value) => (
                 <button
@@ -1748,7 +2479,14 @@ export function DedicatedToolWorkspace({
             <Textarea
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="1. Replace the marked label. 2. Remove the boxed item..."
+              placeholder={display(
+                '1. Replace the marked label. 2. Remove the boxed item...',
+                '1. 替换标出的标签。2. 移除框内物体……',
+                spanishPublicLabel(
+                  '1. 印を付けたラベルを変更。2. 枠内の物を削除…',
+                  getLocale()
+                )
+              )}
             />
             {!studio && (
               <DrawingCanvas
@@ -1764,15 +2502,39 @@ export function DedicatedToolWorkspace({
         ) : null}
         {toolId === 'T24' ? (
           <>
-            <FieldTitle>Prompt recipe</FieldTitle>
+            <FieldTitle>
+              {display(
+                'Prompt recipe',
+                '提示词方案',
+                spanishPublicLabel('プロンプトの構成', getLocale())
+              )}
+            </FieldTitle>
             <SiteSelect
               value={template}
               onChange={(event) => setTemplate(event.target.value)}
               className="border-border bg-background min-h-11 w-full rounded-xl border px-3"
             >
-              <option>Product campaign</option>
-              <option>Poster</option>
-              <option>Editorial scene</option>
+              <option value="Product campaign">
+                {display(
+                  'Product campaign',
+                  '商品推广',
+                  spanishPublicLabel('商品キャンペーン', getLocale())
+                )}
+              </option>
+              <option value="Poster">
+                {display(
+                  'Poster',
+                  '海报',
+                  spanishPublicLabel('ポスター', getLocale())
+                )}
+              </option>
+              <option value="Editorial scene">
+                {display(
+                  'Editorial scene',
+                  '编辑插图',
+                  spanishPublicLabel('記事用のイメージ', getLocale())
+                )}
+              </option>
             </SiteSelect>
             <Input
               value={brand.name}
@@ -1792,7 +2554,14 @@ export function DedicatedToolWorkspace({
             <Textarea
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="Describe reusable visual directions"
+              placeholder={display(
+                'Describe reusable visual directions',
+                '描述可复用的视觉方向',
+                spanishPublicLabel(
+                  '繰り返し使う見た目の指示を入力',
+                  getLocale()
+                )
+              )}
             />
             <Button
               type="button"
@@ -1850,7 +2619,11 @@ export function DedicatedToolWorkspace({
               <Input
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder="Text added by the workflow"
+                placeholder={display(
+                  'Text added by the workflow',
+                  '工作流添加的文字',
+                  spanishPublicLabel('手順で追加する文字', getLocale())
+                )}
               />
             ) : null}
           </>
@@ -1870,21 +2643,41 @@ export function DedicatedToolWorkspace({
         ) : null}
 
         {toolId === 'T17' ? (
-          <Button
-            type="button"
-            onClick={() => void runProductSet()}
-            disabled={isWorking || !source || !selectedOutputs.length}
-            className="min-h-12 w-full rounded-full"
-          >
-            {isWorking ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Sparkles className="size-4" />
-            )}
-            {session?.user
-              ? `Generate ${selectedOutputs.length} images`
-              : 'Sign in to continue'}
-          </Button>
+          <>
+            <Button
+              type="button"
+              onClick={() => void runProductSet()}
+              disabled={isWorking || !source || !selectedOutputs.length}
+              className="min-h-12 w-full rounded-full"
+            >
+              {isWorking ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Sparkles className="size-4" />
+              )}
+              {session?.user
+                ? `Generate ${selectedOutputs.length} images`
+                : 'Sign in to continue'}
+            </Button>
+            {seedreamWorkflowsV2Enabled &&
+              productKit?.jobs.some((job) => job.status === 'success') && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={productExporting || isWorking}
+                  onClick={() => void exportProductKit()}
+                >
+                  {display(
+                    'Download product ZIP',
+                    '下载商品套图 ZIP',
+                    spanishPublicLabel(
+                      '商品画像 ZIP をダウンロード',
+                      getLocale()
+                    )
+                  )}
+                </Button>
+              )}
+          </>
         ) : toolId === 'T25' ? (
           <Button
             type="button"
@@ -1955,12 +2748,29 @@ export function DedicatedToolWorkspace({
               <Sparkles className="size-4" />
             )}
             {utility && utilityAvailability.isLoading
-              ? 'Checking availability…'
+              ? words?.checking || 'Checking availability…'
               : utility && !utilityStatus?.enabled
-                ? 'Awaiting production acceptance'
+                ? words?.offline || 'Awaiting production acceptance'
                 : session?.user
-                  ? `${tool.action}${utilityStatus ? ` · ${utilityStatus.credits} credits` : activeModel?.credits[operation as keyof typeof activeModel.credits] ? ` · from ${activeModel.credits[operation as keyof typeof activeModel.credits]} credits` : ''}`
-                  : 'Sign in to continue'}
+                  ? [
+                      words?.run ?? tool.action,
+                      utilityStatus
+                        ? (words?.cost(utilityStatus.credits) ??
+                          `${utilityStatus.credits} credits`)
+                        : activeModel?.credits[
+                              operation as keyof typeof activeModel.credits
+                            ]
+                          ? (words?.fromCost(
+                              activeModel.credits[
+                                operation as keyof typeof activeModel.credits
+                              ]!
+                            ) ??
+                            `from ${activeModel.credits[operation as keyof typeof activeModel.credits]} credits`)
+                          : undefined,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')
+                  : words?.signIn || 'Sign in to continue'}
           </Button>
         ) : (
           <Button
@@ -1974,12 +2784,12 @@ export function DedicatedToolWorkspace({
             className="min-h-12 w-full rounded-full"
           >
             <Download className="size-4" />
-            {tool.action}
+            {words?.run || tool.action}
           </Button>
         )}
         <p className="text-muted-foreground text-xs leading-5">
-          Local previews and exports do not start a paid generation. Paid
-          operations show their model and credit quote before submission.
+          {words?.localNote ||
+            'Local previews and exports do not start a paid generation. Paid operations show their model and credit quote before submission.'}
         </p>
       </div>
 
@@ -1994,15 +2804,17 @@ export function DedicatedToolWorkspace({
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-[.14em] uppercase">
-              {studio?.copy.stage || 'Result preview'}
+              {studio?.copy.stage || words?.stage || 'Result preview'}
             </p>
-            <p className="text-muted-foreground mt-1 text-xs">
-              {studio?.copy.inspect ||
-                'Inspect the output before downloading or continuing.'}
-            </p>
+            {!studio && (
+              <p className="text-muted-foreground mt-1 text-xs">
+                {words?.inspect ||
+                  'Inspect the output before downloading or continuing.'}
+              </p>
+            )}
           </div>
           <span className="border-border bg-background rounded-full border px-2.5 py-1 text-[10px] font-semibold">
-            {studio ? studio.copy.output : 'Step 02'}
+            {studio ? studio.copy.output : words ? '02' : 'Step 02'}
           </span>
         </div>
         {studio ? (
@@ -2019,7 +2831,24 @@ export function DedicatedToolWorkspace({
               name: `Image ${index + 1}`,
               url: item.preview || item.url || '',
             }))}
-            onPrompt={setPrompt}
+            onPrompt={(value) => {
+              if (isWorking) return;
+              setPrompt(value);
+              toast.success(studio.copy.exampleApplied);
+              requestAnimationFrame(() => {
+                const input = previewRef.current
+                  ?.closest('.studio-tool-workspace')
+                  ?.querySelector<HTMLTextAreaElement>(
+                    '.studio-tool-controls textarea'
+                  );
+                input?.focus({ preventScroll: true });
+                if (window.matchMedia('(max-width: 980px)').matches)
+                  input?.scrollIntoView({
+                    block: 'center',
+                    behavior: 'instant',
+                  });
+              });
+            }}
             drawing={
               ['T07', 'T08', 'T22', 'T23'].includes(toolId) ? (
                 <DrawingCanvas
@@ -2073,6 +2902,8 @@ export function DedicatedToolWorkspace({
               isWorking={isWorking}
             />
           </StudioToolStage>
+        ) : emptyPreview && !resultUrl && !statuses.length ? (
+          emptyPreview
         ) : (
           <Preview
             toolId={toolId}
@@ -2238,6 +3069,7 @@ function Preview(props: {
                   key={`${download.name}-${download.url}`}
                   href={download.url}
                   download={download.name}
+                  data-artwork-download
                   className="border-border text-primary flex min-h-11 items-center justify-between rounded-xl border px-3 text-sm font-semibold"
                 >
                   {download.name}
@@ -2254,10 +3086,11 @@ function Preview(props: {
       <div className="flex min-h-[28rem] items-center justify-center text-center">
         <div>
           <Upload className="text-muted-foreground mx-auto size-10" />
-          <h3 className="mt-4 text-lg font-semibold">Start with an image</h3>
+          <h3 className="mt-4 text-lg font-semibold">
+            {m['tool_flow.empty_title']()}
+          </h3>
           <p className="text-muted-foreground mt-2 max-w-sm text-sm leading-6">
-            Upload your own file above. The workspace stays compact until an
-            image is ready.
+            {m['tool_flow.empty_description']()}
           </p>
         </div>
       </div>
@@ -2648,8 +3481,10 @@ function DrawingCanvas({
 function BrandFields({
   brand,
   setBrand,
+  display,
 }: {
   brand: { name: string; font: string; primary: string; secondary: string };
+  display: (en: string, zh: string, ja: string) => string;
   setBrand: Dispatch<
     SetStateAction<{
       name: string;
@@ -2661,16 +3496,26 @@ function BrandFields({
 }) {
   return (
     <>
-      <FieldTitle>Brand details</FieldTitle>
+      <FieldTitle>
+        {display(
+          'Brand details',
+          '品牌信息',
+          spanishPublicLabel('ブランド情報', getLocale())
+        )}
+      </FieldTitle>
       <Input
         value={brand.name}
         onChange={(event) =>
           setBrand((current) => ({ ...current, name: event.target.value }))
         }
-        placeholder="Brand name"
+        placeholder={display(
+          'Brand name',
+          '品牌名称',
+          spanishPublicLabel('ブランド名', getLocale())
+        )}
       />
       <label className="block text-sm font-semibold">
-        Font
+        {display('Font', '字体', spanishPublicLabel('書体', getLocale()))}
         <SiteSelect
           value={brand.font}
           onChange={(event) =>
@@ -2738,9 +3583,11 @@ function CheckList({
 function LayerControls({
   layers,
   setLayers,
+  display,
 }: {
   layers: Layer[];
   setLayers: Dispatch<SetStateAction<Layer[]>>;
+  display: (en: string, zh: string, ja: string) => string;
 }) {
   const update = (id: string, patch: Partial<Layer>, allowLocked = false) =>
     setLayers((items) =>
@@ -2752,7 +3599,9 @@ function LayerControls({
     );
   return (
     <>
-      <FieldTitle>Layers</FieldTitle>
+      <FieldTitle>
+        {display('Layers', '图层', spanishPublicLabel('レイヤー', getLocale()))}
+      </FieldTitle>
       <div className="grid gap-2">
         {layers.map((layer, index) => (
           <div key={layer.id} className="border-border rounded-xl border p-3">
@@ -2814,26 +3663,42 @@ function LayerControls({
               </button>
             </div>
             <Range
-              label="Opacity"
+              label={display(
+                'Opacity',
+                spanishPublicLabel('不透明度', getLocale()),
+                spanishPublicLabel('不透明度', getLocale())
+              )}
               value={layer.opacity}
               disabled={layer.locked}
               onChange={(value) => update(layer.id, { opacity: value })}
             />
             <div className="grid grid-cols-2 gap-x-3">
               <Range
-                label="Horizontal"
+                label={display(
+                  'Horizontal',
+                  spanishPublicLabel('水平位置', getLocale()),
+                  spanishPublicLabel('水平位置', getLocale())
+                )}
                 value={layer.x}
                 disabled={layer.locked}
                 onChange={(value) => update(layer.id, { x: value })}
               />
               <Range
-                label="Vertical"
+                label={display(
+                  'Vertical',
+                  spanishPublicLabel('垂直位置', getLocale()),
+                  spanishPublicLabel('垂直位置', getLocale())
+                )}
                 value={layer.y}
                 disabled={layer.locked}
                 onChange={(value) => update(layer.id, { y: value })}
               />
               <Range
-                label="Scale"
+                label={display(
+                  'Scale',
+                  '缩放',
+                  spanishPublicLabel('拡大率', getLocale())
+                )}
                 value={layer.scale}
                 min={10}
                 max={200}
@@ -2841,7 +3706,11 @@ function LayerControls({
                 onChange={(value) => update(layer.id, { scale: value })}
               />
               <Range
-                label="Rotation"
+                label={display(
+                  'Rotation',
+                  '旋转',
+                  spanishPublicLabel('回転', getLocale())
+                )}
                 value={layer.rotation + 180}
                 max={360}
                 disabled={layer.locked}
@@ -2914,6 +3783,8 @@ function WorkflowFields({
 
 export function DedicatedToolPage({ toolId }: { toolId: CreativeToolId }) {
   const tool = findPublicTool(toolId)!;
+  const locale = contentLocale(getLocale());
+  const translated = publicToolTranslation(toolId, locale);
   const guide = PANEL_GUIDANCE[tool.panel];
   const isRemote =
     Boolean(AI_TOOL_OPERATION[toolId] || UTILITY_OPERATION[toolId]) ||
@@ -2922,6 +3793,84 @@ export function DedicatedToolPage({ toolId }: { toolId: CreativeToolId }) {
     (candidate) =>
       candidate.id !== toolId && candidate.category === tool.category
   ).slice(0, 3);
+  if (translated && locale !== 'en') {
+    const zh = locale === 'zh';
+    const words = publicToolWorkspaceCopy[locale];
+    const [title, description] = translated;
+    return (
+      <main className="flex-1">
+        <GeneratorPageHero
+          breadcrumbs={[
+            {
+              href: '/',
+              label: zh ? '首页' : spanishPublicLabel('ホーム', getLocale()),
+            },
+            {
+              href: '/tools',
+              label: zh
+                ? '图片工具'
+                : spanishPublicLabel('画像ツール', getLocale()),
+            },
+            { label: title },
+          ]}
+          eyebrow={
+            zh
+              ? '图片工作台'
+              : spanishPublicLabel('画像制作ツール', getLocale())
+          }
+          title={title}
+          description={description}
+          image={tool.cardImage || tool.image}
+          imageAlt={title}
+          icon={
+            <CreativeToolTile
+              toolId={toolId}
+              className="size-12 rounded-2xl [&_svg]:size-6"
+            />
+          }
+          primaryLabel={words.open}
+          note={
+            isRemote
+              ? words.localNote
+              : zh
+                ? '可在浏览器中预览和处理。'
+                : spanishPublicLabel(
+                    'ブラウザーで画像を確認・処理できます。',
+                    getLocale()
+                  )
+          }
+          badges={[]}
+          exampleLabel={
+            zh
+              ? '工作流程示意图'
+              : spanishPublicLabel('制作手順の参考画像', getLocale())
+          }
+        />
+        <section
+          id="generator"
+          className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12"
+        >
+          <h2 className="mb-3 text-2xl font-semibold">
+            {zh
+              ? '怎么使用与检查结果'
+              : spanishPublicLabel('使い方と結果の確認', getLocale())}
+          </h2>
+          <p className="text-muted-foreground max-w-3xl">
+            {publicToolReview[locale][toolId]}
+          </p>
+          <DedicatedToolWorkspace toolId={toolId} />
+          <Link
+            className="text-primary mt-6 inline-block underline"
+            href="/tools"
+          >
+            {zh
+              ? '查看其他图片工具'
+              : spanishPublicLabel('ほかの画像ツールを見る', getLocale())}
+          </Link>
+        </section>
+      </main>
+    );
+  }
   return (
     <main className="flex-1">
       <GeneratorPageHero

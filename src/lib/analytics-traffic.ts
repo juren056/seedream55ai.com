@@ -8,7 +8,7 @@ export function classifyAnalyticsTraffic(
 ) {
   const query = new URLSearchParams(search);
   const internal =
-    /^\/(?:zh\/)?admin(?:\/|$)/.test(pathname) ||
+    /^\/(?:(?:zh|ja|es)\/)?(?:admin|demos)(?:\/|$)/.test(pathname) ||
     query.get('qa') === '1' ||
     (query.get('utm_source') === 'release_acceptance' &&
       query.get('utm_medium') === 'qa');

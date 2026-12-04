@@ -1,0 +1,71 @@
+{
+  "endpoints": [
+    {
+      "endpoint": "bytedance/seedream/v5.5/text-to-image",
+      "required": ["prompt"],
+      "inputs": {
+        "image_size": {
+          "enum": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto_1K",
+            "auto_1.5K",
+            "auto_2K"
+          ]
+        },
+        "prompt": {},
+        "background": {
+          "enum": ["auto", "opaque", "transparent"]
+        },
+        "enable_safety_checker": {},
+        "output_format": {
+          "enum": ["jpeg", "png"]
+        },
+        "sync_mode": {},
+        "watermark": {},
+        "num_images": {
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    },
+    {
+      "endpoint": "bytedance/seedream/v5.5/edit",
+      "required": ["prompt", "image_urls"],
+      "inputs": {
+        "image_urls": {},
+        "image_size": {
+          "enum": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto_1K",
+            "auto_1.5K",
+            "auto_2K"
+          ]
+        },
+        "prompt": {},
+        "background": {
+          "enum": ["auto", "opaque", "transparent"]
+        },
+        "enable_safety_checker": {},
+        "output_format": {
+          "enum": ["jpeg", "png"]
+        },
+        "sync_mode": {},
+        "watermark": {},
+        "num_images": {
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    }
+  ]
+}

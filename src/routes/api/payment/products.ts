@@ -3,12 +3,19 @@ import type { CheckoutProduct } from '@/types/checkout';
 
 import { getAuth } from '@/core/auth';
 import { PaymentType } from '@/core/payment/types';
+import { envConfigs } from '@/config';
 import { listPricingProducts } from '@/config/pricing';
 import {
   ensureWelcomeOffer,
   readWelcomeOffer,
 } from '@/modules/welcome-offers/service';
 import { respData, respErr } from '@/lib/resp';
+import {
+  retentionPrice,
+  retentionProduct,
+  type RetentionOfferView,
+} from '@/lib/retention-offer';
+import { verifyRetentionOffer } from '@/lib/retention-offer-signing';
 import {
   membershipOfferPrice,
   welcomeOfferView,
@@ -23,7 +30,9 @@ async function GET({ request }: { request: Request }) {
     return productsResponse(
       session?.user
         ? await readWelcomeOffer(session.user.id)
-        : welcomeOfferView(null)
+        : welcomeOfferView(null),
+      request.headers.get('X-Retention-Offer') || undefined,
+      session?.user?.id
     );
   } catch {
     return respErr('Pricing is temporarily unavailable. Please retry.', {
@@ -41,7 +50,12 @@ async function POST({ request }: { request: Request }) {
       headers: request.headers,
     });
     if (!session?.user) return respErr('Unauthorized', { status: 401 });
-    return productsResponse(await ensureWelcomeOffer(session.user.id));
+    const body = await request.json().catch(() => ({}));
+    return productsResponse(
+      await ensureWelcomeOffer(session.user.id),
+      body.retention_token,
+      session.user.id
+    );
   } catch {
     return respErr('Pricing is temporarily unavailable. Please retry.', {
       status: 503,
@@ -49,15 +63,36 @@ async function POST({ request }: { request: Request }) {
   }
 }
 
-function productsResponse(offer: WelcomeOfferView) {
+async function productsResponse(
+  offer: WelcomeOfferView,
+  token?: string,
+  userId?: string
+) {
+  let retention: RetentionOfferView | undefined;
+  if (offer.state === 'expired' && token && userId) {
+    try {
+      retention = await verifyRetentionOffer(
+        token,
+        userId,
+        envConfigs.auth_secret
+      );
+    } catch {
+      /* Show regular prices; checkout still validates its expected total. */
+    }
+  }
   return respData(
     listPricingProducts().map(
       (product): CheckoutProduct => ({
         productId: product.productId,
         productName: product.productName,
-        priceInCents: membershipOfferPrice(product, offer),
+        priceInCents:
+          retention && retentionProduct(product)
+            ? retentionPrice(product.priceInCents)
+            : membershipOfferPrice(product, offer),
         listPriceInCents: product.priceInCents,
         offer: product.membership ? offer : undefined,
+        retentionOffer:
+          retention && retentionProduct(product) ? retention : undefined,
         currency: product.currency,
         credits: product.credits,
         creditsValidDays: product.creditsValidDays,

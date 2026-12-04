@@ -12,9 +12,20 @@ import {
   type SQL,
 } from 'drizzle-orm';
 
+import { getPromotionalBudgetLimits } from '@/core/ai/promotional-budget';
 import { db } from '@/core/db';
-import { aiTask, user } from '@/config/db/schema';
-import { getPublicGenerationError } from '@/lib/generation-errors';
+import {
+  account,
+  aiTask,
+  credit,
+  order,
+  user,
+  userRegistrationLocation,
+} from '@/config/db/schema';
+import {
+  generationFailureCategory,
+  sanitizeProviderError,
+} from '@/lib/generation-errors';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -23,6 +34,7 @@ export type AdminGeneration = {
   providerTaskId: string | null;
   userId: string;
   userName: string | null;
+  registrationCountry: string | null;
   userEmail: string;
   mediaType: string;
   provider: string;
@@ -238,6 +250,7 @@ function normalizeTask(row: {
   task: typeof aiTask.$inferSelect;
   userEmail: string;
   userName: string | null;
+  registrationCountry: string | null;
 }): AdminGeneration {
   const result = parseRecord(row.task.taskResult);
   const info = parseRecord(row.task.taskInfo);
@@ -254,6 +267,7 @@ function normalizeTask(row: {
     providerTaskId: row.task.taskId,
     userId: row.task.userId,
     userName: row.userName,
+    registrationCountry: row.registrationCountry,
     userEmail: row.userEmail,
     mediaType: row.task.mediaType,
     provider: row.task.provider,
@@ -268,7 +282,7 @@ function normalizeTask(row: {
     videos: mediaUrls(result.videos, ['videoUrl', 'url']),
     inputAssets: collectInputAssets(options),
     options: redact(options) as JsonRecord,
-    errorMessage: error ? getPublicGenerationError(error) : null,
+    errorMessage: error ? sanitizeProviderError(error) : null,
     errorCategory: classifyGenerationFailure(row.task.status, error, errorCode),
     errorCode,
     providerStatus:
@@ -331,6 +345,13 @@ export async function listAdminGenerations(params: {
     isNull(aiTask.deletedAt),
     gte(aiTask.createdAt, startOfToday)
   );
+  const endDate = new Date();
+  endDate.setUTCHours(0, 0, 0, 0);
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(endDate);
+    date.setUTCDate(date.getUTCDate() - (6 - index));
+    return date;
+  });
 
   const [
     totalRows,
@@ -341,6 +362,12 @@ export async function listAdminGenerations(params: {
     failedRows,
     creditRows,
     blockedRows,
+    recentFailures,
+    budgetRows,
+    budgetLimits,
+    signupRewards,
+    googleRewards,
+    cohort,
   ] = await Promise.all([
     db()
       .select({ value: count() })
@@ -348,9 +375,18 @@ export async function listAdminGenerations(params: {
       .innerJoin(user, eq(aiTask.userId, user.id))
       .where(where),
     db()
-      .select({ task: aiTask, userEmail: user.email, userName: user.name })
+      .select({
+        task: aiTask,
+        userEmail: user.email,
+        userName: user.name,
+        registrationCountry: userRegistrationLocation.countryCode,
+      })
       .from(aiTask)
       .innerJoin(user, eq(aiTask.userId, user.id))
+      .leftJoin(
+        userRegistrationLocation,
+        eq(userRegistrationLocation.userId, user.id)
+      )
       .where(where)
       .orderBy(desc(aiTask.createdAt))
       .limit(pageSize)
@@ -378,7 +414,114 @@ export async function listAdminGenerations(params: {
       .select({ value: count() })
       .from(aiTask)
       .where(and(todayWhere, eq(aiTask.safetyStatus, 'blocked'))),
+    db()
+      .select({
+        createdAt: aiTask.createdAt,
+        safetyStatus: aiTask.safetyStatus,
+        taskResult: aiTask.taskResult,
+        taskInfo: aiTask.taskInfo,
+      })
+      .from(aiTask)
+      .where(
+        and(
+          isNull(aiTask.deletedAt),
+          gte(aiTask.createdAt, days[0]),
+          or(eq(aiTask.status, 'failed'), eq(aiTask.safetyStatus, 'blocked'))
+        )
+      ),
+    db()
+      .select({
+        tasks: count(),
+        credits: sql<number>`coalesce(sum(${aiTask.costCredits}), 0)`,
+      })
+      .from(aiTask)
+      .where(
+        and(
+          eq(aiTask.scene, 'promotional_budget'),
+          gte(aiTask.createdAt, endDate),
+          lte(aiTask.createdAt, new Date(endDate.getTime() + 86_400_000 - 1))
+        )
+      ),
+    getPromotionalBudgetLimits(),
+    db()
+      .select({
+        grants: count(),
+        credits: sql<number>`coalesce(sum(${credit.credits}), 0)`,
+      })
+      .from(credit)
+      .where(
+        and(
+          eq(credit.transactionType, 'grant'),
+          eq(credit.transactionScene, 'signup_v2'),
+          like(credit.transactionNo, 'signup-v2:%'),
+          gte(credit.createdAt, endDate),
+          lte(credit.createdAt, new Date(endDate.getTime() + 86_400_000 - 1))
+        )
+      ),
+    db()
+      .select({
+        grants: count(),
+        credits: sql<number>`coalesce(sum(${credit.credits}), 0)`,
+      })
+      .from(credit)
+      .where(
+        and(
+          eq(credit.transactionType, 'grant'),
+          eq(credit.transactionScene, 'google_verification_v2'),
+          like(credit.transactionNo, 'google-verification-v2:%'),
+          gte(credit.createdAt, endDate),
+          lte(credit.createdAt, new Date(endDate.getTime() + 86_400_000 - 1))
+        )
+      ),
+    db()
+      .select({
+        method: sql<string>`case
+          when exists (select 1 from ${account} where "account".user_id="user".id and "account".provider_id='google') then 'google'
+          when exists (select 1 from ${account} where "account".user_id="user".id and "account".provider_id='credential') then 'email'
+          else 'other' end`,
+        registered: count(),
+        verified: sql<number>`sum(case when "user".email_verified then 1 else 0 end)`,
+        rewarded: sql<number>`sum(case
+          when exists (select 1 from ${credit} where "credit".user_id="user".id and ("credit".transaction_no like 'signup-v2:%' or "credit".transaction_no like 'google-verification-v2:%') and "credit".transaction_type='grant') then 1 else 0 end)`,
+        generated: sql<number>`sum(case
+          when exists (select 1 from ${aiTask} where "ai_task".user_id="user".id and "ai_task".status='success') then 1 else 0 end)`,
+        paid: sql<number>`sum(case
+          when exists (select 1 from ${order} where "order".user_id="user".id and "order".status='paid' and "order".payment_amount>0) then 1 else 0 end)`,
+      })
+      .from(user)
+      .where(gte(user.createdAt, days[0]))
+      .groupBy(sql`1`)
+      .orderBy(sql`1`),
   ]);
+
+  const failureTrend = Object.fromEntries(
+    days.map((date) => [
+      date.toISOString().slice(0, 10),
+      {} as Partial<
+        Record<ReturnType<typeof generationFailureCategory>, number>
+      >,
+    ])
+  );
+  for (const task of recentFailures) {
+    const counts =
+      failureTrend[new Date(task.createdAt).toISOString().slice(0, 10)];
+    if (!counts) continue;
+    const info = parseRecord(task.taskInfo);
+    const result = parseRecord(task.taskResult);
+    const category =
+      task.safetyStatus === 'blocked' || task.safetyStatus === 'quarantined'
+        ? 'safety_block'
+        : generationFailureCategory(
+            String(result.errorMessage ?? info.errorMessage ?? ''),
+            String(result.errorCode ?? info.errorCode ?? '')
+          );
+    counts[category] = (counts[category] ?? 0) + 1;
+  }
+  const todayFailureCategories =
+    failureTrend[endDate.toISOString().slice(0, 10)] ?? {};
+  const technicalFailures = Object.entries(todayFailureCategories)
+    .filter(([category]) => category !== 'safety_block')
+    .reduce((total, [, failures]) => total + failures, 0);
 
   const today = Number(todayRows[0]?.value || 0);
   const success = Number(successRows[0]?.value || 0);
@@ -394,6 +537,24 @@ export async function listAdminGenerations(params: {
       failed: Number(failedRows[0]?.value || 0),
       credits: Number(creditRows[0]?.value || 0),
       blocked: Number(blockedRows[0]?.value || 0),
+      failureTrend,
+      technicalFailures,
+      technicalFailureAlert: technicalFailures >= 5,
+      cohort,
+      budget: {
+        tasks: Number(budgetRows[0]?.tasks ?? 0),
+        credits: Number(budgetRows[0]?.credits ?? 0),
+        ...budgetLimits,
+      },
+      rewards: {
+        signupGrants: Number(signupRewards[0]?.grants ?? 0),
+        signupCredits: Number(signupRewards[0]?.credits ?? 0),
+        googleGrants: Number(googleRewards[0]?.grants ?? 0),
+        googleCredits: Number(googleRewards[0]?.credits ?? 0),
+        totalCredits:
+          Number(signupRewards[0]?.credits ?? 0) +
+          Number(googleRewards[0]?.credits ?? 0),
+      },
     },
   };
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Gift, LoaderCircle, ShieldCheck } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { signIn, useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
@@ -24,9 +23,12 @@ import {
   prepareRewardScenario,
   rewardRequestEstimate,
 } from '@/lib/creator-rewards';
+import { SIGNUP_REQUEST_EVENT } from '@/lib/nov10-ui';
+import { toast } from '@/lib/toast';
 import { m } from '@/paraglide/messages.js';
 import { localizeHref } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { useRewardVisibility } from '@/hooks/use-reward-visibility';
 import { AccountDailyReward } from '@/blocks/banana-account-menu';
 import { GoogleIcon } from '@/components/google-icon';
 import { Button } from '@/components/ui/button';
@@ -49,6 +51,7 @@ const rewardScenes = HOMEPAGE_PREVIEW_EXAMPLES.filter((example) =>
 
 export function CreatorRewards() {
   const { data: session, isPending: sessionPending } = useSession();
+  const showRewards = useRewardVisibility();
   const config = usePublicConfig();
   const reward = welcomeReward(config.data);
   const [open, setOpen] = useState(false);
@@ -60,6 +63,7 @@ export function CreatorRewards() {
   useEffect(() => setHydrated(true), []);
   const authLock = useRef(false);
   const rewardSource = useRef('header_reward');
+  const callbackRef = useRef<string | undefined>(undefined);
   const selected = rewardScenes.find((scene) => scene.id === sceneId);
   const displayed = selected || rewardScenes[0];
   const sceneLabels = [
@@ -70,8 +74,10 @@ export function CreatorRewards() {
   const google = config.data?.google_auth_enabled === 'true';
 
   const openRewards = useCallback(
-    (source = 'header_reward') => {
+    (source = 'header_reward', callback?: string) => {
+      if (!showRewards) return;
       rewardSource.current = source;
+      callbackRef.current = callback;
       setSceneId(undefined);
       window.dispatchEvent(new Event(CREATOR_REWARDS_OPEN_EVENT));
       try {
@@ -86,12 +92,13 @@ export function CreatorRewards() {
       if (session?.user) setDailyOpen(true);
       else setOpen(true);
     },
-    [session?.user]
+    [session?.user, showRewards]
   );
 
   useEffect(() => {
     const automaticallyOpen = (event: Event) => {
       if (
+        !showRewards ||
         event.defaultPrevented ||
         sessionPending ||
         session?.user ||
@@ -103,10 +110,83 @@ export function CreatorRewards() {
       event.preventDefault();
       openRewards('homepage_auto');
     };
+    const request = (event: Event) => {
+      if (
+        !showRewards ||
+        event.defaultPrevented ||
+        sessionPending ||
+        session?.user ||
+        !config.isSuccess ||
+        document.hidden ||
+        document.querySelector('[role="dialog"]:not([data-closed])')
+      )
+        return;
+      const callback = (event as CustomEvent<{ callback?: string }>).detail
+        ?.callback;
+      if (
+        !callback ||
+        !callback.startsWith('/') ||
+        callback.startsWith('//') ||
+        new URL(callback, location.origin).origin !== location.origin
+      )
+        return;
+      event.preventDefault();
+      openRewards(
+        callback.includes('/checkout?')
+          ? 'pricing_checkout'
+          : 'homepage_generator',
+        callback
+      );
+    };
+    const onGenerate = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const anchor =
+        event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>(
+              '#tool-generator a.banana-generator__submit'
+            )
+          : null;
+      if (!anchor) return;
+      const destination = new URL(anchor.href, location.origin);
+      if (
+        destination.origin !== location.origin ||
+        !/\/(?:sign-in)$/.test(destination.pathname)
+      )
+        return;
+      const callback = destination.searchParams.get('callbackUrl');
+      const accepted = !window.dispatchEvent(
+        new CustomEvent(SIGNUP_REQUEST_EVENT, {
+          cancelable: true,
+          detail: { callback },
+        })
+      );
+      if (accepted) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
     window.addEventListener(CREATOR_REWARDS_AUTO_EVENT, automaticallyOpen);
-    return () =>
+    window.addEventListener(SIGNUP_REQUEST_EVENT, request);
+    document.addEventListener('click', onGenerate, true);
+    return () => {
       window.removeEventListener(CREATOR_REWARDS_AUTO_EVENT, automaticallyOpen);
-  }, [sessionPending, session?.user, config.isSuccess, openRewards]);
+      window.removeEventListener(SIGNUP_REQUEST_EVENT, request);
+      document.removeEventListener('click', onGenerate, true);
+    };
+  }, [
+    showRewards,
+    sessionPending,
+    session?.user,
+    config.isSuccess,
+    openRewards,
+  ]);
 
   async function authenticate(method: 'google' | 'email') {
     if (authLock.current || sessionPending || !config.isSuccess) return;
@@ -115,7 +195,7 @@ export function CreatorRewards() {
     try {
       await saveAuthDraftBeforeRedirect();
       if (selected) prepareRewardScenario(homepageExampleSelection(selected));
-      const target = localizeHref('/#tool-generator');
+      const target = callbackRef.current || localizeHref('/#tool-generator');
       trackFunnelEvent('creator_reward_auth_requested', {
         source: rewardSource.current,
         method,
@@ -154,6 +234,8 @@ export function CreatorRewards() {
       toast.error(m['creator_rewards.retry']());
     }
   }
+
+  if (!showRewards) return null;
 
   return (
     <>
@@ -232,7 +314,9 @@ export function CreatorRewards() {
             </DialogTitle>
             <DialogDescription className="creator-rewards-description">
               {reward
-                ? m['creator_rewards.description']()
+                ? m['creator_rewards.description']({
+                    signup: reward.amount,
+                  })
                 : m['creator_rewards.description_generic']()}
             </DialogDescription>
             {reward && (
@@ -329,6 +413,7 @@ export function CreatorRewardEstimate({
   ready: boolean;
   signedIn: boolean;
 }) {
+  const showRewards = useRewardVisibility();
   const config = usePublicConfig();
   const reward = welcomeReward(config.data);
   const requests =

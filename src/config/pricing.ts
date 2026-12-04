@@ -1,4 +1,5 @@
 import { PaymentInterval, PaymentType } from '@/core/payment/types';
+import { additionalMembershipTiers } from '@/config/nov10-pricing';
 
 export type PricingPlanInfo = {
   name: string;
@@ -105,7 +106,41 @@ const annualMembership = (
   creditSchedule: { kind: 'monthly', installments: 12, monthlyCredits },
 });
 
-/** Server-authoritative catalog. Stripe product IDs are configured later. */
+const additionalMembershipProducts: Record<string, PricingProduct[]> = {};
+for (const [tier, levels] of Object.entries(additionalMembershipTiers)) {
+  const name = tier[0].toUpperCase() + tier.slice(1);
+  additionalMembershipProducts[`${tier}_monthly`] = levels.map(
+    ({ credits, monthly }) =>
+      subscription(
+        `${tier}_monthly_${credits}`,
+        name,
+        monthly,
+        credits,
+        PaymentInterval.MONTH
+      )
+  );
+  additionalMembershipProducts[`${tier}_prepaid_monthly`] = levels.map(
+    ({ credits, monthly }) =>
+      prepaidMonthlyMembership(
+        `${tier}_prepaid_monthly_${credits}`,
+        name,
+        monthly,
+        credits
+      )
+  );
+  additionalMembershipProducts[`${tier}_yearly_v2`] = levels.map(
+    ({ credits, yearly }) =>
+      annualMembership(`${tier}_yearly_v2_${credits}`, name, yearly, credits)
+  );
+}
+
+export function getAdditionalMembershipProducts(baseProductId: string) {
+  return Object.hasOwn(additionalMembershipProducts, baseProductId)
+    ? additionalMembershipProducts[baseProductId]
+    : undefined;
+}
+
+/** Server-authoritative catalog. Stripe Checkout uses inline price data. */
 export const pricingCatalog: Record<string, PricingProduct> = {
   starter_monthly: subscription(
     'starter_monthly',
@@ -184,6 +219,11 @@ export const pricingCatalog: Record<string, PricingProduct> = {
     45890,
     33600,
     PaymentInterval.YEAR
+  ),
+  ...Object.fromEntries(
+    Object.values(additionalMembershipProducts)
+      .flat()
+      .map((product) => [product.productId, product])
   ),
 };
 

@@ -9,11 +9,15 @@ import {
 
 import { Link } from '@/core/i18n/navigation';
 import type { CreativeModelId } from '@/config/creative-studio';
+import { gptImageTranslation } from '@/config/gpt-image-localization';
 import {
   GPT_IMAGE_OPPORTUNITIES,
   GPT_IMAGE_RELATED,
   type GptImageOpportunityKind,
 } from '@/config/gpt-image-opportunities';
+import { contentLocale } from '@/config/locale/content';
+import { spanishPublicLabel } from '@/lib/spanish-public-label';
+import { getLocale } from '@/paraglide/runtime.js';
 import { ModelBrandTile } from '@/components/creative-visuals';
 import {
   GeneratorGuideSections,
@@ -142,10 +146,117 @@ export function GptImageOpportunityPage({
   kind: GptImageOpportunityKind;
 }) {
   const config = GPT_IMAGE_OPPORTUNITIES[kind];
+  const locale = contentLocale(getLocale());
+  const translated = gptImageTranslation(kind, locale);
   const [modelId, setModelId] = useState<CreativeModelId>(config.defaultModel);
   const related = GPT_IMAGE_RELATED.filter(
     (item) => item.href !== config.path
   ).slice(0, 3);
+  if (translated && locale !== 'en') {
+    const zh = locale === 'zh';
+    const [title, description, review] = translated;
+    return (
+      <main className="flex-1">
+        <GeneratorPageHero
+          breadcrumbs={[
+            {
+              href: '/',
+              label: zh ? '首页' : spanishPublicLabel('ホーム', getLocale()),
+            },
+            {
+              href: '/models',
+              label: zh
+                ? '图片模型'
+                : spanishPublicLabel('画像モデル', getLocale()),
+            },
+            { label: title },
+          ]}
+          eyebrow={
+            zh
+              ? '模型工作流程'
+              : spanishPublicLabel('モデルの制作手順', getLocale())
+          }
+          title={title}
+          description={description}
+          image={config.image}
+          imageAlt={
+            zh
+              ? '本站工作流程示意图'
+              : spanishPublicLabel('当サイトの制作手順の参考画像', getLocale())
+          }
+          icon={<ModelBrandTile modelId={modelId} />}
+          primaryLabel={
+            zh
+              ? '打开工作台'
+              : spanishPublicLabel('制作画面を開く', getLocale())
+          }
+          note={
+            zh
+              ? '生成前请确认模型、输入条件和积分报价。'
+              : spanishPublicLabel(
+                  '実行前にモデル、入力条件、クレジットの見積もりを確認します。',
+                  getLocale()
+                )
+          }
+          badges={[]}
+          exampleLabel={
+            zh
+              ? '工作流程示意图'
+              : spanishPublicLabel('制作手順の参考画像', getLocale())
+          }
+        />
+        <section
+          id="generator"
+          className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12"
+        >
+          <h2 className="mb-3 text-2xl font-semibold">
+            {zh
+              ? '怎么使用与核对结果'
+              : spanishPublicLabel('使い方と結果の確認', getLocale())}
+          </h2>
+          <p className="text-muted-foreground max-w-3xl">{review}</p>
+          {kind === 'comparison' && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {(['gpt-image-2.5-flare', 'gpt-image-2.5-sunburst'] as const).map(
+                (id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={modelId === id}
+                    className="aria-pressed:bg-muted rounded-full border px-5 py-2"
+                    onClick={() => setModelId(id)}
+                  >
+                    {id.endsWith('flare') ? 'Flare' : 'Sunburst'}
+                  </button>
+                )
+              )}
+            </div>
+          )}
+          <PublicModelGenerator
+            key={modelId}
+            modelId={modelId}
+            initialMode={config.initialMode}
+            initialPrompt={config.initialPrompt}
+          />
+          <nav className="text-primary mt-6 flex flex-wrap gap-5 underline">
+            <Link href="/models">
+              {zh
+                ? '查看其他图片模型'
+                : spanishPublicLabel('ほかの画像モデルを見る', getLocale())}
+            </Link>
+            <a href="https://developers.openai.com/api/docs/models/gpt-image-2.5-flare">
+              Flare{' '}
+              {zh ? '官方文档' : spanishPublicLabel('公式資料', getLocale())}
+            </a>
+            <a href="https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst">
+              Sunburst{' '}
+              {zh ? '官方文档' : spanishPublicLabel('公式資料', getLocale())}
+            </a>
+          </nav>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="flex-1">

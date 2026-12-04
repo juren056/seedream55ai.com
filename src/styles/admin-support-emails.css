@@ -1,0 +1,132 @@
+.support-email-compose-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+.support-template-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--primary) 4%, var(--card));
+}
+.support-template-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-weight: 650;
+}
+.support-template-heading > svg {
+  color: var(--primary);
+  width: 20px;
+}
+.support-template-list {
+  display: grid;
+  gap: 6px;
+}
+.support-template-list button {
+  --template-accent: #2563b6;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: start;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.support-template-list button[data-tone='green'] {
+  --template-accent: #167655;
+}
+.support-template-list button[data-tone='amber'] {
+  --template-accent: #92600b;
+}
+.support-template-list button[data-tone='violet'] {
+  --template-accent: #7350b5;
+}
+.dark .support-template-list button[data-tone='blue'] {
+  --template-accent: #91baff;
+}
+.dark .support-template-list button[data-tone='green'] {
+  --template-accent: #7bd5b1;
+}
+.dark .support-template-list button[data-tone='amber'] {
+  --template-accent: #efc577;
+}
+.dark .support-template-list button[data-tone='violet'] {
+  --template-accent: #c0a4f5;
+}
+.support-template-list button > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--template-accent);
+}
+.support-template-list button[aria-pressed='true'] {
+  color: var(--template-accent);
+  border-color: color-mix(in srgb, var(--template-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--template-accent) 10%, var(--card));
+  font-weight: 600;
+}
+.support-template-list button:hover {
+  background: color-mix(in srgb, var(--template-accent) 7%, var(--card));
+}
+.support-email-editor {
+  min-width: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #07112105;
+}
+.support-email-editor textarea {
+  line-height: 1.7;
+  min-height: 320px;
+}
+.support-template-panel :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.support-template-panel fieldset:disabled {
+  opacity: 0.6;
+}
+.support-template-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.support-template-preview {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+.support-template-preview h3 {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.support-template-preview-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.8;
+  max-height: 400px;
+  overflow-y: auto;
+}
+@media (max-width: 900px) {
+  .support-email-compose-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .support-template-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  .support-template-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .support-template-panel {
+    padding: 16px;
+  }
+}

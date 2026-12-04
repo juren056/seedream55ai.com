@@ -1,0 +1,279 @@
+/* Owner-approved homepage settings refinement; behavior stays in the existing controls. */
+html .banana-app .banana-generator--focused .banana-generator__choice-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 6px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__choice-heading
+  .banana-generator__more-ratios {
+  margin: 0;
+  padding: 0 4px;
+  min-height: 44px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(.banana-generator__resolution-grid, .banana-generator__outputs) {
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--generator-border);
+  border-radius: 10px;
+  background: var(--generator-field);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(.banana-generator__resolution-grid, .banana-generator__outputs)
+  [role='radio'] {
+  min-height: 44px;
+  height: auto;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 4px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(.banana-generator__resolution-grid, .banana-generator__outputs)
+  [role='radio'][aria-checked='true'] {
+  border-color: var(--seedream-action);
+  background: color-mix(
+    in srgb,
+    var(--seedream-action) 8%,
+    var(--seedream-panel)
+  );
+  color: var(--seedream-action);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__resolution-grid
+  strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__resolution-grid
+  small {
+  font-size: 12px;
+}
+html .banana-app .banana-generator--focused .banana-generator__option-hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--seedream-muted);
+}
+html .banana-app .banana-generator--focused .banana-generator__output-card {
+  gap: 6px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__decision
+  .banana-generator__quote
+  dl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__decision
+  .banana-generator__quote
+  .banana-generator__cost-total {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+html .banana-app .banana-generator--focused .banana-generator__cost-total dt {
+  font-size: 14px;
+  color: var(--seedream-text);
+  flex-shrink: 0;
+}
+html .banana-app .banana-generator--focused .banana-generator__cost-total dd {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__cost-reference
+  dd {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--seedream-muted);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__cost-reference
+  span {
+  display: block;
+}
+/* Equal-width choices and restrained typography for the existing system font. */
+html
+  .banana-app
+  .banana-generator--focused
+  :is(
+    .banana-generator__choice-field legend,
+    .banana-generator__output-card > span
+  ) {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__resolution-grid
+  strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__ratio-grid
+  [role='radio'] {
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 8px;
+}
+html .banana-app .banana-generator--focused .banana-generator__batch-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--seedream-muted);
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__outputs[data-single-output] {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__outputs[data-single-output]
+  [role='radio']:not(:first-child) {
+  display: none;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  .banana-generator__outputs[data-single-output]
+  [role='radio']:first-child {
+  min-width: 80px;
+}
+html
+  .banana-app
+  .banana-generator--focused
+  :is(
+    .banana-generator__settings--choices,
+    .banana-generator__output-card,
+    .banana-generator__decision
+  ),
+html
+  .banana-app
+  .banana-generator--focused
+  :is(
+    .banana-generator__settings--choices,
+    .banana-generator__output-card,
+    .banana-generator__decision
+  )
+  :is(button, strong, small, legend, span, p, dt, dd) {
+  font-family:
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+/* Candidate selection and edit preparation share the existing studio tokens. */
+html
+  .banana-app
+  .banana-generator
+  :is(.banana-generator__selection-hint, .banana-generator__unit-cost) {
+  font:
+    400 14px/1.5 'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  color: var(--seedream-muted);
+  margin: 0;
+}
+html .banana-app .banana-generator .banana-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html .banana-app .banana-generator .banana-result-actions :is(button, a) {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+html .banana-app .banana-generator .banana-result-actions button:first-child {
+  background: var(--seedream-accent, #65ddef);
+  color: #09202a;
+  border-color: transparent;
+}
+html .banana-app .banana-generator .banana-generator__edit-brief textarea {
+  font:
+    400 16px/1.5 'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  resize: vertical;
+  scroll-margin-block: 120px;
+}
+html .banana-app .banana-generator .banana-generator__leave-edit {
+  min-height: 44px;
+  text-align: left;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html .banana-app .banana-generator .banana-generator__batch-results button {
+  min-width: 44px;
+  min-height: 44px;
+}
+html
+  .banana-app
+  .banana-generator
+  .banana-generator__batch-results
+  button[aria-pressed='true'] {
+  outline: 2px solid var(--seedream-accent, #65ddef);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  html .banana-app .banana-generator .banana-result-actions > * {
+    flex: 1 1 140px;
+  }
+}

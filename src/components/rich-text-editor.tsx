@@ -28,10 +28,10 @@ import {
   Unlink,
 } from 'lucide-react';
 import MarkdownIt from 'markdown-it';
-import { toast } from 'sonner';
 import TurndownService from 'turndown';
 
 import { uploadImageFile } from '@/lib/image-upload-client';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { markdownStyles } from '@/components/markdown-content';
 import { Button } from '@/components/ui/button';

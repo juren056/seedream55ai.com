@@ -91,6 +91,11 @@ async function main() {
     await import('../../src/modules/payment/annual-d1');
   const { settleAnnualCreditTranches } =
     await import('../../src/modules/credits/annual');
+  const { getPricingProduct } = await import('../../src/config/pricing');
+  const product = getPricingProduct(process.argv[2] ?? 'starter_yearly_v2');
+  assert(product?.creditSchedule);
+  const monthlyCredits = product.credits;
+  const paymentAmount = product.priceInCents;
   const start = new Date('2026-01-31T12:00:00Z'),
     end = new Date('2027-01-31T12:00:00Z');
   mock.timers.enable({ apis: ['Date'], now: start.getTime() });
@@ -105,24 +110,31 @@ async function main() {
     userId: 'annual-test-user',
     userEmail: 'annual@example.test',
     status: 'created',
-    amount: 9170,
+    amount: paymentAmount,
     currency: 'usd',
-    productId: 'starter_yearly_v2',
+    productId: product.productId,
     productName: 'Starter',
     planName: 'Starter',
-    creditsAmount: 400,
+    creditsAmount: monthlyCredits,
   };
   sqlite
     .prepare(
-      `INSERT INTO "order"(id,order_no,user_id,status,amount,currency,product_id,product_name,plan_name,credits_amount,payment_type,payment_interval,payment_provider,checkout_info) VALUES (?,?,?,'created',9170,'usd','starter_yearly_v2','Starter','Starter',400,'subscription','year','stripe','{}')`
+      `INSERT INTO "order"(id,order_no,user_id,status,amount,currency,product_id,product_name,plan_name,credits_amount,payment_type,payment_interval,payment_provider,checkout_info) VALUES (?,?,?,'created',?,'usd',?,'Starter','Starter',?,'subscription','year','stripe','{}')`
     )
-    .run(source.id, source.orderNo, source.userId);
+    .run(
+      source.id,
+      source.orderNo,
+      source.userId,
+      paymentAmount,
+      product.productId,
+      monthlyCredits
+    );
   const session = {
     paymentStatus: 'paid',
     subscriptionId: 'sub_annual_test',
     subscriptionInfo: { currentPeriodStart: start, currentPeriodEnd: end },
     paymentInfo: {
-      paymentAmount: 9170,
+      paymentAmount,
       paymentCurrency: 'usd',
       transactionId: 'invoice_annual_initial',
       paymentUserId: 'cus_annual_test',
@@ -181,14 +193,14 @@ async function main() {
     'cus_annual_test'
   );
   assert.equal(count('credit'), 1);
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   const duplicateAnnual = await Promise.all([
     fulfillAnnualD1({ source, session, provider: 'stripe' }),
     fulfillAnnualD1({ source, session, provider: 'stripe' }),
   ]);
   assert(duplicateAnnual.every((outcome) => outcome && !outcome.recorded));
   assert.equal(count('credit'), 1);
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   assert.equal(
     annualAnniversary(start, 1).toISOString(),
     '2026-02-28T12:00:00.000Z'
@@ -210,31 +222,43 @@ async function main() {
     settleAnnualCreditTranches(source.userId),
   ]);
   assert.equal(count('credit'), 2);
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   // No carry-over for missed months. Only the current, unexpired month is issued.
   mock.timers.setTime(annualAnniversary(start, 4).getTime());
   await settleAnnualCreditTranches(source.userId);
   assert.equal(count('credit'), 3);
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   sqlite.prepare(`UPDATE subscription SET status='pending_cancel'`).run();
   mock.timers.setTime(annualAnniversary(start, 5).getTime());
   await settleAnnualCreditTranches(source.userId);
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   // Proportional refund adjusts unused current credits and future allotments.
-  await refundAnnualD1(mapRow(), { amount: 9170, amount_refunded: 917 });
-  assert.equal(spendable(), 360);
-  await refundAnnualD1(mapRow(), { amount: 9170, amount_refunded: 917 });
-  assert.equal(spendable(), 360);
+  await refundAnnualD1(mapRow(), {
+    amount: paymentAmount,
+    amount_refunded: paymentAmount / 10,
+  });
+  assert.equal(spendable(), monthlyCredits * 0.9);
+  await refundAnnualD1(mapRow(), {
+    amount: paymentAmount,
+    amount_refunded: paymentAmount / 10,
+  });
+  assert.equal(spendable(), monthlyCredits * 0.9);
   mock.timers.setTime(annualAnniversary(start, 6).getTime());
   await settleAnnualCreditTranches(source.userId);
-  assert.equal(spendable(), 360);
-  await refundAnnualD1(mapRow(), { amount: 9170, amount_refunded: 1834 });
-  assert.equal(spendable(), 320);
-  await refundAnnualD1(mapRow(), { amount: 9170, amount_refunded: 917 });
-  assert.equal(spendable(), 320);
+  assert.equal(spendable(), monthlyCredits * 0.9);
   await refundAnnualD1(mapRow(), {
-    amount: 9170,
-    amount_refunded: 9170,
+    amount: paymentAmount,
+    amount_refunded: paymentAmount / 5,
+  });
+  assert.equal(spendable(), monthlyCredits * 0.8);
+  await refundAnnualD1(mapRow(), {
+    amount: paymentAmount,
+    amount_refunded: paymentAmount / 10,
+  });
+  assert.equal(spendable(), monthlyCredits * 0.8);
+  await refundAnnualD1(mapRow(), {
+    amount: paymentAmount,
+    amount_refunded: paymentAmount,
     refunded: true,
   });
   assert.equal(spendable(), 0);
@@ -271,14 +295,14 @@ async function main() {
     provider: 'stripe',
     renewal: true,
   });
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   await fulfillAnnualD1({
     source: renewalSource,
     session: renewed,
     provider: 'stripe',
     renewal: true,
   });
-  assert.equal(spendable(), 400);
+  assert.equal(spendable(), monthlyCredits);
   assert.equal(currentAnnualTranche(start, end, end), null);
   assert.equal(
     annualTrancheNo(sub.subscription_no, end, 0),
@@ -476,7 +500,7 @@ async function main() {
           ({ message }) =>
             message.includes('📧 邮箱：annual@example.test') &&
             message.includes(
-              '💰 金额：$91.70 USD\n📦 套餐：Starter\n🪙 积分：400 Credits / 月\n🧾 类型：续费'
+              `💰 金额：$${(paymentAmount / 100).toFixed(2)} USD\n📦 套餐：Starter\n🪙 积分：${monthlyCredits} Credits / 月\n🧾 类型：续费`
             )
         )
       );

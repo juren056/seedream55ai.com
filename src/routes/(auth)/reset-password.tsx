@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { resetPassword } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import { localizeNotice } from '@/lib/localized-notice';
 import { m } from '@/paraglide/messages.js';
 import { TextField } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
@@ -124,7 +125,7 @@ function ResetPasswordPage() {
                 <FieldGroup>
                   {error && (
                     <div className="bg-destructive/10 text-destructive rounded-lg p-3 text-sm">
-                      {error}
+                      {localizeNotice(error, undefined, 'error')}
                     </div>
                   )}
                   <form.Field name="password">
@@ -133,6 +134,7 @@ function ResetPasswordPage() {
                         field={field}
                         label={m['common.sign.new_password_title']()}
                         type="password"
+                        autoComplete="new-password"
                         required
                         placeholder={m[
                           'common.sign.new_password_placeholder'
@@ -146,6 +148,7 @@ function ResetPasswordPage() {
                         field={field}
                         label={m['common.sign.confirm_password_title']()}
                         type="password"
+                        autoComplete="new-password"
                         required
                         placeholder={m[
                           'common.sign.confirm_new_password_placeholder'

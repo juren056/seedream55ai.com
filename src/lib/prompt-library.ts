@@ -1,4 +1,5 @@
 import { envConfigs } from '@/config';
+import { closestExampleRatio } from '@/config/seedream55-size';
 
 export type PromptExample = {
   id: string;
@@ -74,8 +75,8 @@ export function promptHandoff(item: PromptExample, seedream = true) {
     prompt: item.prompt,
     model: seedream ? 'seedream-5.5' : 'nano-banana-2.1',
     operation: item.operation,
-    aspectRatio: '1:1',
-    resolution: seedream ? undefined : '1K',
+    aspectRatio: closestExampleRatio(item.width, item.height),
+    resolution: '1K',
     outputCount: 1,
     // Explicitly selected community artwork is a visual reference, not the original input.
     imageUrls:

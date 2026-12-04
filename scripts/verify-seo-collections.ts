@@ -9,7 +9,7 @@ import collections from '../src/content/prompt-collections.json';
 process.env.VITE_APP_URL = 'https://seedream55ai.com';
 const { publicRecipeDraft } = await import('../src/lib/generator-entry');
 
-const model = CREATIVE_MODELS.find((m) => m.id === 'seedream-5-pro')!;
+const model = CREATIVE_MODELS.find((m) => m.id === 'seedream-5.5')!;
 for (const [category, collection] of Object.entries(collections)) {
   assert.equal(collection.cases.length, 6);
   assert(collection.title.startsWith('Seedream'));
@@ -35,10 +35,9 @@ for (const [category, collection] of Object.entries(collections)) {
   }
   console.log(category + ': six complete safe handoffs');
 }
-const alias = CREATIVE_MODELS.find((m) => m.id === 'seedream-5.5')!;
-assert.equal(alias.backendModelId, 'seedream-5-pro');
-assert.deepEqual(alias.endpoints, model.endpoints);
-assert.deepEqual(alias.credits, model.credits);
+const pro = CREATIVE_MODELS.find((m) => m.id === 'seedream-5-pro')!;
+assert.equal(model.endpoints.edit, 'bytedance/seedream/v5.5/edit');
+assert.deepEqual(model.credits, pro.credits);
 console.log(
   'Preview identity, endpoint and unchanged pricing contract passed.'
 );

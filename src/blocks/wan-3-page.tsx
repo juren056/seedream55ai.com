@@ -12,6 +12,7 @@ import { Link } from '@/core/i18n/navigation';
 import { getWan3GenerationCost } from '@/config/media-tools';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
+import { PageBreadcrumbs } from '@/blocks/page-breadcrumbs';
 import { getWan3Faqs } from '@/blocks/public-faq-copy';
 import {
   VideoGeneratorWorkspace,
@@ -77,6 +78,11 @@ export function Wan3Page() {
     <main className="flex-1">
       <section className="border-border border-b px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl">
+          <PageBreadcrumbs
+            current={m['wan3.title']()}
+            parents={[{ href: '/tools', label: m['tools.common.tools']() }]}
+            className="mb-5"
+          />
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_.78fr]">
             <div>
               <p className="text-primary mb-4 text-xs font-semibold tracking-[0.2em] uppercase">

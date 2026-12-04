@@ -1,0 +1,1231 @@
+{
+  "crawled": 312,
+  "remaining": 0,
+  "sitemap_total": 279,
+  "sitemap_fetched": 279,
+  "status": {
+    "200": 312
+  },
+  "eligible_count": 279,
+  "sitemap_errors": [],
+  "title_missing": [],
+  "description_missing": [],
+  "h1_anomalies": [],
+  "canonical_anomalies": [],
+  "duplicate_titles": {},
+  "duplicate_descriptions": {
+    "Separate the headline, subtitle, date and footer in the brief. Give each a priority and a fixed location so they remain distinct.": [
+      "https://seedream55ai.com/prompts/small-text",
+      "https://seedream55ai.com/seedream-5-5-poster-generator"
+    ],
+    "Start from a result or a reference you can reuse. Give the first revision a single goal, such as changing the optical glass color or softening the shadows.": [
+      "https://seedream55ai.com/prompts/multi-round-editing",
+      "https://seedream55ai.com/seedream-5-5-multi-turn-editing"
+    ],
+    "Start with one clearly separated subject, such as a product cutout, sticker or wordmark. Decide where you will place it before choosing the crop and size.": [
+      "https://seedream55ai.com/prompts/transparent-assets",
+      "https://seedream55ai.com/seedream-5-5-transparent-png"
+    ],
+    "字节跳动 Seed 团队于 2026 年 11 月 9 日发布 Seedream 5.5，重点改进连续编辑、原生 RGBA 输出、小字和材质表现。可参考下方示例编写创作简报，在 Seedream55ai 工作台尝试。": [
+      "https://seedream55ai.com/zh/blog/seedream-5-5-how-to-use",
+      "https://seedream55ai.com/zh/blog/seedream-5-5-release"
+    ]
+  },
+  "hreflang_issues": [],
+  "schema_types": {
+    "WebPage": 188,
+    "Organization": 317,
+    "ImageObject": 317,
+    "FAQPage": 109,
+    "Question": 428,
+    "Answer": 428,
+    "WebSite": 5,
+    "SoftwareApplication": 8,
+    "Offer": 45,
+    "Article": 124,
+    "BreadcrumbList": 307,
+    "ListItem": 614,
+    "CollectionPage": 3,
+    "WebApplication": 132,
+    "VideoObject": 3
+  },
+  "schema_invalid_json": [],
+  "software_no_rating": [
+    "https://seedream55ai.com/",
+    "https://seedream55ai.com/zh",
+    "https://seedream55ai.com/ja",
+    "https://seedream55ai.com/gpt-image-2-5-flare",
+    "https://seedream55ai.com/zh/gpt-image-2-5-flare",
+    "https://seedream55ai.com/ja/gpt-image-2-5-flare",
+    "https://seedream55ai.com/gpt-image-2-5-sunburst",
+    "https://seedream55ai.com/zh/gpt-image-2-5-sunburst",
+    "https://seedream55ai.com/ja/gpt-image-2-5-sunburst",
+    "https://seedream55ai.com/seedream-5-pro",
+    "https://seedream55ai.com/zh/seedream-5-pro",
+    "https://seedream55ai.com/ja/seedream-5-pro",
+    "https://seedream55ai.com/flux-2-pro",
+    "https://seedream55ai.com/zh/flux-2-pro",
+    "https://seedream55ai.com/ja/flux-2-pro",
+    "https://seedream55ai.com/gpt-image-2-5-flare-vs-sunburst",
+    "https://seedream55ai.com/zh/gpt-image-2-5-flare-vs-sunburst",
+    "https://seedream55ai.com/ja/gpt-image-2-5-flare-vs-sunburst",
+    "https://seedream55ai.com/gpt-image-2-5-product-photo-editor",
+    "https://seedream55ai.com/zh/gpt-image-2-5-product-photo-editor",
+    "https://seedream55ai.com/ja/gpt-image-2-5-product-photo-editor",
+    "https://seedream55ai.com/gpt-image-2-5-poster-generator",
+    "https://seedream55ai.com/zh/gpt-image-2-5-poster-generator",
+    "https://seedream55ai.com/ja/gpt-image-2-5-poster-generator",
+    "https://seedream55ai.com/gpt-image-2-5-4k-generator",
+    "https://seedream55ai.com/zh/gpt-image-2-5-4k-generator",
+    "https://seedream55ai.com/ja/gpt-image-2-5-4k-generator",
+    "https://seedream55ai.com/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/zh/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/ja/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/ai-image-generator",
+    "https://seedream55ai.com/zh/ai-image-generator",
+    "https://seedream55ai.com/ja/ai-image-generator",
+    "https://seedream55ai.com/ai-image-editor",
+    "https://seedream55ai.com/zh/ai-image-editor",
+    "https://seedream55ai.com/ja/ai-image-editor",
+    "https://seedream55ai.com/background-changer",
+    "https://seedream55ai.com/zh/background-changer",
+    "https://seedream55ai.com/ja/background-changer",
+    "https://seedream55ai.com/add-shadow-to-image",
+    "https://seedream55ai.com/zh/add-shadow-to-image",
+    "https://seedream55ai.com/ja/add-shadow-to-image",
+    "https://seedream55ai.com/ai-relight",
+    "https://seedream55ai.com/zh/ai-relight",
+    "https://seedream55ai.com/ja/ai-relight",
+    "https://seedream55ai.com/remove-object-from-photo",
+    "https://seedream55ai.com/zh/remove-object-from-photo",
+    "https://seedream55ai.com/ja/remove-object-from-photo",
+    "https://seedream55ai.com/ai-inpainting",
+    "https://seedream55ai.com/zh/ai-inpainting",
+    "https://seedream55ai.com/ja/ai-inpainting",
+    "https://seedream55ai.com/ai-image-extender",
+    "https://seedream55ai.com/zh/ai-image-extender",
+    "https://seedream55ai.com/ja/ai-image-extender",
+    "https://seedream55ai.com/ai-image-upscaler",
+    "https://seedream55ai.com/zh/ai-image-upscaler",
+    "https://seedream55ai.com/ja/ai-image-upscaler",
+    "https://seedream55ai.com/image-layers-editor",
+    "https://seedream55ai.com/zh/image-layers-editor",
+    "https://seedream55ai.com/ja/image-layers-editor",
+    "https://seedream55ai.com/add-text-to-image",
+    "https://seedream55ai.com/zh/add-text-to-image",
+    "https://seedream55ai.com/ja/add-text-to-image",
+    "https://seedream55ai.com/online-image-editor",
+    "https://seedream55ai.com/zh/online-image-editor",
+    "https://seedream55ai.com/ja/online-image-editor",
+    "https://seedream55ai.com/batch-image-editor",
+    "https://seedream55ai.com/zh/batch-image-editor",
+    "https://seedream55ai.com/ja/batch-image-editor",
+    "https://seedream55ai.com/image-resizer",
+    "https://seedream55ai.com/zh/image-resizer",
+    "https://seedream55ai.com/ja/image-resizer",
+    "https://seedream55ai.com/brand-kit",
+    "https://seedream55ai.com/zh/brand-kit",
+    "https://seedream55ai.com/ja/brand-kit",
+    "https://seedream55ai.com/product-image-set-generator",
+    "https://seedream55ai.com/zh/product-image-set-generator",
+    "https://seedream55ai.com/ja/product-image-set-generator",
+    "https://seedream55ai.com/image-to-svg",
+    "https://seedream55ai.com/zh/image-to-svg",
+    "https://seedream55ai.com/ja/image-to-svg",
+    "https://seedream55ai.com/svg-editor",
+    "https://seedream55ai.com/zh/svg-editor",
+    "https://seedream55ai.com/ja/svg-editor",
+    "https://seedream55ai.com/ai-logo-generator",
+    "https://seedream55ai.com/zh/ai-logo-generator",
+    "https://seedream55ai.com/ja/ai-logo-generator",
+    "https://seedream55ai.com/templates",
+    "https://seedream55ai.com/zh/templates",
+    "https://seedream55ai.com/ja/templates",
+    "https://seedream55ai.com/sketch-to-image",
+    "https://seedream55ai.com/zh/sketch-to-image",
+    "https://seedream55ai.com/ja/sketch-to-image",
+    "https://seedream55ai.com/annotate-image-edit",
+    "https://seedream55ai.com/zh/annotate-image-edit",
+    "https://seedream55ai.com/ja/annotate-image-edit",
+    "https://seedream55ai.com/prompt-builder",
+    "https://seedream55ai.com/zh/prompt-builder",
+    "https://seedream55ai.com/ja/prompt-builder",
+    "https://seedream55ai.com/image-workflow-builder",
+    "https://seedream55ai.com/zh/image-workflow-builder",
+    "https://seedream55ai.com/ja/image-workflow-builder",
+    "https://seedream55ai.com/shirt-mockup-generator",
+    "https://seedream55ai.com/zh/shirt-mockup-generator",
+    "https://seedream55ai.com/ja/shirt-mockup-generator",
+    "https://seedream55ai.com/pixel-art-generator",
+    "https://seedream55ai.com/zh/pixel-art-generator",
+    "https://seedream55ai.com/ja/pixel-art-generator",
+    "https://seedream55ai.com/ai-poster-generator",
+    "https://seedream55ai.com/zh/ai-poster-generator",
+    "https://seedream55ai.com/ja/ai-poster-generator",
+    "https://seedream55ai.com/ai-product-photo-generator",
+    "https://seedream55ai.com/zh/ai-product-photo-generator",
+    "https://seedream55ai.com/ja/ai-product-photo-generator",
+    "https://seedream55ai.com/ai-youtube-thumbnail-generator",
+    "https://seedream55ai.com/zh/ai-youtube-thumbnail-generator",
+    "https://seedream55ai.com/ja/ai-youtube-thumbnail-generator",
+    "https://seedream55ai.com/wan-3-0",
+    "https://seedream55ai.com/zh/wan-3-0",
+    "https://seedream55ai.com/ja/wan-3-0",
+    "https://seedream55ai.com/seedance-2-5-draft-mode",
+    "https://seedream55ai.com/zh/seedance-2-5-draft-mode",
+    "https://seedream55ai.com/ja/seedance-2-5-draft-mode",
+    "https://seedream55ai.com/image-background-remover",
+    "https://seedream55ai.com/zh/image-background-remover",
+    "https://seedream55ai.com/ja/image-background-remover",
+    "https://seedream55ai.com/remove-matcha-filter",
+    "https://seedream55ai.com/zh/remove-matcha-filter",
+    "https://seedream55ai.com/ja/remove-matcha-filter",
+    "https://seedream55ai.com/ai-video-generator",
+    "https://seedream55ai.com/minimax-h3",
+    "https://seedream55ai.com/seedance-2-5",
+    "https://seedream55ai.com/zh/ai-video-generator",
+    "https://seedream55ai.com/zh/minimax-h3",
+    "https://seedream55ai.com/zh/seedance-2-5",
+    "https://seedream55ai.com/ja/ai-video-generator",
+    "https://seedream55ai.com/ja/minimax-h3",
+    "https://seedream55ai.com/ja/seedance-2-5",
+    "https://seedream55ai.com/ja/",
+    "https://seedream55ai.com/zh/"
+  ],
+  "article_schema": [
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-release",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-release",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-release",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/examples",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/examples",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/examples",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-price-per-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-price-per-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-price-per-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-how-to-use",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-product-photo",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-product-photo",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-product-photo",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/product.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-transparent-png",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-transparent-png",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-transparent-png",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/transparent-sticker-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/sticker.png"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/transparent-sticker-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/sticker.png"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/transparent-sticker-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/sticker.png"
+    },
+    {
+      "url": "https://seedream55ai.com/transparent-logo-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/logo.png"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/transparent-logo-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/logo.png"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/transparent-logo-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/logo.png"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-poster-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-poster-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-poster-generator",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-multi-turn-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-multi-turn-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-multi-turn-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/seedream-5-5-portrait-editor",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/portrait.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/seedream-5-5-portrait-editor",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/portrait.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/seedream-5-5-portrait-editor",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/portrait.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ai-ecommerce-main-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/listing.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/ai-ecommerce-main-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/listing.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/ai-ecommerce-main-image",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/listing.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/transparent-assets",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/multi-round-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/small-text",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-nano-banana-2-1",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-nano-banana-2-1",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-nano-banana-2-1",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-gpt-image-2-5",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-gpt-image-2-5",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-gpt-image-2-5",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-seedream-5-0-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-seedream-5-0-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-seedream-5-0-pro",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-5-5-vs-midjourney",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-5-5-vs-midjourney",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-5-5-vs-midjourney",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/poster",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/product",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/typography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/infographic",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/ecommerce",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/ui",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/illustration",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/photography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/prompts/chinese",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/chinese",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/chinese",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/wan-3-0",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-08-07",
+      "dateModified": "2026-10-18",
+      "image": "https://seedream55ai.com/imgs/showcase/wan-3-preview.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/wan-3-0",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-08-07",
+      "dateModified": "2026-10-18",
+      "image": "https://seedream55ai.com/imgs/showcase/wan-3-preview.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/wan-3-0",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-08-07",
+      "dateModified": "2026-10-18",
+      "image": "https://seedream55ai.com/imgs/showcase/wan-3-preview.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/product-photo-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/product-photo-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/product-photo-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/readable-text-in-ai-images",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/evidence/2026-10-13/NB-05.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/readable-text-in-ai-images",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/evidence/2026-10-13/NB-05.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/readable-text-in-ai-images",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/evidence/2026-10-13/NB-05.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/consistent-characters",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/consistent-characters",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/consistent-characters",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/image-export-resolution",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/image-export-resolution",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/image-export-resolution",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-15",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/commercial-use-and-watermarks",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/commercial-use-and-watermarks",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/commercial-use-and-watermarks",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-26",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-getting-started",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-28T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/auth/auth-jellyfish-city.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-getting-started",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-28T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/auth/auth-jellyfish-city.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-getting-started",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-30T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/auth/auth-jellyfish-city.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-model-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-11-13T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-sketch-interior.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-model-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-11-13T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-sketch-interior.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-model-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-11-13T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-sketch-interior.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-photo-to-3d-figurine",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-31T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-portrait-figurine.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-photo-to-3d-figurine",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-28T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-portrait-figurine.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-photo-to-3d-figurine",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-30T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-portrait-figurine.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-fashion-portrait-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-28T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-fashion-editorial.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-fashion-portrait-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-28T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-fashion-editorial.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-fashion-portrait-prompts",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-30T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/feature-fashion-editorial.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-bilingual-poster-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-29T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-bilingual-poster-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-29T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-bilingual-poster-guide",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-30T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/capability-bilingual-poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/blog/seedream-credits-and-plans",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-26T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/usecase-jewelry-campaign.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/blog/seedream-credits-and-plans",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-26T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/usecase-jewelry-campaign.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/blog/seedream-credits-and-plans",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-10-25T00:00:00.000Z",
+      "dateModified": "2026-10-30T00:00:00.000Z",
+      "image": "https://seedream55ai.com/images/seedream55/scenes/usecase-jewelry-campaign.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/ui",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/ui",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/ecommerce",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/illustration",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/infographic",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/multi-round-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/photography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/poster",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/product",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/small-text",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/transparent-assets",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/zh/prompts/typography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/ecommerce",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/illustration",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/infographic",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/multi-round-editing",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/edit.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/photography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-09-20",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/poster",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/product",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/small-text",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/poster.webp"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/transparent-assets",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-09",
+      "image": "https://seedream55ai.com/images/seedream55/launch-v2/alpha.png"
+    },
+    {
+      "url": "https://seedream55ai.com/ja/prompts/typography",
+      "type": ["Article"],
+      "author": null,
+      "datePublished": null,
+      "dateModified": "2026-10-31",
+      "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1"
+    }
+  ],
+  "missing_alt": [],
+  "non200": [],
+  "not_in_sitemap": [],
+  "sitemap_without_observed_inlinks": [
+    "https://seedream55ai.com/blog/commercial-use-and-watermarks",
+    "https://seedream55ai.com/blog/consistent-characters",
+    "https://seedream55ai.com/blog/seedream-5-5-price-per-image",
+    "https://seedream55ai.com/blog/seedream-5-5-vs-gpt-image-2-5",
+    "https://seedream55ai.com/blog/seedream-5-5-vs-midjourney",
+    "https://seedream55ai.com/blog/seedream-5-5-vs-nano-banana-2-1",
+    "https://seedream55ai.com/blog/seedream-5-5-vs-seedream-5-0-pro",
+    "https://seedream55ai.com/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/ja/blog/commercial-use-and-watermarks",
+    "https://seedream55ai.com/ja/blog/consistent-characters",
+    "https://seedream55ai.com/ja/blog/image-export-resolution",
+    "https://seedream55ai.com/ja/blog/seedream-5-5-price-per-image",
+    "https://seedream55ai.com/ja/blog/seedream-5-5-vs-gpt-image-2-5",
+    "https://seedream55ai.com/ja/blog/seedream-5-5-vs-midjourney",
+    "https://seedream55ai.com/ja/blog/seedream-5-5-vs-nano-banana-2-1",
+    "https://seedream55ai.com/ja/blog/seedream-5-5-vs-seedream-5-0-pro",
+    "https://seedream55ai.com/ja/gpt-image-2-5-4k-generator",
+    "https://seedream55ai.com/ja/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/ja/gpt-image-2-5-flare-vs-sunburst",
+    "https://seedream55ai.com/ja/gpt-image-2-5-poster-generator",
+    "https://seedream55ai.com/ja/gpt-image-2-5-product-photo-editor",
+    "https://seedream55ai.com/zh/blog/commercial-use-and-watermarks",
+    "https://seedream55ai.com/zh/blog/consistent-characters",
+    "https://seedream55ai.com/zh/blog/image-export-resolution",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-how-to-use",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-price-per-image",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-vs-gpt-image-2-5",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-vs-midjourney",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-vs-nano-banana-2-1",
+    "https://seedream55ai.com/zh/blog/seedream-5-5-vs-seedream-5-0-pro",
+    "https://seedream55ai.com/zh/gpt-image-2-5-4k-generator",
+    "https://seedream55ai.com/zh/gpt-image-2-5-api-pricing",
+    "https://seedream55ai.com/zh/gpt-image-2-5-flare-vs-sunburst",
+    "https://seedream55ai.com/zh/gpt-image-2-5-poster-generator",
+    "https://seedream55ai.com/zh/gpt-image-2-5-product-photo-editor"
+  ],
+  "broken_internal_links": [],
+  "locale_mismatch": []
+}

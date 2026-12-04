@@ -13,6 +13,7 @@ import { organizationSchema, seoHead } from '@/lib/seo';
 import { getLocale } from '@/paraglide/runtime.js';
 import { NanoSitePage } from '@/blocks/nano-site';
 import type { NanoSitePresentation } from '@/blocks/nano-site-content';
+import { ExportGuideToolLinks } from '@/blocks/search-workflow-examples';
 import type { NanoPageCopy } from '@/components/banana-article';
 
 const ARTICLE_PAGE_IDS: readonly NanoPageId[] = [
@@ -59,7 +60,11 @@ function softwareApplicationSchema(description: string) {
       const product = pricingCatalog[id];
       return {
         '@type': 'Offer',
-        name: product.productName,
+        name:
+          product.membership?.renewalMode === 'auto'
+            ? `${product.productName} · ${product.plan?.interval === 'year' ? 'annual' : 'monthly'} subscription`
+            : product.productName,
+        description: product.description,
         price: (product.priceInCents / 100).toFixed(2),
         priceCurrency: product.currency.toUpperCase(),
         url: `${envConfigs.app_url}/pricing`,
@@ -119,7 +124,11 @@ export function nanoSiteRouteOptions(id: NanoPageId) {
       const presentation = useLoaderData({
         strict: false,
       }) as NanoSitePresentation;
-      return <NanoSitePage id={id} presentation={presentation} />;
+      return (
+        <NanoSitePage id={id} presentation={presentation}>
+          {id === 'blogExport' && <ExportGuideToolLinks />}
+        </NanoSitePage>
+      );
     },
   };
 }

@@ -15,6 +15,7 @@ import {
   recolorSvg,
   sanitizeSvgMarkup,
 } from '../src/lib/creative-canvas';
+import { buildCreativeImageOptions } from '../src/lib/creative-image-options';
 import { getFalAcceptanceCases } from '../src/modules/images/fal-live-acceptance';
 
 assert.deepEqual(
@@ -40,11 +41,13 @@ assert.deepEqual(
 assert.equal(new Set(CREATIVE_MODELS.map((model) => model.id)).size, 15);
 // Newly priced Seedream endpoints add nine bounded acceptance cases.
 assert.equal(getFalAcceptanceCases().length, 30);
-// The site alias uses the real Pro endpoints and pricing, not a 5.5 API claim.
+// Seedream 5.5 has native endpoints and retains the existing site tariff.
 const seedream55 = requireProductionCreativeModel('seedream-5.5');
 const seedreamPro = requireProductionCreativeModel('seedream-5-pro');
-assert.equal(seedream55.backendModelId, seedreamPro.id);
-assert.deepEqual(seedream55.endpoints, seedreamPro.endpoints);
+assert.deepEqual(seedream55.endpoints, {
+  generate: 'bytedance/seedream/v5.5/text-to-image',
+  edit: 'bytedance/seedream/v5.5/edit',
+});
 assert.deepEqual(seedream55.credits, seedreamPro.credits);
 assert.equal(
   CREATIVE_MODELS.every(
@@ -270,15 +273,18 @@ for (const definition of CREATIVE_MODELS.filter(
         mediaType: AIMediaType.IMAGE,
         model: endpoint,
         prompt: 'provider contract test',
-        options:
-          operation === 'edit'
-            ? definition.id === 'flux-2-pro'
-              ? { image_urls: ['https://cdn.example.com/source.png'] }
-              : { image_urls: ['https://cdn.example.com/source.png'] }
-            : {
-                [definition.sizeParameter]: definition.sizes[0],
-                num_images: 1,
-              },
+        options: buildCreativeImageOptions(
+          validateCreativeRequest({
+            model: definition.id,
+            operation,
+            prompt: 'provider contract test',
+            imageUrls:
+              operation === 'edit'
+                ? ['https://cdn.example.com/source.png']
+                : [],
+            outputCount: 1,
+          })
+        ),
       },
     });
     assert.equal(result.taskStatus, 'pending');

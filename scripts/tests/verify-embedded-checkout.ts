@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import Stripe from 'stripe';
 
 import { StripeProvider } from '../../src/core/payment/stripe';
 import {
+  PaymentEventType,
   PaymentInterval,
+  PaymentStatus,
   PaymentType,
   type PaymentOrder,
 } from '../../src/core/payment/types';
@@ -79,6 +82,14 @@ await provider.createPayment({
   },
 });
 assert.equal(requests[2].mode, 'subscription');
+for (const request of requests.slice(0, 3)) {
+  assert.deepEqual(
+    request.adaptive_pricing,
+    { enabled: false },
+    'USD settlement must not follow IP/reference currency'
+  );
+  assert.equal((request.line_items as any[])[0].price_data.currency, 'usd');
+}
 assert.deepEqual(requests[2].subscription_data, { metadata: order.metadata });
 assert.equal(
   (
@@ -101,4 +112,144 @@ await assert.rejects(
 assert.equal(requests.length, 3);
 console.log(
   'Hosted/embedded checkout, callback, subscription metadata and provider validation passed.'
+);
+
+// Exercise serialization through the installed Stripe SDK as well as the
+// provider logic. The old SDK's TypeScript definitions omit managed_payments.
+const originalFetch = globalThis.fetch;
+const submitted: URLSearchParams[] = [];
+globalThis.fetch = async (input, init) => {
+  assert.equal(String(input), 'https://api.stripe.com/v1/checkout/sessions');
+  assert.equal(init?.method, 'POST');
+  submitted.push(new URLSearchParams(String(init?.body)));
+  return Response.json({
+    id: 'cs_test_fixture',
+    client_secret: 'fixture-client-secret',
+  });
+};
+
+try {
+  const signingSecret = 'offline-webhook-fixture';
+  const managed = new StripeProvider({
+    secretKey: 'test-fixture',
+    publishableKey: 'public-fixture',
+    signingSecret,
+    managedPaymentsTaxCode: ' txcd_10105001 ',
+  });
+  const creditPack: PaymentOrder = {
+    ...order,
+    customer: undefined,
+    checkoutUi: 'embedded',
+    paymentMethodTypes: ['card'],
+  };
+  await managed.createPayment({ order: creditPack });
+  await managed.createPayment({
+    order: {
+      ...creditPack,
+      type: PaymentType.SUBSCRIPTION,
+      plan: { name: 'Starter', interval: PaymentInterval.MONTH },
+    },
+  });
+  for (const request of submitted) {
+    assert.equal(request.get('managed_payments[enabled]'), 'true');
+    assert.equal(
+      request.get('line_items[0][price_data][product_data][tax_code]'),
+      'txcd_10105001'
+    );
+    assert.ok(
+      [...request.keys()].every(
+        (key) =>
+          !/^(payment_method_types|payment_method_options|invoice_creation)/.test(
+            key
+          )
+      )
+    );
+  }
+  assert.equal(submitted[1].get('mode'), 'subscription');
+  assert.equal(
+    submitted[1].get('subscription_data[metadata][order_no]'),
+    'fixture-order'
+  );
+
+  await managed.createPayment({
+    order: { ...creditPack, paymentMethodTypes: ['alipay'] },
+  });
+  assert.equal(submitted[2].get('managed_payments[enabled]'), 'false');
+  assert.equal(submitted[2].get('payment_method_types[0]'), 'alipay');
+  assert.equal(submitted[2].get('invoice_creation[enabled]'), 'true');
+
+  const signer = new Stripe('test-fixture').webhooks;
+  const scenarios = [
+    [
+      'completed',
+      'unpaid',
+      PaymentEventType.CHECKOUT_SUCCESS,
+      PaymentStatus.PROCESSING,
+    ],
+    [
+      'async_payment_succeeded',
+      'paid',
+      PaymentEventType.CHECKOUT_SUCCESS,
+      PaymentStatus.SUCCESS,
+    ],
+    [
+      'async_payment_failed',
+      'unpaid',
+      PaymentEventType.CHECKOUT_FAILED,
+      PaymentStatus.FAILED,
+    ],
+  ] as const;
+  for (const [
+    event,
+    paymentStatus,
+    expectedEvent,
+    expectedStatus,
+  ] of scenarios) {
+    const payload = JSON.stringify({
+      type: `checkout.session.${event}`,
+      data: {
+        object: {
+          id: 'cs_test_fixture',
+          status: 'complete',
+          payment_status: paymentStatus,
+        },
+      },
+    });
+    const result = await managed.getPaymentEvent({
+      req: new Request('https://example.com/api/payment/notify/stripe', {
+        method: 'POST',
+        body: payload,
+        headers: {
+          'stripe-signature': signer.generateTestHeaderString({
+            payload,
+            secret: signingSecret,
+          }),
+        },
+      }),
+    });
+    assert.equal(result.eventType, expectedEvent);
+    assert.equal(result.paymentSession?.paymentStatus, expectedStatus);
+    assert.equal(
+      result.paymentSession?.paymentInfo?.transactionId,
+      'cs_test_fixture'
+    );
+  }
+  console.log(
+    'Managed Payments checkout payload, Alipay routing and signed delayed payment events passed.'
+  );
+} finally {
+  globalThis.fetch = originalFetch;
+}
+
+await provider.createPayment({
+  order: {
+    ...order,
+    cancelUrl: 'https://example.com/es/checkout?product=fixture',
+  },
+});
+assert.equal(requests.at(-1)?.locale, 'es');
+assert.equal(requests.at(-1)?.success_url, order.successUrl);
+assert.equal(requests[0].locale, undefined);
+console.log(
+  'Spanish Stripe locale preserves callback URLs and other locale defaults.'
 );

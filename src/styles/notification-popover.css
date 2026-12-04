@@ -1,0 +1,536 @@
+.notification-bell-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.notification-bell-trigger:hover,
+.notification-bell-trigger[data-popup-open] {
+  background: color-mix(in oklch, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+.notification-bell-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.notification-preview-positioner {
+  z-index: 80;
+  max-width: calc(100vw - 24px);
+}
+.notification-preview {
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(70dvh, var(--available-height));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 16px 48px #0004;
+  transform-origin: var(--transform-origin);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notification-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  flex-shrink: 0;
+}
+.notification-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.notification-preview-title > span {
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+  color: var(--primary);
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.notification-preview-actions {
+  display: flex;
+  gap: 2px;
+}
+.notification-preview-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted-foreground);
+  border: 0;
+}
+.notification-preview-actions button:hover,
+.notification-preview-actions button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.notification-preview-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.notification-preview-row {
+  display: flex;
+  gap: 12px;
+  padding: 17px 20px;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--border);
+}
+.notification-preview-row:hover {
+  background: var(--accent);
+}
+.notification-preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.notification-preview-dot.is-read {
+  background: transparent;
+}
+.notification-preview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notification-preview-copy strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.notification-preview-copy > span {
+  color: var(--muted-foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.notification-preview-copy time {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.notification-preview-google {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 10px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--primary) 9%, var(--popover));
+  text-decoration: none;
+  color: inherit;
+}
+.notification-preview-google > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.notification-preview-google span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.notification-preview-google small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.notification-preview-message {
+  padding: 28px 20px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.notification-preview-message button {
+  min-height: 44px;
+  padding: 8px 20px;
+  color: var(--primary);
+  cursor: pointer;
+}
+.notification-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  min-height: 52px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.notification-preview-footer:hover,
+.notification-preview-google:hover {
+  background: var(--accent);
+}
+.notification-preview :focus-visible,
+.notification-bell-trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notification-preview {
+    transition:
+      opacity 140ms,
+      transform 140ms;
+  }
+  .notification-preview[data-starting-style],
+  .notification-preview[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.notification-read-all-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.notification-read-all-bar button {
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--seedream-action);
+}
+.notification-read-all-bar button:hover {
+  background: color-mix(in srgb, var(--seedream-action) 10%, transparent);
+}
+.notification-read-all-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.notification-read-all-bar button:focus-visible {
+  outline: 2px solid var(--seedream-action);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .notification-read-all-bar button {
+    min-height: 44px;
+  }
+}
+/* Compact, independently scrollable preview; global actions stay outside the list. */
+.notification-preview {
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(640px, 78dvh, var(--available-height, 78dvh));
+}
+.notification-preview-heading {
+  padding: 10px 10px 10px 16px;
+}
+.notification-preview-actions button {
+  width: 36px;
+  height: 36px;
+}
+.notification-preview-title {
+  font-size: 15px;
+}
+.notification-read-all-bar {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--primary) 4%, var(--popover));
+}
+.notification-read-all-bar button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.notification-read-all-bar button:disabled {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+.notification-preview-list {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.notification-preview-row {
+  position: relative;
+  gap: 10px;
+  padding: 13px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  align-items: flex-start;
+}
+.notification-preview-row[data-unread] {
+  background: color-mix(in srgb, var(--primary) 5%, var(--popover));
+  border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
+}
+.notification-preview-type {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  color: #e5b979;
+  background: #e5b97914;
+}
+.notification-preview-row[data-category='billing'] .notification-preview-type {
+  color: #79cbb0;
+  background: #79cbb014;
+}
+.notification-preview-row[data-category='tasks'] .notification-preview-type {
+  color: #b9a1f2;
+  background: #b9a1f214;
+}
+.notification-preview-row[data-category='support'] .notification-preview-type {
+  color: #8abaff;
+  background: #8abaff14;
+}
+.light .notification-preview-type {
+  color: #8b5d0b;
+  background: #8b5d0b12;
+}
+.light
+  .notification-preview-row[data-category='billing']
+  .notification-preview-type {
+  color: #147354;
+  background: #14735412;
+}
+.light
+  .notification-preview-row[data-category='tasks']
+  .notification-preview-type {
+  color: #7148ad;
+  background: #7148ad12;
+}
+.light
+  .notification-preview-row[data-category='support']
+  .notification-preview-type {
+  color: #285eaa;
+  background: #285eaa12;
+}
+.notification-preview-dot {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+}
+.notification-preview-copy {
+  flex: 1;
+  gap: 6px;
+  padding-inline-end: 6px;
+}
+.notification-preview-copy strong {
+  line-height: 1.4;
+}
+.notification-preview-copy > span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notification-preview-copy time {
+  font-size: 11px;
+  opacity: 0.9;
+}
+.notification-preview-footer {
+  min-height: 48px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--primary) 4%, var(--popover));
+  font-size: 13px;
+}
+.notification-preview-message {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+}
+@media (max-width: 767px) {
+  .notification-preview-actions button {
+    width: 44px;
+    height: 44px;
+  }
+  .notification-preview-footer {
+    min-height: 52px;
+  }
+}
+/* One calm header: title and secondary read action share the same surface. */
+.notification-preview-heading {
+  align-items: flex-start;
+  padding: 14px 12px 12px 16px;
+  gap: 12px;
+}
+.notification-preview-heading-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.notification-preview-title {
+  min-height: 28px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.notification-preview .notification-read-all-bar {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  justify-content: flex-start;
+}
+.notification-preview .notification-read-all-bar button {
+  min-height: 28px;
+  padding: 3px 0;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.notification-preview .notification-read-all-bar button:enabled:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notification-preview .notification-read-all-bar button:disabled {
+  color: var(--muted-foreground);
+  opacity: 0.75;
+}
+.notification-preview-actions {
+  align-items: center;
+  gap: 4px;
+}
+.notification-preview-actions button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.notification-preview-actions button[aria-pressed='true'] {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+@media (max-width: 767px) {
+  .notification-preview-heading {
+    padding: 10px 8px 8px 14px;
+    gap: 4px;
+  }
+  .notification-preview-actions button {
+    width: 44px;
+    height: 44px;
+  }
+  .notification-preview .notification-read-all-bar button {
+    min-height: 44px;
+  }
+}
+/* Compact inbox: a single-line header and a narrower desktop footprint. */
+.notification-preview {
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(580px, 76dvh, var(--available-height, 76dvh));
+  border-radius: 14px;
+}
+.notification-preview-heading {
+  min-height: 56px;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 8px;
+}
+.notification-preview-heading-copy {
+  display: block;
+}
+.notification-preview-title {
+  min-height: 32px;
+  font-size: 14px;
+  gap: 6px;
+}
+.notification-preview-title > span {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+.notification-preview-actions {
+  gap: 2px;
+  flex-shrink: 0;
+}
+.notification-preview .notification-read-all-bar {
+  display: flex;
+}
+.notification-preview .notification-read-all-bar button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 7px;
+}
+.notification-preview .notification-read-all-bar button:enabled:hover {
+  background: var(--accent);
+  text-decoration: none;
+}
+.notification-preview-list {
+  gap: 7px;
+  padding: 8px;
+}
+.notification-preview-row {
+  padding: 12px 10px;
+  gap: 9px;
+}
+.notification-preview-type {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.notification-preview-copy {
+  gap: 5px;
+}
+.notification-preview-copy strong {
+  font-size: 13px;
+}
+.notification-preview-footer {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+@media (max-width: 767px) {
+  .notification-preview-heading {
+    min-height: 60px;
+    padding: 6px 8px 6px 12px;
+    gap: 4px;
+  }
+  .notification-preview-actions {
+    gap: 0;
+  }
+  .notification-preview-actions button,
+  .notification-preview .notification-read-all-bar button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .notification-preview-footer {
+    min-height: 48px;
+  }
+}

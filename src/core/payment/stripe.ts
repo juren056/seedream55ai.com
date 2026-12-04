@@ -1,6 +1,10 @@
 import Stripe from 'stripe';
 
 import {
+  checkoutForStripeEvent,
+  observeStripeCheckout,
+} from './stripe-order-observation';
+import {
   CheckoutSession,
   PaymentBilling,
   PaymentEventType,
@@ -29,7 +33,13 @@ export interface StripeConfigs extends PaymentConfigs {
   apiVersion?: string;
   allowedPaymentMethods?: string[];
   allowPromotionCodes?: boolean;
+  managedPaymentsTaxCode?: string;
 }
+
+// The pinned Stripe SDK predates the Managed Payments Checkout parameter.
+type StripeCheckoutParams = Stripe.Checkout.SessionCreateParams & {
+  managed_payments?: { enabled: boolean };
+};
 
 /**
  * Stripe payment provider implementation
@@ -40,6 +50,32 @@ export class StripeProvider implements PaymentProvider {
   configs: StripeConfigs;
 
   private client: Stripe;
+
+  observeOrder(sessionId: string, linkedIntentId?: string) {
+    return observeStripeCheckout(this.client, sessionId, linkedIntentId);
+  }
+
+  /** Explicit, ownership-checked recovery only; default payment snapshots still strip secrets. */
+  async recoverCheckout(sessionId: string) {
+    const session = await this.client.checkout.sessions.retrieve(
+      sessionId,
+      {},
+      { timeout: 8000, maxNetworkRetries: 0 }
+    );
+    return {
+      status: session.status,
+      paymentStatus: session.payment_status,
+      clientSecret: session.client_secret,
+      url: session.url,
+    };
+  }
+
+  checkoutForOrderEvent(
+    event: Stripe.Event,
+    resolveOrderSession?: (orderNo: string) => Promise<string | undefined>
+  ) {
+    return checkoutForStripeEvent(this.client, event, resolveOrderSession);
+  }
 
   constructor(configs: StripeConfigs) {
     this.configs = configs;
@@ -59,6 +95,22 @@ export class StripeProvider implements PaymentProvider {
         throw new Error('price is required');
       }
 
+      const currency = order.price.currency.toLowerCase();
+      const managedPaymentsTaxCode =
+        this.configs.managedPaymentsTaxCode?.trim();
+      // Managed Payments chooses the payment methods. Keep dedicated routes
+      // such as prepaid Alipay on standard Stripe Checkout.
+      const needsStandardCheckout =
+        Boolean(order.fixedCheckout) ||
+        order.paymentMethodTypes?.some((method) => method !== 'card') ||
+        (currency === 'cny' && order.type === PaymentType.ONE_TIME);
+      const taxCode = needsStandardCheckout
+        ? undefined
+        : managedPaymentsTaxCode;
+      if (taxCode && !/^txcd_\d{8}$/.test(taxCode)) {
+        throw new Error('Invalid Stripe Managed Payments product tax code');
+      }
+
       // create payment with dynamic product
 
       // build price data
@@ -68,6 +120,7 @@ export class StripeProvider implements PaymentProvider {
           unit_amount: order.price.amount, // unit: cents
           product_data: {
             name: order.description || '',
+            ...(taxCode ? { tax_code: taxCode } : {}),
           },
         };
 
@@ -90,7 +143,7 @@ export class StripeProvider implements PaymentProvider {
 
       // set or create customer
       let customerId = '';
-      if (order.customer?.email) {
+      if (order.customer?.email && !order.fixedCheckout) {
         const customers = await this.client.customers.list({
           email: order.customer.email,
           limit: 1,
@@ -109,7 +162,7 @@ export class StripeProvider implements PaymentProvider {
       }
 
       // create payment session params
-      const sessionParams: Stripe.Checkout.SessionCreateParams = {
+      const sessionParams: StripeCheckoutParams = {
         mode:
           order.type === PaymentType.SUBSCRIPTION ? 'subscription' : 'payment',
         line_items: [
@@ -120,7 +173,24 @@ export class StripeProvider implements PaymentProvider {
         ],
       };
 
-      if (order.paymentMethodTypes?.length) {
+      // The success URL may be a callback endpoint; the cancel URL retains the UI locale.
+      if (
+        [order.successUrl, order.cancelUrl].some(
+          (url) =>
+            url &&
+            /^\/es(?:\/|$)/.test(
+              new URL(url, 'https://checkout.invalid').pathname
+            )
+        )
+      ) {
+        sessionParams.locale = 'es';
+      }
+
+      if (managedPaymentsTaxCode) {
+        sessionParams.managed_payments = { enabled: Boolean(taxCode) };
+      }
+
+      if (!taxCode && order.paymentMethodTypes?.length) {
         sessionParams.payment_method_types =
           order.paymentMethodTypes as Stripe.Checkout.SessionCreateParams.PaymentMethodType[];
         if (order.paymentMethodTypes.includes('alipay')) {
@@ -149,7 +219,7 @@ export class StripeProvider implements PaymentProvider {
           coupon = await this.client.coupons.create(
             {
               id: offer.couponId,
-              name: '24-hour membership offer · first payment',
+              name: offer.name || '24-hour membership offer · first payment',
               amount_off: offer.amountOff,
               currency: order.price.currency,
               duration: 'once',
@@ -180,14 +250,18 @@ export class StripeProvider implements PaymentProvider {
       }
 
       // allow user input promotion code
-      if (this.configs.allowPromotionCodes && !sessionParams.discounts) {
+      if (
+        this.configs.allowPromotionCodes &&
+        !sessionParams.discounts &&
+        !order.fixedCheckout
+      ) {
         sessionParams.allow_promotion_codes = true;
       }
 
       // If currency is CNY, enable WeChat Pay and Alipay (only for one-time payments)
       // Note: WeChat Pay and Alipay through Stripe only supports one-time payments, not subscriptions
-      const currency = order.price.currency.toLowerCase();
       if (
+        !taxCode &&
         !sessionParams.payment_method_types &&
         currency === 'cny' &&
         order.type === PaymentType.ONE_TIME
@@ -219,7 +293,11 @@ export class StripeProvider implements PaymentProvider {
         }
       }
 
-      if (order.type === PaymentType.ONE_TIME) {
+      if (
+        !taxCode &&
+        order.type === PaymentType.ONE_TIME &&
+        !order.fixedCheckout
+      ) {
         sessionParams.invoice_creation = {
           enabled: true,
         };
@@ -251,7 +329,22 @@ export class StripeProvider implements PaymentProvider {
         if (order.cancelUrl) sessionParams.cancel_url = order.cancelUrl;
       }
 
-      const session = await this.client.checkout.sessions.create(sessionParams);
+      // Local storefront amounts are reference estimates. Standard USD
+      // Checkout must retain the USD contract despite dashboard auto-FX.
+      if (currency === 'usd' && !taxCode) {
+        sessionParams.adaptive_pricing = { enabled: false };
+      }
+      if (order.fixedCheckout) {
+        sessionParams.expires_at = order.fixedCheckout.expiresAt;
+        sessionParams.customer_email = order.customer?.email;
+        sessionParams.adaptive_pricing = { enabled: false };
+      }
+      const session = await this.client.checkout.sessions.create(
+        sessionParams,
+        order.fixedCheckout
+          ? { idempotencyKey: order.fixedCheckout.idempotencyKey }
+          : undefined
+      );
       if (
         !session.id ||
         (order.checkoutUi === 'embedded'
@@ -327,9 +420,15 @@ export class StripeProvider implements PaymentProvider {
 
       const eventType = this.mapStripeEventType(event.type);
 
-      if (eventType === PaymentEventType.CHECKOUT_SUCCESS) {
+      if (
+        eventType === PaymentEventType.CHECKOUT_SUCCESS ||
+        eventType === PaymentEventType.CHECKOUT_FAILED
+      ) {
         paymentSession = await this.buildPaymentSessionFromCheckoutSession(
-          event.data.object as Stripe.Response<Stripe.Checkout.Session>
+          event.data.object as Stripe.Response<Stripe.Checkout.Session>,
+          eventType === PaymentEventType.CHECKOUT_FAILED
+            ? PaymentStatus.FAILED
+            : undefined
         );
       } else if (eventType === PaymentEventType.PAYMENT_SUCCESS) {
         const eventObject = event.data.object;
@@ -488,7 +587,11 @@ export class StripeProvider implements PaymentProvider {
   private mapStripeEventType(eventType: string): PaymentEventType {
     switch (eventType) {
       case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded':
         return PaymentEventType.CHECKOUT_SUCCESS;
+      case 'checkout.session.async_payment_failed':
+      case 'checkout.session.expired':
+        return PaymentEventType.CHECKOUT_FAILED;
       case 'invoice.payment_succeeded':
       case 'invoice.paid':
       case 'invoice_payment.paid':
@@ -543,7 +646,8 @@ export class StripeProvider implements PaymentProvider {
 
   // build payment session from checkout session
   private async buildPaymentSessionFromCheckoutSession(
-    session: Stripe.Response<Stripe.Checkout.Session>
+    session: Stripe.Response<Stripe.Checkout.Session>,
+    paymentStatus = this.mapStripeStatus(session)
   ): Promise<PaymentSession> {
     let subscription: Stripe.Response<Stripe.Subscription> | undefined =
       undefined;
@@ -557,7 +661,7 @@ export class StripeProvider implements PaymentProvider {
 
     const result: PaymentSession = {
       provider: this.name,
-      paymentStatus: this.mapStripeStatus(session),
+      paymentStatus,
       paymentInfo: {
         transactionId: session.id,
         discountCode: session.discounts?.find(

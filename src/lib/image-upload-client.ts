@@ -5,7 +5,10 @@ import { ApiError, apiPostForm } from './api-client';
 let pending: Promise<unknown> = Promise.resolve();
 let nextUploadAt = 0;
 
-export function uploadImageFile(file: File): Promise<string> {
+export function uploadImageFile(
+  file: File,
+  options?: { privateWorkflow?: boolean }
+): Promise<string> {
   const task = pending.then(async () => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       throw new Error('Choose a JPG, PNG or WebP image');
@@ -18,6 +21,7 @@ export function uploadImageFile(file: File): Promise<string> {
     nextUploadAt = Date.now() + 1100;
     const form = new FormData();
     form.append('files', file);
+    if (options?.privateWorkflow) form.append('private_workflow', '1');
     const send = () =>
       apiPostForm<{ urls: string[] }>('/api/storage/upload-image', form);
     let result;

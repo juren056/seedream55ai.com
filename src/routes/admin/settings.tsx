@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { ChevronDown, FlaskConical, Minus, Plus, Save } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { tDynamic } from '@/core/i18n/lookups/admin-settings';
 import {
@@ -21,6 +20,7 @@ import {
   renderPaymentNotification,
   type PaymentNotificationChannel,
 } from '@/lib/payment-notification-template';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { SettingsTestDialog } from '@/components/admin/settings-test-dialog';
@@ -300,6 +300,16 @@ function AdminSettingsPage() {
               </CardHeader>
               {!collapsed.has(group.name) && (
                 <CardContent className="space-y-4">
+                  {group.name === 'apineed' && (
+                    <p className="text-muted-foreground text-sm">
+                      {m['admin.settings.apineed.help']()}
+                    </p>
+                  )}
+                  {group.name === 'kie' && (
+                    <p className="text-muted-foreground text-sm">
+                      {m['admin.settings.kie.help']()}
+                    </p>
+                  )}
                   {groupSettings.map((setting) => (
                     <SettingField
                       key={setting.name}

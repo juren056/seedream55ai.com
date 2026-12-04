@@ -24,13 +24,13 @@ import {
   User,
   WandSparkles,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { useSession } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { normalizeGeneratorDraft } from '@/lib/generator-entry';
+import { toast } from '@/lib/toast';
 import { TextField } from '@/components/form-field';
 import { SiteSelect } from '@/components/site-select';
 import {
@@ -195,7 +195,8 @@ export function BananaAssets({
               prompt: task.prompt,
               model: task.model,
               operation: reference ? 'edit' : 'generate',
-              aspectRatio: task.options?.aspect_ratio,
+              aspectRatio:
+                task.options?.aspect_ratio ?? task.options?.image_size,
               resolution: task.options?.resolution,
               outputCount: task.options?.num_images ?? 1,
               imageUrls: reference ? urls : [],
@@ -481,6 +482,8 @@ export function BananaAssets({
                         ? copy.unfavorite
                         : copy.favorite
                     }
+                    aria-pressed={Boolean(items.get(task.id)?.favorite)}
+                    aria-busy={update.isPending}
                     disabled={update.isPending}
                     onClick={() =>
                       update.mutate({

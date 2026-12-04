@@ -26,6 +26,9 @@ export interface TestResult {
 }
 
 export const testSpecs: Record<string, TestSpec> = {
+  kie: { group: 'kie', fields: [] },
+  apineed: { group: 'apineed', fields: [] },
+  waffo: { group: 'waffo', fields: [] },
   seeapi: {
     group: 'seeapi',
     fields: [

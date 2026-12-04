@@ -1,13 +1,25 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { Copy, ExternalLink, Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { Link } from '@/core/i18n/navigation';
+import { envConfigs } from '@/config';
 import type { StudioProjectState } from '@/modules/creative-projects/service';
 import { apiGet } from '@/lib/api-client';
+import { toast } from '@/lib/toast';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+function SharedProjectHome() {
+  return (
+    <Link
+      href="/"
+      className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
+    >
+      {envConfigs.app_name}
+    </Link>
+  );
+}
 
 function SharedStudioProject() {
   const { token } = Route.useParams();
@@ -20,19 +32,26 @@ function SharedStudioProject() {
   });
   if (query.isLoading)
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="animate-spin" />
+      <div className="mx-auto max-w-5xl p-4 md:p-8">
+        <SharedProjectHome />
+        <div className="flex min-h-[50vh] items-center justify-center">
+          <Loader2 className="animate-spin" />
+        </div>
       </div>
     );
   if (!query.data)
     return (
-      <div className="p-8 text-center">
-        This shared project is unavailable or has been revoked.
+      <div className="mx-auto max-w-5xl p-4 md:p-8">
+        <SharedProjectHome />
+        <p className="py-8 text-center">
+          This shared project is unavailable or has been revoked.
+        </p>
       </div>
     );
   const data = query.data;
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-4 py-10 md:p-8">
+      <SharedProjectHome />
       <div>
         <p className="text-primary text-sm font-semibold">
           Read-only Creative Studio snapshot

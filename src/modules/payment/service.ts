@@ -1,13 +1,23 @@
 import { and, count, desc, eq, gt, inArray, isNull, or } from 'drizzle-orm';
 
+import {
+  recordConversion,
+  recordOrderConversion,
+  recordVerifiedPaymentResult,
+} from '@/core/conversion/events';
+import { freeCreditsBlocked } from '@/core/credit-geo';
 import { db } from '@/core/db';
+import { configuredD1Binding } from '@/core/db/d1';
+import { safelyReconcileBusinessNotices } from '@/core/notifications/reconcile';
 import {
   AlipayProvider,
   CreemProvider,
   PaymentManager,
   StripeProvider,
+  WaffoProvider,
   WechatPayProvider,
 } from '@/core/payment';
+import { STRIPE_ORDER_OBSERVATION_EVENTS } from '@/core/payment/stripe-order-observation';
 import {
   PaymentEventType,
   PaymentStatus,
@@ -38,6 +48,15 @@ import {
 import { fulfillAnnualD1, refundAnnualD1 } from '@/modules/payment/annual-d1';
 import { notifyPaidOrder } from '@/modules/payment/notifications';
 import {
+  claimSeedreamPackImpression,
+  openSeedreamPackCheckout,
+  refundSeedreamImagePack,
+  seedreamPackStatus,
+  settleSeedreamPackCheckout,
+  updateSeedreamPackDispute,
+} from '@/modules/payment/seedream-image-pack';
+import { fulfillWaffoD1 } from '@/modules/payment/waffo-d1';
+import {
   addCalendarMonths,
   findByProviderSubscriptionId,
   findBySubscriptionNo,
@@ -52,7 +71,20 @@ import {
   annualTrancheNo,
   isMonthlyTrancheAnnual,
 } from '@/lib/annual-credit-policy';
+import { isProduction } from '@/lib/env';
 import { getSnowId, getUniSeq, getUuid } from '@/lib/hash';
+import { isStripeCheckoutReady } from '@/lib/payment-readiness';
+import {
+  isSeedreamImagePackEnabled,
+  SEEDREAM_IMAGE_PACK,
+  type SeedreamImagePackStatus,
+} from '@/lib/seedream-image-pack';
+import { readWaffoConfig } from '@/lib/waffo-config';
+
+import {
+  findStripeOrderSession,
+  syncStripeOrderBySession,
+} from './order-observation';
 
 // --- Order types ---
 
@@ -126,6 +158,23 @@ export async function rewardPendingReferralAfterFirstPurchase(params: {
     }
   }
 
+  // Promotion ineligibility must never roll back a paid order's fulfillment.
+  const referrerBlocked = await freeCreditsBlocked(
+    pending.referrerId,
+    params.tx
+  );
+  const referredBlocked = await freeCreditsBlocked(
+    pending.referredUserId,
+    params.tx
+  );
+  if (referrerBlocked && referredBlocked) {
+    await params.tx
+      .update(referral)
+      .set({ status: 'ineligible' })
+      .where(eq(referral.id, pending.id));
+    return;
+  }
+
   // Claim the pending referral before granting. The entire payment transaction
   // rolls back if either credit grant fails, so callbacks remain idempotent.
   const [claimed] = await params.tx
@@ -145,28 +194,30 @@ export async function rewardPendingReferralAfterFirstPurchase(params: {
     referralId: claimed.id,
     qualifyingOrderNo: params.orderNo,
   });
-  await grant({
-    userId: claimed.referrerId,
-    userEmail: referrer?.email || '',
-    credits: claimed.rewardCredits,
-    transactionNo: `referral:${claimed.id}:referrer`,
-    scene: CreditTransactionScene.REWARD,
-    description: 'Referral reward after friend first purchase',
-    expiresAt,
-    metadata,
-    tx: params.tx,
-  });
-  await grant({
-    userId: claimed.referredUserId,
-    userEmail: params.userEmail,
-    credits: claimed.rewardCredits,
-    transactionNo: `referral:${claimed.id}:referred`,
-    scene: CreditTransactionScene.REWARD,
-    description: 'Referral welcome reward after first purchase',
-    expiresAt,
-    metadata,
-    tx: params.tx,
-  });
+  if (!referrerBlocked)
+    await grant({
+      userId: claimed.referrerId,
+      userEmail: referrer?.email || '',
+      credits: claimed.rewardCredits,
+      transactionNo: `referral:${claimed.id}:referrer`,
+      scene: CreditTransactionScene.REWARD,
+      description: 'Referral reward after friend first purchase',
+      expiresAt,
+      metadata,
+      tx: params.tx,
+    });
+  if (!referredBlocked)
+    await grant({
+      userId: claimed.referredUserId,
+      userEmail: params.userEmail,
+      credits: claimed.rewardCredits,
+      transactionNo: `referral:${claimed.id}:referred`,
+      scene: CreditTransactionScene.REWARD,
+      description: 'Referral welcome reward after first purchase',
+      expiresAt,
+      metadata,
+      tx: params.tx,
+    });
 }
 
 // --- Payment Manager ---
@@ -174,7 +225,7 @@ export async function rewardPendingReferralAfterFirstPurchase(params: {
 let manager: PaymentManager | null = null;
 let managerConfigHash = '';
 
-async function getPaymentManager(): Promise<PaymentManager> {
+export async function getPaymentManager(): Promise<PaymentManager> {
   const configs = await getAllConfigs();
   const c = (key: string) => configs[key] || '';
 
@@ -183,12 +234,20 @@ async function getPaymentManager(): Promise<PaymentManager> {
     c('stripe_secret_key') || c('stripe_api_key'),
     c('stripe_publishable_key'),
     c('stripe_signing_secret') || c('stripe_webhook_secret'),
+    c('stripe_managed_payments_tax_code'),
     c('stripe_enabled'),
     c('creem_enabled'),
     c('creem_api_key'),
     c('alipay_app_id'),
     c('wechat_mch_id'),
     c('default_payment_provider'),
+    ...[
+      'merchant_id',
+      'store_id',
+      'private_key',
+      'environment',
+      'product_ids_mapping',
+    ].map((key) => c(`waffo_${key}`)),
   ]);
   if (manager && hash === managerConfigHash) return manager;
 
@@ -206,6 +265,7 @@ async function getPaymentManager(): Promise<PaymentManager> {
         publishableKey: c('stripe_publishable_key'),
         signingSecret:
           c('stripe_signing_secret') || c('stripe_webhook_secret') || undefined,
+        managedPaymentsTaxCode: c('stripe_managed_payments_tax_code'),
         allowPromotionCodes: true,
         allowedPaymentMethods: ['card', 'wechat_pay', 'alipay'],
       }),
@@ -255,10 +315,70 @@ async function getPaymentManager(): Promise<PaymentManager> {
     );
   }
 
+  // Keep callbacks and account billing working when new Waffo sales are paused.
+  const waffo = readWaffoConfig(configs);
+  if (waffo) {
+    try {
+      manager.addProvider(new WaffoProvider(waffo));
+    } catch {
+      console.error('Waffo merchant key could not be loaded');
+    }
+  }
+
   return manager;
 }
 
 // --- Checkout ---
+
+export async function getSeedreamImagePack(
+  userId: string,
+  taskId?: string
+): Promise<SeedreamImagePackStatus> {
+  if (!configuredD1Binding())
+    return {
+      eligible: false,
+      available: false,
+      remainingPurchases: 0,
+      checkoutPending: false,
+      imagesRemaining: 0,
+    };
+  const [configs, status] = await Promise.all([
+    getAllConfigs(),
+    seedreamPackStatus(userId, taskId),
+  ]);
+  const available =
+    isSeedreamImagePackEnabled(configs) && isStripeCheckoutReady(configs);
+  return { ...status, available };
+}
+
+export async function createSeedreamImagePackCheckout(params: {
+  userId: string;
+  email: string;
+  returnPath: string;
+}) {
+  const status = await getSeedreamImagePack(params.userId);
+  if (!status.available || !status.eligible || !status.remainingPurchases)
+    return { checkoutUrl: null };
+  const configs = await getAllConfigs();
+  const stripe = (await getPaymentManager()).getProvider('stripe');
+  if (!stripe) return { checkoutUrl: null };
+  return openSeedreamPackCheckout({
+    ...params,
+    appUrl: configs.app_url,
+    provider: stripe,
+    syncPayment: (session) => handleCheckoutSession(session, 'stripe'),
+  });
+}
+
+export async function showSeedreamImagePack(userId: string, taskId: string) {
+  const status = await getSeedreamImagePack(userId, taskId);
+  const shown =
+    status.available &&
+    Boolean(status.autoOffer) &&
+    status.remainingPurchases > 0 &&
+    (await claimSeedreamPackImpression(userId, taskId));
+  return { ...status, shown };
+}
 
 export async function createCheckout(params: {
   userId: string;
@@ -287,6 +407,15 @@ export async function createCheckout(params: {
 
   // Resolve provider-specific product ID (e.g. Creem product_ids_mapping)
   const resolvedProvider = provider || pm.getDefaultProvider()?.name;
+  if (resolvedProvider === 'waffo') {
+    const waffo = readWaffoConfig(configs);
+    if (
+      configs.waffo_enabled !== 'true' ||
+      !waffo?.products[paymentOrder.productId || ''] ||
+      (isProduction && waffo.environment !== 'prod')
+    )
+      throw new Error('Waffo checkout is not available');
+  }
   let resolvedProductId = paymentOrder.productId;
   if (resolvedProvider === 'creem' && paymentOrder.productId) {
     const mapping = configs.creem_product_ids_mapping;
@@ -309,6 +438,10 @@ export async function createCheckout(params: {
   const session = await pm.createPayment({
     order: {
       ...paymentOrder,
+      customer:
+        resolvedProvider === 'waffo'
+          ? { ...paymentOrder.customer, id: userId }
+          : paymentOrder.customer,
       metadata: {
         ...(paymentOrder.metadata || {}),
         order_no: orderNo,
@@ -343,8 +476,15 @@ export async function createCheckout(params: {
       paymentInterval: paymentOrder.plan?.interval || 'one-time',
       paymentProvider: session.provider,
       paymentSessionId: session.checkoutInfo.sessionId,
+      ...(session.provider === 'waffo'
+        ? { paymentProductId: session.checkoutResult.productId }
+        : {}),
       checkoutInfo: JSON.stringify({
         ...session.checkoutInfo,
+        checkoutUrl:
+          session.provider === 'waffo'
+            ? undefined
+            : session.checkoutInfo.checkoutUrl,
         clientSecret: undefined,
       }),
       checkoutResult: JSON.stringify(
@@ -352,10 +492,21 @@ export async function createCheckout(params: {
           ? { ...session.checkoutResult, client_secret: undefined }
           : session.checkoutResult
       ),
-      checkoutUrl: session.checkoutInfo.checkoutUrl,
+      checkoutUrl:
+        session.provider === 'waffo' ? '' : session.checkoutInfo.checkoutUrl,
       description: paymentOrder.description || '',
     });
 
+  await recordConversion({
+    id: `checkout:${session.checkoutInfo.sessionId}`,
+    userId,
+    kind: 'checkout',
+    reference: orderNo,
+    detail: {
+      provider: session.provider,
+      product: paymentOrder.productId || '',
+    },
+  });
   return session;
 }
 
@@ -370,7 +521,11 @@ export async function handlePaymentCallback(orderNo: string) {
     .limit(1);
 
   if (!existingOrder) return;
-  if (existingOrder.status === OrderStatus.PAID) return;
+  if (
+    existingOrder.status === OrderStatus.PAID ||
+    existingOrder.paymentProvider === 'waffo'
+  )
+    return;
 
   // Query the payment provider for latest status
   const pm = await getPaymentManager();
@@ -384,7 +539,7 @@ export async function handlePaymentCallback(orderNo: string) {
   // Reuse the same atomic success handler as the webhook so that
   // subscriptions are created and credits granted on synchronous return too.
   // This is important in environments where webhooks aren't reachable (e.g. localhost).
-  await handleCheckoutSuccess(session, existingOrder.paymentProvider);
+  await handleCheckoutSession(session, existingOrder.paymentProvider);
 }
 
 // --- Webhook handling ---
@@ -413,22 +568,62 @@ export async function handleWebhook(params: {
   const eventType = event.eventType;
 
   try {
+    if (
+      params.provider === 'stripe' &&
+      STRIPE_ORDER_OBSERVATION_EVENTS.includes(event.eventResult?.type)
+    ) {
+      const stripe = pm.getProvider('stripe');
+      if (!(stripe instanceof StripeProvider))
+        throw new Error('Stripe provider unavailable');
+      const sessionId = await stripe.checkoutForOrderEvent(
+        event.eventResult,
+        findStripeOrderSession
+      );
+      if (sessionId)
+        await syncStripeOrderBySession(
+          sessionId,
+          stripe,
+          event.eventResult.type.startsWith('payment_intent.')
+            ? event.eventResult.data.object.id
+            : session?.paymentInfo?.paymentIntentId
+        );
+      if (sessionId)
+        await recordVerifiedPaymentResult(sessionId, event.eventResult);
+      // Initial failed attempts remain retryable. Renewal failure handling below
+      // still updates subscription state; no new fulfillment path is introduced.
+      if (eventType !== PaymentEventType.PAYMENT_FAILED) {
+        // Preserve the dedicated offer's reservation-release behavior.
+        if (
+          eventType === PaymentEventType.CHECKOUT_FAILED &&
+          session?.metadata?.product_id === SEEDREAM_IMAGE_PACK.id
+        )
+          await handleCheckoutSession(session, params.provider);
+        if (providerEventId)
+          await finishPaymentEvent(providerEventId, 'processed');
+        return event;
+      }
+    }
     if (session) {
-      if (eventType === PaymentEventType.CHECKOUT_SUCCESS) {
-        await handleCheckoutSuccess(session, params.provider);
+      if (
+        eventType === PaymentEventType.CHECKOUT_SUCCESS ||
+        eventType === PaymentEventType.CHECKOUT_FAILED
+      ) {
+        await handleCheckoutSession(session, params.provider);
       } else if (eventType === PaymentEventType.PAYMENT_SUCCESS) {
         if (
           session.paymentInfo?.subscriptionCycleType ===
           SubscriptionCycleType.RENEWAL
         ) {
           await handleSubscriptionRenewal(session, params.provider);
+          if (params.provider === 'waffo')
+            await handleSubscriptionUpdated(session, params.provider);
         } else if (
           session.paymentInfo?.subscriptionCycleType ===
           SubscriptionCycleType.CREATE
         ) {
           await attachInitialInvoicePayment(session, params.provider);
         } else {
-          await handleCheckoutSuccess(session, params.provider);
+          await handleCheckoutSession(session, params.provider);
         }
       } else if (eventType === PaymentEventType.PAYMENT_FAILED) {
         await handleSubscriptionPaymentFailed(session, params.provider);
@@ -498,7 +693,15 @@ async function claimPaymentEvent(params: {
       payload: params.payload,
     });
     return true;
-  } catch {
+  } catch (error) {
+    if (params.provider === 'waffo') {
+      const [duplicate] = await db()
+        .select({ id: paymentEvent.id })
+        .from(paymentEvent)
+        .where(eq(paymentEvent.id, params.id))
+        .limit(1);
+      if (!duplicate) throw error;
+    }
     return false;
   }
 }
@@ -514,9 +717,17 @@ async function finishPaymentEvent(
     .where(eq(paymentEvent.id, id));
 }
 
-// --- Checkout Success: update order + create subscription + grant credits ---
+// --- Checkout status: update order and fulfill paid purchases ---
 
-async function handleCheckoutSuccess(session: any, provider: string) {
+async function handleCheckoutSession(session: any, provider: string) {
+  await handleCheckoutSessionBusiness(session, provider);
+  const result = session.paymentResult || {};
+  const id =
+    result.id || result.object?.id || result.out_trade_no || result.outTradeNo;
+  if (typeof id === 'string') await recordOrderConversion(id);
+}
+
+async function handleCheckoutSessionBusiness(session: any, provider: string) {
   // Different providers expose the session identifier under different keys.
   // We try the common shapes; for Alipay the natural key is out_trade_no
   // (which equals our orderNo and the value we stored in paymentSessionId).
@@ -527,25 +738,78 @@ async function handleCheckoutSuccess(session: any, provider: string) {
     result.out_trade_no ||
     result.outTradeNo ||
     '';
-  if (!sessionId) return;
+  const waffoOrderNo =
+    provider === 'waffo' ? session.metadata?.orderNo : undefined;
+  if (!sessionId && !waffoOrderNo) return;
 
   // Find order by session ID
   const [existingOrder] = await db()
     .select()
     .from(order)
-    .where(and(eq(order.paymentSessionId, sessionId), isNull(order.deletedAt)))
+    .where(
+      and(
+        waffoOrderNo
+          ? eq(order.orderNo, waffoOrderNo)
+          : eq(order.paymentSessionId, sessionId),
+        eq(order.paymentProvider, provider),
+        isNull(order.deletedAt)
+      )
+    )
     .limit(1);
 
-  if (!existingOrder) return;
+  if (!existingOrder) {
+    if (provider === 'waffo')
+      throw new Error('Waffo local order is not visible yet');
+    return;
+  }
+  if (existingOrder.productId === SEEDREAM_IMAGE_PACK.id) {
+    if (
+      provider !== 'stripe' ||
+      session.metadata?.product_id !== SEEDREAM_IMAGE_PACK.id
+    )
+      throw new Error('Image pack payment metadata does not match the order');
+    const recorded = await settleSeedreamPackCheckout(session);
+    if (recorded) {
+      await safelyReconcileBusinessNotices(existingOrder.userId);
+      await notifyPaidOrder({
+        orderNo: existingOrder.orderNo,
+        userId: existingOrder.userId,
+        userEmail: existingOrder.userEmail,
+        productName: SEEDREAM_IMAGE_PACK.name,
+        creditsAmount: null,
+        kind: 'pack',
+        provider,
+        paymentInfo: session.paymentInfo,
+      });
+    }
+    return;
+  }
+  if (
+    provider === 'waffo' &&
+    (existingOrder.userId !== session.metadata?.buyerIdentity ||
+      existingOrder.productId !== session.metadata?.sku ||
+      (existingOrder.amount !== session.paymentInfo?.amount &&
+        existingOrder.amount !== session.paymentInfo?.paymentAmount) ||
+      existingOrder.currency.toLowerCase() !==
+        session.paymentInfo?.paymentCurrency ||
+      (existingOrder.paymentType === PaymentType.SUBSCRIPTION) !==
+        !!session.subscriptionInfo ||
+      (session.subscriptionInfo &&
+        existingOrder.paymentInterval !== session.subscriptionInfo.interval))
+  )
+    throw new Error('Waffo payment does not match the original order');
 
-  const annual =
-    isMonthlyTrancheAnnual(existingOrder.productId) &&
+  const monthlyTranches = isMonthlyTrancheAnnual(existingOrder.productId);
+  const atomic =
+    (monthlyTranches || provider === 'waffo') &&
     session.paymentStatus === PaymentStatus.SUCCESS &&
     [OrderStatus.CREATED, OrderStatus.PENDING, OrderStatus.PAID].includes(
       existingOrder.status as OrderStatus
     ) &&
-    (await fulfillAnnualD1({ source: existingOrder, session, provider }));
-  if (annual) {
+    (monthlyTranches
+      ? await fulfillAnnualD1({ source: existingOrder, session, provider })
+      : await fulfillWaffoD1(existingOrder, session));
+  if (atomic) {
     await db().transaction((tx: any) =>
       rewardPendingReferralAfterFirstPurchase({
         tx,
@@ -557,15 +821,15 @@ async function handleCheckoutSuccess(session: any, provider: string) {
         ),
       })
     );
-    if (annual.recorded) {
+    if (atomic.recorded) {
       await notifyPaidOrder({
-        orderNo: annual.orderNo,
+        orderNo: atomic.orderNo,
         userId: existingOrder.userId,
         userEmail: existingOrder.userEmail,
         productName: existingOrder.productName || '',
         creditsAmount: existingOrder.creditsAmount,
-        monthlyCredits: true,
-        kind: 'subscription',
+        monthlyCredits: monthlyTranches,
+        kind: session.subscriptionId ? 'subscription' : 'pack',
         provider,
         paymentInfo: session.paymentInfo,
       });
@@ -777,6 +1041,7 @@ async function handleCheckoutSuccess(session: any, provider: string) {
       return true;
     });
     if (recorded) {
+      await safelyReconcileBusinessNotices(existingOrder.userId);
       await notifyPaidOrder({
         orderNo: existingOrder.orderNo,
         userId: existingOrder.userId,
@@ -799,7 +1064,12 @@ async function handleCheckoutSuccess(session: any, provider: string) {
         status: OrderStatus.FAILED,
         paymentResult: JSON.stringify(session.paymentResult),
       })
-      .where(eq(order.id, existingOrder.id));
+      .where(
+        and(
+          eq(order.id, existingOrder.id),
+          inArray(order.status, [OrderStatus.CREATED, OrderStatus.PENDING])
+        )
+      );
   }
 }
 
@@ -815,7 +1085,11 @@ export async function handleSubscriptionRenewal(
     provider,
     subscriptionId: session.subscriptionId,
   });
-  if (!existingSub || !existingSub.amount || !existingSub.currency) return;
+  if (!existingSub || !existingSub.amount || !existingSub.currency) {
+    if (provider === 'waffo')
+      throw new Error('Waffo initial subscription is not visible yet');
+    return;
+  }
 
   const subscriptionInfo = session.subscriptionInfo;
   if (
@@ -827,21 +1101,36 @@ export async function handleSubscriptionRenewal(
   if (session.paymentStatus !== PaymentStatus.SUCCESS) return;
 
   const paymentInfo = session.paymentInfo;
+  if (
+    provider === 'waffo' &&
+    (existingSub.userId !== session.metadata?.buyerIdentity ||
+      existingSub.productId !== session.metadata?.sku ||
+      (existingSub.amount !== paymentInfo?.amount &&
+        existingSub.amount !== paymentInfo?.paymentAmount) ||
+      existingSub.currency.toLowerCase() !== paymentInfo?.paymentCurrency ||
+      existingSub.interval !== subscriptionInfo.interval)
+  )
+    throw new Error('Waffo renewal does not match the subscription');
   const annual = await fulfillAnnualD1({
     source: existingSub,
     session,
     provider,
     renewal: true,
   });
-  if (annual) {
-    if (annual.recorded) {
+  const atomic =
+    annual ||
+    (provider === 'waffo' &&
+      (await fulfillWaffoD1(existingSub, session, true)));
+  if (atomic) {
+    await recordOrderConversion('', atomic.orderNo);
+    if (atomic.recorded) {
       await notifyPaidOrder({
-        orderNo: annual.orderNo,
+        orderNo: atomic.orderNo,
         userId: existingSub.userId,
         userEmail: existingSub.userEmail,
         productName: existingSub.productName || '',
         creditsAmount: existingSub.creditsAmount,
-        monthlyCredits: true,
+        monthlyCredits: !!annual,
         kind: 'renewal',
         provider,
         paymentInfo,
@@ -865,7 +1154,8 @@ export async function handleSubscriptionRenewal(
     if (dup) return;
   }
 
-  const renewalOrderNo = getSnowId();
+  const renewalOrderNo =
+    provider === 'waffo' ? `WFR-${paymentInfo!.transactionId}` : getSnowId();
 
   await db().transaction(async (tx: any) => {
     // 1. Update subscription period
@@ -949,6 +1239,7 @@ export async function handleSubscriptionRenewal(
       });
     }
   });
+  await recordOrderConversion('', renewalOrderNo);
   await notifyPaidOrder({
     orderNo: renewalOrderNo,
     userId: existingSub.userId,
@@ -1013,7 +1304,7 @@ async function attachInitialInvoicePayment(session: any, provider: string) {
     .where(eq(order.id, existingOrder.id));
 }
 
-async function findOrderForAdjustment(session: any) {
+async function findOrderForAdjustment(session: any, provider?: string) {
   const invoiceId = session.paymentInfo?.invoiceId;
   const paymentIntentId = session.paymentInfo?.paymentIntentId;
   if (!invoiceId && !paymentIntentId) return null;
@@ -1028,6 +1319,7 @@ async function findOrderForAdjustment(session: any) {
             ? eq(order.paymentIntentId, paymentIntentId)
             : undefined
         ),
+        provider ? eq(order.paymentProvider, provider) : undefined,
         isNull(order.deletedAt)
       )
     )
@@ -1057,10 +1349,18 @@ async function adjustmentAffectsCurrentAnnualPeriod(
 }
 
 async function handlePaymentRefunded(session: any, providerName: string) {
-  const existingOrder = await findOrderForAdjustment(session);
-  if (!existingOrder) return;
+  const existingOrder = await findOrderForAdjustment(session, providerName);
+  if (!existingOrder) {
+    if (providerName === 'waffo')
+      throw new Error('Waffo original payment is not visible yet');
+    return;
+  }
 
   const charge = session.paymentResult || {};
+  if (existingOrder.productId === SEEDREAM_IMAGE_PACK.id) {
+    await refundSeedreamImagePack(existingOrder.orderNo, charge);
+    return;
+  }
   const paidAmount = Math.max(
     1,
     charge.amount || existingOrder.paymentAmount || 1
@@ -1082,7 +1382,11 @@ async function handlePaymentRefunded(session: any, providerName: string) {
     (existingOrder.creditsAmount || 0) * Math.min(1, newlyRefunded / paidAmount)
   );
 
-  const annualRefund = await refundAnnualD1(existingOrder, charge);
+  const annualRefund = await refundAnnualD1(
+    existingOrder,
+    charge,
+    providerName === 'waffo'
+  );
   if (!annualRefund && creditsToRevoke > 0) {
     await revokeByOrder({
       orderNo: existingOrder.orderNo,
@@ -1141,6 +1445,10 @@ async function handlePaymentRefunded(session: any, providerName: string) {
 async function handlePaymentDisputed(session: any, providerName: string) {
   const existingOrder = await findOrderForAdjustment(session);
   if (!existingOrder) return;
+  if (existingOrder.productId === SEEDREAM_IMAGE_PACK.id) {
+    await updateSeedreamPackDispute(existingOrder.orderNo, 'open');
+    return;
+  }
 
   if (isMonthlyTrancheAnnual(existingOrder.productId)) {
     await db()
@@ -1202,6 +1510,11 @@ async function handlePaymentDisputeClosed(
   if (!existingOrder) return;
 
   const dispute = rawEvent?.data?.object || {};
+  if (existingOrder.productId === SEEDREAM_IMAGE_PACK.id) {
+    if (dispute.status === 'won' || dispute.status === 'lost')
+      await updateSeedreamPackDispute(existingOrder.orderNo, dispute.status);
+    return;
+  }
   if (dispute.status === 'won') {
     await restoreOrderDisputeCredits(existingOrder.orderNo);
     await db()
@@ -1278,11 +1591,44 @@ async function handleSubscriptionUpdated(session: any, provider: string) {
     provider,
     subscriptionId: session.subscriptionId,
   });
-  if (!existingSub) return;
+  if (!existingSub) {
+    if (provider === 'waffo')
+      throw new Error('Waffo initial subscription is not visible yet');
+    return;
+  }
 
   const info = session.subscriptionInfo;
+  if (provider === 'waffo') {
+    if (
+      existingSub.userId !== session.metadata?.buyerIdentity ||
+      existingSub.productId !== session.metadata?.sku
+    ) {
+      throw new Error('Waffo subscription identity does not match');
+    }
+    let prior = 0;
+    try {
+      prior =
+        Date.parse(
+          JSON.parse(existingSub.subscriptionResult || '{}').timestamp || ''
+        ) || 0;
+    } catch {
+      /* Legacy snapshot. */
+    }
+    const incoming = Date.parse(session.subscriptionResult?.timestamp || '');
+    if (
+      !Number.isFinite(incoming) ||
+      incoming < prior ||
+      (existingSub.currentPeriodStart &&
+        info.currentPeriodStart < existingSub.currentPeriodStart) ||
+      existingSub.canceledReasonType === 'refund'
+    )
+      return;
+  }
   await updateBySubscriptionNo(existingSub.subscriptionNo, {
     status: info.status,
+    ...(provider === 'waffo'
+      ? { subscriptionResult: JSON.stringify(session.subscriptionResult) }
+      : {}),
     currentPeriodStart: info.currentPeriodStart,
     currentPeriodEnd: info.currentPeriodEnd,
     canceledAt: info.canceledAt || null,
@@ -1295,6 +1641,7 @@ async function handleSubscriptionUpdated(session: any, provider: string) {
 // --- Subscription Canceled ---
 
 async function handleSubscriptionCanceled(session: any, provider: string) {
+  if (provider === 'waffo') return handleSubscriptionUpdated(session, provider);
   if (!session.subscriptionId || !session.subscriptionInfo) return;
 
   const existingSub = await findByProviderSubscriptionId({
@@ -1357,6 +1704,7 @@ export async function cancelUserSubscription(params: {
     canceledReasonType: info?.canceledReasonType || 'user_request',
   });
 
+  await safelyReconcileBusinessNotices(userId);
   return updated;
 }
 
@@ -1380,15 +1728,18 @@ export async function resumeUserSubscription(params: {
 
   const session = await provider.resumeSubscription({
     subscriptionId: sub.subscriptionId,
+    customerId: sub.paymentUserId || undefined,
   });
   const info = session.subscriptionInfo;
-  return updateBySubscriptionNo(sub.subscriptionNo, {
+  const updated = await updateBySubscriptionNo(sub.subscriptionNo, {
     status: info?.status || SubscriptionStatus.ACTIVE,
     canceledAt: null,
     canceledEndAt: null,
     canceledReason: '',
     canceledReasonType: '',
   });
+  await safelyReconcileBusinessNotices(params.userId);
+  return updated;
 }
 
 export async function getUserBillingPortal(params: {

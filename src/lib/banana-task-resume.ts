@@ -3,6 +3,7 @@ import {
   getCreativeOutputLimit,
   type CreativeModelDefinition,
 } from '@/config/creative-studio';
+import { normalizeSeedream55Size } from '@/config/seedream55-size';
 
 export const CREATIVE_SCENE_IDS = [
   'product',
@@ -55,18 +56,31 @@ export function parseActiveCreativeTask(
       model.sizes.includes(saved.ratio)
         ? saved.ratio
         : model.sizes[0];
+    const nativeSize =
+      model.id === 'seedream-5.5'
+        ? normalizeSeedream55Size(
+            ratio,
+            'resolution' in saved &&
+              typeof saved.resolution === 'string' &&
+              model.resolutions?.includes(saved.resolution)
+              ? saved.resolution
+              : undefined
+          )
+        : undefined;
     return {
       id: saved.id,
       model,
       mode: saved.mode,
-      ratio,
-      resolution: model.resolutions?.length
-        ? 'resolution' in saved &&
-          typeof saved.resolution === 'string' &&
-          model.resolutions.includes(saved.resolution)
-          ? saved.resolution
-          : model.resolutions[0]
-        : undefined,
+      ratio: nativeSize?.aspectRatio ?? ratio,
+      resolution:
+        nativeSize?.resolution ??
+        (model.resolutions?.length
+          ? 'resolution' in saved &&
+            typeof saved.resolution === 'string' &&
+            model.resolutions.includes(saved.resolution)
+            ? saved.resolution
+            : model.resolutions[0]
+          : undefined),
       outputCount:
         'outputCount' in saved &&
         typeof saved.outputCount === 'number' &&

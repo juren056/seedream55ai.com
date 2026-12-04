@@ -2,6 +2,7 @@ import { trackFunnelEvent } from '@/lib/analytics-events';
 
 const AUTH_INTENT_KEY = 'seedream:auth-intent:v1';
 const SIGNUP_KEY = 'image-studio:signup-pending';
+export const FIRST_CREATION_KEY = 'seedream:first-creation-pending';
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 type AuthIntent = { method: string; confirmedSignup: boolean; at: number };
 
@@ -53,11 +54,14 @@ export function completeAuthAnalytics() {
   try {
     const intent = consumeAuthIntent(window.sessionStorage);
     if (!intent) return;
+    if (intent.confirmedSignup)
+      window.sessionStorage.setItem(FIRST_CREATION_KEY, '1');
     trackFunnelEvent('auth_completed', { method: intent.method });
     trackFunnelEvent(
       intent.confirmedSignup ? 'signup_success' : 'login_success',
       {
         method: intent.method,
+        auth_method: intent.method,
       }
     );
   } catch {

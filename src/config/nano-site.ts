@@ -1,7 +1,7 @@
 import { SEEDREAM_SOURCES } from '@/config/seedream-family';
 
 export const NANO_SITE_PAGES = {
-  home: { path: '/', sections: 10, faqs: 6 },
+  home: { path: '/', sections: 10, faqs: 12 },
   prompts: { path: '/prompts', sections: 5, faqs: 3 },
   comparison: { path: '/posts/nano-banana-21-vs-pro', sections: 5, faqs: 3 },
   pricing: { path: '/pricing', sections: 4, faqs: 2 },

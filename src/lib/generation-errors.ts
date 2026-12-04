@@ -1,5 +1,19 @@
 const PROVIDER_VALIDATION_ERROR =
-  /unexpected status code:\s*422|http\s*422|status(?:\s+code)?\s*422|input or content validation failed|validation failed/i;
+  /\b422\b|validation failed|invalid input|required field/i;
+
+export function sanitizeProviderError(message: string): string {
+  return message
+    .replace(
+      /\b(?:Bearer|Key)\s+[A-Za-z0-9_.:+/=-]+/gi,
+      '[credential redacted]'
+    )
+    .replace(
+      /((?:api[_-]?key|token|secret|authorization)["']?\s*[:=]\s*["']?)[^\s,"';&]+/gi,
+      '$1[redacted]'
+    )
+    .replace(/https?:\/\/[^\s<>"']+/gi, '[provider URL]')
+    .slice(0, 2000);
+}
 
 const PROVIDER_SAFETY_ERROR =
   /flagged by a content checker|content (?:safety|policy)|safety (?:checker|filter)|nsfw|not safe for work|moderation/i;
@@ -7,13 +21,46 @@ const PROVIDER_SAFETY_ERROR =
 const PROVIDER_AVAILABILITY_ERROR =
   /fal|queue\.fal\.run|downstream service|provider (?:status|result|request)|service unavailable|request timed out/i;
 
-export function getPublicGenerationError(message: string): string {
-  if (PROVIDER_VALIDATION_ERROR.test(message)) {
-    return 'The AI provider rejected this prompt or input during validation. Remove public-figure identity swaps, watermark-removal requests, or unsupported content and try again. Your credits were restored.';
-  }
+export function generationFailureCategory(message: string, code = '') {
+  const text = code + ' ' + message;
+  if (
+    /moderation_unavailable|safety review.*(?:unavailable|could not)/i.test(
+      text
+    )
+  )
+    return 'provider_5xx';
+  if (
+    PROVIDER_SAFETY_ERROR.test(text) ||
+    /safety[_-]block|safety_quarantined|content[_-]policy/i.test(text)
+  )
+    return 'safety_block';
+  if (/\b(?:429|quota)\b|rate limit|too many requests/i.test(text))
+    return 'quota';
+  if (/timeout|timed out|deadline|\b(?:408|504)\b/i.test(text))
+    return 'timeout';
+  if (/upload.*(?:fail|error)|(?:fail|error).*upload/i.test(text))
+    return 'upload_error';
+  if (/billing|insufficient (?:balance|credits)|payment required/i.test(text))
+    return 'billing_error';
+  if (PROVIDER_VALIDATION_ERROR.test(text)) return 'invalid_input';
+  if (
+    /\b(?:400|401|403|404)\b|unauthorized|invalid api key|permission denied/i.test(
+      text
+    )
+  )
+    return 'provider_4xx';
+  if (/\b5\d\d\b|service unavailable|provider service failure/i.test(text))
+    return 'provider_5xx';
+  return 'unknown';
+}
 
-  if (PROVIDER_SAFETY_ERROR.test(message)) {
-    return "This prompt was blocked by the AI provider's content safety filter. Try removing protected character names or sensitive details, then try again. Your credits were restored.";
+export function getPublicGenerationError(message: string): string {
+  const category = generationFailureCategory(message);
+  if (category === 'safety_block') {
+    return 'This request was blocked by the content safety policy. Return to the editor and start a new prompt for an allowed subject, such as a product photo or landscape.';
+  }
+  if (category === 'invalid_input') {
+    return 'The AI provider rejected an input. Check the file format, model settings and prompt, then try again.';
   }
 
   if (PROVIDER_AVAILABILITY_ERROR.test(message)) {

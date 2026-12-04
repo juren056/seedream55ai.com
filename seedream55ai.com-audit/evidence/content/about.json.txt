@@ -1,0 +1,17 @@
+About seedream55ai.com
+Learn why seedream55ai.com exists, how the independent studio approaches AI Image generation, editing, examples and user privacy.
+Last updated: 2026-10-26
+seedream55ai.com is an independent platform built to make AI Image generation and editing easier to use.
+What we build
+The product has two connected parts:
+- Studio: practical text-to-image and reference-image editing workflows with visible settings, clear credit costs and private account history.
+- Lab: prompts, examples and qualitative tests that show useful results as well as limitations that require human review.
+How we publish examples
+We do not publish invented user counts, ratings, testimonials or benchmark scores. Model names and input limits are checked against the provider or primary model documentation. When two comparable endpoints or controlled outputs are not available, we say so instead of declaring a winner.
+Privacy and independence
+Account generations are private by default. Public examples are editorial assets selected for learning and discovery; they are separate from private user work. Provider trademarks belong to their respective owners.
+Contact
+For product, billing, privacy or content questions, use the contact page.
+Public documentation and maintenance
+Our current Seedream guides document prompt preparation, reference-image handling and credit planning. Community references retain their original author and license in the prompt-library credits. Editorial illustrations are distinct from controlled model tests.
+Support and privacy requests are handled through our contact page. We do not claim an incorporated company, a team size or independent customer ratings without verifiable supporting information. See the evaluation guide for the criteria used to review outputs.

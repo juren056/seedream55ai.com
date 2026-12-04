@@ -20,6 +20,12 @@ import { getQueryClient } from '@/lib/query-client';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { usePublicConfig } from '@/hooks/use-public-config';
+import { BackgroundTaskNotifications } from '@/blocks/background-task-notifications';
+import { CheckoutExitRetention } from '@/blocks/checkout-exit-retention';
+import { DownloadPaymentPrompt } from '@/blocks/download-payment-prompt';
+import { PurchaseActivityNotice } from '@/blocks/purchase-activity';
+import { SeedreamPackOfferProvider } from '@/blocks/seedream-image-pack';
+import { AcquisitionCapture } from '@/components/acquisition-capture';
 import { AuthCompletion } from '@/components/analytics/auth-completion';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { MicrosoftClarity } from '@/components/analytics/microsoft-clarity';
@@ -27,6 +33,7 @@ import { Plausible } from '@/components/analytics/plausible';
 import { CustomerService } from '@/components/customer-service';
 import { GoogleOneTap } from '@/components/google-one-tap';
 import { ReferralClaimEffect } from '@/components/referral-claim-effect';
+import { RetentionObserver } from '@/components/retention-observer';
 import { Toaster } from '@/components/ui/sonner';
 
 import '@fontsource-variable/inter';
@@ -103,12 +110,19 @@ function RootComponent() {
         enableSystem
         disableTransitionOnChange
       >
-        <Outlet />
+        <SeedreamPackOfferProvider>
+          <Outlet />
+        </SeedreamPackOfferProvider>
         <Toaster position="top-center" richColors />
+        <AcquisitionCapture />
         <GoogleOneTap />
         <ReferralClaimEffect />
         <AuthCompletion />
+        <BackgroundTaskNotifications />
         <PublicRuntimeIntegrations />
+        <PurchaseActivityNotice />
+        <CheckoutExitRetention />
+        <DownloadPaymentPrompt />
       </ThemeProvider>
       {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
     </QueryClientProvider>
@@ -123,8 +137,6 @@ function RootComponent() {
 function PublicRuntimeIntegrations() {
   const { data: configs } = usePublicConfig();
   const gaId = configs?.google_analytics_id?.trim() || '';
-  const plausibleDomain = configs?.plausible_domain?.trim() || '';
-  const plausibleSrc = configs?.plausible_src?.trim() || '';
   const crispWebsiteId =
     configs?.crisp_enabled === 'true'
       ? configs.crisp_website_id?.trim() || ''
@@ -141,9 +153,6 @@ function PublicRuntimeIntegrations() {
   return (
     <>
       <GoogleAnalytics measurementId={gaId} />
-      {plausibleDomain ? (
-        <Plausible domain={plausibleDomain} src={plausibleSrc || undefined} />
-      ) : null}
       <CustomerService
         crispWebsiteId={crispWebsiteId || undefined}
         tawkPropertyId={tawkPropertyId || undefined}
@@ -164,10 +173,13 @@ function RootDocument({ children }: { children: ReactNode }) {
     >
       <head>
         <HeadContent />
+        <Plausible domain={new URL(envConfigs.app_url).hostname} />
+        <script src="https://code.market/widget.min.js" async />
         <MicrosoftClarity projectId="z43ns58l5l" />
       </head>
       <body className="font-sans antialiased">
         {children}
+        <RetentionObserver />
         <Scripts />
       </body>
     </html>

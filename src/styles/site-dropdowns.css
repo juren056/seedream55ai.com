@@ -16,10 +16,17 @@
   );
   --select-accent: var(--seedream-action);
 }
-.site-select-native {
-  position: absolute;
+.site-select-native.site-select-native {
+  /* Hidden form controls must not inherit full-width field styles or overflow
+     an unpositioned ancestor. The visible trigger handles keyboard focus. */
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
   opacity: 0;
   pointer-events: none;
   clip-path: inset(50%);

@@ -71,6 +71,7 @@ export enum AITaskStatus {
  * AI task info
  */
 export interface AITaskInfo {
+  layers?: import('@/lib/seedream55-contract').Seedream55Layer[];
   songs?: AISong[];
   images?: AIImage[];
   videos?: AIVideo[];

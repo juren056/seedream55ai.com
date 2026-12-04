@@ -85,6 +85,7 @@
     "description": "Plan Seedream product photography with six briefs for jewelry, glass, shoes, packaging and studio scenes. Compare reference edits with new product concepts.",
     "intro": "A product concept can be invented; a listing photo must preserve the actual product. State the material, light source and preservation list separately, then compare against the source.",
     "tool": "/ai-product-photo-generator",
+    "tool": "/ai-product-photo-generator",
     "guide": "/blog/product-photo-prompts",
     "cases": [
       {

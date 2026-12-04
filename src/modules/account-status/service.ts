@@ -2,6 +2,7 @@ import { and, desc, eq, gt, inArray, isNull, or } from 'drizzle-orm';
 
 import { ROLES } from '@/core/auth/rbac';
 import { db } from '@/core/db';
+import { safelyReconcileBusinessNotices } from '@/core/notifications/reconcile';
 import {
   apikey,
   role,
@@ -12,6 +13,11 @@ import {
   userSafetyState,
   userStatusAudit,
 } from '@/config/db/schema';
+import {
+  packStatusReason,
+  unpackStatusReason,
+  type PublicStatusReason,
+} from '@/lib/account-status-view';
 import { getUuid } from '@/lib/hash';
 
 export type AccountStatus = 'active' | 'suspended' | 'banned';
@@ -31,6 +37,7 @@ export interface ChangeUserStatusInput {
   generationStatus?: GenerationStatus;
   reasonCode: string;
   reason: string;
+  publicReasonCode?: PublicStatusReason;
   effectiveUntil?: Date | null;
   requestId?: string;
   expectedVersion?: number;
@@ -136,7 +143,7 @@ export async function changeUserStatuses(input: ChangeUserStatusInput) {
         const values = {
           status: input.accountStatus!,
           reasonCode: input.reasonCode.trim(),
-          reason: input.reason.trim(),
+          reason: packStatusReason(input.reason.trim(), input.publicReasonCode),
           suspendedUntil:
             input.accountStatus === 'suspended'
               ? (input.effectiveUntil ?? null)
@@ -163,7 +170,7 @@ export async function changeUserStatuses(input: ChangeUserStatusInput) {
           previousStatus,
           nextStatus: input.accountStatus!,
           reasonCode: input.reasonCode.trim(),
-          reason: input.reason.trim(),
+          reason: packStatusReason(input.reason.trim(), input.publicReasonCode),
           effectiveUntil:
             input.accountStatus === 'suspended'
               ? (input.effectiveUntil ?? null)
@@ -218,7 +225,7 @@ export async function changeUserStatuses(input: ChangeUserStatusInput) {
           previousStatus,
           nextStatus: input.generationStatus!,
           reasonCode: input.reasonCode.trim(),
-          reason: input.reason.trim(),
+          reason: packStatusReason(input.reason.trim(), input.publicReasonCode),
           effectiveUntil: requiresUntil(input.generationStatus)
             ? (input.effectiveUntil ?? null)
             : null,
@@ -228,6 +235,7 @@ export async function changeUserStatuses(input: ChangeUserStatusInput) {
     }
   });
 
+  for (const id of userIds) await safelyReconcileBusinessNotices(id);
   return { updated: userIds.length };
 }
 
@@ -250,15 +258,21 @@ export async function getUserStatusDetails(userId: string) {
     .limit(30);
 
   return {
-    account: account ?? {
-      userId,
-      status: 'active',
-      reasonCode: '',
-      reason: '',
-      suspendedUntil: null,
-      changedBy: null,
-      version: 0,
-    },
+    account: account
+      ? {
+          ...account,
+          reason: unpackStatusReason(account.reason).internalReason,
+          publicReasonCode: unpackStatusReason(account.reason).publicReasonCode,
+        }
+      : {
+          userId,
+          status: 'active',
+          reasonCode: '',
+          reason: '',
+          suspendedUntil: null,
+          changedBy: null,
+          version: 0,
+        },
     generation: generation ?? {
       userId,
       status: 'active',
@@ -267,6 +281,10 @@ export async function getUserStatusDetails(userId: string) {
       restrictedUntil: null,
       lastCategory: '',
     },
-    audit,
+    audit: audit.map((entry: typeof userStatusAudit.$inferSelect) => ({
+      ...entry,
+      reason: unpackStatusReason(entry.reason).internalReason,
+      publicReasonCode: unpackStatusReason(entry.reason).publicReasonCode,
+    })),
   };
 }

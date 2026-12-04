@@ -131,7 +131,7 @@ function Cost({
     >
       <p className="text-muted-foreground text-xs">{label}</p>
       <p className="mt-2 text-2xl font-semibold tabular-nums">
-        ${value.toFixed(2)}
+        USD {value.toFixed(2)}
       </p>
     </div>
   );

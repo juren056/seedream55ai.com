@@ -3,10 +3,17 @@ export type AccountCreditBalance = {
   subscriptionCredits: number;
   purchasedCredits: number;
   promotionalCredits: number;
+  seedreamPackImages?: number;
   nextExpiresAt?: string | null;
 };
 
 export type AccountImageTask = {
+  batchSettlement?: {
+    requested: number;
+    delivered: number;
+    refundedCredits: number;
+    refundedImages?: number;
+  };
   id: string;
   prompt: string;
   model: string;

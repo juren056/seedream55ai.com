@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
@@ -10,6 +8,7 @@ import type {
   TestSpec,
 } from '@/modules/config/settings-test-specs';
 import { apiPost } from '@/lib/api-client';
+import { localizeNotice } from '@/lib/localized-notice';
 import { m } from '@/paraglide/messages.js';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +21,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+
+('use client');
 
 interface Props {
   open: boolean;
@@ -192,7 +193,11 @@ function TestResultView({ result }: { result: TestResult }) {
           <XCircle className="text-destructive mt-0.5 size-4 shrink-0" />
         )}
         <span className={result.success ? '' : 'text-destructive'}>
-          {result.message}
+          {localizeNotice(
+            result.success ? 'Connection verified.' : result.message,
+            undefined,
+            'error'
+          )}
         </span>
       </div>
 

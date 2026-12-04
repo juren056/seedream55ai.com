@@ -1,0 +1,211 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 5053,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 5053,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "ImageObject",
+        "Offer",
+        "Organization",
+        "Question",
+        "SoftwareApplication",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "headline": "Seedream 5.5 AI Image Generator & Editor",
+            "name": "Seedream 5.5 AI Image Generator & Editor",
+            "description": "Explore Seedream 5.5 creative workflows: photo-to-3D characters, fashion portraits, sketch-to-room concepts, pet art, comics and campaign visuals.",
+            "url": "https://seedream55ai.com/",
+            "image": "https://seedream55ai.com/brand/seedream55-social.png?v=seedream-leaf-1",
+            "inLanguage": "en",
+            "dateModified": "2026-11-18",
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://seedream55ai.com/#organization",
+              "name": "Seedream 5.5",
+              "url": "https://seedream55ai.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://seedream55ai.com/logo.png?v=seedream-leaf-1",
+                "contentUrl": "https://seedream55ai.com/logo.png?v=seedream-leaf-1",
+                "width": 512,
+                "height": 512
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I start creating with Seedream 5.5?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Seedream 5.5 workspace is open for image generation and reference editing. Add a prompt and optional references, then review the credit quote before generating."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are image requests charged?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the live credit quote for the selected model, operation and output settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Seedream 5.5 replace other models?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Other models keep their original names and settings. Use the model selector to check the supported settings and credit quote for your task."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I request text in an image?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Put the exact words in quotes, describe their position and use a clear reading order. Review spelling and alignment in the result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use reference photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose reference editing when the selected model supports it, upload authorized images and state what to change and preserve. Supported limits appear with the actual model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if a task fails?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the task status and error message. Provider failures follow the existing credit-reversal workflow. A completed image that needs creative changes is a separate case."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://seedream55ai.com/#organization",
+            "name": "Seedream 5.5",
+            "url": "https://seedream55ai.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://seedream55ai.com/logo.png?v=seedream-leaf-1",
+              "contentUrl": "https://seedream55ai.com/logo.png?v=seedream-leaf-1",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://seedream55ai.com/#website",
+            "name": "Seedream 5.5",
+            "url": "https://seedream55ai.com",
+            "publisher": {
+              "@id": "https://seedream55ai.com/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://seedream55ai.com/#software-application",
+            "name": "Seedream 5.5",
+            "url": "https://seedream55ai.com",
+            "description": "Explore Seedream 5.5 creative workflows: photo-to-3D characters, fashion portraits, sketch-to-room concepts, pet art, comics and campaign visuals.",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Starter · monthly subscription",
+                "description": "Starter Monthly",
+                "price": "7.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Creator · monthly subscription",
+                "description": "Creator Monthly",
+                "price": "18.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro · monthly subscription",
+                "description": "Pro Monthly",
+                "price": "44.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Starter · annual subscription",
+                "description": "Starter annual membership · 400 credits released each month · 12 monthly allotments",
+                "price": "91.70",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Creator · annual subscription",
+                "description": "Creator annual membership · 1100 credits released each month · 12 monthly allotments",
+                "price": "203.90",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro · annual subscription",
+                "description": "Pro annual membership · 2800 credits released each month · 12 monthly allotments",
+                "price": "458.90",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Mini Pack Credit Pack",
+                "description": "100 credits · one-time purchase · valid for 365 days",
+                "price": "2.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Flex Credit Pack",
+                "description": "450 credits · one-time purchase · valid for 365 days",
+                "price": "10.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Power Credit Pack",
+                "description": "1,200 credits · one-time purchase · valid for 365 days",
+                "price": "25.99",
+                "priceCurrency": "USD",
+                "url": "https://seedream55ai.com/pricing"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

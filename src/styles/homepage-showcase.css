@@ -252,9 +252,6 @@
 .homepage-showcase__dialog-actions .banana-button {
   margin: 0;
 }
-.homepage-showcase__viewport.is-reduced .homepage-showcase__card {
-  transition: none;
-}
 @media (max-width: 700px) {
   .homepage-showcase {
     --showcase-card: min(72vw, 252px);
@@ -297,10 +294,5 @@
   }
   .homepage-showcase__dialog-body {
     padding: 24px 18px 20px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .homepage-showcase__card {
-    transition: none;
   }
 }
